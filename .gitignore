@@ -1,0 +1,29 @@
+# secrets
+.env
+.env.*
+!.env.example
+# inputs: originals are re-fetchable (public) or confidential (organiser package)
+inputs/**
+!inputs/README.md
+!inputs/public/manifest.json
+!inputs/synthetic/
+!inputs/synthetic/**
+# runtime state
+var/
+*.sqlite
+*.db
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+*.egg-info/
+# node
+node_modules/
+.next/
+out/
+# os
+.DS_Store

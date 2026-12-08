@@ -1,0 +1,128 @@
+# TATHYA policy rules: Investment Policy for equity / IPO investments
+#
+# PLACEHOLDER VERSION. The organiser's scanned policy extract (13 pages) has not been received.
+# Rule wording follows the UC2 problem statement, Task 4, verbatim. Clause references are PENDING.
+# The engine therefore BLOCKS any automated conclusion under this version (status != approved).
+# To replace: add ipo_equity_v1.yaml with real clause_ref values and status: approved, point
+# config/tathya.yaml at it, re-run `make ingest && make eval`. No code changes.
+meta:
+  policy_id: ipo_equity
+  version: v0-placeholder
+  status: placeholder            # placeholder | draft | approved
+  source_document: "PENDING – policy extract not received"
+  source_sha256: null
+  min_clause_ocr_confidence: 0.90
+  effective_from: null
+
+rules:
+  - id: R1_RATING
+    title: "Issuer rating at least BBB− with Stable outlook"
+    clause_ref: "PENDING – policy extract not received"
+    kind: eligibility
+    applies_to: [mainboard, sme]
+    inputs: [issuer_rating, issuer_rating_outlook]
+    operator: rating_at_least
+    threshold: "BBB-"
+    require_outlook: [Stable, Positive]
+    severity: critical
+    on_missing: MANUAL_REVIEW
+    missing_note: "Equity IPO issuers are frequently unrated; no public rating rationale located. Reviewer must confirm rating or the policy's treatment of unrated issuers."
+
+  - id: R2_MCAP
+    title: "Post-issue market capitalisation at least ₹2,000 crore"
+    clause_ref: "PENDING – policy extract not received"
+    kind: eligibility
+    applies_to: [mainboard, sme]
+    inputs: [mcap_post_issue_lower]   # tested at the LOWER end of the band (conservative)
+    operator: gte
+    threshold: 20000000000          # ₹2,000 crore in rupees
+    unit: INR
+    severity: critical
+    on_missing: MANUAL_REVIEW
+
+  - id: R3_PROFIT_3Y
+    title: "Profit after tax in each of the preceding three financial years"
+    clause_ref: "PENDING – policy extract not received"
+    kind: eligibility
+    applies_to: [mainboard, sme]
+    inputs: [pat_fy_minus_1, pat_fy_minus_2, pat_fy_minus_3]
+    operator: all_positive
+    conditional_if_stub_loss: pat_stub   # latest stub-period loss -> CONDITIONAL, never silent
+    severity: critical
+    on_missing: MANUAL_REVIEW
+
+  - id: R4_FREE_FLOAT
+    title: "Post-issue free float at least 10%"
+    clause_ref: "PENDING – policy extract not received"
+    kind: eligibility
+    applies_to: [mainboard, sme]
+    inputs: [free_float_post_pct]
+    operator: gte
+    threshold: 10
+    unit: "%"
+    severity: high
+    on_missing: MANUAL_REVIEW
+
+  - id: R5_BANK_HOLDING
+    title: "Bank's holding below 1% of post-issue paid-up capital"
+    clause_ref: "PENDING – policy extract not received"
+    kind: eligibility
+    applies_to: [mainboard, sme]
+    inputs: [bank_holding_post_pct]
+    operator: lt
+    threshold: 1
+    unit: "%"
+    severity: high
+    on_missing: MANUAL_REVIEW
+
+  - id: R6_GROUP_CONC
+    title: "Industry / group allotment concentration at most ₹50 crore"
+    clause_ref: "PENDING – policy extract not received"
+    kind: limit
+    applies_to: [mainboard, sme]
+    inputs: [industry_group_exposure_after]
+    operator: lte
+    threshold: 500000000            # ₹50 crore
+    unit: INR
+    severity: high
+    on_missing: MANUAL_REVIEW
+
+  - id: R7_STOP_LOSS
+    title: "Stop-loss at 5% below acquisition price (monitoring trigger)"
+    clause_ref: "PENDING – policy extract not received"
+    kind: monitoring
+    applies_to: [mainboard, sme]
+    inputs: [acquisition_price]
+    operator: stop_loss_trigger
+    threshold: 5
+    unit: "%"
+    severity: medium
+    on_missing: MANUAL_REVIEW
+
+  # Internal limits from the Capital Market Exposure (CME) summary
+  - id: L1_ISSUER_LIMIT
+    title: "Single-issuer equity exposure within issuer limit"
+    clause_ref: "PENDING – CME summary / policy extract not received"
+    kind: limit
+    inputs: [issuer_exposure_after, issuer_limit]
+    operator: within_limit
+    severity: high
+    on_missing: MANUAL_REVIEW
+
+  - id: L2_ANNUAL_IPO_LIMIT
+    title: "Annual IPO investment within annual limit"
+    clause_ref: "PENDING – CME summary / policy extract not received"
+    kind: limit
+    inputs: [annual_ipo_utilised_after, annual_ipo_limit]
+    operator: within_limit
+    severity: high
+    on_missing: MANUAL_REVIEW
+
+  - id: L3_CME_LIMIT
+    title: "Aggregate capital market exposure within CME limit"
+    clause_ref: "PENDING – CME summary / policy extract not received"
+    kind: limit
+    inputs: [cme_utilised_after, cme_limit]
+    operator: within_limit
+    severity: high
+    on_missing: MANUAL_REVIEW
