@@ -14,6 +14,9 @@ const nMetrics = RUN.metrics.length;
 const nExc = RUN.exceptions.length;
 const nDocs = RUN.documents.length;
 const comp = EVAL.completeness && EVAL.completeness.ic_note_populated_pct;
+const CO = EVAL.completeness || {};
+const XL = (EVAL.numeric && EVAL.numeric.excel) || {};
+const US = EVAL.usability || { passed: 0, steps: 0 };
 const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUAL_REVIEW: "accent5" };
 
 (async () => {
@@ -52,7 +55,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   card(pres, s, 8.35, 1.25, 4.4, 4.7, { fill: C.background1, shadow: true, name: "proof-card" });
   text(s, "Already running on the real Tonbo Imaging filings", 8.65, 1.45, 3.9, 0.7, { size: 14, bold: true, color: C.text2 });
   const proof = [[pct(ex.accuracy), `extraction accuracy (${ex.correct}/${ex.n} gold fields)`],
-    [`${nu.correct}/${nu.n}`, `calculations exact vs independent oracle; ${nu.certified_match}/${nu.certified_n} match issuer's printed figures`],
+    [`${nu.correct}/${nu.n}`, `calculations exact vs independent oracle; ${nu.certified_match}/${nu.certified_n} match issuer-printed figures; ${XL.ok}/${XL.checks} Excel formulas agree`],
     [pct(tr.coverage, 0), `material facts cited to file, page & verbatim text`],
     ["0", "automated investment decisions – conclusion BLOCKED until a human approves"]];
   proof.forEach(([b, l], i) => {
@@ -176,23 +179,23 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     ["2 · Extraction with citations", "Value, unit, period, file, page, bbox, verbatim snippet, confidence and status for every field; missing = NOT FOUND (critical / non-critical), never guessed", built(`${pct(ex.accuracy)} on ${ex.n} gold fields; critical ${ex.critical_correct}/${ex.critical_n}; rating correctly NOT FOUND`)],
     ["3 · Source validation & exceptions", "PS source hierarchy; conflicts withheld for reviewer choice + rationale; as-of guard drops post-decision docs; 7 exception types", built(`${nExc} exceptions raised on Tonbo; ${nu.certified_n} cross-source checks, ${nu.certified_match} agree`)],
     ["4 · Calculation & policy engine", "Formula, inputs, unit, period, lineage per metric; div-by-zero / negative / non-comparable flags; 7 checks + 3 limits with utilisation & headroom; BLOCK when uncertain", built(`${nMetrics} metrics; ${nu.correct}/${nu.n} oracle-exact; ${po.correct}/${po.rules_in_policy} rule statuses as expected`)],
-    ["5 · IPO Working & IC Note", "Excel with live formulas, sources & exceptions sheets; Word/PDF note with Extracted / Calculated / AI-narrative labels; N.A. fields marked", OUT_DONE ? built(`IC note sections populated: ${comp}%`) : prog("Generators in build; template from PS 'Required Outputs'")],
-    ["6 · Reviewer workflow (good-to-have)", "Comment, correct with reason, approve (maker ≠ checker), regenerate, version history, hash-chained audit export, access by confidentiality", prog("Audit hash chain tested; reviewer UI in build")]];
+    ["5 · IPO Working & IC Note", "Excel with live formulas, sources & exceptions sheets; Word/PDF IC note with Extracted / Calculated / Narrative labels; NOT FOUND marked; recommendation human-only", OUT_DONE ? built(`IC note ${CO.sections_populated}/${CO.sections_system} sections, ${CO.item_populated_pct}% items; ${XL.ok}/${XL.checks} Excel formulas = engine, ${XL.formula_errors} errors`) : prog("Generators in build")],
+    ["6 · Reviewer workflow (good-to-have)", "Comment, correct with reason, approve (maker ≠ checker), regenerate, version history, hash-chained audit export, access by confidentiality", built(`${US.passed}/${US.steps} reviewer-journey steps pass (correct, versions, maker-checker, regenerate, tamper detect)`)]];
   s.addTable([[hdr("Task (PS §2)"), hdr("What TATHYA does"), hdr("Evidence on Tonbo (measured)")],
     ...tasks.map((r) => [cell(r[0], { bold: true }), cell(r[1]), r[2]])],
   { x: 0.6, y: 1.35, w: 12.1, colW: [2.6, 5.9, 3.6], rowH: [0.45, 0.85, 0.8, 0.8, 0.85, 0.8, 0.8], border: { type: "solid", color: "D9DEE8", pt: 0.75 }, margin: 0.07, fontSize: 11.5 });
-  s.addNotes("This slide maps every task in the problem statement to what we built and the evidence. Tasks one to four run end to end on the real Tonbo filings today, with the measured numbers in the right column. Task five, the Excel and Word generators, and task six, the reviewer workflow, are being built in the prototype phase; the audit hash chain behind task six is already implemented and tested.");
+  s.addNotes("This slide maps every task in the problem statement to what we built, with evidence measured on the real Tonbo filings. All five must-have tasks run end to end today: ingestion, cited extraction, validation and exceptions, the calculation and policy engines, and the outputs. The IPO Working is a real Excel model with " + XL.checks + " live formulas checked against our engine by an independent spreadsheet recalculation, and the IC note populates " + CO.sections_populated + " of " + CO.sections_system + " system sections. For the good-to-have reviewer workflow, the backend journey passes " + US.passed + " of " + US.steps + " steps: corrections need a reason, versions are kept, self-approval is blocked, outputs regenerate and tampering is detected. The reviewer screens are what we build next.");
 
   // ============================================================== 8 SCOREBOARD
   s = add("CONTENT", "Coverage & results");
   s.addText("Measured against every evaluation criterion", { placeholder: "title" });
   const score = [["Extraction accuracy", "20%", "≥95%", pct(ex.accuracy), `${ex.correct}/${ex.n} gold fields`],
-    ["Numerical accuracy", "20%", "100%", pct(nu.correct / nu.n, 0), `${nu.correct}/${nu.n} oracle · ${nu.certified_match}/${nu.certified_n} issuer`],
+    ["Numerical accuracy", "20%", "100%", pct(nu.correct / nu.n, 0), `${nu.correct}/${nu.n} oracle · ${nu.certified_match}/${nu.certified_n} issuer · ${XL.ok}/${XL.checks} Excel`],
     ["Source traceability", "15%", "100%", pct(tr.coverage, 0), `${tr.material_cited}/${tr.material} material facts`],
     ["Policy compliance", "15%", "all tested", `${po.evaluated}/${po.rules_in_policy}`, "rules run · BLOCKED if unsure"],
-    ["Output completeness", "10%", "≥90%", OUT_DONE ? comp + "%" : "in build", "IC-note sections populated"],
+    ["Output completeness", "10%", "≥90%", OUT_DONE ? Math.round(comp) + "%" : "in build", `${CO.sections_populated}/${CO.sections_system} sections · ${CO.item_populated_pct}% items`],
     ["Productivity", "10%", "≥60%", pct(pr.reduction, 0), "less first-draft time (baseline assumed)"],
-    ["Usability & audit", "10%", "correct · approve", "chain ✓", "UI journey in build"]];
+    ["Usability & audit", "10%", "correct · approve", `${US.passed}/${US.steps}`, "reviewer-journey steps pass"]];
   score.forEach(([name, w, tgt, val, sub], i) => {
     const x = 0.6 + (i % 4) * 3.05, y = i < 4 ? 1.45 : 4.05;
     card(pres, s, x, y, 2.85, 2.35, { name: "score-card" });
@@ -206,7 +209,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   card(pres, s, 9.75, 4.05, 2.95, 2.35, { fill: C.text2, name: "method" });
   text(s, "How we measured", 9.95, 4.2, 2.6, 0.35, { size: 14, bold: true, color: C.background1 });
   text(s, "Team-labelled gold set (not the organiser key) · oracle = separate exact-rational code path · placeholder policy & SYNTHETIC limits clearly labelled · `make eval` reproduces all of it", 9.95, 4.6, 2.6, 1.75, { size: 11, color: C.background1 });
-  s.addNotes("Here we score ourselves against all seven criteria with measured numbers. Extraction " + pct(ex.accuracy) + "; numeric " + nu.correct + " of " + nu.n + " against an independent oracle that uses exact rational arithmetic in a separate code path, plus " + nu.certified_match + " of " + nu.certified_n + " against figures the issuer printed; 100 percent traceability; all ten policy rules run. Productivity is " + pct(pr.reduction, 0) + " against an assumed 16-hour baseline that we'll validate with DCM. Honest caveats: the gold set is ours, not the organiser's answer key, and the policy is a placeholder until the extract arrives, which is exactly why the conclusion is blocked.");
+  s.addNotes("Here we score ourselves against all seven criteria with measured numbers. Extraction " + pct(ex.accuracy) + "; numeric " + nu.correct + " of " + nu.n + " against an independent oracle that uses exact rational arithmetic in a separate code path, plus " + nu.certified_match + " of " + nu.certified_n + " against figures the issuer printed; 100 percent traceability; all ten policy rules run. Output completeness is " + CO.sections_populated + " of " + CO.sections_system + " sections and the reviewer journey passes " + US.passed + " of " + US.steps + " steps. Productivity is " + pct(pr.reduction, 0) + " against an assumed 16-hour baseline that we'll validate with DCM. Honest caveats: the gold set is ours, not the organiser's answer key, and the policy is a placeholder until the extract arrives, which is exactly why the conclusion is blocked.");
 
   // ============================================================== 9 REAL RUN
   s = add("CONTENT", "Coverage & results");
@@ -379,7 +382,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   pres.addSection({ title: "Impact & roadmap" });
   s = add("CONTENT", "Impact & roadmap");
   s.addText("Feasible today, ready to grow", { placeholder: "title" });
-  const phases = [["MVP · built now", C.accent3, ["Ingest, parse, cite, verify", "Calc + policy engines, BLOCK logic", "Gold set + oracle eval (`make eval`)", "Audit hash chain", "Generators + reviewer UI (in build)"]],
+  const phases = [["MVP · built now", C.accent3, ["Ingest, parse, cite, verify", "Calc + policy engines, BLOCK logic", "Gold set + oracle eval (`make eval`)", "Audit hash chain", "Working, IC Note, Exceptions, Audit outputs", "Reviewer API (UI in build)"]],
     ["Phase 2 · PoC with AU (8–10 weeks)", C.accent6, ["AU AWS account, Bedrock via PrivateLink", "AU SSO (SAML/OIDC), real policy + CME", "Licensed NSE/BSE feeds as snapshots", "DCM time study for the baseline", "Pen-test + model risk review"]],
     ["Phase 3 · scale (2–3 quarters)", C.accent5, ["Bond / CP / NCD investment notes", "Credit appraisal memos: MSME, LAP, wheels", "Vendor due-diligence packs", "Multi-desk workflows & dashboards"]]];
   phases.forEach(([h, col, items], i) => {
