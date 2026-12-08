@@ -181,7 +181,7 @@ def certified_cross_checks(facts, ms: MetricSet, book: ExceptionBook) -> list[di
     """Compare our independent calculations with figures the issuer/auditor printed."""
     checks = []
     pairs = [("pe_low", "pe_floor_certified", 2), ("pe_high", "pe_cap_certified", 2),
-             ("ps_high", "mcap_to_revenue_certified", 2)]
+             ("ps_high", "mcap_to_revenue_certified", 2), ("peer_pe_avg_computed", "peer_pe_avg", 2)]
     fys = sorted({f.period for f in facts.values() if f.period and f.period.startswith("FY")})
     for fy in fys:
         pairs.append((f"roe@{fy}", f"ronw_reported@{fy}", 2))

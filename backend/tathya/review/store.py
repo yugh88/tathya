@@ -1,0 +1,131 @@
+"""Reviewer actions as an append-only overlay on a run: originals are never modified.
+
+Every action is written to var/review/actions.jsonl and mirrored into the hash-chained audit log.
+Effective state = run output + latest action per subject. Approval enforces maker ≠ checker.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import pathlib
+from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
+from typing import Any
+
+from tathya.audit.chain import AuditChain
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+
+ROLES = {"analyst", "reviewer", "approver", "auditor"}
+CAN = {
+    "correct": {"analyst", "reviewer"},
+    "accept": {"analyst", "reviewer"},
+    "resolve": {"reviewer", "approver"},
+    "comment": {"analyst", "reviewer", "approver"},
+    "section_status": {"reviewer"},
+    "approve": {"approver"},
+}
+
+
+class ReviewError(ValueError):
+    pass
+
+
+@dataclass
+class Action:
+    seq: int
+    run_id: str
+    kind: str
+    subject: str
+    user: str
+    role: str
+    timestamp: str
+    before: Any = None
+    after: Any = None
+    reason: str = ""
+    version: int = 1
+
+
+class ReviewStore:
+    def __init__(self, var: pathlib.Path | None = None):
+        self.var = var or ROOT / "var"
+        self.path = self.var / "review" / "actions.jsonl"
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.audit = AuditChain(self.var / "audit" / "audit.jsonl")
+
+    # ---------------------------------------------------------------- read
+    def actions(self, run_id: str | None = None) -> list[Action]:
+        if not self.path.exists():
+            return []
+        out = [Action(**json.loads(line)) for line in self.path.read_text().splitlines() if line.strip()]
+        return [a for a in out if run_id is None or a.run_id == run_id]
+
+    def overrides(self, run_id: str) -> dict[str, Action]:
+        """Latest correction per field (a field can be corrected several times; versions increase)."""
+        latest: dict[str, Action] = {}
+        for a in self.actions(run_id):
+            if a.kind in ("correct", "resolve"):
+                latest[a.subject] = a
+        return latest
+
+    def versions(self, run_id: str, subject: str) -> list[Action]:
+        return [a for a in self.actions(run_id) if a.subject == subject]
+
+    # ---------------------------------------------------------------- write
+    def _append(self, run_id: str, kind: str, subject: str, user: str, role: str, before: Any, after: Any,
+                reason: str) -> Action:
+        if role not in ROLES:
+            raise ReviewError(f"unknown role {role}")
+        if role not in CAN.get(kind, set()):
+            raise ReviewError(f"role '{role}' may not '{kind}'")
+        prior = self.versions(run_id, subject)
+        a = Action(seq=len(self.actions()) + 1, run_id=run_id, kind=kind, subject=subject, user=user, role=role,
+                   timestamp=dt.datetime.now(dt.UTC).isoformat().replace("+00:00", "Z"), before=before, after=after,
+                   reason=reason, version=(max((p.version for p in prior), default=1) + 1) if kind != "comment" else 1)
+        with self.path.open("a") as fh:
+            fh.write(json.dumps(a.__dict__, default=str) + "\n")
+        self.audit.append(actor=f"user:{user}", action=f"review:{kind}", subject=subject, before=before, after=after,
+                          reason=reason, version=a.version, page_or_section=run_id)
+        return a
+
+    def correct(self, run: dict, field_id: str, new_value: str, reason: str, user: str, role: str) -> Action:
+        if not reason or len(reason.strip()) < 5:
+            raise ReviewError("a correction needs a reason (≥5 characters)")
+        f = run["facts"].get(field_id)
+        if f is None:
+            raise ReviewError(f"unknown field {field_id}")
+        if f.get("unit") not in (None, "text"):
+            try:
+                Decimal(str(new_value).replace(",", ""))
+            except InvalidOperation as e:
+                raise ReviewError(f"{field_id} is numeric; '{new_value}' is not a number") from e
+            new_value = str(Decimal(str(new_value).replace(",", "")))
+        cur = self.overrides(run["run_id"]).get(field_id)
+        before = cur.after if cur else f.get("value")
+        return self._append(run["run_id"], "correct", field_id, user, role, before, new_value, reason.strip())
+
+    def resolve_conflict(self, run: dict, exc_id: str, field_id: str, chosen_value: str, reason: str, user: str,
+                         role: str) -> Action:
+        exc = next((e for e in run["exceptions"] if e["exc_id"] == exc_id), None)
+        if exc is None:
+            raise ReviewError(f"unknown exception {exc_id}")
+        if not reason:
+            raise ReviewError("conflict resolution needs a rationale")
+        return self._append(run["run_id"], "resolve", field_id, user, role, None, chosen_value, f"{exc_id}: {reason}")
+
+    def comment(self, run: dict, subject: str, text: str, user: str, role: str) -> Action:
+        return self._append(run["run_id"], "comment", subject, user, role, None, text, "")
+
+    def section_status(self, run: dict, section: str, status: str, user: str, role: str, reason: str = "") -> Action:
+        if status not in ("draft", "reviewed", "returned"):
+            raise ReviewError("status must be draft / reviewed / returned")
+        return self._append(run["run_id"], "section_status", section, user, role, None, status, reason)
+
+    def approve(self, run: dict, user: str, role: str, reason: str = "") -> Action:
+        makers = {a.user for a in self.actions(run["run_id"]) if a.kind in ("correct", "resolve", "section_status")}
+        if user in makers:
+            raise ReviewError("maker-checker: the approver must not have edited or reviewed this run")
+        if run["policy"]["blocked"]:
+            # approval of the *draft for IC circulation* is allowed; the investment conclusion stays human-only
+            reason = (reason + " | ").lstrip(" |") + "policy conclusion BLOCKED: approved for IC circulation as draft only"
+        return self._append(run["run_id"], "approve", "IC_NOTE", user, role, None, "approved_for_ic", reason)

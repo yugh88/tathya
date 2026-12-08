@@ -13,10 +13,9 @@ def main(argv: list[str]) -> int:
         print(f"{r.run_id}: {len(r.facts)} facts, {len(r.metrics.records)} metrics, "
               f"{len(r.exceptions.items)} exceptions, policy={r.policy.conclusion} in {r.seconds:.1f}s")
     if cmd in ("outputs", "all"):
-        from tathya.outputs.build import build_all
+        from tathya.outputs.build import main as out_main
 
-        for p in build_all():
-            print("wrote", p)
+        out_main()
     if cmd in ("eval", "all"):
         from tathya.eval.harness import main as ev
 

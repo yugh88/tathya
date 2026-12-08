@@ -167,6 +167,86 @@ def completeness() -> dict:
     return json.loads(p.read_text()) if p.exists() else {"note": "run `make outputs` first"}
 
 
+def usability_journey() -> dict:
+    """Scripted reviewer journey on a scratch copy of the run (real state untouched). Each step is pass/fail."""
+    import shutil
+    import tempfile
+
+    from openpyxl import load_workbook
+
+    from tathya.audit.chain import AuditChain
+    from tathya.outputs.build import build_all
+    from tathya.review.store import ReviewError, ReviewStore
+
+    steps: list[tuple[str, bool]] = []
+    with tempfile.TemporaryDirectory() as td:
+        var = pathlib.Path(td)
+        (var / "runs").mkdir()
+        shutil.copy(ROOT / "var" / "runs" / "latest.json", var / "runs" / "latest.json")
+        run = json.loads((var / "runs" / "latest.json").read_text())
+        st = ReviewStore(var)
+        fid = "lot_size"
+        orig = run["facts"][fid]["value"]
+        try:
+            st.correct(run, fid, "21", "", "asha", "analyst")
+            steps.append(("correction without a reason is refused", False))
+        except ReviewError:
+            steps.append(("correction without a reason is refused", True))
+        st.correct(run, fid, "21", "Confirmed against the price-band advertisement (test)", "asha", "analyst")
+        st.correct(run, fid, "20", "Re-checked: original value was right (test)", "asha", "analyst")
+        steps.append(("version history kept (2 versions)", [a.version for a in st.versions(run["run_id"], fid)] == [2, 3]))
+        st.section_status(run, "Valuation", "reviewed", "ravi", "reviewer")
+        try:
+            st.approve(run, "ravi", "approver")
+            steps.append(("maker-checker blocks self-approval", False))
+        except ReviewError:
+            steps.append(("maker-checker blocks self-approval", True))
+        try:
+            st.correct(run, fid, "22", "auditor tries to edit (test)", "audit1", "auditor")
+            steps.append(("auditor role is read-only", False))
+        except ReviewError:
+            steps.append(("auditor role is read-only", True))
+        a = st.approve(run, "meera", "approver")
+        steps.append(("independent approver can approve the draft", a.after == "approved_for_ic"))
+        res = build_all(outdir=var / "out", pdf=False, var=var)
+        wb = load_workbook(next((var / "out").glob("IPO_Working_*.xlsx")))
+        row = next(r for r in wb["Extracted_Data"].iter_rows(min_row=4) if r[0].value == fid)
+        steps.append(("regenerated Working shows effective value and keeps original", str(row[3].value) == "20" and str(row[15].value) == str(orig)))
+        steps.append(("run file (original) unchanged", json.loads((var / "runs" / "latest.json").read_text())["facts"][fid]["value"] == orig))
+        ev = AuditChain(var / "audit" / "audit.jsonl").events
+        steps.append(("audit chain verifies", AuditChain.verify(ev)[0]))
+        ev[1].reason = "tampered"
+        steps.append(("tampering is detected", not AuditChain.verify(ev)[0]))
+        steps.append(("audit trail export lists reviewer actions", res["audit"]["reviewer_actions"] >= 4))
+    return {"steps": len(steps), "passed": sum(ok for _, ok in steps), "rows": steps}
+
+
+def excel_formula_checks() -> dict:
+    """Recalculate the generated IPO Working in LibreOffice (independent spreadsheet engine) and read the Checks sheet."""
+    import shutil
+    import subprocess
+    import tempfile
+
+    from openpyxl import load_workbook
+
+    src = next((ROOT / "var" / "outputs" / "latest").glob("IPO_Working_*.xlsx"), None) if (ROOT / "var" / "outputs" / "latest").exists() else None
+    exe = shutil.which("soffice") or shutil.which("libreoffice")
+    if not src or not exe:
+        return {"note": "needs `make outputs` and LibreOffice"}
+    with tempfile.TemporaryDirectory() as td:
+        subprocess.run([exe, "--headless", "--calc", "--convert-to", "xlsx", "--outdir", td, str(src)],
+                       capture_output=True, timeout=240, check=False)
+        out = pathlib.Path(td) / src.name
+        if not out.exists():
+            return {"note": "LibreOffice conversion failed"}
+        wb = load_workbook(out, data_only=True)
+        rows = [r for r in wb["Checks"].iter_rows(min_row=4) if r[0].value and r[5].value in ("OK", "CHECK")]
+        errors = sum(1 for ws in wb for row in ws.iter_rows() for c in row
+                     if isinstance(c.value, str) and c.value.startswith(("#DIV/0", "#REF", "#VALUE", "#NAME", "#N/A", "Err:")))
+        return {"checks": len(rows), "ok": sum(r[5].value == "OK" for r in rows), "formula_errors": errors,
+                "failing": [r[0].value for r in rows if r[5].value != "OK"]}
+
+
 def timing() -> dict:
     from tathya.ingest.parse import parse_pdf
 
@@ -191,6 +271,9 @@ def main() -> None:
     run = json.loads((ROOT / "var" / "runs" / "latest.json").read_text())
     ex, nu, tr, po, co = extraction_accuracy(run, gold), numeric_accuracy(run, gold), traceability(run), \
         policy_eval(run), completeness()
+    xl = excel_formula_checks()
+    nu["excel"] = xl
+    us = usability_journey()
     manual = sum(BASELINE_MANUAL_HOURS.values())
     machine_h = (tm.get("rhp_cold_parse_seconds", 0) + tm.get("pipeline_warm_seconds", 0)) / 3600
     tathya_h = machine_h + ASSUMED_REVIEW_HOURS
@@ -203,7 +286,7 @@ def main() -> None:
     out = {"run_id": run["run_id"], "extraction": {k: v for k, v in ex.items() if k != "rows"},
            "numeric": {k: v for k, v in nu.items() if k != "rows"}, "numeric_rows": nu["rows"],
            "traceability": tr, "policy": po, "completeness": co, "timing": tm, "productivity": prod,
-           "exceptions_by_type": exc_by_type, "llm": run.get("llm", {})}
+           "exceptions_by_type": exc_by_type, "llm": run.get("llm", {}), "usability": us}
     (ROOT / "eval").mkdir(exist_ok=True)
     (ROOT / "eval" / "metrics.json").write_text(json.dumps(out, indent=1, default=str))
     (ROOT / "eval" / "report.md").write_text(render(out, ex))
@@ -224,18 +307,24 @@ def render(o: dict, ex: dict) -> str:
          f"| Numerical accuracy (formula calcs) | 100% | **{n['correct']}/{n['n']}** vs independent oracle; "
          f"**{n['certified_match']}/{n['certified_n']}** vs issuer-printed figures | "
          f"{'✅' if n['correct'] == n['n'] and n['certified_match'] == n['certified_n'] else '⚠️'} |",
+         f"| ↳ IPO Working formulas (LibreOffice recalculation) | 100% | **{n.get('excel', {}).get('ok', 'n/a')}/{n.get('excel', {}).get('checks', 'n/a')}** "
+         f"Excel formulas equal the engine; {n.get('excel', {}).get('formula_errors', 'n/a')} formula errors | "
+         f"{'✅' if n.get('excel', {}).get('checks') and n['excel']['ok'] == n['excel']['checks'] else '…'} |",
          f"| Source traceability (material facts) | 100% | **{t['coverage']:.1%}** ({t['material_cited']}/{t['material']}); "
          f"{t['verbatim_verified']} verbatim-verified, {t['with_bbox']} with bbox, {t['citations_rejected']} rejected | "
          f"{'✅' if t['coverage'] >= 1 else '⚠️'} |",
          f"| Policy compliance | all limits tested, uncertainty flagged | **{p['evaluated']}/{p['rules_in_policy']}** rules "
          f"evaluated; {p['correct']}/{p['rules_in_policy']} expected statuses; conclusion "
          f"{'BLOCKED' if p['blocked'] else 'not blocked'} | {'✅' if p['correct'] == p['rules_in_policy'] else '⚠️'} |",
-         f"| Output completeness | ≥90% sections | {c.get('ic_note_populated_pct', 'n/a')} | "
+         f"| Output completeness | ≥90% sections | **{c.get('sections_populated', 'n/a')}/{c.get('sections_system', 'n/a')} sections "
+         f"({c.get('ic_note_populated_pct', 'n/a')}%)**; {c.get('items_populated', 'n/a')}/{c.get('items_total', 'n/a')} items "
+         f"({c.get('item_populated_pct', 'n/a')}%); recommendation section human-only | "
          f"{'✅' if isinstance(c.get('ic_note_populated_pct'), (int, float)) and c['ic_note_populated_pct'] >= 90 else '…'} |",
          f"| Productivity | ≥60% less first-draft time | **{pr['reduction']:.0%}** (baseline {pr['baseline_manual_hours_ASSUMPTION']} h "
          f"ASSUMED vs {pr['machine_hours_measured'] * 3600:.0f} s machine + {pr['reviewer_hours_ASSUMPTION']} h review ASSUMED) | "
          f"{'✅' if pr['reduction'] >= .6 else '⚠️'} |",
-         "| Usability & auditability | correct/approve/regenerate/history | see Playwright journey + audit verification | … |",
+         f"| Usability & auditability | correct/approve/regenerate/history | **{o['usability']['passed']}/{o['usability']['steps']}** "
+         f"reviewer-journey steps pass (backend; UI journey separate) | {'✅' if o['usability']['passed'] == o['usability']['steps'] else '⚠️'} |",
          "", f"Timing: RHP cold parse {tm.get('rhp_cold_parse_seconds')} s for {tm.get('rhp_pages')} pages; "
              f"warm end-to-end pipeline {tm.get('pipeline_warm_seconds')} s.", "",
          "## Extraction misses", ""]

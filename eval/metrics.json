@@ -1,12 +1,12 @@
 {
- "run_id": "RUN-20261208T202058Z",
+ "run_id": "RUN-20261208T203436Z",
  "extraction": {
-  "n": 124,
-  "correct": 123,
-  "accuracy": 0.9919354838709677,
+  "n": 129,
+  "correct": 128,
+  "accuracy": 0.9922480620155039,
   "critical_n": 61,
   "critical_correct": 61,
-  "page_correct_given_value_correct": 0.975609756097561,
+  "page_correct_given_value_correct": 0.9765625,
   "misses": [
    {
     "field_id": "industry_summary",
@@ -25,8 +25,8 @@
  "numeric": {
   "n": 47,
   "correct": 47,
-  "certified_n": 9,
-  "certified_match": 9,
+  "certified_n": 10,
+  "certified_match": 10,
   "certified": [
    {
     "metric": "pe_low",
@@ -50,6 +50,14 @@
     "certified_field": "mcap_to_revenue_certified",
     "certified": "11.06",
     "source": "tonbo_Prospectus_final_issuer.pdf p.83 (folio 79)",
+    "match": true
+   },
+   {
+    "metric": "peer_pe_avg_computed",
+    "computed": "81.62",
+    "certified_field": "peer_pe_avg",
+    "certified": "81.62",
+    "source": "tonbo_RHP_2026-10-10_SEBI.pdf p.145 (folio 140)",
     "match": true
    },
    {
@@ -103,7 +111,13 @@
   ],
   "flagged": [
    "pat_stub_vs_fy: non_comparable_period"
-  ]
+  ],
+  "excel": {
+   "checks": 75,
+   "ok": 75,
+   "formula_errors": 0,
+   "failing": []
+  }
  },
  "numeric_rows": [
   {
@@ -390,12 +404,12 @@
   }
  ],
  "traceability": {
-  "material": 119,
-  "material_cited": 119,
+  "material": 124,
+  "material_cited": 124,
   "coverage": 1.0,
-  "facts": 195,
-  "verbatim_verified": 195,
-  "with_bbox": 195,
+  "facts": 200,
+  "verbatim_verified": 200,
+  "with_bbox": 200,
   "citations_rejected": 0
  },
  "policy": {
@@ -482,12 +496,77 @@
   ]
  },
  "completeness": {
-  "note": "run `make outputs` first"
+  "sections_system": 9,
+  "sections_populated": 9,
+  "ic_note_populated_pct": 100.0,
+  "items_total": 102,
+  "items_populated": 101,
+  "item_populated_pct": 99.0,
+  "human_only_sections": [
+   "Recommendation"
+  ],
+  "rows": [
+   {
+    "section": "Executive summary",
+    "items": 9,
+    "populated_items": 9,
+    "populated": true
+   },
+   {
+    "section": "Company and industry profile",
+    "items": 7,
+    "populated_items": 6,
+    "populated": true
+   },
+   {
+    "section": "Issue details",
+    "items": 20,
+    "populated_items": 20,
+    "populated": true
+   },
+   {
+    "section": "Financial analysis",
+    "items": 20,
+    "populated_items": 20,
+    "populated": true
+   },
+   {
+    "section": "Strengths",
+    "items": 5,
+    "populated_items": 5,
+    "populated": true
+   },
+   {
+    "section": "Risks",
+    "items": 11,
+    "populated_items": 11,
+    "populated": true
+   },
+   {
+    "section": "Valuation",
+    "items": 17,
+    "populated_items": 17,
+    "populated": true
+   },
+   {
+    "section": "Anchor assessment",
+    "items": 12,
+    "populated_items": 12,
+    "populated": true
+   },
+   {
+    "section": "Compliance status",
+    "items": 1,
+    "populated_items": 1,
+    "populated": true
+   }
+  ],
+  "run_id": "RUN-20261208T203349Z"
  },
  "timing": {
-  "rhp_cold_parse_seconds": 6.98,
+  "rhp_cold_parse_seconds": 7.26,
   "rhp_pages": 554,
-  "pipeline_warm_seconds": 3.18
+  "pipeline_warm_seconds": 3.32
  },
  "productivity": {
   "baseline_manual_hours_ASSUMPTION": 16.0,
@@ -498,9 +577,9 @@
    "policy & limit checks": 1.5,
    "draft IC note": 3.0
   },
-  "machine_hours_measured": 0.0028,
+  "machine_hours_measured": 0.0029,
   "reviewer_hours_ASSUMPTION": 3.0,
-  "reduction": 0.8123236111111112
+  "reduction": 0.8123163194444445
  },
  "exceptions_by_type": {
   "stale_market_data": 6,
@@ -510,5 +589,51 @@
  },
  "llm": {
   "enabled": false
+ },
+ "usability": {
+  "steps": 10,
+  "passed": 10,
+  "rows": [
+   [
+    "correction without a reason is refused",
+    true
+   ],
+   [
+    "version history kept (2 versions)",
+    true
+   ],
+   [
+    "maker-checker blocks self-approval",
+    true
+   ],
+   [
+    "auditor role is read-only",
+    true
+   ],
+   [
+    "independent approver can approve the draft",
+    true
+   ],
+   [
+    "regenerated Working shows effective value and keeps original",
+    true
+   ],
+   [
+    "run file (original) unchanged",
+    true
+   ],
+   [
+    "audit chain verifies",
+    true
+   ],
+   [
+    "tampering is detected",
+    true
+   ],
+   [
+    "audit trail export lists reviewer actions",
+    true
+   ]
+  ]
  }
 }

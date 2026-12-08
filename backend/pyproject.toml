@@ -48,5 +48,6 @@ addopts = "-q"
 [tool.ruff.lint.per-file-ignores]
 "tathya/extract/*" = ["E501", "SIM113"]
 "tathya/eval/*" = ["E501"]
+"tathya/outputs/*" = ["E501"]
 "tathya/calc/metrics.py" = ["E501"]
 "tathya/models.py" = ["S105"]   # 'hash' field name, not a credential

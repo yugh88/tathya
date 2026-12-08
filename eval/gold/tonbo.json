@@ -1,6 +1,6 @@
 {
  "case": "Tonbo Imaging India Limited (mainboard, OFS-only)",
- "labelled_by": "Team TATHYA (Yugh Juneja) \u2013 hand-labelled from the cited pages",
+ "labelled_by": "Team TATHYA (Yugh Juneja) – hand-labelled from the cited pages",
  "status": "team-labelled, NOT the organiser answer key. Replace/extend with the organiser's sample IPO Working when received.",
  "labelled_on": "2026-12-09",
  "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
@@ -1121,6 +1121,41 @@
    "doc": "tonbo_anchor_intimation_letter_BSE.pdf",
    "page": 4,
    "period": null
+  },
+  {
+   "field_id": "peer_pe_row_01",
+   "type": "number",
+   "expected": "117.74",
+   "page": 146,
+   "note": "RHP Basis for Offer Price (f) peer table, P/E column (printed p.141)"
+  },
+  {
+   "field_id": "peer_pe_row_02",
+   "type": "number",
+   "expected": "87.29",
+   "page": 146,
+   "note": "RHP Basis for Offer Price (f) peer table, P/E column (printed p.141)"
+  },
+  {
+   "field_id": "peer_pe_row_03",
+   "type": "number",
+   "expected": "83.92",
+   "page": 146,
+   "note": "RHP Basis for Offer Price (f) peer table, P/E column (printed p.141)"
+  },
+  {
+   "field_id": "peer_pe_row_04",
+   "type": "number",
+   "expected": "73.44",
+   "page": 146,
+   "note": "RHP Basis for Offer Price (f) peer table, P/E column (printed p.141)"
+  },
+  {
+   "field_id": "peer_pe_row_05",
+   "type": "number",
+   "expected": "45.70",
+   "page": 146,
+   "note": "RHP Basis for Offer Price (f) peer table, P/E column (printed p.141)"
   }
  ]
 }

@@ -233,18 +233,20 @@ def basis_for_offer_price(doc: Doc) -> list[ExtractedFieldRecord]:
                        unit="INR/share", period="FY" + m.group(3), raw=m.group(4), confidence=0.9,
                        source=doc.cite(n, f"As on March 31, {m.group(3)} {m.group(4)}", section="Basis for Offer Price – NAV",
                                        bbox_needle="Net Asset Value")))
-    # peers
-    peers_hit = first_match(doc, r"Comparison of accounting ratios with listed industry peers", rng)
+    # peers: one verbatim-cited fact per peer row (P/E as printed); the set and average are derived/cross-checked
+    peers_hit = first_match(doc, r"Comparison of accounting ratios with listed industry peers Name of the", range(rng.start, rng.stop + 3))
     if peers_hit:
         n, _ = peers_hit
         t = doc.page(n).norm()
-        peers = re.findall(r"((?:[A-Z][a-z]+ ){1,5}(?:\([A-Za-z]+\) )?Limited) (?:Consolidated|Standalone) ([\d,]+\.\d{2}) "
-                           r"(\d+\.\d{2}) ([\d,]+\.\d{2}) ([\d.]+)", t)
-        if peers:
-            names = "; ".join(f"{p[0]} (P/E {p[4]})" for p in peers)
-            out.append(rec("peer_set", "Listed peers (P/E)", "valuation", names, raw=names, confidence=0.85,
-                           source=doc.cite(n, names[:300], section="Basis for Offer Price – Peers",
-                                           bbox_needle="Comparison of accounting ratios")))
+        word = r"(?:[A-Z(][A-Za-z().&]*|and|of)"
+        rx = (rf"((?:{word} ){{1,7}}Limited) (Consolidated|Standalone) ([\d,]+\.\d{{2}}) (\d+\.\d{{2}}) "
+              r"([\d,]+\.\d{2}) ([\d,]+\.\d{2})")
+        for k, pm in enumerate(re.finditer(rx, t), 1):
+            name = pm.group(1).strip()
+            out.append(rec(f"peer_pe_row_{k:02d}", f"Peer P/E: {name}", "valuation", _num(pm.group(6)), unit="x",
+                           raw=pm.group(6), confidence=0.9,
+                           source=doc.cite(n, pm.group(0), section="Basis for Offer Price – listed peers",
+                                           bbox_needle=name.split()[0])))
     return out
 
 

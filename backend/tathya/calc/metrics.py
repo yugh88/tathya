@@ -68,6 +68,18 @@ def _stub(facts: dict[str, ExtractedFieldRecord]) -> str | None:
     return s[-1] if s else None
 
 
+
+def anchor_category(name: str, mf_names: set[str] | None = None) -> str:
+    """Classify an anchor allottee. The letter's scheme-wise MF schedule is authoritative when present;
+    config keyword rules (checked insurer → mutual_fund → fpi_other) cover the rest."""
+    if mf_names and name in mf_names:
+        return "mutual_fund"
+    n = name.upper()
+    for c in ("insurer", "mutual_fund", "fpi_other"):
+        if any(re.search(rx, n) for rx in ANCHOR_CATS.get(c, [])):
+            return "fpi_other" if (c == "mutual_fund" and mf_names) else c
+    return "fpi_other"
+
 def compute_metrics(facts: dict[str, ExtractedFieldRecord], proposal: Proposal | None = None) -> MetricSet:
     ms = MetricSet()
 
@@ -214,6 +226,12 @@ def compute_metrics(facts: dict[str, ExtractedFieldRecord], proposal: Proposal |
         r = E.ratio("pe_vs_peers", "x", pe_hi, peer, require_same_period=False)
         ms.add(E.from_value("pe_vs_peers", "P/E premium/(discount) vs peer average", (r.result - 1) * 100, "%",
                             "(P/E @ cap / Peer average P/E − 1) × 100", [pe_hi, peer], "OFFER"))
+    peer_rows = [inp(k) for k in sorted(facts) if k.startswith("peer_pe_row_")]
+    peer_rows = [x for x in peer_rows if x is not None]
+    if peer_rows:
+        ms.add(E.from_value("peer_pe_avg_computed", "Peer average P/E (recomputed from peer rows)",
+                            sum((x.value for x in peer_rows), D(0)) / len(peer_rows), "x",
+                            "Σ peer P/E / number of peers (arithmetic mean, as the RHP states)", peer_rows, "OFFER"))
     if need("ofs_pct", "OFS share of offer", "%", "OFS / (OFS + Fresh) × 100", "OFFER", ofs=ofs,
             tot=ms.as_input("offer_shares_total")):
         ms.add(E.ratio("ofs_pct", "OFS share of offer", ofs, ms.as_input("offer_shares_total", "Total offer shares"),
@@ -292,12 +310,6 @@ def compute_metrics(facts: dict[str, ExtractedFieldRecord], proposal: Proposal |
         ms.add(E.from_value("anchor_investor_rows", "Anchor allocation rows (schemes)", D(len(rows)), "count",
                             "count of scheme-level rows in the anchor allocation table", ins, "OFFER"))
 
-        def cat(name: str) -> str:
-            n = name.upper()
-            for c in ("insurer", "mutual_fund", "fpi_other"):
-                if any(re.search(rx, n) for rx in ANCHOR_CATS.get(c, [])):
-                    return c
-            return "fpi_other"
         mf_rows = [inp(k) for k in sorted(facts) if k.startswith("anchor_mf_row_")]
         mf_rows = [r for r in mf_rows if r is not None]
         mf_names = {facts[r.field_id].field_name.split(": ", 1)[-1] for r in mf_rows}
@@ -307,13 +319,9 @@ def compute_metrics(facts: dict[str, ExtractedFieldRecord], proposal: Proposal |
                                 "Σ shares in the scheme-wise MF schedule of the anchor letter", mf_rows, "OFFER"))
             ms.add(E.from_value("anchor_mf_schemes", "MF schemes in anchor book (counted)", D(len(mf_rows)), "count",
                                 "count of rows in the MF schedule", mf_rows, "OFFER"))
-            _orig_cat = cat
 
-            def cat(name: str) -> str:  # noqa: F811 - schedule is authoritative; keywords only for the rest
-                if name in mf_names:
-                    return "mutual_fund"
-                c = _orig_cat(name)
-                return "fpi_other" if c == "mutual_fund" else c
+        def cat(name: str) -> str:
+            return anchor_category(name, mf_names)
         for c, label in (("mutual_fund", "Domestic MF share of anchor book"), ("insurer", "Insurer share of anchor book"),
                          ("fpi_other", "FPI/other share of anchor book")):
             s = sum((f.value for f in rows if cat(f.field_name.split(": ", 1)[-1]) == c), D(0))
