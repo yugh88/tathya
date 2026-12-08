@@ -282,6 +282,16 @@ def actions(who: dict = Depends(current)) -> list[dict]:
     return [a.__dict__ for a in _store().actions(_run()["run_id"])]
 
 
+@app.get("/api/note")
+def note(who: dict = Depends(current)) -> dict:
+    """IC-note section model (same builder as the .docx): verified facts, calculated facts, narrative, sources, status."""
+    from tathya.outputs.build import Ctx, _sections, section_completeness
+
+    run = _run()
+    secs = _sections(Ctx(run, _store()))
+    return {"sections": secs, "completeness": section_completeness(secs), "policy": run["policy"]}
+
+
 # ---------------------------------------------------------------- regenerate & outputs
 @app.post("/api/regenerate")
 def regenerate(who: dict = Depends(current)) -> dict:
