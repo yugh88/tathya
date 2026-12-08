@@ -1,5 +1,5 @@
 {
- "run_id": "RUN-20261208T203436Z",
+ "run_id": "RUN-20261208T205124Z",
  "extraction": {
   "n": 129,
   "correct": 128,
@@ -561,12 +561,12 @@
     "populated": true
    }
   ],
-  "run_id": "RUN-20261208T203349Z"
+  "run_id": "RUN-20261208T205037Z"
  },
  "timing": {
-  "rhp_cold_parse_seconds": 7.26,
+  "rhp_cold_parse_seconds": 23.03,
   "rhp_pages": 554,
-  "pipeline_warm_seconds": 3.32
+  "pipeline_warm_seconds": 13.37
  },
  "productivity": {
   "baseline_manual_hours_ASSUMPTION": 16.0,
@@ -577,9 +577,9 @@
    "policy & limit checks": 1.5,
    "draft IC note": 3.0
   },
-  "machine_hours_measured": 0.0029,
+  "machine_hours_measured": 0.0101,
   "reviewer_hours_ASSUMPTION": 3.0,
-  "reduction": 0.8123163194444445
+  "reduction": 0.8118680555555555
  },
  "exceptions_by_type": {
   "stale_market_data": 6,

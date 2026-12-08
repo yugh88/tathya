@@ -4,7 +4,22 @@ from __future__ import annotations
 import sys
 
 
+def _load_env() -> None:
+    """Read KEY=VALUE pairs from the repo .env into os.environ (values are never printed)."""
+    import os
+    import pathlib
+
+    env = pathlib.Path(__file__).resolve().parents[2] / ".env"
+    if env.exists():
+        for line in env.read_text().splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
 def main(argv: list[str]) -> int:
+    _load_env()
     cmd = argv[1] if len(argv) > 1 else "ingest"
     if cmd in ("ingest", "all"):
         from tathya.pipeline import run

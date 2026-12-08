@@ -12,6 +12,9 @@ lint:
 fetch-public:
 	scripts/fetch_public.sh
 
+ingest-llm:  ## hybrid: deterministic + Gemini second read on PUBLIC documents only
+	$(PY) -m tathya.cli ingest --llm
+
 ingest:
 	$(PY) -m tathya.cli ingest
 

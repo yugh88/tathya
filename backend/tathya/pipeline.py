@@ -266,7 +266,16 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
     if use_llm:
         from tathya.extract.llm import merge_llm
 
-        merge_llm(facts, [(d, [r for r in rs if r.extractor.startswith("llm")]) for d, rs in per_doc], book)
+        merge_llm(facts, [(d, [r for r in rs if r.extractor.startswith("llm")]) for d, rs in per_doc], book, llm_stats)
+        audit.append(actor="system:llm_gateway", action="llm_pass", subject=run_id,
+                     after={k: v for k, v in llm_stats.items() if k not in ("errors",)},
+                     reason="public documents only; deterministic fallback on error", version=1)
+    from tathya.extract.llm import scan_injection
+
+    for d, _ in per_doc:
+        for page, ctx in scan_injection(d):
+            book.add(ExceptionType.SECURITY, Severity.HIGH, f"{d.record.filename} p.{page}",
+                     f"Instruction-like text found in document (treated as data, never executed): …{ctx}…")
     fys = sorted({f.period for f in facts.values() if f.period and f.period.startswith("FY")})
     for fid, grp, crit in _expand_mandatory(fys):
         if fid not in facts:
