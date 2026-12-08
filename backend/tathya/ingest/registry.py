@@ -114,7 +114,8 @@ def scan_inputs(inputs: pathlib.Path, store: pathlib.Path) -> tuple[list[Documen
     originals = store / "originals"
     originals.mkdir(parents=True, exist_ok=True)
     for p in sorted(inputs.rglob("*")):
-        if not p.is_file() or p.name in {"README.md", "manifest.json"} or p.name.startswith("."):
+        if not p.is_file() or p.name in {"README.md", "manifest.json"} or p.name.startswith(".") \
+                or p.name.endswith(".meta.json"):
             continue
         # HTML snapshots are rendered to PDF alongside; ingest the PDF render only
         if p.suffix.lower() in {".html", ".htm"} and p.with_suffix(".pdf").exists():
@@ -132,6 +133,11 @@ def scan_inputs(inputs: pathlib.Path, store: pathlib.Path) -> tuple[list[Documen
                 pages = d.page_count
                 first = "\n".join(d[i].get_text() for i in range(min(2, d.page_count)))
         m = manifest.get(p.name, {})
+        side = p.with_name(p.name + ".meta.json")  # metadata captured at upload (owner, confidentiality, version date)
+        if side.exists():
+            sm = json.loads(side.read_text())
+            m = {**m, "source_owner": sm.get("source_owner"), "doc_date": sm.get("version_date"),
+                 "kind": sm.get("doc_type") or m.get("kind"), "declared_confidentiality": sm.get("confidentiality")}
         kind = m.get("kind") or classify(p, first)
         rel = p.relative_to(inputs)
         synthetic = "SYNTHETIC" in p.name.upper()
@@ -143,6 +149,11 @@ def scan_inputs(inputs: pathlib.Path, store: pathlib.Path) -> tuple[list[Documen
             conf = Confidentiality.INTERNAL
         else:
             conf = Confidentiality.CONFIDENTIAL  # safe default for unknown organiser files
+        declared = m.get("declared_confidentiality")
+        if declared:
+            conf = Confidentiality(declared)
+            if kind in INTERNAL_KINDS and conf == Confidentiality.PUBLIC:
+                conf = Confidentiality.CONFIDENTIAL  # policy / CME can never be declared Public (no external egress)
         dest = originals / f"{digest}{p.suffix.lower()}"
         if not dest.exists():
             shutil.copy2(p, dest)

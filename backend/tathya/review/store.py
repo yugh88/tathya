@@ -19,6 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 ROLES = {"analyst", "reviewer", "approver", "auditor"}
 CAN = {
     "correct": {"analyst", "reviewer"},
+    "mark_na": {"analyst", "reviewer"},
     "accept": {"analyst", "reviewer"},
     "resolve": {"reviewer", "approver"},
     "comment": {"analyst", "reviewer", "approver"},
@@ -64,7 +65,7 @@ class ReviewStore:
         """Latest correction per field (a field can be corrected several times; versions increase)."""
         latest: dict[str, Action] = {}
         for a in self.actions(run_id):
-            if a.kind in ("correct", "resolve"):
+            if a.kind in ("correct", "resolve", "mark_na"):
                 latest[a.subject] = a
         return latest
 
@@ -72,6 +73,13 @@ class ReviewStore:
         return [a for a in self.actions(run_id) if a.subject == subject]
 
     # ---------------------------------------------------------------- write
+    @staticmethod
+    def _authorize(kind: str, role: str) -> None:
+        if role not in ROLES:
+            raise ReviewError(f"unknown role {role}")
+        if role not in CAN.get(kind, set()):
+            raise ReviewError(f"role '{role}' may not '{kind}'")
+
     def _append(self, run_id: str, kind: str, subject: str, user: str, role: str, before: Any, after: Any,
                 reason: str) -> Action:
         if role not in ROLES:
@@ -89,6 +97,7 @@ class ReviewStore:
         return a
 
     def correct(self, run: dict, field_id: str, new_value: str, reason: str, user: str, role: str) -> Action:
+        self._authorize("correct", role)
         if not reason or len(reason.strip()) < 5:
             raise ReviewError("a correction needs a reason (≥5 characters)")
         f = run["facts"].get(field_id)
@@ -104,8 +113,26 @@ class ReviewStore:
         before = cur.after if cur else f.get("value")
         return self._append(run["run_id"], "correct", field_id, user, role, before, new_value, reason.strip())
 
+    def accept(self, run: dict, field_id: str, user: str, role: str) -> Action:
+        self._authorize("accept", role)
+        if field_id not in run["facts"]:
+            raise ReviewError(f"unknown field {field_id}")
+        cur = self.overrides(run["run_id"]).get(field_id)
+        val = cur.after if cur else run["facts"][field_id].get("value")
+        return self._append(run["run_id"], "accept", field_id, user, role, val, val, "accepted as cited")
+
+    def mark_na(self, run: dict, field_id: str, reason: str, user: str, role: str) -> Action:
+        self._authorize("mark_na", role)
+        if not reason or len(reason.strip()) < 5:
+            raise ReviewError("marking N.A. needs a reason (≥5 characters)")
+        if field_id not in run["facts"]:
+            raise ReviewError(f"unknown field {field_id}")
+        return self._append(run["run_id"], "mark_na", field_id, user, role, run["facts"][field_id].get("value"), "N.A.",
+                            reason.strip())
+
     def resolve_conflict(self, run: dict, exc_id: str, field_id: str, chosen_value: str, reason: str, user: str,
                          role: str) -> Action:
+        self._authorize("resolve", role)
         exc = next((e for e in run["exceptions"] if e["exc_id"] == exc_id), None)
         if exc is None:
             raise ReviewError(f"unknown exception {exc_id}")
@@ -117,12 +144,14 @@ class ReviewStore:
         return self._append(run["run_id"], "comment", subject, user, role, None, text, "")
 
     def section_status(self, run: dict, section: str, status: str, user: str, role: str, reason: str = "") -> Action:
+        self._authorize("section_status", role)
         if status not in ("draft", "reviewed", "returned"):
             raise ReviewError("status must be draft / reviewed / returned")
         return self._append(run["run_id"], "section_status", section, user, role, None, status, reason)
 
     def approve(self, run: dict, user: str, role: str, reason: str = "") -> Action:
-        makers = {a.user for a in self.actions(run["run_id"]) if a.kind in ("correct", "resolve", "section_status")}
+        self._authorize("approve", role)
+        makers = {a.user for a in self.actions(run["run_id"]) if a.kind in ("correct", "resolve", "section_status", "mark_na", "accept")}
         if user in makers:
             raise ReviewError("maker-checker: the approver must not have edited or reviewed this run")
         if run["policy"]["blocked"]:
