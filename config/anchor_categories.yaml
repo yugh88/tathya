@@ -1,0 +1,15 @@
+# Deterministic anchor-investor categorisation (reviewable; first matching category wins).
+# Insurance is checked first because some AMC names contain "LIFE" (e.g. Aditya Birla Sun Life MF, Nippon Life India).
+insurer: ["INSURANCE", "ASSURANCE"]
+mutual_fund:   # domestic MFs and SEBI Specialised Investment Funds (SIFs) run by AMCs
+  - "MUTUAL FUND"
+  - "TRUSTEE"
+  - "^SBI "
+  - "^ICICI PRUDENTIAL"
+  - "^MIRAE ASSET"
+  - "^HELIOS"
+  - "^KOTAK INFRASTRUCTURE"
+  - "^CANARA ROBECO"
+  - "^ALTIVA "        # SIF (Edelweiss MF)
+  - "^TITANIUM "      # SIF (Tata MF)
+fpi_other: [".*"]

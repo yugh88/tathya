@@ -6,8 +6,14 @@ from hypothesis import strategies as st
 
 from tathya.calc import engine as E
 from tathya.models import CalcStatus, MetricInput
-from tathya.numbers import (NumberParseError, check_indian_grouping, detect_scale, fmt_indian, parse_number,
-                            to_rupees)
+from tathya.numbers import (
+    NumberParseError,
+    check_indian_grouping,
+    detect_scale,
+    fmt_indian,
+    parse_number,
+    to_rupees,
+)
 
 
 def mi(name, v, unit="INR", period="FY2026"):

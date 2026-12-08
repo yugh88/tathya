@@ -1,0 +1,1126 @@
+{
+ "case": "Tonbo Imaging India Limited (mainboard, OFS-only)",
+ "labelled_by": "Team TATHYA (Yugh Juneja) \u2013 hand-labelled from the cited pages",
+ "status": "team-labelled, NOT the organiser answer key. Replace/extend with the organiser's sample IPO Working when received.",
+ "labelled_on": "2026-12-09",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive) in extracted value",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "expected_contains": [
+    "TONBO IMAGING INDIA LIMITED"
+   ],
+   "type": "text",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 1
+  },
+  {
+   "field_id": "cin",
+   "expected_contains": [
+    "U26700KA2003PLC033043"
+   ],
+   "type": "text",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 1
+  },
+  {
+   "field_id": "promoters",
+   "expected_contains": [
+    "ANKIT KUMAR",
+    "ARVIND KONDANGI LAKSHMIKUMAR",
+    "CECILIA"
+   ],
+   "type": "text",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 1
+  },
+  {
+   "field_id": "issue_type",
+   "expected_contains": [
+    "Book Built"
+   ],
+   "type": "text",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 1
+  },
+  {
+   "field_id": "face_value",
+   "expected": "2",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 1,
+   "period": null
+  },
+  {
+   "field_id": "ofs_shares",
+   "expected": "12174046",
+   "type": "number",
+   "unit": "shares",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 111,
+   "period": null
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "expected": "0",
+   "type": "number",
+   "unit": "shares",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 1,
+   "period": null
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "expected": "57282100",
+   "type": "number",
+   "unit": "shares",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 111,
+   "period": null
+  },
+  {
+   "field_id": "post_offer_shares",
+   "expected": "57282100",
+   "type": "number",
+   "unit": "shares",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 111,
+   "period": null
+  },
+  {
+   "field_id": "employee_reservation_shares",
+   "expected": "14000",
+   "type": "number",
+   "unit": "shares",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 111,
+   "period": null
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "expected": "1150000",
+   "type": "number",
+   "unit": "shares",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 1,
+   "period": null
+  },
+  {
+   "field_id": "promoter_ofs_row_02",
+   "expected": "580000",
+   "type": "number",
+   "unit": "shares",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 1,
+   "period": null
+  },
+  {
+   "field_id": "promoter_ofs_row_03",
+   "expected": "230000",
+   "type": "number",
+   "unit": "shares",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 1,
+   "period": null
+  },
+  {
+   "field_id": "promoter_ofs_row_04",
+   "expected": "339700",
+   "type": "number",
+   "unit": "shares",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 1,
+   "period": null
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "expected": "10642300",
+   "type": "number",
+   "unit": "shares",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 129,
+   "period": null
+  },
+  {
+   "field_id": "promoter_group_pre_pct",
+   "expected": "18.57",
+   "type": "number",
+   "unit": "%",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 129,
+   "period": null
+  },
+  {
+   "field_id": "public_pre_pct",
+   "expected": "78.10",
+   "type": "number",
+   "unit": "%",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 129,
+   "period": null
+  },
+  {
+   "field_id": "employee_trust_shares",
+   "expected": "1904700",
+   "type": "number",
+   "unit": "shares",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 129,
+   "period": null
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "expected": "50",
+   "type": "number",
+   "unit": "%",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 3,
+   "period": null
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "expected": "15",
+   "type": "number",
+   "unit": "%",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 3,
+   "period": null
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "expected": "35",
+   "type": "number",
+   "unit": "%",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 3,
+   "period": null
+  },
+  {
+   "field_id": "anchor_pct_of_qib",
+   "expected": "60",
+   "type": "number",
+   "unit": "%",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 3,
+   "period": null
+  },
+  {
+   "field_id": "listing_exchanges",
+   "expected_contains": [
+    "BSE",
+    "National Stock Exchange"
+   ],
+   "type": "text",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 2
+  },
+  {
+   "field_id": "brlms",
+   "expected_contains": [
+    "JM Financial Limited",
+    "IIFL Capital Services Limited"
+   ],
+   "type": "text",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 2
+  },
+  {
+   "field_id": "registrar",
+   "expected_contains": [
+    "KFin Technologies Limited"
+   ],
+   "type": "text",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 2
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "expected_contains": [
+    "October 14, 2026"
+   ],
+   "type": "text",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 2
+  },
+  {
+   "field_id": "bid_open_date",
+   "expected_contains": [
+    "October 15, 2026"
+   ],
+   "type": "text",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 2
+  },
+  {
+   "field_id": "bid_close_date",
+   "expected_contains": [
+    "October 19, 2026"
+   ],
+   "type": "text",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 2
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "expected": "360080000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "expected": "3626480000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "expected": "4690800000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "expected": "4281890000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "other_income@3M-2026-06-30",
+   "expected": "13160000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "expected": "72910000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "expected": "53100000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "expected": "37070000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_income@3M-2026-06-30",
+   "expected": "373240000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "expected": "3699390000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "expected": "4743900000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "expected": "4318960000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "expected": "36360000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "expected": "106160000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "expected": "177420000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "expected": "76810000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "expected": "83910000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "expected": "313350000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "expected": "265910000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "expected": "133950000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "expected": "610720000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "expected": "2999800000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "expected": "3743490000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "expected": "3369410000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "expected": "-237480000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "expected": "699590000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "expected": "992650000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "expected": "945500000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "expected": "-177370000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "expected": "508800000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "expected": "727570000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "expected": "685430000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "expected": "-3.20",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "expected": "9.19",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "expected": "13.38",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "expected": "62.61",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "expected": "-3.20",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "expected": "8.88",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "expected": "12.70",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "expected": "13.63",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 94,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "expected": "5385370000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "expected": "5531590000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "expected": "4901380000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "expected": "2301300000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "expected": "71400000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "expected": "161790000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "expected": "1009720000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "expected": "856740000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_assets@AT-2026-06-30",
+   "expected": "7828650000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "expected": "7824980000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "expected": "7263580000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "expected": "5746810000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "inventories@AT-2026-06-30",
+   "expected": "3196330000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "expected": "2194850000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "expected": "1111440000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "expected": "1116860000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "expected": "968530000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "expected": "2116630000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "expected": "2103120000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "expected": "936430000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "expected": "0",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "expected": "0",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "expected": "0",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "expected": "152720000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "expected": "1297160000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "expected": "1160640000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "expected": "781350000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "expected": "810860000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 92,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "expected": "81.62",
+   "type": "number",
+   "unit": "x",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 145,
+   "period": null
+  },
+  {
+   "field_id": "peer_pe_low",
+   "expected": "45.70",
+   "type": "number",
+   "unit": "x",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 145,
+   "period": null
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "expected": "9.75",
+   "type": "number",
+   "unit": "%",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 145,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "expected": "20.20",
+   "type": "number",
+   "unit": "%",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 145,
+   "period": "FY2025"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "expected": "52.72",
+   "type": "number",
+   "unit": "%",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 145,
+   "period": "FY2024"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "expected": "96.57",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 145,
+   "period": "FY2026"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "expected_contains": [
+    "benefits of listing"
+   ],
+   "type": "text",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 139
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "expected_contains": [
+    "No"
+   ],
+   "type": "text",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 108
+  },
+  {
+   "field_id": "risk_01",
+   "expected_contains": [
+    "Our business is cyclical"
+   ],
+   "type": "text",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 27
+  },
+  {
+   "field_id": "risk_02",
+   "expected_contains": [
+    "not dependent on a single customer"
+   ],
+   "type": "text",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 28
+  },
+  {
+   "field_id": "risk_03",
+   "expected_contains": [
+    "Our top ten suppliers"
+   ],
+   "type": "text",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 30
+  },
+  {
+   "field_id": "business_summary",
+   "expected_contains": [
+    "global defence electronics original equipment manufacturer"
+   ],
+   "type": "text",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": 251
+  },
+  {
+   "field_id": "industry_summary",
+   "expected_contains": [
+    "defence electronics"
+   ],
+   "type": "text",
+   "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "page": "165-249"
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "absent",
+   "note": "No credit rating is named anywhere in the RHP (searched CRISIL/ICRA/CARE/India Ratings/Acuite/Infomerics). Correct output: NOT FOUND, never a guess."
+  },
+  {
+   "field_id": "price_band_low",
+   "expected": "665",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "tonbo_Prospectus_final_issuer.pdf",
+   "page": 12,
+   "period": null
+  },
+  {
+   "field_id": "price_band_high",
+   "expected": "700",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "tonbo_Prospectus_final_issuer.pdf",
+   "page": 12,
+   "period": null
+  },
+  {
+   "field_id": "lot_size",
+   "expected": "21",
+   "type": "number",
+   "unit": "shares",
+   "doc": "tonbo_Prospectus_final_issuer.pdf",
+   "page": 9,
+   "period": null
+  },
+  {
+   "field_id": "pe_floor_certified",
+   "expected": "74.89",
+   "type": "number",
+   "unit": "x",
+   "doc": "tonbo_Prospectus_final_issuer.pdf",
+   "page": 143,
+   "period": null
+  },
+  {
+   "field_id": "pe_cap_certified",
+   "expected": "78.83",
+   "type": "number",
+   "unit": "x",
+   "doc": "tonbo_Prospectus_final_issuer.pdf",
+   "page": 143,
+   "period": null
+  },
+  {
+   "field_id": "mcap_to_revenue_certified",
+   "expected": "11.06",
+   "type": "number",
+   "unit": "x",
+   "doc": "tonbo_Prospectus_final_issuer.pdf",
+   "page": 83,
+   "period": null
+  },
+  {
+   "field_id": "anchor_shares",
+   "expected": "3648013",
+   "type": "number",
+   "unit": "shares",
+   "doc": "tonbo_anchor_intimation_letter_BSE.pdf",
+   "page": 1,
+   "period": null
+  },
+  {
+   "field_id": "anchor_price",
+   "expected": "700.00",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "tonbo_anchor_intimation_letter_BSE.pdf",
+   "page": 1,
+   "period": null
+  },
+  {
+   "field_id": "anchor_mf_shares_stated",
+   "expected": "2105565",
+   "type": "number",
+   "unit": "shares",
+   "doc": "tonbo_anchor_intimation_letter_BSE.pdf",
+   "page": 4,
+   "period": null
+  },
+  {
+   "field_id": "anchor_mf_pct_stated",
+   "expected": "57.72",
+   "type": "number",
+   "unit": "%",
+   "doc": "tonbo_anchor_intimation_letter_BSE.pdf",
+   "page": 4,
+   "period": null
+  },
+  {
+   "field_id": "anchor_mf_count_stated",
+   "expected": "12",
+   "type": "number",
+   "unit": "count",
+   "doc": "tonbo_anchor_intimation_letter_BSE.pdf",
+   "page": 4,
+   "period": null
+  },
+  {
+   "field_id": "anchor_mf_schemes_stated",
+   "expected": "25",
+   "type": "number",
+   "unit": "count",
+   "doc": "tonbo_anchor_intimation_letter_BSE.pdf",
+   "page": 4,
+   "period": null
+  },
+  {
+   "field_id": "anchor_row_01",
+   "expected": "249690",
+   "type": "number",
+   "unit": "shares",
+   "doc": "tonbo_anchor_intimation_letter_BSE.pdf",
+   "page": 1,
+   "period": null
+  },
+  {
+   "field_id": "anchor_row_43",
+   "expected": "71461",
+   "type": "number",
+   "unit": "shares",
+   "doc": "tonbo_anchor_intimation_letter_BSE.pdf",
+   "page": 4,
+   "period": null
+  }
+ ]
+}

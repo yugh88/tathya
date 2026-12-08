@@ -1,0 +1,115 @@
+"""Citation verifier and cross-source validator.
+
+verify_citation: the cited snippet must occur verbatim (after whitespace/quote normalisation) on the cited
+page AND the extracted raw value must occur inside the snippet. Otherwise the record is REJECTED, so an
+LLM (or a bug) can never introduce a value that is not on the page.
+
+reconcile: merges per-document records by field_id using the PS source hierarchy. Agreement raises
+confidence; disagreement beyond tolerance raises a CONFLICT exception and withholds the value until a
+reviewer selects one (never silently picked). Post-decision documents are excluded by the as-of guard.
+"""
+from __future__ import annotations
+
+import re
+from decimal import Decimal
+
+from rapidfuzz import fuzz
+
+from tathya.extract.common import Doc
+from tathya.ingest.parse import normalise
+from tathya.models import ExceptionRecord, ExceptionType, ExtractedFieldRecord, Severity, ValidationStatus
+
+
+def verify_citation(rec: ExtractedFieldRecord, doc: Doc) -> ExtractedFieldRecord:
+    if rec.source is None or rec.source.page is None:
+        return rec
+    page_txt = doc.page(rec.source.page).norm()
+    snip = normalise(rec.source.snippet)
+    exact = snip in page_txt
+    score = 100.0 if exact else fuzz.partial_ratio(snip, page_txt)
+    raw = normalise(rec.raw_text or "")
+    value_in_snip = True
+    if raw and len(raw) < 40:
+        value_in_snip = raw in snip or raw.strip("()") in snip
+    if exact and value_in_snip:
+        rec.validation_status = ValidationStatus.VERIFIED
+        rec.note = (rec.note + " | verbatim citation verified").strip(" |")
+    elif score >= 97 and value_in_snip:
+        rec.validation_status = ValidationStatus.VERIFIED
+        rec.confidence = min(rec.confidence, 0.85)
+        rec.note = (rec.note + f" | citation fuzzy-verified ({score:.0f})").strip(" |")
+    else:
+        rec.validation_status = ValidationStatus.REJECTED
+        rec.confidence = 0.0
+        rec.note = (rec.note + f" | citation REJECTED (match {score:.0f}, value_in_snippet={value_in_snip})").strip(" |")
+    return rec
+
+
+def _same(a: ExtractedFieldRecord, b: ExtractedFieldRecord) -> bool:
+    if isinstance(a.value, Decimal) and isinstance(b.value, Decimal):
+        return a.value == b.value  # numeric tolerance 0 after normalisation
+    na = set(re.split(r";| and ", normalise(str(a.value)).lower()))
+    nb = set(re.split(r";| and ", normalise(str(b.value)).lower()))
+    clean = lambda s: {re.sub(r"\(formerly.*", "", x).strip(" .") for x in s if x.strip()}  # noqa: E731
+    return clean(na) == clean(nb) or normalise(str(a.value)).lower() == normalise(str(b.value)).lower()
+
+
+class ExceptionBook:
+    def __init__(self) -> None:
+        self.items: list[ExceptionRecord] = []
+
+    def add(self, type_: ExceptionType, severity: Severity, subject: str, message: str, candidates=None) -> None:
+        key = (type_, subject)
+        if any((e.type, e.subject) == key for e in self.items):
+            return
+        self.items.append(ExceptionRecord(exc_id=f"EXC-{len(self.items) + 1:03d}", type=type_, severity=severity,
+                                          subject=subject, message=message, candidates=candidates or []))
+
+
+def reconcile(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], book: ExceptionBook
+              ) -> dict[str, ExtractedFieldRecord]:
+    grouped: dict[str, list[tuple[Doc, ExtractedFieldRecord]]] = {}
+    for doc, recs in per_doc:
+        for r in recs:
+            grouped.setdefault(r.field_id, []).append((doc, r))
+    merged: dict[str, ExtractedFieldRecord] = {}
+    for fid, items in grouped.items():
+        usable = [(d, r) for d, r in items if r.validation_status != ValidationStatus.REJECTED]
+        for d, r in items:
+            if r.validation_status == ValidationStatus.REJECTED:
+                book.add(ExceptionType.CITATION_REJECTED, Severity.HIGH, fid,
+                         f"Citation for {r.field_name} in {d.record.filename} p.{r.source.page if r.source else '?'} "
+                         "failed verbatim verification; value discarded.")
+        if not usable:
+            continue
+        usable.sort(key=lambda x: x[0].record.hierarchy_rank)
+        top_doc, top = usable[0]
+        others = usable[1:]
+        if top_doc.record.use == "post_decision_reference":
+            top.confidence = min(top.confidence, 0.7)
+            top.validation_status = ValidationStatus.NEEDS_REVIEW
+            book.add(ExceptionType.STALE, Severity.HIGH if top.criticality == "critical" else Severity.LOW, fid,
+                     f"{top.field_name} is evidenced only by '{top_doc.record.filename}' dated "
+                     f"{top_doc.record.version_date}, after the appraisal as-of date. The pre-decision source "
+                     "(price-band advertisement, 12-Oct-2026) is not in the input package. Reviewer must confirm.")
+        if not others:
+            top.agreement = "single_source"
+            merged[fid] = top
+            continue
+        disagree = [(d, r) for d, r in others if not _same(top, r)]
+        if disagree:
+            cands = [{"value": str(r.value), "source": d.record.filename, "page": r.source.page if r.source else None,
+                      "rank": d.record.hierarchy_rank} for d, r in [usable[0], *disagree]]
+            book.add(ExceptionType.CONFLICT, Severity.CRITICAL if top.criticality == "critical" else Severity.HIGH,
+                     fid, f"Sources disagree on {top.field_name}; value withheld until a reviewer selects one "
+                          "with rationale.", cands)
+            top.validation_status = ValidationStatus.CONFLICT
+            top.agreement = "disagree"
+            top.note = (top.note + " | CONFLICT: value withheld pending reviewer selection").strip(" |")
+        else:
+            top.agreement = "agree"
+            top.confidence = min(0.99, top.confidence + 0.04 * len(others))
+            top.note = (top.note + " | corroborated by " +
+                        ", ".join(f"{d.record.filename} p.{r.source.page}" for d, r in others if r.source)).strip(" |")
+        merged[fid] = top
+    return merged

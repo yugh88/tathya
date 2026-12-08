@@ -1,0 +1,514 @@
+{
+ "run_id": "RUN-20261208T201314Z",
+ "extraction": {
+  "n": 124,
+  "correct": 123,
+  "accuracy": 0.9919354838709677,
+  "critical_n": 61,
+  "critical_correct": 61,
+  "page_correct_given_value_correct": 0.975609756097561,
+  "misses": [
+   {
+    "field_id": "industry_summary",
+    "ok": false,
+    "page_ok": false,
+    "critical": false,
+    "expected": [
+     "defence electronics"
+    ],
+    "got": null,
+    "page": null,
+    "gold_page": "165-249"
+   }
+  ]
+ },
+ "numeric": {
+  "n": 47,
+  "correct": 47,
+  "certified_n": 9,
+  "certified_match": 9,
+  "certified": [
+   {
+    "metric": "pe_low",
+    "computed": "74.89",
+    "certified_field": "pe_floor_certified",
+    "certified": "74.89",
+    "source": "tonbo_Prospectus_final_issuer.pdf p.143 (folio 139)",
+    "match": true
+   },
+   {
+    "metric": "pe_high",
+    "computed": "78.83",
+    "certified_field": "pe_cap_certified",
+    "certified": "78.83",
+    "source": "tonbo_Prospectus_final_issuer.pdf p.143 (folio 139)",
+    "match": true
+   },
+   {
+    "metric": "ps_high",
+    "computed": "11.06",
+    "certified_field": "mcap_to_revenue_certified",
+    "certified": "11.06",
+    "source": "tonbo_Prospectus_final_issuer.pdf p.83 (folio 79)",
+    "match": true
+   },
+   {
+    "metric": "roe@FY2025",
+    "computed": "20.20",
+    "certified_field": "ronw_reported@FY2025",
+    "certified": "20.20",
+    "source": "tonbo_RHP_2026-10-10_SEBI.pdf p.145 (folio 140)",
+    "match": true
+   },
+   {
+    "metric": "roe@FY2026",
+    "computed": "9.75",
+    "certified_field": "ronw_reported@FY2026",
+    "certified": "9.75",
+    "source": "tonbo_RHP_2026-10-10_SEBI.pdf p.145 (folio 140)",
+    "match": true
+   },
+   {
+    "metric": "anchor_mf_shares",
+    "computed": "2105565",
+    "certified_field": "anchor_mf_shares_stated",
+    "certified": "2105565",
+    "source": "tonbo_anchor_intimation_letter_BSE.pdf p.4",
+    "match": true
+   },
+   {
+    "metric": "anchor_mutual_fund_pct",
+    "computed": "57.72",
+    "certified_field": "anchor_mf_pct_stated",
+    "certified": "57.72",
+    "source": "tonbo_anchor_intimation_letter_BSE.pdf p.4",
+    "match": true
+   },
+   {
+    "metric": "anchor_mf_schemes",
+    "computed": "25",
+    "certified_field": "anchor_mf_schemes_stated",
+    "certified": "25",
+    "source": "tonbo_anchor_intimation_letter_BSE.pdf p.4",
+    "match": true
+   },
+   {
+    "metric": "anchor_rows_sum",
+    "computed": "3648013",
+    "certified_field": "anchor_shares",
+    "certified": "3648013",
+    "source": "anchor letter",
+    "match": true
+   }
+  ],
+  "flagged": [
+   "pat_stub_vs_fy: non_comparable_period"
+  ]
+ },
+ "numeric_rows": [
+  {
+   "metric": "revenue_ops_growth@FY2026",
+   "ok": true,
+   "ours": "-22.69%",
+   "oracle": -22.68952
+  },
+  {
+   "metric": "pat_growth@FY2026",
+   "ok": true,
+   "ours": "-30.07%",
+   "oracle": -30.068584
+  },
+  {
+   "metric": "roe@FY2026",
+   "ok": true,
+   "ours": "9.75%",
+   "oracle": 9.753694
+  },
+  {
+   "metric": "revenue_ops_growth@FY2025",
+   "ok": true,
+   "ours": "9.55%",
+   "oracle": 9.549755
+  },
+  {
+   "metric": "pat_growth@FY2025",
+   "ok": true,
+   "ours": "6.15%",
+   "oracle": 6.147966
+  },
+  {
+   "metric": "roe@FY2025",
+   "ok": true,
+   "ours": "20.20%",
+   "oracle": 20.202758
+  },
+  {
+   "metric": "ebitda@FY2024",
+   "ok": true,
+   "ours": "\u20b9111.92 cr",
+   "oracle": 1119190000.0
+  },
+  {
+   "metric": "ebitda_margin@FY2024",
+   "ok": true,
+   "ours": "26.14%",
+   "oracle": 26.137757
+  },
+  {
+   "metric": "pat_margin@FY2024",
+   "ok": true,
+   "ours": "16.01%",
+   "oracle": 16.007651
+  },
+  {
+   "metric": "de_ratio@FY2024",
+   "ok": true,
+   "ours": "0.42x",
+   "oracle": 0.418711
+  },
+  {
+   "metric": "net_debt@FY2024",
+   "ok": true,
+   "ours": "\u20b910.68 cr",
+   "oracle": 106840000.0
+  },
+  {
+   "metric": "interest_cover@FY2024",
+   "ok": true,
+   "ours": "13.31x",
+   "oracle": 13.309595
+  },
+  {
+   "metric": "roce@FY2024",
+   "ok": true,
+   "ours": "31.31%",
+   "oracle": 31.31233
+  },
+  {
+   "metric": "ebitda@FY2025",
+   "ok": true,
+   "ours": "\u20b9138.29 cr",
+   "oracle": 1382880000.0
+  },
+  {
+   "metric": "ebitda_margin@FY2025",
+   "ok": true,
+   "ours": "29.48%",
+   "oracle": 29.480686
+  },
+  {
+   "metric": "pat_margin@FY2025",
+   "ok": true,
+   "ours": "15.51%",
+   "oracle": 15.510574
+  },
+  {
+   "metric": "de_ratio@FY2025",
+   "ok": true,
+   "ours": "0.16x",
+   "oracle": 0.159414
+  },
+  {
+   "metric": "net_debt@FY2025",
+   "ok": true,
+   "ours": "\u20b9-22.84 cr",
+   "oracle": -228370000.0
+  },
+  {
+   "metric": "interest_cover@FY2025",
+   "ok": true,
+   "ours": "6.59x",
+   "oracle": 6.594916
+  },
+  {
+   "metric": "roce@FY2025",
+   "ok": true,
+   "ours": "20.59%",
+   "oracle": 20.589928
+  },
+  {
+   "metric": "ebitda@FY2026",
+   "ok": true,
+   "ours": "\u20b9104.62 cr",
+   "oracle": 1046190000.0
+  },
+  {
+   "metric": "ebitda_margin@FY2026",
+   "ok": true,
+   "ours": "28.85%",
+   "oracle": 28.848636
+  },
+  {
+   "metric": "pat_margin@FY2026",
+   "ok": true,
+   "ours": "14.03%",
+   "oracle": 14.030134
+  },
+  {
+   "metric": "de_ratio@FY2026",
+   "ok": true,
+   "ours": "0.21x",
+   "oracle": 0.20982
+  },
+  {
+   "metric": "net_debt@FY2026",
+   "ok": true,
+   "ours": "\u20b999.88 cr",
+   "oracle": 998850000.0
+  },
+  {
+   "metric": "interest_cover@FY2026",
+   "ok": true,
+   "ours": "7.59x",
+   "oracle": 7.589959
+  },
+  {
+   "metric": "roce@FY2026",
+   "ok": true,
+   "ours": "12.04%",
+   "oracle": 12.040082
+  },
+  {
+   "metric": "mcap_low",
+   "ok": true,
+   "ours": "\u20b93,809.26 cr",
+   "oracle": 38092596500.0
+  },
+  {
+   "metric": "issue_size_low",
+   "ok": true,
+   "ours": "\u20b9809.57 cr",
+   "oracle": 8095740590.0
+  },
+  {
+   "metric": "pe_low",
+   "ok": true,
+   "ours": "74.89x",
+   "oracle": 74.887387
+  },
+  {
+   "metric": "ps_low",
+   "ok": true,
+   "ours": "10.50x",
+   "oracle": 10.504014
+  },
+  {
+   "metric": "pb_low",
+   "ok": true,
+   "ours": "6.89x",
+   "oracle": 6.886197
+  },
+  {
+   "metric": "ev_ebitda_low",
+   "ok": true,
+   "ours": "37.37x",
+   "oracle": 37.365533
+  },
+  {
+   "metric": "mcap_high",
+   "ok": true,
+   "ours": "\u20b94,009.75 cr",
+   "oracle": 40097470000.0
+  },
+  {
+   "metric": "issue_size_high",
+   "ok": true,
+   "ours": "\u20b9852.18 cr",
+   "oracle": 8521832200.0
+  },
+  {
+   "metric": "pe_high",
+   "ok": true,
+   "ours": "78.83x",
+   "oracle": 78.828829
+  },
+  {
+   "metric": "ps_high",
+   "ok": true,
+   "ours": "11.06x",
+   "oracle": 11.056857
+  },
+  {
+   "metric": "pb_high",
+   "ok": true,
+   "ours": "7.25x",
+   "oracle": 7.248628
+  },
+  {
+   "metric": "ev_ebitda_high",
+   "ok": true,
+   "ours": "39.28x",
+   "oracle": 39.28189
+  },
+  {
+   "metric": "lot_value_high",
+   "ok": true,
+   "ours": "\u20b914,700",
+   "oracle": 14700.0
+  },
+  {
+   "metric": "promoter_post_pct",
+   "ok": true,
+   "ours": "14.56%",
+   "oracle": 14.564061
+  },
+  {
+   "metric": "free_float_post_pct",
+   "ok": true,
+   "ours": "82.11%",
+   "oracle": 82.110816
+  },
+  {
+   "metric": "anchor_amount",
+   "ok": true,
+   "ours": "\u20b9255.36 cr",
+   "oracle": 2553609100.0
+  },
+  {
+   "metric": "anchor_pct_offer",
+   "ok": true,
+   "ours": "29.97%",
+   "oracle": 29.965494
+  },
+  {
+   "metric": "anchor_pct_qib",
+   "ok": true,
+   "ours": "60.00%",
+   "oracle": 59.999987
+  },
+  {
+   "metric": "pe_vs_peers",
+   "ok": true,
+   "ours": "-3.42%",
+   "oracle": -3.419715
+  },
+  {
+   "metric": "revenue_cagr",
+   "ok": true,
+   "ours": "-7.97%",
+   "oracle": -7.97096
+  }
+ ],
+ "traceability": {
+  "material": 119,
+  "material_cited": 119,
+  "coverage": 1.0,
+  "facts": 195,
+  "verbatim_verified": 195,
+  "with_bbox": 195,
+  "citations_rejected": 0
+ },
+ "policy": {
+  "rules_in_policy": 10,
+  "evaluated": 10,
+  "correct": 10,
+  "blocked": true,
+  "block_reasons": [
+   "Policy version 'v0-placeholder' is placeholder (source: PENDING \u2013 policy extract not received). Automated conclusion blocked.",
+   "Critical input for R2_MCAP is uncertain"
+  ],
+  "seven_mandatory_present": true,
+  "rows": [
+   {
+    "rule": "R1_RATING",
+    "expected": "MANUAL_REVIEW",
+    "got": "MANUAL_REVIEW",
+    "ok": true,
+    "clause": "PENDING \u2013 policy extract not received"
+   },
+   {
+    "rule": "R2_MCAP",
+    "expected": "MANUAL_REVIEW",
+    "got": "MANUAL_REVIEW",
+    "ok": true,
+    "clause": "PENDING \u2013 policy extract not received"
+   },
+   {
+    "rule": "R3_PROFIT_3Y",
+    "expected": "CONDITIONAL",
+    "got": "CONDITIONAL",
+    "ok": true,
+    "clause": "PENDING \u2013 policy extract not received"
+   },
+   {
+    "rule": "R4_FREE_FLOAT",
+    "expected": "PASS",
+    "got": "PASS",
+    "ok": true,
+    "clause": "PENDING \u2013 policy extract not received"
+   },
+   {
+    "rule": "R5_BANK_HOLDING",
+    "expected": "MANUAL_REVIEW",
+    "got": "MANUAL_REVIEW",
+    "ok": true,
+    "clause": "PENDING \u2013 policy extract not received"
+   },
+   {
+    "rule": "R6_GROUP_CONC",
+    "expected": "PASS",
+    "got": "PASS",
+    "ok": true,
+    "clause": "PENDING \u2013 policy extract not received"
+   },
+   {
+    "rule": "R7_STOP_LOSS",
+    "expected": "CONDITIONAL",
+    "got": "CONDITIONAL",
+    "ok": true,
+    "clause": "PENDING \u2013 policy extract not received"
+   },
+   {
+    "rule": "L1_ISSUER_LIMIT",
+    "expected": "PASS",
+    "got": "PASS",
+    "ok": true,
+    "clause": "PENDING \u2013 CME summary / policy extract not received"
+   },
+   {
+    "rule": "L2_ANNUAL_IPO_LIMIT",
+    "expected": "PASS",
+    "got": "PASS",
+    "ok": true,
+    "clause": "PENDING \u2013 CME summary / policy extract not received"
+   },
+   {
+    "rule": "L3_CME_LIMIT",
+    "expected": "PASS",
+    "got": "PASS",
+    "ok": true,
+    "clause": "PENDING \u2013 CME summary / policy extract not received"
+   }
+  ]
+ },
+ "completeness": {
+  "note": "run `make outputs` first"
+ },
+ "timing": {
+  "rhp_cold_parse_seconds": 7.27,
+  "rhp_pages": 554,
+  "pipeline_warm_seconds": 3.17
+ },
+ "productivity": {
+  "baseline_manual_hours_ASSUMPTION": 16.0,
+  "baseline_breakdown": {
+   "read RHP & locate fields": 6.0,
+   "build IPO Working": 4.0,
+   "anchor & market data": 1.5,
+   "policy & limit checks": 1.5,
+   "draft IC note": 3.0
+  },
+  "machine_hours_measured": 0.0029,
+  "reviewer_hours_ASSUMPTION": 3.0,
+  "reduction": 0.81231875
+ },
+ "exceptions_by_type": {
+  "stale_market_data": 6,
+  "missing_field": 2,
+  "unsupported_calculation": 1,
+  "policy_uncertain": 1
+ },
+ "llm": {
+  "enabled": false
+ }
+}

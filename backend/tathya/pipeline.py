@@ -1,0 +1,332 @@
+"""End-to-end governed pipeline. Deterministic by default; optional LLM path is public-docs-only.
+
+ingest → parse → extract (A: deterministic, B: LLM optional) → verify citations → reconcile sources
+→ mandatory-field check → metrics → certified cross-checks → policy → exceptions → audit → run.json
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import pathlib
+import time
+from dataclasses import dataclass, field
+from decimal import Decimal
+from typing import Any
+
+import yaml
+from openpyxl import load_workbook
+
+from tathya.audit.chain import AuditChain
+from tathya.calc.metrics import MetricSet, Proposal, compute_metrics
+from tathya.extract.common import Doc, rec
+from tathya.extract.deterministic import extract_document
+from tathya.ingest.parse import parse_pdf
+from tathya.ingest.registry import scan_inputs
+from tathya.models import (
+    CalcStatus,
+    ComplianceStatus,
+    Criticality,
+    DocumentRecord,
+    ExceptionType,
+    ExtractedFieldRecord,
+    Severity,
+    ValidationStatus,
+)
+from tathya.policy.engine import PolicyEngine, PolicyInput, PolicyResult
+from tathya.validate.verify import ExceptionBook, reconcile, verify_citation
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+
+# Mandatory fields (PS Task 2 groups). {FY-1} etc. expand to the three latest fiscal years found.
+MANDATORY: list[tuple[str, str, bool]] = [
+    ("company_name", "issuer", True), ("cin", "issuer", True), ("promoters", "issuer", True),
+    ("business_summary", "issuer", False), ("industry_summary", "issuer", False),
+    ("issue_type", "issue", True), ("face_value", "issue", True), ("price_band_low", "issue", True),
+    ("price_band_high", "issue", True), ("lot_size", "issue", True), ("ofs_shares", "issue", True),
+    ("fresh_issue_shares", "issue", True), ("brlms", "issue", True), ("registrar", "issue", False),
+    ("bid_open_date", "issue", True), ("bid_close_date", "issue", True), ("anchor_bid_date", "issue", False),
+    ("listing_exchanges", "issue", False), ("qib_portion_pct", "issue", True), ("nii_portion_pct", "issue", False),
+    ("rii_portion_pct", "issue", False), ("employee_reservation_shares", "issue", False),
+    ("pre_offer_shares", "capital", True), ("post_offer_shares", "capital", True),
+    ("promoter_group_pre_shares", "capital", True), ("promoter_ofs_row_01", "capital", True),
+    ("employee_trust_shares", "capital", False),
+    ("revenue_ops@{FY}", "financials", True), ("pat@{FY}", "financials", True), ("pbt@{FY}", "financials", True),
+    ("finance_costs@{FY}", "financials", True), ("dep_amort@{FY}", "financials", True),
+    ("other_income@{FY}", "financials", False), ("eps_basic@{FY}", "financials", True),
+    ("eps_diluted@{FY}", "financials", True), ("total_equity@{FY}", "financials", True),
+    ("cash@{FY}", "financials", True), ("st_borrowings@{FY}", "financials", False),
+    ("lt_borrowings@{FY}", "financials", False),
+    ("peer_pe_avg", "valuation", True), ("nav_per_share@{FY-1}", "valuation", False),
+    ("ronw_reported@{FY}", "financials", False),
+    ("objects_of_offer", "objects", True), ("company_receives_proceeds", "objects", True),
+    ("risk_01", "risk", True), ("risk_02", "risk", True), ("risk_03", "risk", True),
+    ("anchor_shares", "anchor", True), ("anchor_price", "anchor", True), ("anchor_row_01", "anchor", False),
+    ("issuer_rating", "issuer", False),
+]
+
+
+@dataclass
+class RunResult:
+    run_id: str
+    started_at: str
+    seconds: float
+    documents: list[DocumentRecord]
+    rejected: list[dict]
+    facts: dict[str, ExtractedFieldRecord]
+    metrics: MetricSet
+    policy: PolicyResult
+    exceptions: ExceptionBook
+    proposal: Proposal
+    config: dict[str, Any]
+    cross_checks: list[dict] = field(default_factory=list)
+    llm_stats: dict[str, Any] = field(default_factory=dict)
+    per_doc_counts: dict[str, int] = field(default_factory=dict)
+
+
+def _load_config() -> dict[str, Any]:
+    return yaml.safe_load((ROOT / "config" / "tathya.yaml").read_text())
+
+
+def load_proposal(docs: list[DocumentRecord], cfg: dict[str, Any], inputs: pathlib.Path) -> Proposal:
+    real = [d for d in docs if d.doc_type == "cme_summary" and not d.synthetic]
+    path = None
+    synthetic = True
+    if real:
+        cand = list(inputs.rglob(real[0].filename))
+        path, synthetic = (cand[0], False) if cand else (None, True)
+    if path is None:
+        path = ROOT / cfg["cme"]["synthetic_file"]
+    p = Proposal(synthetic=synthetic, source=path.name)
+    try:
+        ws = load_workbook(path, data_only=True).worksheets[0]
+        rows = {str(r[0]).strip(): r for r in ws.iter_rows(values_only=True) if r and r[0]}
+        g = lambda k, i: Decimal(str(rows[k][i])) if k in rows and rows[k][i] is not None else None  # noqa: E731
+        ind = next((k for k in rows if k.startswith("industry_group:")), None)
+        p.application_amount = g("proposal:application_amount", 3)
+        p.cme_limit, p.cme_utilised = g("cme_aggregate", 2), g("cme_aggregate", 3)
+        p.annual_ipo_limit, p.annual_ipo_utilised = g("annual_ipo", 2), g("annual_ipo", 3)
+        p.issuer_limit, p.issuer_existing = g("single_issuer_equity", 2), g("single_issuer_equity", 3)
+        if ind:
+            p.industry_limit, p.industry_existing = g(ind, 2), g(ind, 3)
+    except Exception as e:  # noqa: BLE001 - unknown real CME layout → limits go to manual review
+        p.source += f" (unparsed: {e})"
+    return p
+
+
+def _expand_mandatory(fys: list[str]) -> list[tuple[str, str, bool]]:
+    out = []
+    last3 = fys[-3:]
+    for fid, grp, crit in MANDATORY:
+        if "{FY}" in fid:
+            out += [(fid.replace("{FY}", fy), grp, crit) for fy in last3]
+        elif "{FY-1}" in fid:
+            out += [(fid.replace("{FY-1}", fys[-1]), grp, crit)] if fys else []
+        else:
+            out.append((fid, grp, crit))
+    return out
+
+
+def policy_inputs(facts: dict[str, ExtractedFieldRecord], ms: MetricSet, prop: Proposal) -> dict[str, PolicyInput]:
+    def from_metric(mid: str, deps: list[str]) -> PolicyInput | None:
+        r = ms.get(mid)
+        if r is None or r.result is None or r.exception_status != CalcStatus.OK:
+            return None
+        unc = any(facts.get(d) is not None and (facts[d].confidence < 0.8 or
+                                                facts[d].validation_status != ValidationStatus.VERIFIED) for d in deps)
+        return PolicyInput(r.result, r.display, uncertain=unc)
+
+    def from_fact(fid: str) -> PolicyInput | None:
+        f = facts.get(fid)
+        if f is None or f.value is None or f.validation_status in (ValidationStatus.CONFLICT, ValidationStatus.NOT_FOUND):
+            return None
+        return PolicyInput(f.value, None, uncertain=f.confidence < 0.8 or f.validation_status != ValidationStatus.VERIFIED)
+
+    fys = sorted({f.period for f in facts.values() if f.period and f.period.startswith("FY")})
+    stubs = sorted({f.period for f in facts.values() if f.period and "M-" in f.period})
+    syn = prop.synthetic
+    lim = lambda v: PolicyInput(v, synthetic=syn) if v is not None else None  # noqa: E731
+    inp: dict[str, PolicyInput | None] = {
+        "issuer_rating": from_fact("issuer_rating"),
+        "issuer_rating_outlook": from_fact("issuer_rating_outlook"),
+        "mcap_post_issue_lower": from_metric("mcap_low", ["price_band_low", "post_offer_shares"]),
+        "pat_fy_minus_1": from_fact(f"pat@{fys[-1]}") if fys else None,
+        "pat_fy_minus_2": from_fact(f"pat@{fys[-2]}") if len(fys) > 1 else None,
+        "pat_fy_minus_3": from_fact(f"pat@{fys[-3]}") if len(fys) > 2 else None,
+        "pat_stub": from_fact(f"pat@{stubs[-1]}") if stubs else None,
+        "free_float_post_pct": from_metric("free_float_post_pct", ["post_offer_shares", "promoter_group_pre_shares",
+                                                                   "promoter_ofs_shares", "employee_trust_shares"]),
+        "bank_holding_post_pct": from_metric("bank_holding_post_pct", ["price_band_high", "lot_size", "post_offer_shares"]),
+        "industry_group_exposure_after": from_metric("industry_group_exposure_after", []),
+        "acquisition_price": from_fact("price_band_high"),
+        "issuer_exposure_after": from_metric("issuer_exposure_after", []),
+        "issuer_limit": lim(prop.issuer_limit),
+        "annual_ipo_utilised_after": from_metric("annual_ipo_utilised_after", []),
+        "annual_ipo_limit": lim(prop.annual_ipo_limit),
+        "cme_utilised_after": from_metric("cme_utilised_after", []),
+        "cme_limit": lim(prop.cme_limit),
+    }
+    for k in ("industry_group_exposure_after", "issuer_exposure_after", "annual_ipo_utilised_after",
+              "cme_utilised_after", "bank_holding_post_pct"):
+        if inp.get(k) is not None:
+            inp[k].synthetic = syn
+    return {k: v for k, v in inp.items() if v is not None}
+
+
+def certified_cross_checks(facts, ms: MetricSet, book: ExceptionBook) -> list[dict]:
+    """Compare our independent calculations with figures the issuer/auditor printed."""
+    checks = []
+    pairs = [("pe_low", "pe_floor_certified", 2), ("pe_high", "pe_cap_certified", 2),
+             ("ps_high", "mcap_to_revenue_certified", 2)]
+    fys = sorted({f.period for f in facts.values() if f.period and f.period.startswith("FY")})
+    for fy in fys:
+        pairs.append((f"roe@{fy}", f"ronw_reported@{fy}", 2))
+    for mid, fid, places in pairs:
+        m, f = ms.get(mid), facts.get(fid)
+        if m is None or f is None or m.result is None or not isinstance(f.value, Decimal):
+            continue
+        ours = m.result.quantize(Decimal(1).scaleb(-places))
+        ok = ours == f.value
+        checks.append({"metric": mid, "computed": str(ours), "certified_field": fid, "certified": str(f.value),
+                       "source": f.source.label() if f.source else "", "match": ok})
+        if not ok:
+            book.add(ExceptionType.UNSUPPORTED_CALC, Severity.MEDIUM, mid,
+                     f"Computed {m.metric} {ours} ≠ issuer-printed {f.value} ({f.source.label() if f.source else ''}). "
+                     "Check definition (e.g. average vs closing equity).")
+    for mid, fid in (("anchor_mf_shares", "anchor_mf_shares_stated"), ("anchor_mutual_fund_pct", "anchor_mf_pct_stated"),
+                     ("anchor_mf_schemes", "anchor_mf_schemes_stated")):
+        m, f = ms.get(mid), facts.get(fid)
+        if m is None or f is None or m.result is None or not isinstance(f.value, Decimal):
+            continue
+        ours = m.result.quantize(Decimal("0.01")) if m.unit == "%" else m.result
+        ok = ours == f.value
+        checks.append({"metric": mid, "computed": str(ours), "certified_field": fid, "certified": str(f.value),
+                       "source": f.source.label() if f.source else "", "match": ok})
+        if not ok:
+            book.add(ExceptionType.CONFLICT, Severity.MEDIUM, mid,
+                     f"Computed {m.metric} {ours} ≠ stated {f.value} in anchor letter; reviewer to reconcile.")
+    a = ms.get("anchor_rows_sum")
+    if a is not None:
+        checks.append({"metric": "anchor_rows_sum", "computed": str(a.result), "certified_field": "anchor_shares",
+                       "certified": str(facts["anchor_shares"].value) if "anchor_shares" in facts else None,
+                       "source": "anchor letter", "match": a.exception_status == CalcStatus.OK})
+    return checks
+
+
+def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, log=print) -> RunResult:
+    t0 = time.perf_counter()
+    cfg = _load_config()
+    inputs = pathlib.Path(inputs or ROOT / "inputs")
+    var = ROOT / "var"
+    run_id = dt.datetime.now(dt.UTC).strftime("RUN-%Y%m%dT%H%M%SZ")
+    audit = AuditChain(var / "audit" / "audit.jsonl")
+    docs, rejected = scan_inputs(inputs, var / "store")
+    for d in docs:
+        audit.append(actor="system:ingest", action="ingest", subject=d.doc_id, source_file=d.filename,
+                     after={"sha256": d.sha256, "type": d.doc_type, "confidentiality": d.confidentiality.value,
+                            "rank": d.hierarchy_rank, "use": d.use}, reason=f"run {run_id}")
+    for r in rejected:
+        audit.append(actor="system:quarantine", action="reject", subject=r["file"], reason=r["reason"])
+    as_of = dt.date.fromisoformat(cfg["deal"]["as_of"])
+    book = ExceptionBook()
+    per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]] = []
+    counts: dict[str, int] = {}
+    seen_sha: set[str] = set()
+    for d in docs:
+        if d.use == "post_decision_excluded":
+            audit.append(actor="system:as_of_guard", action="exclude", subject=d.doc_id, source_file=d.filename,
+                         reason=f"document dated {d.version_date} is after as-of {as_of}")
+            continue
+        if d.sha256 in seen_sha or not d.filename.lower().endswith(".pdf"):
+            continue
+        seen_sha.add(d.sha256)
+        path = var / "store" / "originals" / f"{d.sha256}.pdf"
+        if d.doc_type not in ("rhp", "prospectus", "price_band_ad", "anchor_filing", "exchange_notice"):
+            continue
+        pages = parse_pdf(path, var / "cache", d.sha256, ocr=True)
+        doc = Doc(d, pages, str(path))
+        recs = [verify_citation(r, doc) for r in extract_document(doc)]
+        counts[d.filename] = len(recs)
+        per_doc.append((doc, recs))
+        log(f"  extracted {len(recs):4d} fields from {d.filename} ({len(pages)} pages)")
+    llm_stats: dict[str, Any] = {"enabled": False}
+    if use_llm is None:
+        use_llm = os.environ.get("TATHYA_LLM_PROVIDER", "none") not in ("", "none")
+    if use_llm:
+        from tathya.extract.llm import llm_pass
+
+        llm_recs, llm_stats = llm_pass(per_doc, max_calls=int(cfg["llm"]["max_calls_per_run"]), log=log)
+        for doc, recs in llm_recs:
+            per_doc.append((doc, recs))
+    facts = reconcile([(d, [r for r in rs if not r.extractor.startswith("llm")]) for d, rs in per_doc], book)
+    if use_llm:
+        from tathya.extract.llm import merge_llm
+
+        merge_llm(facts, [(d, [r for r in rs if r.extractor.startswith("llm")]) for d, rs in per_doc], book)
+    fys = sorted({f.period for f in facts.values() if f.period and f.period.startswith("FY")})
+    for fid, grp, crit in _expand_mandatory(fys):
+        if fid not in facts:
+            facts[fid] = rec(fid, fid.replace("_", " ").split("@")[0].capitalize(), grp, None,
+                             period=fid.split("@")[1] if "@" in fid else None, critical=crit, confidence=0.0,
+                             status=ValidationStatus.NOT_FOUND, note="NOT FOUND in provided documents – not estimated")
+            book.add(ExceptionType.MISSING, Severity.CRITICAL if crit else Severity.LOW, fid,
+                     f"Mandatory field '{fid}' not found ({'critical' if crit else 'non-critical'}). No value fabricated.")
+    for fid, f in facts.items():
+        if f.validation_status == ValidationStatus.VERIFIED and f.confidence < 0.7:
+            book.add(ExceptionType.LOW_CONFIDENCE, Severity.MEDIUM, fid, f"Low confidence {f.confidence:.2f}")
+    proposal = load_proposal(docs, cfg, inputs)
+    ms = compute_metrics(facts, proposal)
+    for m in ms.records:
+        if m.exception_status not in (CalcStatus.OK,):
+            sev = Severity.LOW if m.exception_status == CalcStatus.MISSING_INPUT else Severity.MEDIUM
+            book.add(ExceptionType.UNSUPPORTED_CALC, sev, m.metric_id,
+                     f"{m.metric}: {m.exception_status.value}. {m.note}".strip())
+    checks = certified_cross_checks(facts, ms, book)
+    engine = PolicyEngine(ROOT / cfg["policy"]["file"])
+    pol = engine.evaluate(policy_inputs(facts, ms, proposal), board=cfg["deal"]["board"])
+    for t in pol.tests:
+        if t.status == ComplianceStatus.FAIL:
+            book.add(ExceptionType.POLICY_BREACH, Severity.CRITICAL, t.rule_id, f"{t.rule}: {t.reason}")
+    for reason in pol.block_reasons:
+        book.add(ExceptionType.POLICY_UNCERTAIN, Severity.CRITICAL, "policy", reason)
+    audit.append(actor="system:pipeline", action="run_complete", subject=run_id,
+                 after={"facts": len(facts), "metrics": len(ms.records), "exceptions": len(book.items),
+                        "policy": pol.conclusion}, reason="deterministic pipeline", version=1)
+    res = RunResult(run_id, dt.datetime.now(dt.UTC).isoformat(timespec="seconds"), time.perf_counter() - t0, docs,
+                    rejected, facts, ms, pol, book, proposal, cfg, checks, llm_stats, counts)
+    save_run(res, var / "runs")
+    return res
+
+
+def _jsonable(o: Any) -> Any:
+    if isinstance(o, Decimal):
+        return str(o)
+    if hasattr(o, "model_dump"):
+        return o.model_dump(mode="json")
+    if isinstance(o, (dt.date, dt.datetime)):
+        return o.isoformat()
+    raise TypeError(type(o))
+
+
+def save_run(res: RunResult, out: pathlib.Path) -> pathlib.Path:
+    out.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "run_id": res.run_id, "started_at": res.started_at, "seconds": res.seconds, "config": res.config,
+        "documents": [d.model_dump(mode="json") for d in res.documents], "rejected": res.rejected,
+        "facts": {k: v.model_dump(mode="json") for k, v in sorted(res.facts.items())},
+        "metrics": [m.model_dump(mode="json") for m in res.metrics.records],
+        "policy": {"version": res.policy.policy_version, "status": res.policy.policy_status,
+                   "conclusion": res.policy.conclusion, "blocked": res.policy.blocked,
+                   "block_reasons": res.policy.block_reasons,
+                   "tests": [t.model_dump(mode="json") for t in res.policy.tests]},
+        "exceptions": [e.model_dump(mode="json") for e in res.exceptions.items],
+        "proposal": {k: (str(v) if isinstance(v, Decimal) else v) for k, v in res.proposal.__dict__.items()},
+        "cross_checks": res.cross_checks, "llm": res.llm_stats, "per_doc_counts": res.per_doc_counts,
+    }
+    p = out / f"{res.run_id}.json"
+    p.write_text(json.dumps(payload, indent=1, default=_jsonable, ensure_ascii=False))
+    (out / "latest.json").write_text(p.read_text())
+    return p
+
+
+__all__ = ["run", "RunResult", "Criticality"]

@@ -44,9 +44,9 @@ def display(v: Decimal | None, unit: str, places: int = 2) -> str:
     if unit == "x":
         return f"{_q(v, places)}x"
     if unit == "INR":
-        from tathya.numbers import fmt_crore
+        from tathya.numbers import fmt_crore, fmt_indian
 
-        return fmt_crore(v, places)
+        return fmt_crore(v, places) if abs(v) >= 10**6 else f"₹{fmt_indian(v, 0)}"
     if unit == "INR/share":
         return f"₹{_q(v, places)}"
     if unit == "shares":

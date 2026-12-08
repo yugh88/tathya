@@ -1,0 +1,269 @@
+"""`make eval`: measures every PS evaluation criterion and writes eval/report.md + eval/metrics.json.
+
+Extraction accuracy   gold set (eval/gold/<case>.json), exact numeric match / phrase containment / absence
+Numerical accuracy    independent oracle (fractions.Fraction on gold inputs, separate code path) + issuer-certified
+Source traceability   share of material facts with file+page+verbatim snippet; verbatim-verification rate
+Policy compliance     rules evaluated, expected statuses, BLOCKED behaviour
+Output completeness   IC-note sections populated (after `make outputs`)
+Productivity          measured wall-clock vs labelled baseline assumption
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+import time
+from decimal import Decimal
+from fractions import Fraction as F
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+
+# Team expectations for the placeholder-policy run (rationale in eval/report.md)
+EXPECTED_POLICY = {"R1_RATING": "MANUAL_REVIEW", "R2_MCAP": "MANUAL_REVIEW", "R3_PROFIT_3Y": "CONDITIONAL",
+                   "R4_FREE_FLOAT": "PASS", "R5_BANK_HOLDING": "MANUAL_REVIEW", "R6_GROUP_CONC": "PASS",
+                   "R7_STOP_LOSS": "CONDITIONAL", "L1_ISSUER_LIMIT": "PASS", "L2_ANNUAL_IPO_LIMIT": "PASS",
+                   "L3_CME_LIMIT": "PASS"}
+# Baseline is an ASSUMPTION to be validated with AU's DCM team (PS gives no baseline figure).
+BASELINE_MANUAL_HOURS = {"read RHP & locate fields": 6.0, "build IPO Working": 4.0, "anchor & market data": 1.5,
+                         "policy & limit checks": 1.5, "draft IC note": 3.0}
+ASSUMED_REVIEW_HOURS = 3.0  # reviewer time on TATHYA draft: verify exceptions, sample citations, edit narrative
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"\s+", " ", str(s)).replace("’", "'").strip().lower()
+
+
+def extraction_accuracy(run: dict, gold: dict) -> dict:
+    facts = run["facts"]
+    rows = []
+    for g in gold["fields"]:
+        f = facts.get(g["field_id"])
+        got = None if f is None else f.get("value")
+        status = None if f is None else f.get("validation_status")
+        page = None if f is None or not f.get("source") else f["source"].get("page")
+        if g["type"] == "absent":
+            ok = f is None or got is None or status == "not_found"
+            page_ok = True
+        elif got is None or status in ("not_found", "rejected", "conflict"):
+            ok, page_ok = False, False
+        elif g["type"] == "number":
+            try:
+                ok = Decimal(str(got)) == Decimal(g["expected"])
+            except Exception:  # noqa: BLE001
+                ok = False
+            page_ok = str(page) == str(g["page"])
+        else:
+            ok = all(_norm(c) in _norm(got) for c in g["expected_contains"])
+            gp = str(g["page"])
+            page_ok = (str(page) == gp) or ("-" in gp and int(gp.split("-")[0]) <= int(page or 0) <= int(gp.split("-")[1]))
+        crit = f is not None and f.get("criticality") == "critical"
+        rows.append({"field_id": g["field_id"], "ok": ok, "page_ok": page_ok, "critical": crit,
+                     "expected": g.get("expected") or g.get("expected_contains") or "absent", "got": got, "page": page,
+                     "gold_page": g.get("page")})
+    n = len(rows)
+    correct = sum(r["ok"] for r in rows)
+    pages = sum(r["page_ok"] for r in rows if r["ok"])
+    crit_rows = [r for r in rows if r["critical"]]
+    return {"n": n, "correct": correct, "accuracy": correct / n if n else 0,
+            "critical_n": len(crit_rows), "critical_correct": sum(r["ok"] for r in crit_rows),
+            "page_correct_given_value_correct": pages / correct if correct else 0,
+            "misses": [r for r in rows if not r["ok"]], "rows": rows}
+
+
+def oracle_metrics(gold: dict) -> dict[str, F]:
+    """Independent recomputation with exact rationals from GOLD inputs (not from extracted values)."""
+    g = {x["field_id"]: F(x["expected"]) for x in gold["fields"] if x["type"] == "number"}
+    o: dict[str, F] = {}
+    for fy, prev in (("FY2026", "FY2025"), ("FY2025", "FY2024")):
+        o[f"revenue_ops_growth@{fy}"] = (g[f"revenue_ops@{fy}"] - g[f"revenue_ops@{prev}"]) / g[f"revenue_ops@{prev}"] * 100
+        o[f"pat_growth@{fy}"] = (g[f"pat@{fy}"] - g[f"pat@{prev}"]) / g[f"pat@{prev}"] * 100
+        o[f"roe@{fy}"] = g[f"pat@{fy}"] / ((g[f"total_equity@{fy}"] + g[f"total_equity@{prev}"]) / 2) * 100
+    for fy in ("FY2024", "FY2025", "FY2026"):
+        ebitda = g[f"pbt@{fy}"] + g[f"finance_costs@{fy}"] + g[f"dep_amort@{fy}"] - g[f"other_income@{fy}"]
+        o[f"ebitda@{fy}"] = ebitda
+        o[f"ebitda_margin@{fy}"] = ebitda / g[f"revenue_ops@{fy}"] * 100
+        o[f"pat_margin@{fy}"] = g[f"pat@{fy}"] / g[f"revenue_ops@{fy}"] * 100
+        debt = g[f"lt_borrowings@{fy}"] + g[f"st_borrowings@{fy}"]
+        o[f"de_ratio@{fy}"] = debt / g[f"total_equity@{fy}"]
+        o[f"net_debt@{fy}"] = debt - g[f"cash@{fy}"]
+        ebit = g[f"pbt@{fy}"] + g[f"finance_costs@{fy}"]
+        o[f"interest_cover@{fy}"] = ebit / g[f"finance_costs@{fy}"]
+        o[f"roce@{fy}"] = ebit / (g[f"total_equity@{fy}"] + debt) * 100
+    shares = g["post_offer_shares"]
+    for tag, px in (("low", g["price_band_low"]), ("high", g["price_band_high"])):
+        o[f"mcap_{tag}"] = px * shares
+        o[f"issue_size_{tag}"] = px * (g["ofs_shares"] + g["fresh_issue_shares"])
+        o[f"pe_{tag}"] = px / g["eps_diluted@FY2026"]
+        o[f"ps_{tag}"] = px * shares / g["revenue_ops@FY2026"]
+        o[f"pb_{tag}"] = px / g["nav_per_share@FY2026"]
+        debt = g["lt_borrowings@FY2026"] + g["st_borrowings@FY2026"]
+        ebitda = o["ebitda@FY2026"]
+        o[f"ev_ebitda_{tag}"] = (px * shares + debt - g["cash@FY2026"]) / ebitda
+    o["lot_value_high"] = g["lot_size"] * g["price_band_high"]
+    prom_ofs = sum(g[f"promoter_ofs_row_{i:02d}"] for i in range(1, 5))
+    prom_post = g["promoter_group_pre_shares"] - prom_ofs
+    o["promoter_post_pct"] = prom_post / shares * 100
+    o["free_float_post_pct"] = (shares - prom_post - g["employee_trust_shares"]) / shares * 100
+    o["anchor_amount"] = g["anchor_shares"] * g["anchor_price"]
+    o["anchor_pct_offer"] = g["anchor_shares"] / g["ofs_shares"] * 100
+    net = g["ofs_shares"] - g["employee_reservation_shares"]
+    o["anchor_pct_qib"] = g["anchor_shares"] / (net * g["qib_portion_pct"] / 100) * 100
+    o["pe_vs_peers"] = (o["pe_high"] / g["peer_pe_avg"] - 1) * 100
+    o["revenue_cagr"] = None  # irrational power: checked separately against float oracle
+    return {k: v for k, v in o.items() if v is not None}
+
+
+def numeric_accuracy(run: dict, gold: dict) -> dict:
+    ours = {m["metric_id"]: m for m in run["metrics"]}
+    rows = []
+    for mid, exp in oracle_metrics(gold).items():
+        m = ours.get(mid)
+        if m is None or m["result"] is None:
+            rows.append({"metric": mid, "ok": False, "ours": None, "oracle": float(exp)})
+            continue
+        got = F(Decimal(m["result"]))
+        # exact agreement to 10 decimal places (engine keeps unrounded values; display rounding is separate)
+        ok = abs(got - exp) < F(1, 10**10) * max(1, abs(exp))
+        rows.append({"metric": mid, "ok": ok, "ours": m["display"], "oracle": round(float(exp), 6)})
+    c = ours.get("revenue_cagr")
+    if c and c["result"] is not None:
+        g = {x["field_id"]: float(x["expected"]) for x in gold["fields"] if x["type"] == "number"}
+        exp = ((g["revenue_ops@FY2026"] / g["revenue_ops@FY2024"]) ** 0.5 - 1) * 100
+        rows.append({"metric": "revenue_cagr", "ok": abs(float(c["result"]) - exp) < 1e-9, "ours": c["display"],
+                     "oracle": round(exp, 6)})
+    cert = run.get("cross_checks", [])
+    return {"n": len(rows), "correct": sum(r["ok"] for r in rows), "rows": rows,
+            "certified_n": len(cert), "certified_match": sum(1 for c in cert if c["match"]), "certified": cert,
+            "flagged": [m["metric_id"] + ": " + m["exception_status"] for m in run["metrics"]
+                        if m["exception_status"] != "ok"]}
+
+
+def traceability(run: dict) -> dict:
+    facts = [f for f in run["facts"].values() if f.get("value") is not None]
+    material = [f for f in facts if f.get("criticality") == "critical" or f.get("group") in
+                ("financials", "issue", "capital", "anchor", "valuation", "objects")]
+    cited = [f for f in material if f.get("source") and f["source"].get("page") and f["source"].get("snippet")]
+    verified = [f for f in facts if f.get("validation_status") in ("verified", "needs_review", "conflict")
+                and "verbatim citation verified" in (f.get("note") or "")]
+    bbox = [f for f in facts if f.get("source") and f["source"].get("bbox")]
+    rejected = [e for e in run["exceptions"] if e["type"] == "citation_rejected"]
+    return {"material": len(material), "material_cited": len(cited),
+            "coverage": len(cited) / len(material) if material else 0,
+            "facts": len(facts), "verbatim_verified": len(verified), "with_bbox": len(bbox),
+            "citations_rejected": len(rejected)}
+
+
+def policy_eval(run: dict) -> dict:
+    tests = {t["rule_id"]: t for t in run["policy"]["tests"]}
+    rows = [{"rule": k, "expected": v, "got": tests.get(k, {}).get("status"), "ok": tests.get(k, {}).get("status") == v,
+             "clause": tests.get(k, {}).get("policy_clause")} for k, v in EXPECTED_POLICY.items()]
+    return {"rules_in_policy": len(EXPECTED_POLICY), "evaluated": len(tests), "correct": sum(r["ok"] for r in rows),
+            "blocked": run["policy"]["blocked"], "block_reasons": run["policy"]["block_reasons"],
+            "seven_mandatory_present": all(r in tests for r in list(EXPECTED_POLICY)[:7]), "rows": rows}
+
+
+def completeness() -> dict:
+    p = ROOT / "var" / "outputs" / "completeness.json"
+    return json.loads(p.read_text()) if p.exists() else {"note": "run `make outputs` first"}
+
+
+def timing() -> dict:
+    from tathya.ingest.parse import parse_pdf
+
+    rhp = next((ROOT / "inputs" / "public").glob("tonbo_RHP*.pdf"), None)
+    out = {}
+    if rhp:
+        t0 = time.perf_counter()
+        pages = parse_pdf(rhp, None, None, ocr=False, keep_words=True)
+        out["rhp_cold_parse_seconds"] = round(time.perf_counter() - t0, 2)
+        out["rhp_pages"] = len(pages)
+    from tathya.pipeline import run
+
+    t0 = time.perf_counter()
+    run(use_llm=False, log=lambda *a: None)
+    out["pipeline_warm_seconds"] = round(time.perf_counter() - t0, 2)
+    return out
+
+
+def main() -> None:
+    gold = json.loads((ROOT / "eval" / "gold" / "tonbo.json").read_text())
+    tm = timing()
+    run = json.loads((ROOT / "var" / "runs" / "latest.json").read_text())
+    ex, nu, tr, po, co = extraction_accuracy(run, gold), numeric_accuracy(run, gold), traceability(run), \
+        policy_eval(run), completeness()
+    manual = sum(BASELINE_MANUAL_HOURS.values())
+    machine_h = (tm.get("rhp_cold_parse_seconds", 0) + tm.get("pipeline_warm_seconds", 0)) / 3600
+    tathya_h = machine_h + ASSUMED_REVIEW_HOURS
+    prod = {"baseline_manual_hours_ASSUMPTION": manual, "baseline_breakdown": BASELINE_MANUAL_HOURS,
+            "machine_hours_measured": round(machine_h, 4), "reviewer_hours_ASSUMPTION": ASSUMED_REVIEW_HOURS,
+            "reduction": 1 - tathya_h / manual}
+    exc_by_type: dict[str, int] = {}
+    for e in run["exceptions"]:
+        exc_by_type[e["type"]] = exc_by_type.get(e["type"], 0) + 1
+    out = {"run_id": run["run_id"], "extraction": {k: v for k, v in ex.items() if k != "rows"},
+           "numeric": {k: v for k, v in nu.items() if k != "rows"}, "numeric_rows": nu["rows"],
+           "traceability": tr, "policy": po, "completeness": co, "timing": tm, "productivity": prod,
+           "exceptions_by_type": exc_by_type, "llm": run.get("llm", {})}
+    (ROOT / "eval").mkdir(exist_ok=True)
+    (ROOT / "eval" / "metrics.json").write_text(json.dumps(out, indent=1, default=str))
+    (ROOT / "eval" / "report.md").write_text(render(out, ex))
+    print(f"extraction {ex['correct']}/{ex['n']} ({ex['accuracy']:.1%}) | numeric {nu['correct']}/{nu['n']} "
+          f"+ certified {nu['certified_match']}/{nu['certified_n']} | citations {tr['material_cited']}/{tr['material']} | "
+          f"policy {po['correct']}/{po['rules_in_policy']} | reduction {prod['reduction']:.0%}")
+
+
+def render(o: dict, ex: dict) -> str:
+    e, n, t, p, c, tm, pr = o["extraction"], o["numeric"], o["traceability"], o["policy"], o["completeness"], \
+        o["timing"], o["productivity"]
+    L = [f"# TATHYA evaluation report\n\nRun `{o['run_id']}` on the Tonbo Imaging public filings. Generated by `make eval`.\n",
+         "> Gold set is **team-labelled, not the organiser answer key**. Policy is the **v0 placeholder** "
+         "(clause refs pending) and limits are **SYNTHETIC**. These numbers measure the engine, not AU Bank data.\n",
+         "| PS criterion | Target | Measured | Status |", "|---|---|---|---|",
+         f"| Extraction accuracy (mandatory fields) | ≥95% | **{e['accuracy']:.1%}** ({e['correct']}/{e['n']}); "
+         f"critical {e['critical_correct']}/{e['critical_n']} | {'✅' if e['accuracy'] >= .95 else '⚠️'} |",
+         f"| Numerical accuracy (formula calcs) | 100% | **{n['correct']}/{n['n']}** vs independent oracle; "
+         f"**{n['certified_match']}/{n['certified_n']}** vs issuer-printed figures | "
+         f"{'✅' if n['correct'] == n['n'] and n['certified_match'] == n['certified_n'] else '⚠️'} |",
+         f"| Source traceability (material facts) | 100% | **{t['coverage']:.1%}** ({t['material_cited']}/{t['material']}); "
+         f"{t['verbatim_verified']} verbatim-verified, {t['with_bbox']} with bbox, {t['citations_rejected']} rejected | "
+         f"{'✅' if t['coverage'] >= 1 else '⚠️'} |",
+         f"| Policy compliance | all limits tested, uncertainty flagged | **{p['evaluated']}/{p['rules_in_policy']}** rules "
+         f"evaluated; {p['correct']}/{p['rules_in_policy']} expected statuses; conclusion "
+         f"{'BLOCKED' if p['blocked'] else 'not blocked'} | {'✅' if p['correct'] == p['rules_in_policy'] else '⚠️'} |",
+         f"| Output completeness | ≥90% sections | {c.get('ic_note_populated_pct', 'n/a')} | "
+         f"{'✅' if isinstance(c.get('ic_note_populated_pct'), (int, float)) and c['ic_note_populated_pct'] >= 90 else '…'} |",
+         f"| Productivity | ≥60% less first-draft time | **{pr['reduction']:.0%}** (baseline {pr['baseline_manual_hours_ASSUMPTION']} h "
+         f"ASSUMED vs {pr['machine_hours_measured'] * 3600:.0f} s machine + {pr['reviewer_hours_ASSUMPTION']} h review ASSUMED) | "
+         f"{'✅' if pr['reduction'] >= .6 else '⚠️'} |",
+         "| Usability & auditability | correct/approve/regenerate/history | see Playwright journey + audit verification | … |",
+         "", f"Timing: RHP cold parse {tm.get('rhp_cold_parse_seconds')} s for {tm.get('rhp_pages')} pages; "
+             f"warm end-to-end pipeline {tm.get('pipeline_warm_seconds')} s.", "",
+         "## Extraction misses", ""]
+    L += [f"- `{m['field_id']}` expected {m['expected']} got {m['got']} (p.{m['page']}, gold p.{m['gold_page']})"
+          for m in e["misses"]] or ["- none"]
+    L += ["", "## Numeric checks (independent oracle, exact rationals)", "", "| metric | TATHYA | oracle | ok |", "|---|---|---|---|"]
+    L += [f"| {r['metric']} | {r['ours']} | {r['oracle']} | {'✅' if r['ok'] else '❌'} |" for r in o["numeric_rows"]]
+    L += ["", "## Issuer-certified cross-checks", "", "| metric | computed | printed | source | match |", "|---|---|---|---|---|"]
+    L += [f"| {c['metric']} | {c['computed']} | {c['certified']} | {c['source']} | {'✅' if c['match'] else '❌'} |"
+          for c in n["certified"]]
+    L += ["", "Flagged (not computed, by design): " + ("; ".join(n["flagged"]) or "none"), "",
+          "## Policy statuses vs expectation", "", "| rule | expected | got | clause |", "|---|---|---|---|"]
+    L += [f"| {r['rule']} | {r['expected']} | {r['got']} | {r['clause']} |" for r in p["rows"]]
+    L += ["", "Block reasons: " + " / ".join(p["block_reasons"]), "",
+          "Expected-status rationale: R1 no rating in any document → manual review; R2/R5 depend on the price band, "
+          "evidenced only by a post-decision document until the 12-Oct ad is supplied → uncertain → manual review; "
+          "R3 three profitable FYs but a loss in the Jun-2026 stub → conditional; R7 is a monitoring trigger → conditional.",
+          "", "## Exceptions by type", ""]
+    L += [f"- {k}: {v}" for k, v in o["exceptions_by_type"].items()]
+    L += ["", "## Limitations (honest)", "",
+          "- Gold set labelled by the team from the same public documents; organiser answer key not yet available.",
+          "- The deterministic extractor's anchors were developed on this RHP, so reference-case accuracy is optimistic; "
+          "the second-RHP generalisation test is the honest measure.",
+          "- Productivity baseline hours are assumptions to validate with AU DCM; machine time is measured.",
+          "- Price band and lot evidenced by the final Prospectus (post-decision) because the price-band ad is missing.",
+          "- Single reference case; generalisation set (second RHP) pending.", ""]
+    return "\n".join(L)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,447 @@
+"""Deterministic extractor (path A): section anchors + regex + text-table parsing.
+
+Generic across SEBI-format RHPs (ICDR mandated section names and statement layouts). Every value is
+returned with a verbatim snippet from the cited page; `validate.verify` re-checks that independently.
+Fields it cannot find are returned as NOT_FOUND, never guessed.
+"""
+from __future__ import annotations
+
+import re
+from decimal import Decimal
+
+from tathya.extract.common import Doc, first_match, fy_of, rec, statement_periods, table_row, try_num
+from tathya.models import ExtractedFieldRecord, ValidationStatus
+from tathya.numbers import SCALES, detect_scale, parse_number
+
+FIN = "financials"
+
+PL_ROWS = [
+    ("revenue_ops", "Revenue from operations", r"^Revenue from Operations\b", True),
+    ("other_income", "Other income", r"^Other Income\b", False),
+    ("total_income", "Total income", r"^Total Income\b", False),
+    ("finance_costs", "Finance costs", r"^Finance Costs?\b", True),
+    ("dep_amort", "Depreciation and amortisation", r"^Depreciation and Amorti[sz]ation", True),
+    ("total_expenses", "Total expenses", r"^Total expenses\b", False),
+    ("pbt", "Restated profit before tax", r"^(Restated )?Profit before tax\b", True),
+    ("pat", "Restated profit after tax", r"^(Restated )?Profit (/ \(Loss\) )?for the (year|period)", True),
+    ("eps_basic", "Basic EPS", r"^Basic earnings per share", True),
+    ("eps_diluted", "Diluted EPS", r"^Diluted earnings per share", True),
+]
+BS_ROWS = [
+    ("total_equity", "Total equity (net worth per statement)", r"^Total Equity\b", True, 1),
+    ("lt_borrowings", "Long-term borrowings", r"^-?\s*Long Term Borrowings", False, 1),
+    ("st_borrowings", "Short-term borrowings", r"^-?\s*Short Term Borrowings", False, 1),
+    ("cash", "Cash and bank balances", r"^-?\s*Cash and (Bank Balances|Cash Equivalents)", True, 1),
+    ("total_assets", "Total assets", r"^Total Assets\b", False, 1),
+    ("inventories", "Inventories", r"^Inventories\b", False, 1),
+    ("trade_receivables", "Trade receivables", r"^-?\s*Trade Receivables", False, 1),
+]
+
+
+def _scale_of(text: str) -> tuple[str, Decimal]:
+    s = detect_scale(text)
+    return s if s else ("million", SCALES["million"])
+
+
+def _statement(doc: Doc, heading_rx: str, rows, *, unit_map, end_page: int = 140) -> list[ExtractedFieldRecord]:
+    out: list[ExtractedFieldRecord] = []
+    pages = doc.find_pages(heading_rx, end=end_page)
+    if not pages:
+        return out
+    pno = pages[0]
+    pg = doc.page(pno)
+    periods = statement_periods(pg.text)
+    scale_word, _ = _scale_of(pg.text)
+    cont = [pno] + ([pno + 1] if pno + 1 <= len(doc.pages) else [])  # statements may continue
+    for spec in rows:
+        fid, name, rx, critical = spec[:4]
+        found = None
+        for p in cont:
+            r = table_row(doc.page(p), rx, len(periods))
+            if r:
+                found = (p, r)
+                break
+        if not found:
+            continue
+        p, (nums, snippet, label) = found
+        for per, pn in zip(periods, nums, strict=False):
+            is_eps = fid.startswith("eps")
+            unit = "INR/share" if is_eps else "INR"
+            value = pn.value if is_eps else pn.value * SCALES[scale_word]
+            per_id = fy_of(per) if per.startswith("AT-") and unit_map == "bs" else per
+            out.append(rec(
+                f"{fid}@{per_id}", name, FIN, value, unit=unit, period=per_id,
+                source=doc.cite(p, snippet, section=label, bbox_needle=label), raw=pn.raw, critical=critical,
+                confidence=0.95,
+                note=("parentheses → negative; " if pn.negative_by_parentheses else "")
+                + ("dash → nil; " if pn.was_dash else "") + ("" if is_eps else f"scale: ₹ {scale_word}"),
+            ))
+    return out
+
+
+def financials(doc: Doc) -> list[ExtractedFieldRecord]:
+    out = _statement(doc, r"Summary of restated (consolidated )?statement of profit and loss", PL_ROWS, unit_map="pl")
+    out += _statement(doc, r"Summary of restated (consolidated )?statement of assets and liabilities", BS_ROWS,
+                      unit_map="bs")
+    return out
+
+
+def _num(s: str) -> Decimal:
+    return parse_number(s).value
+
+
+def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
+    out: list[ExtractedFieldRecord] = []
+    G = "issuer"
+
+    def add(fid, name, group, pattern, *, conv=None, unit=None, critical=True, pages=None, grp=1, snippet_grp=0,
+            section=None, period=None):
+        hit = first_match(doc, pattern, pages)
+        if not hit:
+            return
+        n, m = hit
+        raw = m.group(grp)
+        val = conv(raw) if conv else raw.strip()
+        out.append(rec(fid, name, group, val, unit=unit, period=period, raw=raw, critical=critical,
+                       source=doc.cite(n, m.group(snippet_grp), section=section), confidence=0.93))
+
+    add("company_name", "Issuer name", G, r"(?:100% Book Built Offer )?([A-Z][A-Z&.' ]+ (?:INDIA )?LIMITED) CORPORATE IDENTITY",
+        pages=[1], section="Cover page")
+    add("cin", "Corporate Identity Number", G, r"CORPORATE IDENTITY NUMBER:\s*([LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6})",
+        pages=[1], section="Cover page")
+    add("promoters", "Promoters", G, r"OUR PROMOTERS?:\s*(.+?)\s+DETAILS OF THE OFFER", pages=[1], section="Cover page")
+    add("issue_type", "Issue type", "issue", r"(100% Book Built Offer)", pages=[1], section="Cover page")
+    add("face_value", "Face value per share", "issue", r"face value of ₹\s?(\d+(?:\.\d+)?) each", conv=_num,
+        unit="INR/share", pages=[1], section="Cover page")
+    add("ofs_shares", "Offer for sale (shares)", "issue",
+        r"Offer for Sale of (?:up to )?([\d,]+) Equity Shares", conv=_num, unit="shares", section="Capital Structure")
+    add("pre_offer_shares", "Paid-up equity shares before the offer", "capital",
+        r"PAID-UP SHARE CAPITAL BEFORE THE OFFER\s*1\.\s*([\d,]+) Equity Shares", conv=_num, unit="shares",
+        section="Capital Structure")
+    add("post_offer_shares", "Paid-up equity shares after the offer", "capital",
+        r"PAID-UP SHARE CAPITAL AFTER THE OFFER\*?\s*1\.\s*([\d,]+) Equity Shares", conv=_num, unit="shares",
+        section="Capital Structure")
+    add("employee_reservation_shares", "Employee reservation (shares)", "issue",
+        r"Employee Reservation Portion of up to ([\d,]+) Equity Shares", conv=_num, unit="shares", critical=False,
+        section="Capital Structure")
+    # Fresh issue: explicit 'Not applicable' on the cover table is itself the fact (OFS-only)
+    hit = first_match(doc, r"TYPE FRESH ISSUE SIZE OFFER FOR SALE SIZE TOTAL OFFER SIZE .{0,80}?Offer for Sale Not applicable",
+                      [1])
+    if hit:
+        n, m = hit
+        out.append(rec("fresh_issue_shares", "Fresh issue (shares)", "issue", Decimal(0), unit="shares",
+                       raw="Not applicable", critical=True, source=doc.cite(n, m.group(0), section="Cover page"),
+                       confidence=0.93, note="Cover table states Fresh Issue 'Not applicable' → OFS-only offer"))
+    else:
+        add("fresh_issue_shares", "Fresh issue (shares)", "issue",
+            r"Fresh Issue of (?:up to )?([\d,]+) Equity Shares", conv=_num, unit="shares")
+    # Selling shareholders: promoter / promoter-group OFS shares (needed for post-issue free float)
+    p1 = doc.page(1).norm()
+    k = 0
+    for m in re.finditer(r"(Promoter Group Selling Shareholder|Promoter Selling Shareholder)\s+Up to ([\d,]+) Equity Shares", p1):
+        k += 1
+        out.append(rec(f"promoter_ofs_row_{k:02d}", f"Promoter/group OFS row {k}", "capital", _num(m.group(2)),
+                       unit="shares", raw=m.group(2), critical=False, confidence=0.9,
+                       source=doc.cite(1, m.group(0), section="Cover page – Selling Shareholders",
+                                       bbox_needle=m.group(2))))
+    # Shareholding pattern (pre-offer)
+    hit = first_match(doc, r"\(A\) Promoters and Promoter Group (\d+) ([\d,]+) .{0,40}? ([\d,]+) (\d{1,2}\.\d{2})",
+                      range(100, 160))
+    if hit:
+        n, m = hit
+        out.append(rec("promoter_group_pre_shares", "Promoter & group shares (pre-offer)", "capital",
+                       _num(m.group(2)), unit="shares", raw=m.group(2), critical=True,
+                       source=doc.cite(n, m.group(0), section="Capital Structure – Shareholding pattern",
+                                       bbox_needle="(A) Promoters and Promoter Group"), confidence=0.9))
+        out.append(rec("promoter_group_pre_pct", "Promoter & group holding (pre-offer)", "capital",
+                       _num(m.group(4)), unit="%", raw=m.group(4), critical=False,
+                       source=doc.cite(n, m.group(0), section="Capital Structure – Shareholding pattern",
+                                       bbox_needle="(A) Promoters and Promoter Group"), confidence=0.9))
+    hit = first_match(doc, r"\(C2\) Shares held by Employee Trusts (\d+) ([\d,]+)", range(100, 160))
+    if hit:
+        n, m = hit
+        out.append(rec("employee_trust_shares", "Shares held by employee trusts (non-public)", "capital",
+                       _num(m.group(2)), unit="shares", raw=m.group(2), critical=False,
+                       source=doc.cite(n, m.group(0), section="Capital Structure – Shareholding pattern",
+                                       bbox_needle="Shares held by Employee Trusts"), confidence=0.9))
+    hit = first_match(doc, r"\(B\) Public (\d+) ([\d,]+) .{0,40}? (\d{1,2}\.\d{2})", range(100, 160))
+    if hit:
+        n, m = hit
+        out.append(rec("public_pre_pct", "Public holding (pre-offer)", "capital", _num(m.group(3)), unit="%",
+                       raw=m.group(3), source=doc.cite(n, m.group(0), section="Capital Structure – Shareholding pattern",
+                                                        bbox_needle="(B) Public"), confidence=0.9))
+    # Offer structure (allocation %)
+    for fid, name, rx in [
+        ("qib_portion_pct", "QIB portion of net offer", r"Not more than (\d{1,2})% of the Net Offer shall be (?:available for )?allocat\w* (?:on a proportionate basis )?to QIBs"),
+        ("nii_portion_pct", "NII portion of net offer", r"Not less than (\d{1,2})% of the Net Offer shall be available for allocation to Non-Institutional"),
+        ("rii_portion_pct", "Retail portion of net offer", r"Not less than (\d{1,2})% of the Net Offer shall be available for allocation to Retail"),
+    ]:
+        add(fid, name, "issue", rx, conv=_num, unit="%", critical=fid == "qib_portion_pct", section="Offer structure")
+    add("anchor_pct_of_qib", "Anchor share of QIB portion (max)", "issue",
+        r"allocate up to (\d{1,2})% of the QIB Portion to Anchor Investors", conv=_num, unit="%", critical=False)
+    add("listing_exchanges", "Proposed listing", "issue",
+        r"proposed to be listed on (?:the Stock Exchanges, being )?(BSE Limited .{0,20}?and National Stock Exchange of India Limited|BSE and NSE|NSE and BSE)",
+        critical=False, pages=range(1, 6))
+    hit = first_match(doc, r"BOOK RUNNING LEAD MANAGERS NAME AND LOGO.+?REGISTRAR TO THE OFFER", range(1, 6))
+    if hit:
+        n, m = hit
+        seg = re.sub(r"\(formerly known as [^)]*\)", " ", m.group(0)).replace("E-MAIL", " ").replace("E-mail", " ")
+        names = re.findall(r"([A-Z][A-Za-z&.]+(?: [A-Z][A-Za-z&.]+){0,4} Limited)", seg)
+        names = [x for x in dict.fromkeys(names) if x.split()[0] not in {"MAIL", "NAME", "LOGO"}]
+        if names:
+            out.append(rec("brlms", "Book running lead managers", "issue", "; ".join(names), raw=m.group(0)[:300],
+                           source=doc.cite(n, names[0], section="Cover page – BRLMs"), critical=True, confidence=0.9))
+    add("registrar", "Registrar to the offer", "issue",
+        r"NAME OF THE REGISTRAR CONTACT PERSON TELEPHONE AND E-MAIL ([A-Z][A-Za-z&. ]+? Limited)", critical=False,
+        pages=range(1, 6), section="Cover page – Registrar")
+    # Dates
+    add("anchor_bid_date", "Anchor investor bidding date", "issue",
+        r"ANCHOR INVESTOR BIDDING DATE\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=False, pages=range(1, 6))
+    add("bid_open_date", "Bid/offer opening date", "issue",
+        r"BID/ ?OFFER OPEN(?:S|ING DATE)? ON\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=True)
+    add("bid_close_date", "Bid/offer closing date", "issue",
+        r"BID/ ?OFFER CLOS(?:ES|ING DATE)? ON(?:\(\d\))?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=True)
+    return out
+
+
+def basis_for_offer_price(doc: Doc) -> list[ExtractedFieldRecord]:
+    out: list[ExtractedFieldRecord] = []
+    pages = doc.find_pages(r"BASIS FOR (THE )?OFFER PRICE", flags=0, start=100, end=200)
+    rng = range(pages[0], min(pages[0] + 6, len(doc.pages) + 1)) if pages else range(130, 160)
+    hit = first_match(doc, r"P/E Ratio#?\s+(?:Highest\s+([\d.]+)\s+)?Lowest\s+([\d.]+)\s+Average\s+([\d.]+)", rng)
+    if hit:
+        n, m = hit
+        src = doc.cite(n, m.group(0), section="Basis for Offer Price – Industry P/E", bbox_needle="Average")
+        out.append(rec("peer_pe_avg", "Industry peer P/E (average)", "valuation", _num(m.group(3)), unit="x",
+                       raw=m.group(3), source=src, critical=True, confidence=0.92))
+        out.append(rec("peer_pe_low", "Industry peer P/E (lowest)", "valuation", _num(m.group(2)), unit="x",
+                       raw=m.group(2), source=src, confidence=0.92))
+    hit = first_match(doc, r"Return on Net Worth .{0,1200}?March 31, 2026 (\(?[\d.]+\)?) 3 March 31, 2025 (\(?[\d.]+\)?) 2 "
+                           r"March 31, 2024 (\(?[\d.]+\)?) 1", rng)
+    if hit:
+        n, m = hit
+        for i, fy in enumerate(["FY2026", "FY2025", "FY2024"], start=1):
+            out.append(rec(f"ronw_reported@{fy}", "RoNW (as reported, certified)", FIN, _num(m.group(i)), unit="%",
+                           period=fy, raw=m.group(i), confidence=0.9,
+                           source=doc.cite(n, f"March 31, {fy[2:]} {m.group(i)}", section="Basis for Offer Price – RoNW",
+                                           bbox_needle="Return on Net Worth")))
+    hit = first_match(doc, r"Net Asset Value .{0,300}?As on (\w+ \d{1,2}, \d{4}) ([\d.,]+) As on March 31, (\d{4}) ([\d.,]+)",
+                      rng)
+    if hit:
+        n, m = hit
+        out.append(rec("nav_per_share@FY" + m.group(3), "NAV per share", "valuation", _num(m.group(4)),
+                       unit="INR/share", period="FY" + m.group(3), raw=m.group(4), confidence=0.9,
+                       source=doc.cite(n, f"As on March 31, {m.group(3)} {m.group(4)}", section="Basis for Offer Price – NAV",
+                                       bbox_needle="Net Asset Value")))
+    # peers
+    peers_hit = first_match(doc, r"Comparison of accounting ratios with listed industry peers", rng)
+    if peers_hit:
+        n, _ = peers_hit
+        t = doc.page(n).norm()
+        peers = re.findall(r"((?:[A-Z][a-z]+ ){1,5}(?:\([A-Za-z]+\) )?Limited) (?:Consolidated|Standalone) ([\d,]+\.\d{2}) "
+                           r"(\d+\.\d{2}) ([\d,]+\.\d{2}) ([\d.]+)", t)
+        if peers:
+            names = "; ".join(f"{p[0]} (P/E {p[4]})" for p in peers)
+            out.append(rec("peer_set", "Listed peers (P/E)", "valuation", names, raw=names, confidence=0.85,
+                           source=doc.cite(n, names[:300], section="Basis for Offer Price – Peers",
+                                           bbox_needle="Comparison of accounting ratios")))
+    return out
+
+
+def section_map(doc: Doc) -> dict[str, int]:
+    """Section title -> PDF page, from the table of contents (printed folios mapped to PDF pages)."""
+    toc: dict[str, int] = {}
+    for p in doc.pages[:10]:
+        for m in re.finditer(r"([A-Z][A-Z ,&'’-]{5,}?) \.{5,} (\d{1,4})", p.norm()):
+            toc.setdefault(m.group(1).strip(), int(m.group(2)))
+    offsets = [p.number - int(p.printed_folio) for p in doc.pages if p.printed_folio and p.printed_folio.isdigit()]
+    if not toc or not offsets:
+        return {}
+    off = max(set(offsets), key=offsets.count)
+    smap = {}
+    for title, folio in toc.items():
+        pdf = folio + off
+        # the section may start a page later than the TOC folio; confirm by heading text
+        for cand in (pdf, pdf + 1, pdf - 1):
+            if 1 <= cand <= len(doc.pages) and title.split()[-1] in doc.page(cand).norm():
+                smap[title] = cand
+                break
+        else:
+            smap[title] = pdf
+    return smap
+
+
+def objects_and_profile(doc: Doc) -> list[ExtractedFieldRecord]:
+    out: list[ExtractedFieldRecord] = []
+    hit = first_match(doc, r"OBJECTS OF THE OFFER (The objects of the Offer are .+?\.) ", range(100, 200), flags=0)
+    if hit:
+        n, m = hit
+        out.append(rec("objects_of_offer", "Objects of the offer", "objects", m.group(1), raw=m.group(1),
+                       source=doc.cite(n, m.group(1), section="Objects of the Offer"), critical=True, confidence=0.9))
+    hit = first_match(doc, r"(Our Company will not receive any (?:proceeds|amount) from the Offer[^.]*\.)", range(100, 200))
+    if hit:
+        n, m = hit
+        out.append(rec("company_receives_proceeds", "Company receives offer proceeds", "objects", "No",
+                       raw=m.group(1), source=doc.cite(n, m.group(1), section="Objects of the Offer"),
+                       critical=True, confidence=0.93))
+    smap = section_map(doc)
+    start = smap.get("OUR BUSINESS")
+    if start:
+        for pno in range(start, min(start + 4, len(doc.pages) + 1)):
+            t = doc.page(pno).norm()
+            m = re.search(r"\bOverview (.{60,}?\.(?: [A-Z][^.]{30,}?\.){1,2})", t)
+            if m:
+                out.append(rec("business_summary", "Business summary", "issuer", m.group(1), raw=m.group(1),
+                               confidence=0.85, source=doc.cite(pno, m.group(1), section="Our Business – Overview",
+                                                                bbox_needle=m.group(1)[:60])))
+                break
+    ind = smap.get("INDUSTRY OVERVIEW")
+    end = smap.get("OUR BUSINESS", (ind or 0) + 80)
+    if ind:
+        for pno in range(ind, min(end, len(doc.pages) + 1)):
+            t = doc.page(pno).norm()
+            m = re.search(r"([A-Z][^.]{0,200}?(?:Indian|India's) defence electronics market[^.]{20,300}?CAGR[^.]{0,200}\.)",
+                          t, re.I)
+            if m:
+                out.append(rec("industry_summary", "Industry summary (market size/growth)", "issuer", m.group(1),
+                               raw=m.group(1), confidence=0.8,
+                               source=doc.cite(pno, m.group(1), section="Industry Overview",
+                                               bbox_needle=m.group(1)[:60])))
+                break
+    # Top risk factors: numbered headings in the Risk Factors section
+    rf = doc.find_pages(r"^\d+ RISK FACTORS", flags=0, start=15, end=80) or doc.find_pages(r"RISK FACTORS", flags=0,
+                                                                                           start=20, end=60)
+    if rf:
+        # sequential parser: accept headings numbered 1, 2, 3 ... in document order (robust to any first word)
+        expected, k = 1, 0
+        for p in range(rf[0], min(rf[0] + 25, len(doc.pages) + 1)):
+            for m in re.finditer(r"(?:^|\s)(\d{1,2})\. ([A-Z][^.]{30,400}?\.)", doc.page(p).norm()):
+                if int(m.group(1)) != expected:
+                    continue
+                k += 1
+                expected += 1
+                txt = m.group(2)
+                out.append(rec(f"risk_{k:02d}", f"Risk factor #{k}", "risk", txt, raw=txt, confidence=0.85,
+                               source=doc.cite(p, txt[:160], section="Risk Factors", bbox_needle=txt[:50]),
+                               critical=k <= 3))
+                if k >= 10:
+                    break
+            if k >= 10:
+                break
+    return out
+
+
+def prospectus_pricing(doc: Doc) -> list[ExtractedFieldRecord]:
+    """Price band / lot from the price-band ad or (fallback) the final Prospectus."""
+    out = []
+    hit = first_match(doc, r"Floor Price of ₹\s?([\d,.]+) per Equity Share .{0,40}?to the Cap Price of ₹\s?([\d,.]+)",
+                      range(1, 40))
+    if hit:
+        n, m = hit
+        src = doc.cite(n, m.group(0), section="Definitions – Price Band", bbox_needle="Price Band")
+        out.append(rec("price_band_low", "Price band – floor", "issue", _num(m.group(1)), unit="INR/share",
+                       raw=m.group(1), source=src, critical=True, confidence=0.95))
+        out.append(rec("price_band_high", "Price band – cap", "issue", _num(m.group(2)), unit="INR/share",
+                       raw=m.group(2), source=src, critical=True, confidence=0.95))
+    hit = first_match(doc, r"Bid Lot (\d+) Equity Shares", range(1, 40))
+    if hit:
+        n, m = hit
+        out.append(rec("lot_size", "Bid lot (shares)", "issue", _num(m.group(1)), unit="shares", raw=m.group(1),
+                       source=doc.cite(n, m.group(0), section="Definitions – Bid Lot"), critical=True, confidence=0.95))
+    hit = first_match(doc, r"P/E at the Floor Price .{0,120}?Based on diluted EPS for Fiscal (\d{4}) ([\d.]+) ([\d.]+)",
+                      range(100, 200))
+    if hit:
+        n, m = hit
+        src = doc.cite(n, m.group(0), section="Basis for Offer Price – P/E (certified)", bbox_needle="diluted EPS")
+        out.append(rec("pe_floor_certified", "P/E at floor (issuer-certified)", "valuation", _num(m.group(2)),
+                       unit="x", raw=m.group(2), source=src, confidence=0.95))
+        out.append(rec("pe_cap_certified", "P/E at cap (issuer-certified)", "valuation", _num(m.group(3)), unit="x",
+                       raw=m.group(3), source=src, confidence=0.95))
+    hit = first_match(doc, r"Market Capitali[sz]ation to Revenue For Fiscal (\d{4}) ([\d.]+) ([\d.]+)", range(60, 120))
+    if hit:
+        n, m = hit
+        out.append(rec("mcap_to_revenue_certified", "Market cap / revenue at offer price (issuer)", "valuation",
+                       _num(m.group(3)), unit="x", raw=m.group(3), confidence=0.9,
+                       source=doc.cite(n, m.group(0), section="The Offer – valuation", bbox_needle="Market Capitalization")))
+    return out
+
+
+def anchor_letter(doc: Doc) -> list[ExtractedFieldRecord]:
+    out: list[ExtractedFieldRecord] = []
+    G = "anchor"
+    hit = first_match(doc, r"allocation of ([\d,]+) Equity Shares in aggregate, to Anchor Investors at the Anchor Investor "
+                           r"Allocation Price of ₹\s?([\d,.]+)")
+    if hit:
+        n, m = hit
+        src = doc.cite(n, m.group(0), section="Anchor allocation", bbox_needle="Anchor Investor Allocation Price")
+        out.append(rec("anchor_shares", "Anchor shares allocated", G, _num(m.group(1)), unit="shares",
+                       raw=m.group(1), source=src, critical=True, confidence=0.95))
+        out.append(rec("anchor_price", "Anchor allocation price", G, _num(m.group(2)), unit="INR/share",
+                       raw=m.group(2), source=src, critical=True, confidence=0.95))
+    hit = first_match(doc, r"in consultation with (.+?) \(collectively, the \"BRLMs\"\)")
+    if hit:
+        n, m = hit
+        out.append(rec("brlms", "Book running lead managers", "issue", m.group(1), raw=m.group(1),
+                       source=doc.cite(n, m.group(0)[:200], section="Anchor letter"), critical=True, confidence=0.9))
+    hit = first_match(doc, r"Out of the total allocation of ([\d,]+) Equity Shares to the Anchor Investors, ([\d,]+) Equity "
+                           r"Shares \(i\.e\. ([\d.]+)% of the total allocation to Anchor Investors\) were allocated to (\d+) "
+                           r"domestic Mutual Funds applied through a total of (\d+) schemes")
+    if hit:
+        n, m = hit
+        src = doc.cite(n, m.group(0), section="Anchor letter – MF statement", bbox_needle="Out of the total allocation")
+        for fid, name, g, unit in (("anchor_mf_shares_stated", "Anchor shares to domestic MFs (stated)", 2, "shares"),
+                                   ("anchor_mf_pct_stated", "MF share of anchor book (stated)", 3, "%"),
+                                   ("anchor_mf_count_stated", "Domestic MFs in anchor book (stated)", 4, "count"),
+                                   ("anchor_mf_schemes_stated", "MF schemes in anchor book (stated)", 5, "count")):
+            out.append(rec(fid, name, G, _num(m.group(g)), unit=unit, raw=m.group(g), source=src, confidence=0.95))
+    # investor table rows: "<n>. <NAME> <shares> <pct>% 700.00 <amount>"; a second, scheme-wise MF schedule
+    # follows the marker below and is captured separately (anchor_mf_row_*)
+    rx = re.compile(r"(\d{1,3})\. ([A-Z][A-Z0-9&.,'()/\- ]+?) ([\d,]{3,}) (\d{1,2}\.\d{2})% ([\d,]+\.\d{2}) ([\d,]+\.\d{2})")
+    marker = "scheme-wise details of the Mutual Funds"
+    in_mf = False
+    main: dict[int, tuple] = {}
+    mf: dict[int, tuple] = {}
+    for p in doc.pages:
+        t = p.norm()
+        cut = t.find(marker) if not in_mf else 0
+        for m in rx.finditer(t):
+            target = mf if (in_mf or (cut >= 0 and m.start() > cut)) else main
+            target.setdefault(int(m.group(1)), (m.group(2).strip(), _num(m.group(3)), _num(m.group(4)), p.number,
+                                                m.group(0)))
+        if cut >= 0:
+            in_mf = True
+    for prefix, table, label in (("anchor_row", main, "Anchor"), ("anchor_mf_row", mf, "MF scheme")):
+        for no in sorted(table):
+            name, sh, pct, pno, snip = table[no]
+            out.append(rec(f"{prefix}_{no:02d}", f"{label} #{no}: {name}", "anchor_table", sh, unit="shares",
+                           raw=snip.split(" ")[-4] if False else None, confidence=0.9, note=f"pct={pct}",
+                           source=doc.cite(pno, snip, section="Anchor allocation table", bbox_needle=name[:40])))
+    return out
+
+
+def exchange_notice(doc: Doc) -> list[ExtractedFieldRecord]:
+    hit = first_match(doc, r"([\d,]+) equity shares have been subscribed today at Rs\.\s?([\d,.]+)")
+    if not hit:
+        return []
+    n, m = hit
+    src = doc.cite(n, m.group(0), section="Exchange notice")
+    return [rec("anchor_shares", "Anchor shares allocated", "anchor", _num(m.group(1)), unit="shares", raw=m.group(1),
+                source=src, critical=True, confidence=0.95),
+            rec("anchor_price", "Anchor allocation price", "anchor", _num(m.group(2).rstrip("/-")), unit="INR/share",
+                raw=m.group(2), source=src, critical=True, confidence=0.95)]
+
+
+def extract_document(doc: Doc) -> list[ExtractedFieldRecord]:
+    kind = doc.record.doc_type
+    if kind == "rhp":
+        return financials(doc) + issue_and_capital(doc) + basis_for_offer_price(doc) + objects_and_profile(doc)
+    if kind in ("prospectus", "price_band_ad"):
+        return prospectus_pricing(doc)
+    if kind == "anchor_filing":
+        return anchor_letter(doc)
+    if kind == "exchange_notice":
+        return exchange_notice(doc)
+    return []
+
+
+__all__ = ["extract_document", "ValidationStatus", "try_num"]
