@@ -90,3 +90,10 @@ def test_ratio_exact_inverse(a, b):
 @given(st.decimals(min_value=D(-10**15), max_value=D(10**15), places=2, allow_nan=False))
 def test_fmt_parse_roundtrip(v):
     assert parse_number(fmt_indian(v, 2)).value == v
+
+
+def test_display_negative_inr_and_count():
+    from tathya.calc.engine import display
+
+    assert display(D("-177370000"), "INR") == "−₹17.74 cr"
+    assert display(D("43"), "count") == "43"

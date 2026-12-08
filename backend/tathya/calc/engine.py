@@ -46,7 +46,8 @@ def display(v: Decimal | None, unit: str, places: int = 2) -> str:
     if unit == "INR":
         from tathya.numbers import fmt_crore, fmt_indian
 
-        return fmt_crore(v, places) if abs(v) >= 10**6 else f"₹{fmt_indian(v, 0)}"
+        sign, a = ("−" if v < 0 else ""), abs(v)
+        return sign + (fmt_crore(a, places) if a >= 10**6 else f"₹{fmt_indian(a, 0)}")
     if unit == "INR/share":
         return f"₹{_q(v, places)}"
     if unit == "shares":
@@ -55,6 +56,8 @@ def display(v: Decimal | None, unit: str, places: int = 2) -> str:
         return fmt_indian(v, 0)
     if unit == "days":
         return f"{_q(v, 0)} days"
+    if unit == "count":
+        return f"{_q(v, 0)}"
     return f"{_q(v, places)} {unit}".strip()
 
 

@@ -18,6 +18,7 @@ import yaml
 from openpyxl import load_workbook
 
 from tathya.audit.chain import AuditChain
+from tathya.calc.engine import display
 from tathya.calc.metrics import MetricSet, Proposal, compute_metrics
 from tathya.extract.common import Doc, rec
 from tathya.extract.deterministic import extract_document
@@ -140,7 +141,10 @@ def policy_inputs(facts: dict[str, ExtractedFieldRecord], ms: MetricSet, prop: P
         f = facts.get(fid)
         if f is None or f.value is None or f.validation_status in (ValidationStatus.CONFLICT, ValidationStatus.NOT_FOUND):
             return None
-        return PolicyInput(f.value, None, uncertain=f.confidence < 0.8 or f.validation_status != ValidationStatus.VERIFIED)
+        disp = None
+        if f.unit == "INR" and isinstance(f.value, Decimal):
+            disp = f"{f.period}: {display(f.value, 'INR')}"
+        return PolicyInput(f.value, disp, uncertain=f.confidence < 0.8 or f.validation_status != ValidationStatus.VERIFIED)
 
     fys = sorted({f.period for f in facts.values() if f.period and f.period.startswith("FY")})
     stubs = sorted({f.period for f in facts.values() if f.period and "M-" in f.period})

@@ -1,5 +1,5 @@
 {
- "run_id": "RUN-20261208T201314Z",
+ "run_id": "RUN-20261208T202058Z",
  "extraction": {
   "n": 124,
   "correct": 123,
@@ -211,7 +211,7 @@
   {
    "metric": "net_debt@FY2025",
    "ok": true,
-   "ours": "\u20b9-22.84 cr",
+   "ours": "\u2212\u20b922.84 cr",
    "oracle": -228370000.0
   },
   {
@@ -485,9 +485,9 @@
   "note": "run `make outputs` first"
  },
  "timing": {
-  "rhp_cold_parse_seconds": 7.27,
+  "rhp_cold_parse_seconds": 6.98,
   "rhp_pages": 554,
-  "pipeline_warm_seconds": 3.17
+  "pipeline_warm_seconds": 3.18
  },
  "productivity": {
   "baseline_manual_hours_ASSUMPTION": 16.0,
@@ -498,9 +498,9 @@
    "policy & limit checks": 1.5,
    "draft IC note": 3.0
   },
-  "machine_hours_measured": 0.0029,
+  "machine_hours_measured": 0.0028,
   "reviewer_hours_ASSUMPTION": 3.0,
-  "reduction": 0.81231875
+  "reduction": 0.8123236111111112
  },
  "exceptions_by_type": {
   "stale_market_data": 6,
