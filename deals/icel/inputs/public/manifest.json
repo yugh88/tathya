@@ -1,0 +1,13 @@
+[
+  {
+    "file": "icel_RHP_NSE.pdf",
+    "url": "https://nsearchives.nseindia.in/emerge/corporates/content/ICElectricalsCompanyLimited_RHP.zip",
+    "kind": "rhp",
+    "source_owner": "NSE Emerge (issuer filing)",
+    "content_type": "application/pdf",
+    "bytes": 6316051,
+    "sha256": "631e215fde24596906980591595dbaa1abacf55148fe3fdf81715646b81253c5",
+    "retrieved_at": "2026-12-09T06:15:00+00:00",
+    "note": "RHP dated 26-Jun-2026 (557 pages), file 'RHP_ICEL (4).pdf' inside the NSE zip; downloaded manually by the user (NSE blocks automated fetch)."
+  }
+]
