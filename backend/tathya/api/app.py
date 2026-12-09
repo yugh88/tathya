@@ -427,10 +427,15 @@ def timing_record(body: TimingIn, who: dict = Depends(current)) -> dict:
 
 @app.get("/api/metrics/timing")
 def timing_metrics(who: dict = Depends(current)) -> dict:
-    from tathya.review.timing import summary
+    from tathya.review.timing import study, summary
 
     run = _run()
-    out = summary(_store().actions(run["run_id"]), run=run)
+    out = summary(_store().actions(run["run_id"]), run=run)  # for the current run's task lists and live review timer
+    merged = study(_store(), VAR / "runs")
+    if not (out["review"] and not out["review"].get("approved")):  # keep a running timer visible; else latest results
+        out["review"] = merged["review"] or out["review"]
+    out["manual"] = merged["manual"] or out["manual"]
+    out["stages"] = {**merged["stages"], **out["stages"]}
     study = ROOT / "eval" / "timing_study.json"  # a run excluded from the study (e.g. answers known in advance)
     if study.exists() and out.get("manual"):
         reason = json.loads(study.read_text()).get("manual_excluded")

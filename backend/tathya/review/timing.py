@@ -120,3 +120,24 @@ def summary(actions: list, now: dt.datetime | None = None, run: dict | None = No
             out["review"].update({"seconds_per_field": _q(rate), "n_facts": n_facts,
                                   "full_review_hours": _q(rate * n_facts / 3600, "0.01")})
     return out
+
+
+def study(store, runs_dir) -> dict:
+    """The team time study can span runs (a new run may be created between tests): latest result of each test wins."""
+    runs = list(dict.fromkeys(x.run_id for x in store.actions() if x.kind == "timing"))
+    out: dict = {}
+    for rid in runs:  # oldest first
+        rp = runs_dir / f"{rid}.json"
+        if not rp.exists():
+            continue
+        part = summary(store.actions(rid), run=json.loads(rp.read_text()))
+        for k in ("idle_cap_seconds", "manual_fields", "stage_tasks"):
+            out[k] = part.get(k)
+        for k in ("manual", "review"):
+            if part.get(k) and (k != "review" or part[k].get("approved")):
+                out[k] = dict(part[k], run_id=rid)
+        out.setdefault("stages", {}).update({k: dict(v, run_id=rid) for k, v in part.get("stages", {}).items()})
+    out.setdefault("manual", None)
+    out.setdefault("review", None)
+    out.setdefault("stages", {})
+    return out
