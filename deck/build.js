@@ -105,22 +105,14 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   card(pres, s, 8.35, 1.25, 4.4, 4.7, { fill: C.background1, shadow: true, name: "proof-card" });
   text(s, "Already running on the real Tonbo Imaging filings", 8.65, 1.45, 3.9, 0.7, { size: 14, bold: true, color: C.text2 });
   const proof = [[pct(ex.accuracy), `extraction accuracy (${ex.correct}/${ex.n} gold fields)`],
-    [`${nu.correct}/${nu.n}`, `calculations exact vs independent oracle; ${nu.certified_match}/${nu.certified_n} match issuer-printed figures; ${XL.ok}/${XL.checks} Excel formulas agree`],
+    [`${nu.correct}/${nu.n}`, "calculations exact vs an independent checker"],
     [pct(tr.coverage, 0), `material facts cited to file, page & verbatim text`],
     ["0", "automated investment decisions, by design: conclusion BLOCKED until a human approves"]];
   proof.forEach(([b, l], i) => {
     text(s, b, 8.65, 2.2 + i * 0.92, 1.35, 0.6, { size: 26, bold: true, color: C.accent3, font: "Cambria", valign: "middle" });
     text(s, l, 10.05, 2.2 + i * 0.92, 2.55, 0.75, { size: 11.5, color: C.text1, valign: "middle" });
   });
-  card(pres, s, 0.6, 6.22, 12.15, 0.68, { fill: "F7F2EA", line: "E6DCCB", name: "app-strip" });
-  text(s, "The reviewer app, live on Tonbo:", 0.8, 6.22, 3.0, 0.68, { size: 12, bold: true, color: C.text2, valign: "middle" });
-  [["evidence.png", 1.214, "Evidence workspace"], ["policy.png", 2.371, "Policy checks"], ["note.png", 2.375, "IC note builder"]].reduce((x, [f, ar, alt]) => {
-    const h = 0.52, w = h * ar;
-    s.addImage({ path: path.join(__dirname, "shots", f), x, y: 6.3, w, h, altText: alt });
-    return x + w + 0.25;
-  }, 3.85);
-  text(s, "screens on slide 7", 10.75, 6.22, 1.85, 0.68, { size: 11, italic: true, color: MUTED, valign: "middle", align: "right" });
-  note(s, "Good morning. We are Team Legit: I'm Yugh Juneja, who built the engine, AI pipeline and backend, with Hardik Gupta on UI and UX. We're presenting TATHYA, which means 'fact' in Hindi. It answers UC2: automating the IPO working and IC note for AU's DCM team. Our promise is two lines: every number has a page, and every decision has a human. This is not a mock-up: the card on the right is measured on the real 554-page Tonbo Imaging RHP and anchor filing. Extraction is " + pct(ex.accuracy) + " on our labelled gold set, every calculation matches an independent oracle, and every material fact is cited to a page. Zero automated investment decisions, by design: a human approves every conclusion.");
+  note(s, "Good morning. We are Team Legit: I'm Yugh Juneja, who built the engine, AI pipeline and backend, with Hardik Gupta on UI and UX. We're presenting TATHYA, which means 'fact' in Hindi. It answers UC2: automating the IPO working and IC note for AU's DCM team. Our promise is two lines: every number has a page, and every decision has a human. This is not a mock-up: the card on the right is measured on the real 554-page Tonbo Imaging RHP and anchor filing. Extraction is " + pct(ex.accuracy) + " on our labelled gold set, every calculation matches an independent oracle, and every material fact is cited to a page. Behind the 47 of 47: " + nu.certified_match + " of " + nu.certified_n + " match figures the issuer printed, and " + XL.ok + " of " + XL.checks + " Excel formulas agree with the engine. Zero automated investment decisions, by design: a human approves every conclusion.");
 
   // 12 slides: every PS task, required output and evaluation criterion, each with measured evidence.
   const hdr = (t) => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk2 }, fontSize: 12, valign: "middle" } });
@@ -194,7 +186,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   { x: 0.6, y: 3.3, w: 12.1, colW: [2.55, 2.45, 2.85, 4.25], rowH: [0.36, 0.38, 0.38, 0.38, 0.38, 0.38], border: BORDER, margin: 0.06 });
   text(s, "Our edge: a value without a verified quote on its cited page never reaches the IC note.", 0.6, 5.62, 12.1, 0.36, { size: 14, bold: true, color: C.text2, valign: "middle" });
   card(pres, s, 0.6, 6.1, 12.1, 0.68, { fill: C.text2, name: "measured-strip" });
-  const strip = [[nDocs, "documents"], [tm.rhp_pages, "RHP pages"], [nFacts, "cited facts"], [nMetrics, "metrics"], [10, "policy tests"], [nExc, "exceptions"], [tr.citations_rejected, "bad citations"], [tm.pipeline_warm_seconds + " s", "end-to-end"]];
+  const strip = [[nDocs, "documents"], [tm.rhp_pages, "RHP pages"], [nFacts, "cited facts"], [nMetrics, "metrics"], [10, "policy tests"], [nExc, "exceptions"], [tr.citations_rejected, "bad citations"], [MACHINE_S.toFixed(1) + " s", "first run"]];
   strip.forEach(([v, l], i) => {
     s.addText([{ text: String(v) + " ", options: { bold: true, color: HEX.accent2, fontSize: 15 } }, { text: l, options: { color: HEX.lt1, fontSize: 11 } }],
       { x: 0.8 + i * 1.5, y: 6.1, w: 1.5, h: 0.68, isTextBox: true, margin: 0, valign: "middle" });
@@ -504,17 +496,17 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     cell(P.timed(k) ? `${P.hours(k).toFixed(1)} h†` : `${h} h*`, { size: 10.5 }), cell(AUTO[k] || "seconds", { size: 10.5, color: HEX.accent3 })]);
   s.addTable([[hdr("First-draft stage"), hdr(P.anyManualTimed ? "Manual" : "Manual today*"), hdr("With TATHYA")], ...prodRows,
     [cell("Reviewer checks, corrects, approves", { size: 10.5 }), cell("in the above", { size: 10.5, color: MUTED }), cell(T_REV ? `${hm(P.review)}†` : `${pr.reviewer_hours_ASSUMPTION} h*`, { size: 10.5, color: T_REV ? HEX.accent3 : undefined })],
-    [cell("Total", { bold: true, size: 11 }), cell(`${P.manual.toFixed(1)} h`, { bold: true, size: 11 }), cell(`${hm(P.review)} + ${MACHINE_S.toFixed(1)} s → ${pct(P.reduction, 0)} less`, { bold: true, size: 11, color: HEX.accent3, fill: "EAF5EF" })]],
-  { x: 0.6, y: 1.3, w: 5.6, colW: [2.45, 1.25, 1.9], rowH: 0.34, border: BORDER, margin: 0.05 });
+    [cell("Total", { bold: true, size: 11 }), cell(`${P.manual.toFixed(1)} h`, { bold: true, size: 11 }), cell(`${hm(P.review)} review + ${MACHINE_S.toFixed(1)} s machine (first run) → ${pct(P.reduction, 0)} less`, { bold: true, size: 11, color: HEX.accent3, fill: "EAF5EF" })]],
+  { x: 0.6, y: 1.3, w: 5.6, colW: [2.3, 1.1, 2.2], rowH: [0.34, 0.34, 0.34, 0.34, 0.34, 0.34, 0.34, 0.52], border: BORDER, margin: 0.05 });
   text(s, P.measured ? (P.allManualTimed ? `†Stopwatch, our team on Tonbo: a sample of each stage done by hand, scaled to the full IPO${T_REV ? "; review to approval likewise" : ""}. AU's DCM repeats it in the PoC.`
-      : `†Stopwatch, our team on Tonbo${T_MAN ? `: ${T_MAN.n_timed} fields found by hand, scaled to ${T_MAN.n_fields_total}` : ""}${T_REV ? `; a review to approval, scaled to ${T_REV.n_facts} facts` : ""}. *Assumed; AU's DCM times these in the PoC.`) : "*Assumed until a timed DCM study in the PoC; machine time is measured.", 0.6, 4.05, 5.6, 0.4, { size: 10, italic: true, color: MUTED });
+      : `†Stopwatch, our team on Tonbo${T_MAN ? `: ${T_MAN.n_timed} fields found by hand, scaled to ${T_MAN.n_fields_total}` : ""}${T_REV ? `; a review to approval, scaled to ${T_REV.n_facts} facts` : ""}. *Assumed; AU's DCM times these in the PoC.`) : "*Assumed until a timed DCM study in the PoC; machine time is measured.", 0.6, 4.2, 5.6, 0.4, { size: 10, italic: true, color: MUTED });
   // At scale: our own figures, formulas only; no rupee guess
   const hs = Number(hoursSaved), day = (h) => (h / 8).toFixed(h / 8 < 10 ? 1 : 0);
-  card(pres, s, 0.6, 4.5, 5.6, 1.18, { fill: "EAF5EF", line: "BFE3CF", name: "at-scale" });
+  card(pres, s, 0.6, 4.65, 5.6, 1.08, { fill: "EAF5EF", line: "BFE3CF", name: "at-scale" });
   s.addText([{ text: "At scale  ", options: { bold: true, color: HEX.accent3, fontSize: 12 } }, { text: `hours freed = ${hoursSaved} h × IPOs appraised per year`, options: { bold: true, color: HEX.dk2, fontSize: 12, breakLine: true } },
     { text: `Per IPO ${hoursSaved} h (≈${day(hs)} analyst-days) · 10 IPOs ${Math.round(hs * 10)} h · 50 IPOs ${Math.round(hs * 50)} h (≈${day(hs * 50)} analyst-days)`, options: { color: HEX.dk1, fontSize: 10.5, breakLine: true } },
     { text: "Rupee value = hours freed × loaded analyst cost per hour (AU to supply). Analyst-day = 8 h.", options: { color: MUTED, fontSize: 10, italic: true } }],
-  { x: 0.75, y: 4.53, w: 5.35, h: 1.12, isTextBox: true, margin: 0, valign: "middle", paraSpaceAfter: 3 });
+  { x: 0.75, y: 4.67, w: 5.35, h: 1.04, isTextBox: true, margin: 0, valign: "middle", paraSpaceAfter: 2 });
   const phases = [["MVP · built now", C.accent3, ["Cited extraction + verifier", "Calc + policy engines", "4 outputs + audit chain", "Reviewer app, 10 screens"]],
     ["PoC · 8–10 weeks", C.accent6, ["AU AWS account, Bedrock", "AU SSO, real policy + CME", "Licensed NSE/BSE snapshots", "DCM time study, pen-test"]],
     ["Scale · 2–3 quarters", C.accent5, ["Bond / CP / NCD notes", "Credit appraisal memos", "Vendor due-diligence packs", "Multi-desk dashboards"]]];
@@ -554,7 +546,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
       ["Does it decide to invest?", "Never. The recommendation is human-only, and the conclusion is blocked when unsure."],
       ["Does it work on other IPOs?", `Slide 9: ${W} wrong in ${N} fields on unseen RHPs; an SME clean-up stage is planned.`],
       ["Why should we trust the numbers?", "One command, make eval, rebuilds every figure in this deck from the repository."],
-      ["Cost at scale?", `${MACHINE_S.toFixed(1)} s machine time per IPO, measured. Designed for a stateless API and page-batch queue (slide 10).`]];
+      ["Cost at scale?", `${MACHINE_S.toFixed(1)} s machine time on a first run (${tm.rhp_cold_parse_seconds} s parse + ${tm.pipeline_warm_seconds} s pipeline), measured. No GPU; the deterministic path needs only CPU. Designed for a stateless API and page-batch queue (slide 10).`]];
     s.addTable(QA.map(([q, a]) => [{ text: q, options: { bold: true, fontSize: 13, color: HEX.dk2, valign: "middle", fill: { color: "F2F4F9" } } },
       { text: a, options: { fontSize: 13, color: HEX.dk1, valign: "middle" } }]),
     { x: 0.6, y: 1.35, w: 12.1, colW: [3.6, 8.5], rowH: 0.6, border: BORDER, margin: 0.1 });

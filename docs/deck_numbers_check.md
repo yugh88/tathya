@@ -17,8 +17,8 @@ Generated from `deck/TATHYA_UC2_Deck.pdf` against `eval/metrics.json`, `var/runs
 | IC note items | `101/102` | completeness.items_* | 6 | ✓ |
 | RHP pages | `554` | timing.rhp_pages | 2, 3, 4, 10 | ✓ |
 | RHP parse time | `6.84 s` | timing.rhp_cold_parse_seconds | 3, 4 | ✓ |
-| End-to-end pipeline | `4.12 s` | timing.pipeline_warm_seconds | 3 | ✓ |
-| Machine time per IPO | `11.0 s` | timing: cold parse + pipeline | 12, 13 | ✓ |
+| Pipeline, parse cached (A1 only) | `4.12 s` | timing.pipeline_warm_seconds: full rules-only run, parse cache warm | 3 | ✓ |
+| Machine time, first run (slides 3, 12, A1) | `11.0 s` | timing: RHP cold parse 6.84 s + pipeline 4.12 s | 12, 13 | ✓ |
 | Manual baseline | `10.3 h` | timing_study.manual + assumed stages | 2, 12 | ✓ |
 | Reduction | `91% less` | 1 - (machine + timed review) / manual | 6, 12 | ✓ |
 | Hours freed per IPO | `9.4 h` | manual - (machine + review) | 12 | ✓ |
@@ -34,6 +34,8 @@ Generated from `deck/TATHYA_UC2_Deck.pdf` against `eval/metrics.json`, `var/runs
 - **Machine time.** The deck said 10.8 s. That came from `productivity.machine_hours_measured`, rounded to 0.003 h. The measured value is cold parse 6.84 s + pipeline 4.12 s = 10.96 s, which the deck now shows as 11.0 s everywhere.
 - **R2 upper market cap.** The revision brief asked for "₹3,809–4,009 cr", but the run value is ₹4,009.75 cr, so the rounded figure is ₹4,010 cr. The deck shows ₹3,809–4,010 cr.
 - **Manual baseline.** Slide 2 rounded it to "~10 h". It now shows ~10.3 h, matching slide 12.
+
+- **Timing labels.** The deck used both 4.12 s ("end-to-end") and 11.0 s. They measure different things: 4.12 s is the pipeline with the parse cached, and 11.0 s is a first run including the cold parse. Slides 3 and 12 and A1 now show 11.0 s labelled "first run". 4.12 s appears only inside A1's breakdown.
 
 ## Known limits of the numbers
 
