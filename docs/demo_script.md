@@ -1,19 +1,25 @@
 # Demo video scripts
 
-Setup before recording: run `make ingest && make outputs && make api`, then `cd frontend && npm run dev`. Open http://localhost:3000. Demo users: `asha` (analyst), `ravi` (reviewer), `meera` (approver); the password is in `.env` or is the dev default. Screen sizes: 1440×900, browser zoom 100%.
+Setup: record the live app (https://tathya-red.vercel.app, one-click demo roles) or run locally with `make ingest && make outputs && make api` and `cd frontend && npm run dev`. Demo users: asha (analyst), ravi (reviewer), meera (approver). Screen 1440×900, browser zoom 100%.
 
-## 2-minute version
+## 2-minute version (submission video)
 
-| Time | Screen | Say |
-|---|---|---|
-| 0:00 | Title card | "Every IPO appraisal at AU is rebuilt by hand from a 500-page prospectus. TATHYA drafts it in minutes, and every number has a page." |
-| 0:10 | Inbox, logged in as asha | "Here is Tonbo Imaging, the reference case. The pipeline has read the RHP and the anchor letter: 202 facts, each with a citation." |
-| 0:25 | Evidence: press `j` twice | "On the left, the value; on the right, the RHP page with the exact line highlighted. If the quote isn't on the page, the value is rejected, so the model can't invent numbers." |
-| 0:45 | Evidence: press `c`, correct a value, type a reason | "If I disagree I correct it, and a reason is mandatory. The original source is never overwritten." |
-| 1:00 | Calculations, open a ratio | "Every metric shows its formula, inputs and lineage, computed in exact decimal arithmetic. 47 of 47 match an independent check." |
-| 1:15 | Policy | "Seven mandatory policy checks with clause references. The policy file is still a placeholder, so the conclusion is BLOCKED. TATHYA does not guess when it is unsure." |
-| 1:30 | IC note, then regenerate | "The IC note labels every line as extracted, calculated or narrative. The recommendation is left for a human." |
-| 1:45 | Audit | "Every action is hash-chained, so tampering is detected. TATHYA drafts the note and the decision stays with a human." |
+Record the live app at https://tathya-red.vercel.app (one-click demo roles, no password typing), 1440×900, browser zoom 100%. Open the login page a minute early so the demo server is awake ("Demo server ready"). Overlays are animated captions added in the editor; every number is measured (`make eval`).
+
+| Time | Scene | On screen (action + animated overlay) | Narration | PS item it proves |
+|---|---|---|---|---|
+| 0:00–0:10 | Hook | Title card: TATHYA / तथ्य. Counter animates 554 pages → 4 seconds | "A 554-page prospectus. An IC note that takes a day by hand. TATHYA drafts it in seconds, and every number has a page." | Problem |
+| 0:10–0:22 | Workflow | Animated 7-chevron pipeline lights up in turn: Ingest → Parse → Extract → Validate → Compute → Comply → Draft, with a human icon approving at the end | "Ten documents go in. Out come the IPO Working, the IC note, the exception report and the audit trail. A human approves every one." | MVP journey, required outputs |
+| 0:22–0:32 | Ingestion | Click "Analyst: Asha", then Ingestion: register with SHA-256, confidentiality, retrieval time. Overlay: "Scanned pages → OCR · duplicates caught by hash" | "Each file is fingerprinted, classified by confidentiality and time-stamped. Scanned pages go through OCR." | Task 1 |
+| 0:32–0:52 | Evidence (hero) | Fields tab: press J, J; the RHP page highlights the exact line. Overlay: "201 facts · each cited to page + quote · 99.2% on our gold set" | "Every value sits next to its page, with the line highlighted. If the quote is not on that page, the value is rejected. Missing values say NOT FOUND, never a guess." | Task 2 · Extraction 20% · Traceability 15% |
+| 0:52–1:02 | Conflicts | Conflicts tab: two sources disagree; pick one, type a rationale | "When sources disagree, TATHYA never picks silently. A person chooses, with a reason." | Task 3 |
+| 1:02–1:14 | Calculations | Analysis → Calculations: expand P/E; formula, inputs, unrounded value. Overlay: "47/47 exact vs an independent check · 75/75 Excel formulas" | "Every ratio shows its formula and inputs. The maths is exact decimal arithmetic, never the AI." | Task 4 · Numerical 20% |
+| 1:14–1:26 | Policy | Policy tab: 10 tiles; zoom on the red "Conclusion blocked" banner | "All ten policy tests run, with clause, threshold and headroom. The policy file is a placeholder, so TATHYA blocks the conclusion instead of guessing." | Task 4 · Policy 15% |
+| 1:26–1:40 | IC note | Output → IC note: overview table (9/9 sections), open Financial analysis (FY columns); Regenerate; files appear | "The IC note follows the bank's ten sections, each line labelled fact, calculation or narrative. The recommendation stays with the committee." | Task 5 · Completeness 10% |
+| 1:40–1:50 | Review + audit | Sign in as Meera, approve (maker ≠ checker); Audit: "Hash chain verified" | "Corrections need a reason, the editor can't approve their own work, and every action is hash-chained, so tampering shows." | Task 6 (good-to-have) · Usability & audit 10% |
+| 1:50–2:00 | Scorecard | Animated checklist, each line ticking: Extraction 99.2% (≥95) · Numerical 100% · Traceability 100% · Policy 10/10 tested · Completeness 9/9 · Draft time −81%* · Review journey 29/29. Footer: "*vs an assumed 16 h manual baseline" | "Every acceptance target in the brief, measured on the real Tonbo filings. TATHYA: every number has a page, every decision has a human." | All 7 criteria |
+
+Words ≈ 270 (about 2:00 at a calm pace). Do not say "10/10"; let the ticks show each target met. Keep the footnote on the draft-time figure.
 
 ## 5-minute version
 
