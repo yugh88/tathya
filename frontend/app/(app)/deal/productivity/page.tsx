@@ -16,10 +16,10 @@ export default function Productivity() {
   const p = ev.productivity, t = ev.timing;
   const bd: Record<string, number> = p.baseline_breakdown;
   const locateAssumed = bd["read RHP & locate fields"];
-  const m = tm.manual, r = tm.review?.approved ? tm.review : null;
+  const m = tm.manual && !tm.manual.excluded ? tm.manual : null, r = tm.review?.approved && tm.review.full_review_hours ? tm.review : null;
   const locate = m ? m.extrapolated_hours : locateAssumed;
   const manual = p.baseline_manual_hours_ASSUMPTION - locateAssumed + locate;
-  const review = r ? r.active_seconds / 3600 : p.reviewer_hours_ASSUMPTION;
+  const review = r ? r.full_review_hours : p.reviewer_hours_ASSUMPTION;
   const tathya = p.machine_hours_measured + review;
   const reduction = 1 - tathya / manual;
   const measured = !!(m || r);
@@ -46,14 +46,15 @@ export default function Productivity() {
                 {i === 0 && <td className="small" rowSpan={Object.keys(bd).length}><span className="chip pass">Measured</span></td>}
               </tr>
             ))}
-            <tr><td>Reviewer checks, corrects, approves</td><td className="num">in the above</td><td /><td className="num">{r ? fmt(r.active_seconds) : `${p.reviewer_hours_ASSUMPTION.toFixed(2)} h`}</td>
-              <td className="small">{r ? <span className="chip pass">Timed review</span> : <span className="chip">Assumed</span>}</td></tr>
+            <tr><td>Reviewer checks, corrects, approves</td><td className="num">in the above</td><td /><td className="num">{r ? `${r.full_review_hours.toFixed(2)} h` : `${p.reviewer_hours_ASSUMPTION.toFixed(2)} h`}</td>
+              <td className="small">{r ? <span className="chip pass">Timed: {r.seconds_per_field} s/field × {r.n_facts}</span> : <span className="chip">Assumed</span>}</td></tr>
             <tr className="total"><td>Total</td><td className="num">{manual.toFixed(2)} h</td><td /><td className="num">{tathya.toFixed(2)} h</td><td className="small">{Math.round(reduction * 100)}% less</td></tr>
           </tbody>
         </table>
         <p className="small muted">Timed by the project team on Tonbo, not by AU&apos;s DCM analysts; the PoC repeats the study with them. Untimed stages keep the 16-hour assumption.</p>
       </div>
-      <ManualTest fields={tm.manual_fields || []} result={m} onDone={loadTiming} />
+      {tm.manual?.excluded && <div className="card small" role="note"><b>Last field-finding test not used:</b> {tm.manual.excluded}</div>}
+      <ManualTest fields={tm.manual_fields || []} result={tm.manual} onDone={loadTiming} />
       <ReviewTimer review={tm.review} cap={tm.idle_cap_seconds} onChange={loadTiming} />
     </div>
   );
@@ -137,6 +138,7 @@ function ReviewTimer({ review, cap, onChange }: { review: any; cap: number; onCh
           <tr><td>Status</td><td>{review.approved ? <span className="chip pass">Stopped at approval by {review.approved_by}</span> : <span className="chip">Running (refreshes every 15 s)</span>}</td></tr>
           <tr><td>Started</td><td>{review.started_by}, {new Date(review.started_at).toLocaleString()}</td></tr>
           <tr><td>Active review time</td><td className="tabular"><b>{fmt(review.active_seconds)}</b> <span className="muted small">(wall clock {fmt(review.wall_seconds)})</span></td></tr>
+          <tr><td>Scaled to a full review</td><td>{review.seconds_per_field ? `${review.seconds_per_field} s per field × ${review.n_facts} facts = ${review.full_review_hours} h` : "–"}</td></tr>
           <tr><td>Work done</td><td>{review.actions} actions · {review.fields_touched} field{review.fields_touched === 1 ? "" : "s"} accepted or corrected · {review.sections_marked} sections marked · {review.users.join(", ")}</td></tr>
         </tbody></table>
       )}

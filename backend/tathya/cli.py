@@ -39,6 +39,9 @@ def main(argv: list[str]) -> int:
 
         run = json.loads((ROOT / "var" / "runs" / "latest.json").read_text())
         out = summary(ReviewStore().actions(run["run_id"]), run=run)
+        if "--exclude-manual" in argv and out.get("manual"):  # e.g. answers were known before the stopwatch ran
+            i = argv.index("--exclude-manual") + 1
+            out["manual_excluded"] = argv[i] if i < len(argv) else "excluded"
         (ROOT / "eval" / "timing_study.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
         print(json.dumps({k: out[k] for k in ("manual", "review")}, indent=1, ensure_ascii=False))
     if cmd in ("eval", "all"):

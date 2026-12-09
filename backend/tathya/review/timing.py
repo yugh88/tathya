@@ -81,4 +81,10 @@ def summary(actions: list, now: dt.datetime | None = None, run: dict | None = No
             "wall_seconds": _q(Decimal(str((points[-1] - points[0]).total_seconds()))),
             "active_seconds": _q(active),
         }
+        # A spot-check review touches a sample of fields; scale the measured rate to every fact in the run.
+        n_facts = sum(1 for f in (run or {}).get("facts", {}).values() if f.get("value") is not None)
+        if touched and n_facts:
+            rate = active / len(touched)
+            out["review"].update({"seconds_per_field": _q(rate), "n_facts": n_facts,
+                                  "full_review_hours": _q(rate * n_facts / 3600, "0.01")})
     return out

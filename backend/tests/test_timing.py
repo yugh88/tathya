@@ -41,6 +41,7 @@ def test_timed_review_stops_at_approval_and_caps_idle_gaps(tmp_path):
     assert r["approved"] and r["approved_by"] == "meera" and r["actions"] == 2 and r["fields_touched"] == 1
     assert r["wall_seconds"] == 22 * 60
     assert r["active_seconds"] == 120 + IDLE_CAP_S  # the 20-minute gap counts as the idle cap only
+    assert r["seconds_per_field"] == 120 + IDLE_CAP_S and r["n_facts"] == 1  # one field touched, one fact in the run
 
 
 def test_timing_rules(tmp_path):

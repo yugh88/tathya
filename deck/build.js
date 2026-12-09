@@ -24,9 +24,9 @@ const SHOTS = path.join(L.ROOT, "docs/screenshots");
 // Team time study (Productivity page → `python -m tathya.cli timing`): replaces assumed hours only where timed.
 const TSP = path.join(L.ROOT, "eval/timing_study.json");
 const TS = fs.existsSync(TSP) ? JSON.parse(fs.readFileSync(TSP, "utf8")) : {};
-const T_MAN = TS.manual || null, T_REV = TS.review && TS.review.approved ? TS.review : null;
+const T_MAN = TS.manual && !TS.manual_excluded ? TS.manual : null, T_REV = TS.review && TS.review.approved && TS.review.full_review_hours ? TS.review : null;
 const LOC_A = pr.baseline_breakdown["read RHP & locate fields"];
-const P = { locate: T_MAN ? T_MAN.extrapolated_hours : LOC_A, review: T_REV ? T_REV.active_seconds / 3600 : pr.reviewer_hours_ASSUMPTION };
+const P = { locate: T_MAN ? T_MAN.extrapolated_hours : LOC_A, review: T_REV ? T_REV.full_review_hours : pr.reviewer_hours_ASSUMPTION };
 P.manual = pr.baseline_manual_hours_ASSUMPTION - LOC_A + P.locate;
 P.tathya = pr.machine_hours_measured + P.review;
 P.reduction = 1 - P.tathya / P.manual;
@@ -223,8 +223,8 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
         `${po.correct}/${po.evaluated} as expected · conclusion BLOCKED`, "Placeholder policy and SYNTHETIC limits until AU's extract"],
       ["Output completeness", "Required outputs filled", "Count of filled items per IC-note section; the 4 files generated and opened",
         `${CO.sections_populated}/${CO.sections_system} sections · ${CO.items_populated}/${CO.items_total} items · 4 files`, "Recommendation left to the IC by design"],
-      ["Productivity", "Less first-draft time", P.measured ? "Machine time measured; team stopwatch study where timed" : "Machine time measured on every run; manual time from a 16 h baseline",
-        `${(pr.machine_hours_measured * 3600).toFixed(1)} s machine time · ${pct(P.reduction, 0)} less if review takes ${hm(P.review)}`, P.measured ? "Timed by our team, not AU's DCM analysts" : "Baseline assumed; DCM time study in the PoC"],
+      ["Productivity", "Less first-draft time", T_REV ? `Machine time measured; our timed review: ${T_REV.seconds_per_field} s per field, scaled to all ${T_REV.n_facts} facts` : "Machine time measured on every run; manual time from a 16 h baseline",
+        `${(pr.machine_hours_measured * 3600).toFixed(1)} s machine time · ${pct(P.reduction, 0)} less if review takes ${hm(P.review)}`, T_MAN ? "Timed by our team, not AU's DCM analysts" : T_REV ? "Manual 16 h assumed; review timed by our team, not DCM" : "Baseline assumed; DCM time study in the PoC"],
       ["Usability & audit", "Review, correct, approve, audit", "Scripted browser journey through all 4 roles; tamper test on the audit chain",
         `${UIJ} browser steps · ${US.passed}/${US.steps} backend checks · tampering detected`, "No study with real DCM users yet"]];
     const H = (t) => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk2 }, fontSize: 11, valign: "middle" } });
@@ -465,10 +465,10 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   const prodRows = Object.entries(BD).map(([k, h]) => [cell(cap(k), { size: 10.5 }),
     cell(k === "read RHP & locate fields" && T_MAN ? `${P.locate.toFixed(1)} h†` : `${h} h`, { size: 10.5 }), cell(AUTO[k] || "seconds", { size: 10.5, color: HEX.accent3 })]);
   s.addTable([[hdr("First-draft stage"), hdr("Manual today*"), hdr("With TATHYA")], ...prodRows,
-    [cell("Reviewer checks, corrects, approves", { size: 10.5 }), cell("in the above", { size: 10.5, color: MUTED }), cell(T_REV ? `${hm(P.review)}† (timed)` : `${pr.reviewer_hours_ASSUMPTION} h*`, { size: 10.5 })],
-    [cell("Total", { bold: true, size: 11 }), cell(`${P.manual.toFixed(1)} h`, { bold: true, size: 11 }), cell(`${hm(P.review)} + ${tm.pipeline_warm_seconds} s → ${pct(P.reduction, 0)} less`, { bold: true, size: 11, color: HEX.accent3, fill: "EAF5EF" })]],
+    [cell("Reviewer checks, corrects, approves", { size: 10.5 }), cell("in the above", { size: 10.5, color: MUTED }), cell(T_REV ? `${hm(P.review)}†` : `${pr.reviewer_hours_ASSUMPTION} h*`, { size: 10.5, color: T_REV ? HEX.accent3 : undefined })],
+    [cell("Total", { bold: true, size: 11 }), cell(`${P.manual.toFixed(1)} h`, { bold: true, size: 11 }), cell(`${hm(P.review)} + ${(pr.machine_hours_measured * 3600).toFixed(1)} s → ${pct(P.reduction, 0)} less`, { bold: true, size: 11, color: HEX.accent3, fill: "EAF5EF" })]],
   { x: 0.6, y: 1.35, w: 5.6, colW: [2.45, 1.25, 1.9], rowH: 0.36, border: BORDER, margin: 0.05 });
-  text(s, P.measured ? `†Timed by our team on Tonbo${T_MAN ? ` (${T_MAN.n_timed} fields by hand, ${T_MAN.seconds_per_field} s each, scaled to ${T_MAN.n_fields_total})` : ""}${T_REV ? `; one timed review to approval` : ""}. *Other stages assumed until AU's DCM repeats the study. ${hoursSaved} h freed per IPO.` : `*Assumed until a timed DCM study in the PoC; machine time is measured. ${hoursSaved} analyst hours freed per IPO.`, 0.6, 4.3, 5.6, 0.45, { size: 9.5, italic: true, color: MUTED });
+  text(s, P.measured ? `†Timed by our team on Tonbo${T_MAN ? `: ${T_MAN.n_timed} fields found by hand at ${T_MAN.seconds_per_field} s each, scaled to ${T_MAN.n_fields_total}` : ""}${T_REV ? `: a review of ${T_REV.fields_touched} fields, ${T_REV.sections_marked} sections and the approval took ${Math.round(T_REV.active_seconds / 60)} min, ${T_REV.seconds_per_field} s per field, scaled to all ${T_REV.n_facts} facts` : ""}. *Assumed until AU's DCM times a manual draft. ${hoursSaved} h freed per IPO.` : `*Assumed until a timed DCM study in the PoC; machine time is measured. ${hoursSaved} analyst hours freed per IPO.`, 0.6, 4.3, 5.6, 0.45, { size: 9.5, italic: true, color: MUTED });
   const phases = [["MVP · built now", C.accent3, ["Cited extraction + verifier", "Calc + policy engines", "4 outputs + audit chain", "Reviewer app, 10 screens"]],
     ["PoC · 8–10 weeks", C.accent6, ["AU AWS account, Bedrock", "AU SSO, real policy + CME", "Licensed NSE/BSE snapshots", "DCM time study, pen-test"]],
     ["Scale · 2–3 quarters", C.accent5, ["Bond / CP / NCD notes", "Credit appraisal memos", "Vendor due-diligence packs", "Multi-desk dashboards"]]];

@@ -430,7 +430,13 @@ def timing_metrics(who: dict = Depends(current)) -> dict:
     from tathya.review.timing import summary
 
     run = _run()
-    return summary(_store().actions(run["run_id"]), run=run)
+    out = summary(_store().actions(run["run_id"]), run=run)
+    study = ROOT / "eval" / "timing_study.json"  # a run excluded from the study (e.g. answers known in advance)
+    if study.exists() and out.get("manual"):
+        reason = json.loads(study.read_text()).get("manual_excluded")
+        if reason and json.loads(study.read_text()).get("manual", {}).get("at") == out["manual"]["at"]:
+            out["manual"]["excluded"] = reason
+    return out
 
 
 @app.get("/api/metrics/eval")

@@ -1,0 +1,137 @@
+{
+ "idle_cap_seconds": 300,
+ "manual": {
+  "by": "asha",
+  "at": "2026-12-09T13:40:57.054793Z",
+  "n_timed": 10,
+  "total_seconds": 93.2,
+  "seconds_per_field": 9.3,
+  "n_fields_total": 129,
+  "extrapolated_hours": 0.33,
+  "rows": [
+   {
+    "field_id": "lot_size",
+    "seconds": 5.3,
+    "answer": "21",
+    "engine_value": "21"
+   },
+   {
+    "field_id": "face_value",
+    "seconds": 4.4,
+    "answer": "2",
+    "engine_value": "2"
+   },
+   {
+    "field_id": "price_band_low",
+    "seconds": 5.7,
+    "answer": "665",
+    "engine_value": "665"
+   },
+   {
+    "field_id": "price_band_high",
+    "seconds": 3.8,
+    "answer": "700",
+    "engine_value": "700"
+   },
+   {
+    "field_id": "bid_open_date",
+    "seconds": 19.8,
+    "answer": "Thursday, October 15, 2026",
+    "engine_value": "Thursday, October 15, 2026"
+   },
+   {
+    "field_id": "registrar",
+    "seconds": 13.5,
+    "answer": "KFin Technologies Limited",
+    "engine_value": "KFin Technologies Limited"
+   },
+   {
+    "field_id": "cin",
+    "seconds": 21.0,
+    "answer": "U26700KA2003PLC033043",
+    "engine_value": "U26700KA2003PLC033043"
+   },
+   {
+    "field_id": "post_offer_shares",
+    "seconds": 9.7,
+    "answer": "57,282,100",
+    "engine_value": "57282100"
+   },
+   {
+    "field_id": "promoter_group_pre_pct",
+    "seconds": 6.5,
+    "answer": "18.57",
+    "engine_value": "18.57"
+   },
+   {
+    "field_id": "eps_diluted@FY2025",
+    "seconds": 3.5,
+    "answer": "12.70",
+    "engine_value": "12.70"
+   }
+  ]
+ },
+ "review": {
+  "started_by": "asha",
+  "started_at": "2026-12-09T13:42:08.563217Z",
+  "approved": true,
+  "approved_by": "meera",
+  "approved_at": "2026-12-09T13:46:23.627566Z",
+  "actions": 28,
+  "fields_touched": 16,
+  "sections_marked": 9,
+  "users": [
+   "asha",
+   "meera",
+   "ravi"
+  ],
+  "wall_seconds": 255.1,
+  "active_seconds": 255.1,
+  "seconds_per_field": 15.9,
+  "n_facts": 201,
+  "full_review_hours": 0.89
+ },
+ "manual_fields": [
+  {
+   "field_id": "lot_size",
+   "label": "Minimum bid lot (equity shares)"
+  },
+  {
+   "field_id": "face_value",
+   "label": "Face value per equity share (₹)"
+  },
+  {
+   "field_id": "price_band_low",
+   "label": "Price band: floor price (₹)"
+  },
+  {
+   "field_id": "price_band_high",
+   "label": "Price band: cap price (₹)"
+  },
+  {
+   "field_id": "bid_open_date",
+   "label": "Bid / offer opening date"
+  },
+  {
+   "field_id": "registrar",
+   "label": "Registrar to the offer"
+  },
+  {
+   "field_id": "cin",
+   "label": "Company CIN"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "label": "Equity shares outstanding after the offer"
+  },
+  {
+   "field_id": "promoter_group_pre_pct",
+   "label": "Promoter & promoter group pre-offer holding (%)"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "label": "Diluted EPS for FY2025 (₹)"
+  }
+ ],
+ "manual_excluded": "Test 1 was run with the answers already known, so it timed typing, not finding; not used"
+}
