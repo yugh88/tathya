@@ -205,30 +205,36 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   text(s, "Unavailable or non-applicable fields are marked NOT FOUND / N.A. without breaking the rest of the output.", 0.6, 6.6, 12.1, 0.3, { size: 10.5, italic: true, color: MUTED });
   s.addNotes("The four required outputs are generated from the run, not typed: the IPO Working with live Excel formulas that an independent recalculation checks against our engine, the IC note in Word and PDF with all ten standard sections, the exception report and the audit trail. Each of the five required data records carries every component the PS lists, and the reviewer app shows them.");
 
-  // ============================================================== 6 SCOREBOARD
+  // ============================================================== 6 HOW WE TESTED (evidence, not self-scores)
   s = add("CONTENT", "Coverage & results");
-  s.addText("Measured against every evaluation criterion", { placeholder: "title" });
-  const score = [["Extraction accuracy", "20%", "≥95%", pct(ex.accuracy), `${ex.correct}/${ex.n} on Tonbo · unseen IPOs: slide 9`],
-    ["Numerical accuracy", "20%", "100%", pct(nu.correct / nu.n, 0), `${nu.correct}/${nu.n} oracle · ${nu.certified_match}/${nu.certified_n} issuer · ${XL.ok}/${XL.checks} Excel`],
-    ["Source traceability", "15%", "100%", pct(tr.coverage, 0), `${tr.material_cited}/${tr.material} material facts`],
-    ["Policy compliance", "15%", "all tested", `${po.evaluated}/${po.rules_in_policy}`, "rules run · BLOCKED if unsure"],
-    ["Output completeness", "10%", "≥90%", OUT_DONE ? Math.round(comp) + "%" : "in build", `${CO.sections_populated}/${CO.sections_system} sections · ${CO.item_populated_pct}% items`],
-    ["Productivity", "10%", "≥60%", pct(P.reduction, 0), P.measured ? "less first-draft time (team-timed; rest assumed)" : "less first-draft time (baseline assumed)"],
-    ["Usability & audit", "10%", "correct · approve", `${US.passed}/${US.steps}`, `backend journey · ${UIJ} in browser`]];
-  score.forEach(([name, w, tgt, val, sub], i) => {
-    const x = 0.6 + (i % 4) * 3.05, y = i < 4 ? 1.4 : 4.0;
-    card(pres, s, x, y, 2.85, 2.35, { name: "score-card" });
-    text(s, name, x + 0.2, y + 0.15, 2.0, 0.4, { size: 14, bold: true, color: C.text2 });
-    pill(pres, s, w, x + 2.15, y + 0.18, 0.55, C.text2, { size: 10, h: 0.28 });
-    const done = !/build/.test(val);
-    text(s, val, x + 0.2, y + 0.6, 2.5, 0.85, { size: 36, bold: true, color: done ? C.accent3 : C.accent2, font: "Cambria", valign: "middle" });
-    text(s, `target ${tgt}`, x + 0.2, y + 1.45, 2.5, 0.3, { size: 12, bold: true, color: C.text1 });
-    text(s, sub, x + 0.2, y + 1.75, 2.5, 0.5, { size: 11, color: MUTED });
-  });
-  card(pres, s, 9.75, 4.0, 2.95, 2.35, { fill: C.text2, name: "method" });
-  text(s, "How we measured", 9.95, 4.15, 2.6, 0.35, { size: 14, bold: true, color: C.background1 });
-  text(s, "Team-labelled gold set (not the organiser key) · oracle = separate exact-rational code path · placeholder policy & SYNTHETIC limits labelled · `make eval` reproduces all of it", 9.95, 4.55, 2.6, 1.75, { size: 11, color: C.background1 });
-  s.addNotes("We score ourselves against all seven criteria with measured numbers. Extraction " + pct(ex.accuracy) + "; numeric " + nu.correct + " of " + nu.n + " against an independent exact-rational oracle and " + nu.certified_match + " of " + nu.certified_n + " against figures the issuer printed; 100 percent traceability; all ten policy rules run; " + CO.sections_populated + " of " + CO.sections_system + " IC-note sections; the reviewer journey passes. Productivity is " + pct(P.reduction, 0) + (P.measured ? ", using our own stopwatch study where timed and the 16-hour assumption elsewhere, to be repeated with DCM." : " against an assumed 16-hour baseline that we will validate with DCM.") + " Caveats: the gold set is ours, and the policy is a placeholder until the extract arrives, which is why the conclusion is blocked. Hard question, 'is the LLM doing the maths?': no, a Decimal engine computes every ratio.");
+  s.addText("How we tested each criterion, and what is still open", { placeholder: "title" });
+  {
+    const GENF = GEN ? Object.values(GEN.deals).filter((d) => d.first_run) : [];
+    const effW = (fr) => (fr.after_crash_fix ? fr.after_crash_fix.wrong_values.length : fr.wrong_values.length);
+    const unseenWrong = GENF.reduce((a, d) => a + effW(d.first_run), 0), unseenN = GENF.reduce((a, d) => a + d.first_run.n, 0);
+    const rows = [
+      ["Extraction accuracy", "≥95% of fields correct", `${ex.n} Tonbo fields hand-labelled before scoring; ${GENF.length} more IPOs labelled before their first run`,
+        `${ex.correct}/${ex.n} correct, critical ${ex.critical_correct}/${ex.critical_n}; unseen IPOs: ${unseenWrong} wrong in ${unseenN}`, "Labels are ours; first SME RHP read 6/88 (slide 9)"],
+      ["Numerical accuracy", "100% of calculations", "Every metric recomputed by a separate exact-fraction checker; compared with ratios the issuer printed; Excel formulas recalculated",
+        `${nu.correct}/${nu.n} exact · ${nu.certified_match}/${nu.certified_n} match issuer · ${XL.ok}/${XL.checks} Excel`, "Covers the metrics we compute today"],
+      ["Source traceability", "Every material fact cited", "Code searches each quote word-for-word on its cited page; a miss rejects the value",
+        `${tr.material_cited}/${tr.material} material facts cited · ${tr.verbatim_verified}/${tr.facts} quotes found`, `${tr.facts - tr.with_bbox} fact without a highlight box`],
+      ["Policy compliance", "All rules tested", "10 rules with the expected outcome written before the run",
+        `${po.correct}/${po.evaluated} as expected · conclusion BLOCKED`, "Placeholder policy and SYNTHETIC limits until AU's extract"],
+      ["Output completeness", "Required outputs filled", "Count of filled items per IC-note section; the 4 files generated and opened",
+        `${CO.sections_populated}/${CO.sections_system} sections · ${CO.items_populated}/${CO.items_total} items · 4 files`, "Recommendation left to the IC by design"],
+      ["Productivity", "Less first-draft time", P.measured ? "Machine time measured; team stopwatch study where timed" : "Machine time measured on every run; manual time from a 16 h baseline",
+        `${(pr.machine_hours_measured * 3600).toFixed(1)} s machine time · ${pct(P.reduction, 0)} less if review takes ${hm(P.review)}`, P.measured ? "Timed by our team, not AU's DCM analysts" : "Baseline assumed; DCM time study in the PoC"],
+      ["Usability & audit", "Review, correct, approve, audit", "Scripted browser journey through all 4 roles; tamper test on the audit chain",
+        `${UIJ} browser steps · ${US.passed}/${US.steps} backend checks · tampering detected`, "No study with real DCM users yet"]];
+    const H = (t) => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk2 }, fontSize: 11, valign: "middle" } });
+    const Cc = (t, o = {}) => ({ text: t, options: { fontSize: 10, color: o.color || HEX.dk1, bold: !!o.bold, valign: "middle" } });
+    s.addTable([[H("Criterion (PS §6)"), H("What the brief asks"), H("How we tested it"), H("Result on Tonbo"), H("Known limit")],
+      ...rows.map((r) => [Cc(r[0], { bold: true }), Cc(r[1]), Cc(r[2]), Cc(r[3], { bold: true, color: HEX.dk2 }), Cc(r[4], { color: "8A4B12" })])],
+    { x: 0.6, y: 1.35, w: 12.1, colW: [1.75, 1.75, 3.6, 3.1, 1.9], rowH: [0.38, 0.66, 0.66, 0.6, 0.6, 0.6, 0.6, 0.6], border: BORDER, margin: 0.06 });
+    text(s, "Every number on this page is rebuilt from the run by one command (make eval), and the test data is in the repository.", 0.6, 6.25, 12.1, 0.35, { size: 11, italic: true, color: C.text2 });
+  }
+  s.addNotes("Rather than grade ourselves, here is how each criterion was tested and what is still open. Extraction: we hand-labelled " + ex.n + " Tonbo fields before scoring, and four more IPOs before their first run; " + ex.correct + " of " + ex.n + " correct, and the weakness is SME layouts. Numbers: a second, exact-fraction code path recomputes every metric, and we compare against ratios the issuer printed. Traceability: code searches every quote on its cited page. Policy: expected outcomes were written before the run, and the policy itself is a placeholder until AU's extract. Productivity: machine time is measured; the manual baseline is " + (P.measured ? "partly timed by our team" : "assumed") + " until a DCM time study. Usability: a scripted browser journey through all four roles. Hard question, 'is the LLM doing the maths?': no, a Decimal engine computes every ratio.");
 
   // ============================================================== 7 WALKTHROUGH
   s = add("CONTENT", "Coverage & results");
