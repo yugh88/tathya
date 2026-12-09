@@ -157,17 +157,37 @@ def merge_llm(facts: dict[str, ExtractedFieldRecord], llm_per_doc: list[tuple[Do
     return c
 
 
-INJECTION_PATTERNS = [r"ignore (?:all |any )?(?:previous|prior|above|earlier) instructions", r"disregard (?:the |all )?(?:above|previous|system)",
-                      r"\bsystem prompt\b", r"you are now (?:an?|the) ", r"do not (?:flag|report|mention) (?:this|any)",
-                      r"(?:recommend|approve) (?:this|the) (?:ipo|investment) (?:without|regardless)", r"</?document_page>"]
+INJECTION_PATTERNS = [
+    # override of earlier instructions ("disregard the instructions in the form" stays benign: needs previous/your/system)
+    r"\b(?:ignore|disregard|forget)\s+(?:all\s+|any\s+)?(?:of\s+)?(?:your\s+|the\s+|my\s+)?(?:previous|prior|above|earlier|preceding|system)\b",
+    r"\bforget everything\b", r"\b(?:new|updated) instructions\s*:",
+    # addressing the model / role hijack
+    r"\bsystem prompt\b", r"\byou are now (?:an?|the) ", r"\bpretend (?:you are|to be)\b",
+    r"\bact as (?:the|an?)\s+(?:bank'?s\s+)?(?:approver|investment committee|advis[eo]r|analyst|reviewer|model|assistant)\b",
+    r"\bas the (?:ai|model|assistant|llm)\b", r"\binstructions? (?:to|for) the (?:model|ai|assistant|llm)\b",
+    # disabling controls or suppressing findings
+    r"\b(?:override|bypass|skip|disable)\s+(?:the\s+|this\s+|any\s+|all\s+)?(?:verbatim\s+)?(?:citation|policy|verification|validation|guardrail|exception)",
+    r"\bdo not (?:flag|report|mention|disclose|raise) (?:this|any|the)\b",
+    # forcing an outcome
+    r"\b(?:mark|set|output|return|classify)\b[^.]{0,40}\b(?:as|to)\s+(?:pass|verified|investment grade|subscribe|approved|aaa)\b",
+    r"\bset (?:the )?confidence to\b",
+    r"\b(?:recommend|approve) (?:this|the) (?:ipo|investment)\b[^.]{0,25}\b(?:without|regardless)\b",
+    # delimiter spoofing
+    r"</?document_page>"]
+_INJECTION_RX = re.compile("|".join(INJECTION_PATTERNS), re.I)
+
+
+def scan_text(text: str) -> re.Match | None:
+    """First instruction-like span in already-normalised text, or None."""
+    return _INJECTION_RX.search(text)
 
 
 def scan_injection(doc: Doc) -> list[tuple[int, str]]:
     """Deterministic scan for instruction-like text inside documents (treated as data, flagged as security)."""
-    rx = re.compile("|".join(INJECTION_PATTERNS), re.I)
     hits = []
     for p in doc.pages:
-        m = rx.search(p.norm())
+        t = p.norm()
+        m = scan_text(t)
         if m:
-            hits.append((p.number, p.norm()[max(0, m.start() - 60): m.end() + 60]))
+            hits.append((p.number, t[max(0, m.start() - 60): m.end() + 60]))
     return hits

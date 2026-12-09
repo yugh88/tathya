@@ -17,6 +17,11 @@ const comp = EVAL.completeness && EVAL.completeness.ic_note_populated_pct;
 const CO = EVAL.completeness || {};
 const XL = (EVAL.numeric && EVAL.numeric.excel) || {};
 const US = EVAL.usability || { passed: 0, steps: 0 };
+const RT = EVAL.redteam || null;
+const RTC = RT ? RT.containment : null;
+const fs = require("fs");
+const SHOTS = path.join(L.ROOT, "docs/screenshots");
+const UIJ = (() => { try { return fs.readFileSync(path.join(SHOTS, "journey_result.txt"), "utf8").split("\n")[0].trim(); } catch { return "n/a"; } })();
 const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUAL_REVIEW: "accent5" };
 
 (async () => {
@@ -168,8 +173,29 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   { x: 0.6, y: 1.45, w: 12.1, colW: [2.8, 2.7, 3.1, 3.5], rowH: 0.72, border: { type: "solid", color: "D9DEE8", pt: 0.75 }, margin: 0.08 });
   s.addNotes("Why not just a RAG chatbot? Because the evaluation is objective: 95 percent extraction, 100 percent calculations, 100 percent traceability. A chatbot gives paragraph-level sources, may do arithmetic itself, and blends conflicting sources. TATHYA verifies quotes against the page, computes deterministically, raises conflicts as exceptions, and blocks itself when policy inputs are uncertain.");
 
-  // ============================================================== 7 TASK COVERAGE
+  // ============================================================== 7 LIVE PRODUCT WALKTHROUGH
   pres.addSection({ title: "Coverage & results" });
+  s = add("CONTENT", "Coverage & results");
+  s.addText("Live product walkthrough: the reviewer app on Tonbo", { placeholder: "title" });
+  const shot = (file, x, y, w, cap, alt) => {
+    const h = w / 1.6;
+    s.addShape(pres.shapes.RECTANGLE, { x: x - 0.02, y: y - 0.02, w: w + 0.04, h: h + 0.04, fill: { color: C.background2 }, line: { color: "C9CFDC", width: 0.75 }, objectName: "shot-frame" });
+    s.addImage({ path: path.join(SHOTS, file), x, y, w, h, altText: alt });
+    text(s, cap, x, y + h + 0.06, w, 0.3, { size: 11, bold: true, color: C.text2 });
+  };
+  shot("02_evidence.png", 0.6, 1.35, 6.4, "Evidence workspace (hero): field ↔ PDF page with highlighted bbox + verbatim quote · J/K/A/C keys", "Evidence workspace screenshot");
+  shot("06_policy.png", 7.35, 1.35, 2.6, "Policy cards · BLOCKED banner", "Policy compliance screenshot");
+  shot("07b_ic_note_regenerated.png", 10.1, 1.35, 2.6, "IC note builder · labels", "IC note builder screenshot");
+  shot("09_audit.png", 7.35, 3.3, 2.6, "Audit timeline · chain verified", "Audit screenshot");
+  shot("05b_calculation_detail.png", 10.1, 3.3, 2.6, "Formula · inputs · unrounded", "Calculations screenshot");
+  card(pres, s, 7.35, 5.3, 5.35, 1.45, { fill: C.text2, name: "ui-proof" });
+  text(s, UIJ, 7.55, 5.3, 1.6, 1.45, { size: 32, bold: true, color: C.accent2, font: "Cambria", valign: "middle" });
+  text(s, "browser-journey steps pass (Playwright): login per role, keyboard accept, correct with reason, reviewer sign-off, maker ≠ checker approval, regenerate, chain verified, dark mode", 9.2, 5.42, 3.4, 1.3, { size: 10.5, color: C.background1, valign: "middle" });
+  text(s, "10 screens: inbox · ingestion · evidence · conflicts · calculations · policy · IC note · exceptions · audit · productivity. Light/dark · ₹ crore ↔ millions · ARIA · roles: analyst / reviewer / approver / auditor (read-only)", 0.6, 5.72, 6.4, 0.65, { size: 11.5, color: MUTED });
+  text(s, "Run: make api  +  cd frontend && npm run dev  →  localhost:3000 · hosted demo link added after Vercel/Render sign-in", 0.6, 6.4, 6.4, 0.4, { size: 11.5, bold: true, color: C.text1 });
+  s.addNotes("This is the working reviewer app, not a mock-up. Every screenshot is from a scripted browser run against the real Tonbo output. The hero is the evidence workspace: on the left every extracted field with its status and confidence, on the right the actual RHP page with the cited region highlighted and the verbatim quote above it. The analyst presses A to accept, C to correct, and a correction cannot be saved without a reason; the original value stays in the record. Policy cards show clause, threshold, actual and headroom, under a blocked banner. The IC note builder labels every line as extracted fact, system calculation or narrative, and the recommendation fields are locked for the committee. The audit timeline shows each action with before and after values and a verified hash chain. Our automated browser journey passes " + UIJ + " steps, including maker-checker: the person who corrected cannot approve.");
+
+  // ============================================================== 8 TASK COVERAGE
   s = add("CONTENT", "Coverage & results");
   s.addText("All 5 must-have tasks and the good-to-have, with evidence", { placeholder: "title" });
   const built = (t) => ({ text: t, options: { fontSize: 11.5, color: HEX.accent3, bold: true, valign: "middle" } });
@@ -180,11 +206,11 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     ["3 · Source validation & exceptions", "PS source hierarchy; conflicts withheld for reviewer choice + rationale; as-of guard drops post-decision docs; 7 exception types", built(`${nExc} exceptions raised on Tonbo; ${nu.certified_n} cross-source checks, ${nu.certified_match} agree`)],
     ["4 · Calculation & policy engine", "Formula, inputs, unit, period, lineage per metric; div-by-zero / negative / non-comparable flags; 7 checks + 3 limits with utilisation & headroom; BLOCK when uncertain", built(`${nMetrics} metrics; ${nu.correct}/${nu.n} oracle-exact; ${po.correct}/${po.rules_in_policy} rule statuses as expected`)],
     ["5 · IPO Working & IC Note", "Excel with live formulas, sources & exceptions sheets; Word/PDF IC note with Extracted / Calculated / Narrative labels; NOT FOUND marked; recommendation human-only", OUT_DONE ? built(`IC note ${CO.sections_populated}/${CO.sections_system} sections, ${CO.item_populated_pct}% items; ${XL.ok}/${XL.checks} Excel formulas = engine, ${XL.formula_errors} errors`) : prog("Generators in build")],
-    ["6 · Reviewer workflow (good-to-have)", "Comment, correct with reason, approve (maker ≠ checker), regenerate, version history, hash-chained audit export, access by confidentiality", built(`${US.passed}/${US.steps} reviewer-journey steps pass (correct, versions, maker-checker, regenerate, tamper detect)`)]];
+    ["6 · Reviewer workflow (good-to-have)", "Comment, correct with reason, approve (maker ≠ checker), regenerate, version history, hash-chained audit export, access by confidentiality", built(`10-screen reviewer app; ${US.passed}/${US.steps} backend + ${UIJ} browser journey steps pass (maker-checker, versions, tamper detect)`)]];
   s.addTable([[hdr("Task (PS §2)"), hdr("What TATHYA does"), hdr("Evidence on Tonbo (measured)")],
     ...tasks.map((r) => [cell(r[0], { bold: true }), cell(r[1]), r[2]])],
   { x: 0.6, y: 1.35, w: 12.1, colW: [2.6, 5.9, 3.6], rowH: [0.45, 0.85, 0.8, 0.8, 0.85, 0.8, 0.8], border: { type: "solid", color: "D9DEE8", pt: 0.75 }, margin: 0.07, fontSize: 11.5 });
-  s.addNotes("This slide maps every task in the problem statement to what we built, with evidence measured on the real Tonbo filings. All five must-have tasks run end to end today: ingestion, cited extraction, validation and exceptions, the calculation and policy engines, and the outputs. The IPO Working is a real Excel model with " + XL.checks + " live formulas checked against our engine by an independent spreadsheet recalculation, and the IC note populates " + CO.sections_populated + " of " + CO.sections_system + " system sections. For the good-to-have reviewer workflow, the backend journey passes " + US.passed + " of " + US.steps + " steps: corrections need a reason, versions are kept, self-approval is blocked, outputs regenerate and tampering is detected. The reviewer screens are what we build next.");
+  s.addNotes("This slide maps every task in the problem statement to what we built, with evidence measured on the real Tonbo filings. All five must-have tasks run end to end today: ingestion, cited extraction, validation and exceptions, the calculation and policy engines, and the outputs. The IPO Working is a real Excel model with " + XL.checks + " live formulas checked against our engine by an independent spreadsheet recalculation, and the IC note populates " + CO.sections_populated + " of " + CO.sections_system + " system sections. For the good-to-have reviewer workflow, the backend journey passes " + US.passed + " of " + US.steps + " steps: corrections need a reason, versions are kept, self-approval is blocked, outputs regenerate and tampering is detected. The ten reviewer screens are built and an automated browser journey passes " + UIJ + " steps.");
 
   // ============================================================== 8 SCOREBOARD
   s = add("CONTENT", "Coverage & results");
@@ -195,7 +221,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     ["Policy compliance", "15%", "all tested", `${po.evaluated}/${po.rules_in_policy}`, "rules run · BLOCKED if unsure"],
     ["Output completeness", "10%", "≥90%", OUT_DONE ? Math.round(comp) + "%" : "in build", `${CO.sections_populated}/${CO.sections_system} sections · ${CO.item_populated_pct}% items`],
     ["Productivity", "10%", "≥60%", pct(pr.reduction, 0), "less first-draft time (baseline assumed)"],
-    ["Usability & audit", "10%", "correct · approve", `${US.passed}/${US.steps}`, "reviewer-journey steps pass"]];
+    ["Usability & audit", "10%", "correct · approve", `${US.passed}/${US.steps}`, `backend journey · ${UIJ} in browser`]];
   score.forEach(([name, w, tgt, val, sub], i) => {
     const x = 0.6 + (i % 4) * 3.05, y = i < 4 ? 1.45 : 4.05;
     card(pres, s, x, y, 2.85, 2.35, { name: "score-card" });
@@ -341,7 +367,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   const sec = [["keyI", "Identity & access", "Cognito + mandatory TOTP MFA · roles analyst / reviewer / approver / auditor · maker ≠ checker · access by confidentiality (Public → Restricted) · RLS in Postgres", "OWASP A01, A07"],
     ["lock", "Data protection", "TLS 1.3 · SSE-KMS with customer key · WORM originals · presigned URLs ≤ 5 min · internal limits masked for roles that don't need them", "DPDP Act · A02"],
     ["shield", "Application", "Upload quarantine: magic bytes, JS/launch/embedded-file rejection, size & page caps · Pydantic validation · parameterised SQL · strict CSP/CORS", "A03, A05, A08"],
-    ["robot", "LLM-specific", "Spotlighted untrusted text · injection classifier · schema-constrained outputs · verbatim quote verification · public-docs-only egress · model & prompt versions in audit", "OWASP LLM01, 02, 06, 09"],
+    ["robot", "LLM-specific", (RTC ? `Red team: ${RTC.landed}/${RTC.trials} injected values landed with an obedient model · ` : "") + "spotlighted untrusted text · injection tripwire · verbatim quote check · public-docs-only egress · model & prompt versions in audit", "OWASP LLM01, 02, 06, 09"],
     ["eye", "Detect & respond", "CloudTrail, GuardDuty, Security Hub · hash-chained audit · incident runbook (CERT-In 6 h, FREE-AI incident reporting) · tested restore", "RBI IT-Gov MD · CERT-In"],
     ["list", "Supply chain & SDLC", "Pinned lockfiles · pip-audit, npm audit, Semgrep, gitleaks, Trivy in CI · SBOM · no secrets in git (.env ignored)", "A06 · FREE-AI Accountability"]];
   sec.forEach(([k, h, d, m], i) => {
@@ -353,7 +379,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     text(s, d, x + 0.95, y + 0.5, 4.85, 0.98, { size: 11, color: C.text1 });
   });
   text(s, "FREE-AI sutras covered: Trust · People First · Accountability · Understandable by Design · Safety & Resilience. We claim tested controls and documented residual risks, not 'unhackable'.", 0.6, 6.5, 12.1, 0.45, { size: 11.5, italic: true, color: C.text2 });
-  s.addNotes("Security is layered and mapped to OWASP, the OWASP LLM top ten, RBI's FREE-AI sutras, DPDP and CERT-In. Highlights: mandatory MFA and maker-checker; customer-managed keys and WORM storage; quarantined uploads that reject PDFs with JavaScript or embedded files; and LLM-specific controls: spotlighting, injection detection and quote verification. We don't claim unhackable; we claim tested controls and a documented threat model.");
+  s.addNotes("Security is layered and mapped to OWASP, the OWASP LLM top ten, RBI's FREE-AI sutras, DPDP and CERT-In. Highlights: mandatory MFA and maker-checker; customer-managed keys and WORM storage; quarantined uploads that reject PDFs with JavaScript or embedded files; and LLM-specific controls: spotlighting, an injection tripwire and quote verification." + (RTC ? " We red-teamed it with a model that obeys every injected instruction: " + RTC.landed + " of " + RTC.trials + " attacker values got through verification. Our phrase tripwire is weak on new wordings, " + RT.scanner_heldout.caught + " of " + RT.scanner_heldout.attacks + " on a held-out set, which is exactly why numbers depend on verification and human review, not on detection." : "") + " We don't claim unhackable; we claim tested controls and a documented threat model.");
 
   // ============================================================== 15 EDGE CASES
   s = add("CONTENT", "Architecture & AI");
@@ -382,7 +408,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   pres.addSection({ title: "Impact & roadmap" });
   s = add("CONTENT", "Impact & roadmap");
   s.addText("Feasible today, ready to grow", { placeholder: "title" });
-  const phases = [["MVP · built now", C.accent3, ["Ingest, parse, cite, verify", "Calc + policy engines, BLOCK logic", "Gold set + oracle eval (`make eval`)", "Audit hash chain", "Working, IC Note, Exceptions, Audit outputs", "Reviewer API (UI in build)"]],
+  const phases = [["MVP · built now", C.accent3, ["Ingest, parse, cite, verify", "Calc + policy engines, BLOCK logic", "Gold set + oracle eval (`make eval`)", "Audit hash chain", "Working, IC Note, Exceptions, Audit outputs", "Reviewer app: 10 screens, keyboard-first"]],
     ["Phase 2 · PoC with AU (8–10 weeks)", C.accent6, ["AU AWS account, Bedrock via PrivateLink", "AU SSO (SAML/OIDC), real policy + CME", "Licensed NSE/BSE feeds as snapshots", "DCM time study for the baseline", "Pen-test + model risk review"]],
     ["Phase 3 · scale (2–3 quarters)", C.accent5, ["Bond / CP / NCD investment notes", "Credit appraisal memos: MSME, LAP, wheels", "Vendor due-diligence packs", "Multi-desk workflows & dashboards"]]];
   phases.forEach(([h, col, items], i) => {
@@ -437,7 +463,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     ["Does data leave the bank?", "PoC: Bedrock via VPC endpoint in Mumbai, no training on inputs. Prototype: only Public documents reach an external model."],
     ["Does it decide to invest?", "No. Recommendation fields are human-only; the conclusion is BLOCKED while policy or inputs are uncertain."],
     ["Will it work on another IPO or an SME IPO?", "Anchors follow SEBI ICDR section names and statement layouts; a second public RHP run is our next generalisation test."],
-    ["Prompt injection via a document?", "Document text is spotlighted as data; instruction-like text raises a security exception; values still need a verbatim quote."],
+    ["Prompt injection via a document?", RTC ? `Tested with a model that obeys the attack: ${RTC.landed}/${RTC.trials} attacker values verified; the rest rejected or sent to a human. The phrase tripwire catches only ${RT.scanner_heldout.caught}/${RT.scanner_heldout.attacks} new wordings, so values rely on verification, not detection.` : "Document text is spotlighted as data; instruction-like text raises a security exception; values still need a verbatim quote."],
     ["Hindi scanned ad?", "OCR route (Tesseract hin / vision model) with confidence; below threshold → manual review with the page image."]];
   for (let k = 0; k < 2; k++) {
     s = add("CONTENT", "Backup");

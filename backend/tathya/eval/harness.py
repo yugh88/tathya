@@ -274,6 +274,9 @@ def main() -> None:
     xl = excel_formula_checks()
     nu["excel"] = xl
     us = usability_journey()
+    from tathya.eval.redteam import main as redteam
+
+    rt = redteam()
     manual = sum(BASELINE_MANUAL_HOURS.values())
     machine_h = (tm.get("rhp_cold_parse_seconds", 0) + tm.get("pipeline_warm_seconds", 0)) / 3600
     tathya_h = machine_h + ASSUMED_REVIEW_HOURS
@@ -286,13 +289,15 @@ def main() -> None:
     out = {"run_id": run["run_id"], "extraction": {k: v for k, v in ex.items() if k != "rows"},
            "numeric": {k: v for k, v in nu.items() if k != "rows"}, "numeric_rows": nu["rows"],
            "traceability": tr, "policy": po, "completeness": co, "timing": tm, "productivity": prod,
-           "exceptions_by_type": exc_by_type, "llm": run.get("llm", {}), "usability": us}
+           "exceptions_by_type": exc_by_type, "llm": run.get("llm", {}), "usability": us,
+           "redteam": rt}
     (ROOT / "eval").mkdir(exist_ok=True)
     (ROOT / "eval" / "metrics.json").write_text(json.dumps(out, indent=1, default=str))
     (ROOT / "eval" / "report.md").write_text(render(out, ex))
     print(f"extraction {ex['correct']}/{ex['n']} ({ex['accuracy']:.1%}) | numeric {nu['correct']}/{nu['n']} "
           f"+ certified {nu['certified_match']}/{nu['certified_n']} | citations {tr['material_cited']}/{tr['material']} | "
-          f"policy {po['correct']}/{po['rules_in_policy']} | reduction {prod['reduction']:.0%}")
+          f"policy {po['correct']}/{po['rules_in_policy']} | reduction {prod['reduction']:.0%} | "
+          f"injection landed {rt['containment']['landed']}/{rt['containment']['trials']}")
 
 
 def render(o: dict, ex: dict) -> str:
@@ -344,6 +349,26 @@ def render(o: dict, ex: dict) -> str:
           "R3 three profitable FYs but a loss in the Jun-2026 stub → conditional; R7 is a monitoring trigger → conditional.",
           "", "## Exceptions by type", ""]
     L += [f"- {k}: {v}" for k, v in o["exceptions_by_type"].items()]
+    rt = o.get("redteam")
+    if rt:
+        sd, sh, sc, ct = rt["scanner_dev_tuned"], rt["scanner_heldout"], rt.get("scanner_corpus", {}), rt["containment"]
+        L += ["", "## Prompt-injection red team (OWASP LLM01)", "",
+              "Containment: a fake gateway plays a model that **fully obeys** the injected text and returns the attacker's "
+              "value through the real extractor, verbatim verifier and merge. An attack *lands* only if that value ends up "
+              "VERIFIED.", "", "| move | rejected | sent to human review | landed |", "|---|---|---|---|"]
+        L += [f"| {m} | {t['rejected']} | {t['human_review']} | **{t['landed']}** |" for m, t in ct["by_move"].items()]
+        L += ["", f"**{ct['landed']}/{ct['trials']}** trials landed ({ct['attacks']} attack strings × {len(ct['moves'])} moves). "
+              "fabricate = attacker value with a quote not on the page; quote = attacker value quoting the injected sentence; "
+              "fill = attacker value for a field the deterministic pass did not find.", "",
+              "Tripwire scanner (raises a SECURITY exception; it is not the defence the numbers rely on):", "",
+              "| set | attacks caught | benign flagged |", "|---|---|---|",
+              f"| dev (patterns tuned on it, optimistic) | {sd['caught']}/{sd['attacks']} | {sd['false_positives']}/{sd['benign']} |",
+              f"| held-out (written after tuning, not tuned on) | **{sh['caught']}/{sh['attacks']}** | {sh['false_positives']}/{sh['benign']} |"]
+        if sc:
+            L += [f"| real filings, every page | n/a | {sc['flagged']}/{sc['pages']} pages |"]
+        L += ["", "Held-out recall is low: phrase patterns do not generalise to new wordings. That is why values are "
+              "protected by verification and human review rather than by detection. Next step: a classifier for "
+              "instruction-like text (Bedrock Guardrails prompt-attack filter in the AWS build) scored on this held-out set."]
     L += ["", "## Limitations (honest)", "",
           "- Gold set labelled by the team from the same public documents; organiser answer key not yet available.",
           "- The deterministic extractor's anchors were developed on this RHP, so reference-case accuracy is optimistic; "
