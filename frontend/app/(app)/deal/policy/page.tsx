@@ -5,7 +5,9 @@ import { useRun } from "@/components/RunContext";
 import { ErrorState, Loading, PageHead } from "@/components/Shell";
 import { STATUS_TONE } from "@/lib/format";
 
-const LABEL: Record<string, string> = { PASS: "Pass", FAIL: "Fail", CONDITIONAL: "Awaiting data", MANUAL_REVIEW: "Manual review" };
+const LABEL: Record<string, string> = { PASS: "Pass", FAIL: "Fail", CONDITIONAL: "Conditional", MANUAL_REVIEW: "Manual review" };
+// the label states the engine's own status; a monitoring rule (e.g. stop-loss) is shown as such, never as pass/fail
+const isMonitoring = (t: any) => /monitoring/i.test(t.rule);
 
 export default function Policy() {
   const { run, loading, error } = useRun();
@@ -27,7 +29,7 @@ export default function Policy() {
               <div className="row">
                 <span className="small muted tabular">{t.rule_id.split("_")[0]}</span>
                 {t.synthetic_inputs && <span className="badge-syn">SYNTHETIC</span>}
-                <span className={`chip ${STATUS_TONE[t.status]} right`}>{LABEL[t.status] || t.status}</span>
+                <span className={`chip ${isMonitoring(t) ? "ai" : STATUS_TONE[t.status]} right`}>{isMonitoring(t) ? `Monitoring · ${(LABEL[t.status] || t.status).toLowerCase()}` : LABEL[t.status] || t.status}</span>
               </div>
               <h3 id={"r-" + t.rule_id} style={{ margin: "8px 0 0" }}>{t.rule}</h3>
               <div className="grid g2 small" style={{ gap: 8 }}>
