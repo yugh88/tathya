@@ -31,6 +31,16 @@ def main(argv: list[str]) -> int:
         from tathya.outputs.build import main as out_main
 
         out_main()
+    if cmd == "timing":  # export the team time study for the deck
+        import json
+
+        from tathya.review.store import ROOT, ReviewStore
+        from tathya.review.timing import summary
+
+        run = json.loads((ROOT / "var" / "runs" / "latest.json").read_text())
+        out = summary(ReviewStore().actions(run["run_id"]), run=run)
+        (ROOT / "eval" / "timing_study.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+        print(json.dumps({k: out[k] for k in ("manual", "review")}, indent=1, ensure_ascii=False))
     if cmd in ("eval", "all"):
         from tathya.eval.harness import main as ev
 

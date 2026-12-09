@@ -234,6 +234,11 @@ class SectionStatus(BaseModel):
     reason: str = Field(default="", max_length=1000)
 
 
+class TimingIn(BaseModel):
+    subject: str = Field(max_length=40)
+    payload: dict = Field(default_factory=dict)
+
+
 class Comment(BaseModel):
     subject: str = Field(max_length=200)
     text: str = Field(max_length=2000)
@@ -415,6 +420,19 @@ def audit_csv(who: dict = Depends(current)) -> Response:
 
 
 # ---------------------------------------------------------------- productivity & eval
+@app.post("/api/timing")
+def timing_record(body: TimingIn, who: dict = Depends(current)) -> dict:
+    return _act(_store().timing, _run(), body.subject, body.payload, who["user"], who["role"])
+
+
+@app.get("/api/metrics/timing")
+def timing_metrics(who: dict = Depends(current)) -> dict:
+    from tathya.review.timing import summary
+
+    run = _run()
+    return summary(_store().actions(run["run_id"]), run=run)
+
+
 @app.get("/api/metrics/eval")
 def eval_metrics(who: dict = Depends(current)) -> dict:
     p = ROOT / "eval" / "metrics.json"

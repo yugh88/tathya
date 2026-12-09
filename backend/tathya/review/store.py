@@ -25,6 +25,7 @@ CAN = {
     "comment": {"analyst", "reviewer", "approver"},
     "section_status": {"reviewer"},
     "approve": {"approver"},
+    "timing": {"analyst", "reviewer", "approver"},
 }
 
 
@@ -148,6 +149,26 @@ class ReviewStore:
         if status not in ("draft", "reviewed", "returned"):
             raise ReviewError("status must be draft / reviewed / returned")
         return self._append(run["run_id"], "section_status", section, user, role, None, status, reason)
+
+    def timing(self, run: dict, subject: str, payload: dict, user: str, role: str) -> Action:
+        """Team time study: 'review_start' opens a timed review (closed by the next approval); 'manual_test' stores a
+        stopwatch run of finding fields in the RHP by hand. Recorded like any action, so it is audited."""
+        self._authorize("timing", role)
+        if subject not in ("review_start", "manual_test"):
+            raise ReviewError("timing subject must be review_start or manual_test")
+        if subject == "manual_test":
+            fields = payload.get("fields")
+            if not isinstance(fields, list) or not 1 <= len(fields) <= 30:
+                raise ReviewError("manual_test needs 1–30 timed fields")
+            for f in fields:
+                sec = f.get("seconds") if isinstance(f, dict) else None
+                if not isinstance(sec, (int, float)) or not 0 < sec <= 7200:
+                    raise ReviewError("each timed field needs seconds between 0 and 7200")
+            payload = {"fields": [{"field_id": str(f.get("field_id", ""))[:80], "seconds": round(float(f["seconds"]), 1),
+                                   "answer": str(f.get("answer", ""))[:200]} for f in fields]}
+        else:
+            payload = {}
+        return self._append(run["run_id"], "timing", subject, user, role, None, payload, "team time study")
 
     def approve(self, run: dict, user: str, role: str, reason: str = "") -> Action:
         self._authorize("approve", role)

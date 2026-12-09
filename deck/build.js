@@ -21,6 +21,17 @@ const RT = EVAL.redteam || null;
 const RTC = RT ? RT.containment : null;
 const fs = require("fs");
 const SHOTS = path.join(L.ROOT, "docs/screenshots");
+// Team time study (Productivity page → `python -m tathya.cli timing`): replaces assumed hours only where timed.
+const TSP = path.join(L.ROOT, "eval/timing_study.json");
+const TS = fs.existsSync(TSP) ? JSON.parse(fs.readFileSync(TSP, "utf8")) : {};
+const T_MAN = TS.manual || null, T_REV = TS.review && TS.review.approved ? TS.review : null;
+const LOC_A = pr.baseline_breakdown["read RHP & locate fields"];
+const P = { locate: T_MAN ? T_MAN.extrapolated_hours : LOC_A, review: T_REV ? T_REV.active_seconds / 3600 : pr.reviewer_hours_ASSUMPTION };
+P.manual = pr.baseline_manual_hours_ASSUMPTION - LOC_A + P.locate;
+P.tathya = pr.machine_hours_measured + P.review;
+P.reduction = 1 - P.tathya / P.manual;
+P.measured = !!(T_MAN || T_REV);
+const hm = (h) => (h >= 1 ? `${h.toFixed(1)} h` : `${Math.round(h * 60)} min`);
 const UIJ = (() => { try { return fs.readFileSync(path.join(SHOTS, "journey_result.txt"), "utf8").split("\n")[0].trim(); } catch { return "n/a"; } })();
 const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUAL_REVIEW: "accent5" };
 
@@ -202,7 +213,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     ["Source traceability", "15%", "100%", pct(tr.coverage, 0), `${tr.material_cited}/${tr.material} material facts`],
     ["Policy compliance", "15%", "all tested", `${po.evaluated}/${po.rules_in_policy}`, "rules run · BLOCKED if unsure"],
     ["Output completeness", "10%", "≥90%", OUT_DONE ? Math.round(comp) + "%" : "in build", `${CO.sections_populated}/${CO.sections_system} sections · ${CO.item_populated_pct}% items`],
-    ["Productivity", "10%", "≥60%", pct(pr.reduction, 0), "less first-draft time (baseline assumed)"],
+    ["Productivity", "10%", "≥60%", pct(P.reduction, 0), P.measured ? "less first-draft time (team-timed; rest assumed)" : "less first-draft time (baseline assumed)"],
     ["Usability & audit", "10%", "correct · approve", `${US.passed}/${US.steps}`, `backend journey · ${UIJ} in browser`]];
   score.forEach(([name, w, tgt, val, sub], i) => {
     const x = 0.6 + (i % 4) * 3.05, y = i < 4 ? 1.4 : 4.0;
@@ -217,7 +228,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   card(pres, s, 9.75, 4.0, 2.95, 2.35, { fill: C.text2, name: "method" });
   text(s, "How we measured", 9.95, 4.15, 2.6, 0.35, { size: 14, bold: true, color: C.background1 });
   text(s, "Team-labelled gold set (not the organiser key) · oracle = separate exact-rational code path · placeholder policy & SYNTHETIC limits labelled · `make eval` reproduces all of it", 9.95, 4.55, 2.6, 1.75, { size: 11, color: C.background1 });
-  s.addNotes("We score ourselves against all seven criteria with measured numbers. Extraction " + pct(ex.accuracy) + "; numeric " + nu.correct + " of " + nu.n + " against an independent exact-rational oracle and " + nu.certified_match + " of " + nu.certified_n + " against figures the issuer printed; 100 percent traceability; all ten policy rules run; " + CO.sections_populated + " of " + CO.sections_system + " IC-note sections; the reviewer journey passes. Productivity is " + pct(pr.reduction, 0) + " against an assumed 16-hour baseline that we will validate with DCM. Caveats: the gold set is ours, and the policy is a placeholder until the extract arrives, which is why the conclusion is blocked. Hard question, 'is the LLM doing the maths?': no, a Decimal engine computes every ratio.");
+  s.addNotes("We score ourselves against all seven criteria with measured numbers. Extraction " + pct(ex.accuracy) + "; numeric " + nu.correct + " of " + nu.n + " against an independent exact-rational oracle and " + nu.certified_match + " of " + nu.certified_n + " against figures the issuer printed; 100 percent traceability; all ten policy rules run; " + CO.sections_populated + " of " + CO.sections_system + " IC-note sections; the reviewer journey passes. Productivity is " + pct(P.reduction, 0) + (P.measured ? ", using our own stopwatch study where timed and the 16-hour assumption elsewhere, to be repeated with DCM." : " against an assumed 16-hour baseline that we will validate with DCM.") + " Caveats: the gold set is ours, and the policy is a placeholder until the extract arrives, which is why the conclusion is blocked. Hard question, 'is the LLM doing the maths?': no, a Decimal engine computes every ratio.");
 
   // ============================================================== 7 WALKTHROUGH
   s = add("CONTENT", "Coverage & results");
@@ -310,8 +321,17 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     text(s, lg ? `${lg.correct}/${lg.n}` : "running", 10.4, 4.05, 2.1, 0.8, { size: 34, bold: true, color: C.accent3, font: "Cambria" });
     text(s, lg ? `TMC with the model gap fill, up from ${GEN.deals.tmc.first_run.correct}: ${lg.llm.filled + lg.llm.gap_fill.merge.filled} values only the model found, all queued for review; ${lg.wrong_verified.length} wrong verified. Partial: free-tier cap hit after ${lg.llm.gap_fill.calls} calls` : "model gap fill on TMC", 10.4, 4.85, 2.15, 1.5, { size: 10.5, color: C.text1 });
     const cal = GEN.calibration;
-    text(s, `Calibration: ${cal.predictions} committed values pooled, ${cal.wrong} wrong, Brier ${cal.brier.toFixed(3)}  ·  Synthetic edge cases: ${SYN ? SYN.passed + "/" + SYN.n : "n/a"} behave as stated in advance  ·  Next: SME layouts (₹ lakh, Indian GAAP) and a reviewer study on model-filled fields`, 0.6, 6.25, 9.4, 0.6, { size: 11, color: C.text1 });
-    s.addNotes("The honest answer to 'will it work on another IPO'. We hand-labelled four more public RHPs, including our first SME IPO, and scored before fixing anything. The SME one crashed on first contact; we fixed that generically, and it then read only 6 of 88 fields, three wrongly, taking risk factors from a boilerplate list. That is our clearest gap. What matters for a bank: on first contact it committed to only " + firsts.reduce((a, [, d]) => a + eff(d.first_run).wrong_values.length, 0) + " wrong values; everything else came back NOT FOUND, never a guess. Recall on a new issuer comes from the model gap fill, which must quote the page verbatim and sends every value it alone found to a reviewer.");
+    text(s, `Calibration: ${cal.predictions} committed values pooled, ${cal.wrong} wrong, Brier ${cal.brier.toFixed(3)}  ·  Synthetic edge cases: ${SYN ? SYN.passed + "/" + SYN.n : "n/a"} behave as stated in advance`, 0.6, 5.5, 9.4, 0.28, { size: 10, color: C.text1 });
+    text(s, "Why the SME RHP failed, and the clean-up stage we add next (scored on unseen SME RHPs before we claim it)", 0.6, 5.84, 9.4, 0.28, { size: 11, bold: true, color: C.text2 });
+    const SME = [["Amounts in ₹ lakh", "read each table's unit line; convert to crore in Decimal"],
+      ["Indian GAAP line names", "map to Ind AS lines (\u201cSales\u201d = revenue from operations)"],
+      ["\u201cFY 25-26\u201d, \u201c31.03.2026\u201d headers", "one period normaliser to FY2026"],
+      ["Risk factors from a preamble", "read only from the first numbered factor on"],
+      ["\u201cPage N of M\u201d folios", "PDF page index first; printed folio by majority vote (built)"],
+      ["Split tables", "layout model rebuilds rows; cells re-verified on the page"]];
+    SME.forEach(([a, b], i) => s.addText([{ text: a + " → ", options: { bold: true, color: C.accent2 } }, { text: b, options: { color: C.text1 } }],
+      { x: 0.6 + (i % 2) * 4.4, y: 6.12 + Math.floor(i / 2) * 0.25, w: (i % 2) ? 5.1 : 4.35, h: 0.25, fontSize: 9.5, margin: 0, valign: "middle", isTextBox: true }));
+    s.addNotes("The honest answer to 'will it work on another IPO'. We hand-labelled four more public RHPs, including our first SME IPO, and scored before fixing anything. The SME one crashed on first contact; we fixed that generically, and it then read only 6 of 88 fields, three wrongly, taking risk factors from a boilerplate list. That is our clearest gap, and the bottom of the slide is the fix: a cleaning stage for each failure we saw, lakh units, Indian GAAP names, period headers, the preamble trap, folios and split tables, each to be scored on SME RHPs it has never seen. What matters for a bank: on first contact it committed to only " + firsts.reduce((a, [, d]) => a + eff(d.first_run).wrong_values.length, 0) + " wrong values; everything else came back NOT FOUND, never a guess. Recall on a new issuer comes from the model gap fill, which must quote the page verbatim and sends every value it alone found to a reviewer.");
   }
 
   // ============================================================== 10 ARCHITECTURE + MODEL GATEWAY
@@ -368,16 +388,17 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   pres.addSection({ title: "Impact & roadmap" });
   s = add("CONTENT", "Impact & roadmap");
   s.addText("Impact, roadmap and the ask", { placeholder: "title" });
-  const hoursSaved = pr.baseline_manual_hours_ASSUMPTION - pr.reviewer_hours_ASSUMPTION;
+  const hoursSaved = (P.manual - P.tathya).toFixed(1);
   const BD = pr.baseline_breakdown, AUTO = { "read RHP & locate fields": "seconds · cited, verified", "build IPO Working": "seconds · live formulas",
     "anchor & market data": "seconds · schedule parsed", "policy & limit checks": "seconds · 10 rules", "draft IC note": "seconds · labelled sections" };
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-  const prodRows = Object.entries(BD).map(([k, h]) => [cell(cap(k), { size: 10.5 }), cell(`${h} h`, { size: 10.5 }), cell(AUTO[k] || "seconds", { size: 10.5, color: HEX.accent3 })]);
+  const prodRows = Object.entries(BD).map(([k, h]) => [cell(cap(k), { size: 10.5 }),
+    cell(k === "read RHP & locate fields" && T_MAN ? `${P.locate.toFixed(1)} h†` : `${h} h`, { size: 10.5 }), cell(AUTO[k] || "seconds", { size: 10.5, color: HEX.accent3 })]);
   s.addTable([[hdr("First-draft stage"), hdr("Manual today*"), hdr("With TATHYA")], ...prodRows,
-    [cell("Reviewer checks, corrects, approves", { size: 10.5 }), cell("in the above", { size: 10.5, color: MUTED }), cell(`${pr.reviewer_hours_ASSUMPTION} h*`, { size: 10.5 })],
-    [cell("Total", { bold: true, size: 11 }), cell(`${pr.baseline_manual_hours_ASSUMPTION} h`, { bold: true, size: 11 }), cell(`${pr.reviewer_hours_ASSUMPTION} h + ${tm.pipeline_warm_seconds} s → ${pct(pr.reduction, 0)} less`, { bold: true, size: 11, color: HEX.accent3, fill: "EAF5EF" })]],
+    [cell("Reviewer checks, corrects, approves", { size: 10.5 }), cell("in the above", { size: 10.5, color: MUTED }), cell(T_REV ? `${hm(P.review)}† (timed)` : `${pr.reviewer_hours_ASSUMPTION} h*`, { size: 10.5 })],
+    [cell("Total", { bold: true, size: 11 }), cell(`${P.manual.toFixed(1)} h`, { bold: true, size: 11 }), cell(`${hm(P.review)} + ${tm.pipeline_warm_seconds} s → ${pct(P.reduction, 0)} less`, { bold: true, size: 11, color: HEX.accent3, fill: "EAF5EF" })]],
   { x: 0.6, y: 1.35, w: 5.6, colW: [2.45, 1.25, 1.9], rowH: 0.36, border: BORDER, margin: 0.05 });
-  text(s, `*Assumed until a timed DCM study in the PoC; machine time is measured. ${hoursSaved} analyst hours freed per IPO.`, 0.6, 4.3, 5.6, 0.45, { size: 9.5, italic: true, color: MUTED });
+  text(s, P.measured ? `†Timed by our team on Tonbo${T_MAN ? ` (${T_MAN.n_timed} fields by hand, ${T_MAN.seconds_per_field} s each, scaled to ${T_MAN.n_fields_total})` : ""}${T_REV ? `; one timed review to approval` : ""}. *Other stages assumed until AU's DCM repeats the study. ${hoursSaved} h freed per IPO.` : `*Assumed until a timed DCM study in the PoC; machine time is measured. ${hoursSaved} analyst hours freed per IPO.`, 0.6, 4.3, 5.6, 0.45, { size: 9.5, italic: true, color: MUTED });
   const phases = [["MVP · built now", C.accent3, ["Cited extraction + verifier", "Calc + policy engines", "4 outputs + audit chain", "Reviewer app, 10 screens"]],
     ["PoC · 8–10 weeks", C.accent6, ["AU AWS account, Bedrock", "AU SSO, real policy + CME", "Licensed NSE/BSE snapshots", "DCM time study, pen-test"]],
     ["Scale · 2–3 quarters", C.accent5, ["Bond / CP / NCD notes", "Credit appraisal memos", "Vendor due-diligence packs", "Multi-desk dashboards"]]];
@@ -397,7 +418,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   links(s, 0.6, 5.75, 12.1, C.text1, "center");
   card(pres, s, 0.6, 6.25, 12.1, 0.6, { fill: C.text2, name: "tagline" });
   text(s, "TATHYA · Every number has a page. Every decision has a human.", 0.8, 6.25, 11.7, 0.62, { size: 16, bold: true, italic: true, color: C.accent2, font: "Cambria", valign: "middle", align: "center" });
-  s.addNotes("Impact: against an assumed 16-hour manual first draft, TATHYA needs seconds of compute plus about three hours of review, about " + pct(pr.reduction, 0) + " less, or " + hoursSaved + " analyst hours per IPO; the baseline needs AU's validation, so we show the formula rather than a rupee figure. The bigger value is risk: limits always tested, uncertainty blocked, and an audit trail an inspector can follow. The PoC takes eight to ten weeks in AU's own AWS account, and the same engine extends to bond notes and credit appraisal memos. Our ask: a DCM mentor, the UC2 data package and a Bedrock sandbox. Every number has a page; every decision has a human. Thank you.");
+  s.addNotes("Impact: against a " + P.manual.toFixed(1) + "-hour manual first draft" + (P.measured ? " (stopwatch-timed by our team where marked, assumed elsewhere)" : " (assumed)") + ", TATHYA needs seconds of compute plus " + hm(P.review) + " of review, about " + pct(P.reduction, 0) + " less, or " + hoursSaved + " analyst hours per IPO; the baseline needs AU's validation, so we show the formula rather than a rupee figure. The bigger value is risk: limits always tested, uncertainty blocked, and an audit trail an inspector can follow. The PoC takes eight to ten weeks in AU's own AWS account, and the same engine extends to bond notes and credit appraisal memos. Our ask: a DCM mentor, the UC2 data package and a Bedrock sandbox. Every number has a page; every decision has a human. Thank you.");
 
   const out = path.join(__dirname, "TATHYA_UC2_Deck.pptx");
   await pres.writeFile({ fileName: out });
