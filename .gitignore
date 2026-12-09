@@ -34,3 +34,4 @@ deals/*/inputs/**
 !deals/*/inputs/public/
 !deals/*/inputs/public/manifest.json
 backend/build/
+demo/
