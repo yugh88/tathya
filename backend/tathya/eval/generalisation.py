@@ -79,7 +79,7 @@ def main(rerun: bool = True) -> dict[str, Any]:
         fr = next((f for f in first if f["deal"] == d.name), None)
         entry = {**c, "case": gold.get("case"), "first_run": fr,
                  "role": "held-out (never tuned on)" if fr and fr.get("still_heldout") else "dev (fixed after its first run)"}
-        ls = ROOT / "var" / "deals" / d.name / "llm_score.json"
+        ls = ROOT / "eval" / "generalisation" / f"{d.name}_llm_score.json"  # copied from var/deals/<id>/ after a model run
         if ls.exists():
             entry["llm_gap_fill"] = json.loads(ls.read_text())
         deals[d.name] = entry
@@ -102,9 +102,17 @@ def render(g: dict[str, Any]) -> list[str]:
         if lg:
             L += ["", f"LLM gap fill on {name} (model path never tuned on this RHP; public document only): "
                       f"**{lg['correct']}/{lg['n']}** fields correct ({lg['correct_verified']} verified by rules, "
-                      f"{lg['correct_needs_review']} model-only and queued for review); wrong values verified: "
+                      f"{lg['correct_needs_review']} queued for review, of which "
+                      f"{lg['llm'].get('filled', 0) + lg['llm'].get('gap_fill', {}).get('merge', {}).get('filled', 0)} "
+                      "were found only by the model); wrong values verified: "
                       f"{len(lg['wrong_verified'])}, wrong but flagged for review: {len(lg['wrong_flagged'])}; "
                       f"model calls {lg['llm'].get('gap_fill', {}).get('calls', 'n/a')}."]
+            gf = lg["llm"].get("gap_fill", {})
+            if gf.get("fallback"):
+                L += ["", f"**Partial run:** the gap fill stopped after {gf.get('calls')} calls ({gf['fallback']}: the "
+                          "free-tier API allows 20 requests per model per day). It returned "
+                          f"{gf.get('returned')} values, all verbatim-verified; the remaining missing fields were never "
+                          "asked. This is a lower bound on what the model path recovers, not its ceiling."]
     c = g["calibration"]
     L += ["", "Reading: the rule-based extractor is precise (almost every value it commits to is right) but its recall on "
               "RHPs drafted differently is low; misses surface as NOT FOUND, never as guesses. Recall on new issuers "

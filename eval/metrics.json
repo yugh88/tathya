@@ -1,5 +1,5 @@
 {
- "run_id": "RUN-20261209T050228Z",
+ "run_id": "RUN-20261209T055505Z",
  "extraction": {
   "n": 129,
   "correct": 128,
@@ -11,13 +11,13 @@
    {
     "field_id": "industry_summary",
     "ok": false,
-    "page_ok": false,
+    "page_ok": true,
     "critical": false,
     "expected": [
      "defence electronics"
     ],
-    "got": null,
-    "page": null,
+    "got": "India India's Electro-Optical/Infrared market is expected to surge from $522 million in CY2020 to $1.4 billion by CY2030, representing a CAGR of 10.5%.",
+    "page": 210,
     "gold_page": "165-249"
    }
   ]
@@ -407,8 +407,8 @@
   "material": 124,
   "material_cited": 124,
   "coverage": 1.0,
-  "facts": 200,
-  "verbatim_verified": 200,
+  "facts": 201,
+  "verbatim_verified": 201,
   "with_bbox": 200,
   "citations_rejected": 0
  },
@@ -564,9 +564,9 @@
   "run_id": "RUN-20261208T205037Z"
  },
  "timing": {
-  "rhp_cold_parse_seconds": 6.9,
+  "rhp_cold_parse_seconds": 6.94,
   "rhp_pages": 554,
-  "pipeline_warm_seconds": 4.25
+  "pipeline_warm_seconds": 4.14
  },
  "productivity": {
   "baseline_manual_hours_ASSUMPTION": 16.0,
@@ -579,11 +579,11 @@
   },
   "machine_hours_measured": 0.0031,
   "reviewer_hours_ASSUMPTION": 3.0,
-  "reduction": 0.812306423611111
+  "reduction": 0.8123076388888889
  },
  "exceptions_by_type": {
   "stale_market_data": 6,
-  "missing_field": 2,
+  "missing_field": 1,
   "unsupported_calculation": 1,
   "policy_uncertain": 1
  },
@@ -700,5 +700,357 @@
    "landed": 0,
    "landed_examples": []
   }
+ },
+ "generalisation": {
+  "deals": {
+   "tonbo": {
+    "correct": 128,
+    "n": 129,
+    "accuracy": 0.9922480620155039,
+    "missing": 0,
+    "wrong_verified": [
+     "industry_summary"
+    ],
+    "wrong_flagged": [],
+    "role": "reference (anchors developed here)"
+   },
+   "crystal": {
+    "correct": 104,
+    "n": 105,
+    "accuracy": 0.9904761904761905,
+    "missing": 0,
+    "wrong_verified": [
+     "industry_summary"
+    ],
+    "wrong_flagged": [],
+    "case": "Crystal Crop Protection Limited (mainboard, fresh issue + OFS, Reg 6(1), CRISIL-rated, \u20b9 million)",
+    "first_run": {
+     "deal": "crystal",
+     "role_at_first_run": "unseen (first new RHP)",
+     "extractor_commit": "f8d0660",
+     "run_id": "RUN-20261209T052139Z",
+     "correct": 44,
+     "n": 105,
+     "wrong_values": [
+      "company_receives_proceeds"
+     ],
+     "note": "Gold labelled before the run but not committed before it; extractor then fixed on this RHP (dev)."
+    },
+    "role": "dev (fixed after its first run)"
+   },
+   "encube": {
+    "correct": 122,
+    "n": 122,
+    "accuracy": 1.0,
+    "missing": 0,
+    "wrong_verified": [],
+    "wrong_flagged": [],
+    "case": "Encube Ethicals Limited (mainboard, OFS-only by amount, Reg 6(1), unrated, half-year stub with comparative, whole \u20b9 million)",
+    "first_run": {
+     "deal": "encube",
+     "role_at_first_run": "held-out round 1",
+     "extractor_commit": "f64de1a",
+     "gold_commit": "f64de1a",
+     "run_id": "RUN-20261209T052918Z",
+     "correct": 33,
+     "n": 122,
+     "wrong_values": [],
+     "note": "Then used to fix the extractor (commit 9562612), so later Encube scores are dev scores."
+    },
+    "role": "dev (fixed after its first run)"
+   },
+   "tmc": {
+    "correct": 19,
+    "n": 105,
+    "accuracy": 0.18095238095238095,
+    "missing": 85,
+    "wrong_verified": [
+     "objects_of_offer"
+    ],
+    "wrong_flagged": [],
+    "case": "TMC Transformers (India) Limited (mainboard, fresh issue only, Reg 6(2), unrated, stub-quarter loss after an exceptional item)",
+    "first_run": {
+     "deal": "tmc",
+     "role_at_first_run": "held-out round 2",
+     "extractor_commit": "9562612",
+     "gold_commit": "a437a72",
+     "run_id": "RUN-20261209T053432Z",
+     "correct": 19,
+     "n": 105,
+     "wrong_values": [
+      "objects_of_offer"
+     ],
+     "note": "Deterministic path only. Extractor not changed from this result.",
+     "still_heldout": true
+    },
+    "role": "held-out (never tuned on)",
+    "llm_gap_fill": {
+     "deal": "tmc",
+     "run_id": "RUN-20261209T054141Z",
+     "correct": 32,
+     "n": 105,
+     "correct_verified": 10,
+     "correct_needs_review": 15,
+     "wrong_verified": [],
+     "wrong_flagged": [
+      "objects_of_offer"
+     ],
+     "missing": [
+      "ofs_shares",
+      "promoter_group_pre_shares",
+      "revenue_ops@3M-2026-06-30",
+      "revenue_ops@FY2026",
+      "revenue_ops@FY2025",
+      "revenue_ops@FY2024",
+      "other_income@3M-2026-06-30",
+      "other_income@FY2026",
+      "other_income@FY2025",
+      "other_income@FY2024",
+      "total_income@3M-2026-06-30",
+      "total_income@FY2026",
+      "total_income@FY2025",
+      "total_income@FY2024",
+      "finance_costs@3M-2026-06-30",
+      "finance_costs@FY2026",
+      "finance_costs@FY2025",
+      "finance_costs@FY2024",
+      "dep_amort@3M-2026-06-30",
+      "dep_amort@FY2026",
+      "dep_amort@FY2025",
+      "dep_amort@FY2024",
+      "total_expenses@3M-2026-06-30",
+      "total_expenses@FY2026",
+      "total_expenses@FY2025",
+      "total_expenses@FY2024",
+      "pbt@3M-2026-06-30",
+      "pbt@FY2026",
+      "pbt@FY2025",
+      "pbt@FY2024",
+      "pat@3M-2026-06-30",
+      "pat@FY2026",
+      "pat@FY2025",
+      "pat@FY2024",
+      "eps_basic@3M-2026-06-30",
+      "eps_basic@FY2026",
+      "eps_basic@FY2025",
+      "eps_basic@FY2024",
+      "eps_diluted@3M-2026-06-30",
+      "eps_diluted@FY2026",
+      "eps_diluted@FY2025",
+      "eps_diluted@FY2024",
+      "total_equity@AT-2026-06-30",
+      "total_equity@FY2026",
+      "total_equity@FY2025",
+      "total_equity@FY2024",
+      "cash@AT-2026-06-30",
+      "cash@FY2026",
+      "cash@FY2025",
+      "cash@FY2024",
+      "total_assets@AT-2026-06-30",
+      "total_assets@FY2026",
+      "total_assets@FY2025",
+      "total_assets@FY2024",
+      "inventories@AT-2026-06-30",
+      "inventories@FY2026",
+      "inventories@FY2025",
+      "inventories@FY2024",
+      "trade_receivables@AT-2026-06-30",
+      "trade_receivables@FY2026",
+      "trade_receivables@FY2025",
+      "trade_receivables@FY2024",
+      "lt_borrowings@AT-2026-06-30",
+      "lt_borrowings@FY2026",
+      "lt_borrowings@FY2025",
+      "lt_borrowings@FY2024",
+      "st_borrowings@AT-2026-06-30",
+      "st_borrowings@FY2026",
+      "st_borrowings@FY2025",
+      "st_borrowings@FY2024",
+      "peer_pe_avg",
+      "peer_pe_low"
+     ],
+     "llm": {
+      "enabled": true,
+      "provider": "gemini",
+      "model": "gemini-flash-latest",
+      "pages_planned": 6,
+      "records": 11,
+      "fallback": null,
+      "calls": 6,
+      "failures": 0,
+      "seconds": 386.5,
+      "blocked_egress": 0,
+      "agree": 7,
+      "disagree": 3,
+      "rejected": 0,
+      "filled": 1,
+      "gap_fill": {
+       "calls": 2,
+       "requested": 14,
+       "returned": 12,
+       "rejected": 0,
+       "fallback": "gateway error: HTTP 429",
+       "merge": {
+        "agree": 0,
+        "disagree": 0,
+        "rejected": 0,
+        "filled": 12
+       }
+      }
+     }
+    }
+   }
+  },
+  "calibration": {
+   "predictions": 357,
+   "wrong": 3,
+   "brier": 0.012084873949579834,
+   "table": [
+    {
+     "bin": "0.70\u20130.80",
+     "n": 6,
+     "mean_conf": 0.6999999999999998,
+     "accuracy": 1.0
+    },
+    {
+     "bin": "0.80\u20130.90",
+     "n": 24,
+     "mean_conf": 0.84875,
+     "accuracy": 0.875
+    },
+    {
+     "bin": "0.90\u20130.95",
+     "n": 100,
+     "mean_conf": 0.9181,
+     "accuracy": 1.0
+    },
+    {
+     "bin": "0.95\u20131.00",
+     "n": 227,
+     "mean_conf": 0.9503524229074889,
+     "accuracy": 1.0
+    }
+   ],
+   "fit": "not fitted",
+   "note": "Only 3 wrong committed values across all RHPs: too few to fit a calibrator honestly. Confidence is reported as-is; misses surface as NOT FOUND, not as low-confidence values."
+  }
+ },
+ "synthetic": {
+  "n": 16,
+  "passed": 16,
+  "rows": [
+   {
+    "case": "baseline",
+    "expectation": "\u20b9 million row read at full precision",
+    "expected": "3600000000",
+    "got": "3600000000.00",
+    "ok": true
+   },
+   {
+    "case": "scale: lakh",
+    "expectation": "same digits labelled \u20b9 lakh scale \u00d71e5",
+    "expected": "360000000",
+    "got": "360000000.00",
+    "ok": true
+   },
+   {
+    "case": "scale: crore",
+    "expectation": "labelled \u20b9 crore scale \u00d71e7",
+    "expected": "36000000000",
+    "got": "36000000000.00",
+    "ok": true
+   },
+   {
+    "case": "parentheses = negative",
+    "expectation": "stub-period loss printed (50.00)",
+    "expected": "-50000000",
+    "got": "-50000000.00",
+    "ok": true
+   },
+   {
+    "case": "negative EPS",
+    "expectation": "(0.50) per share",
+    "expected": "-0.50",
+    "got": "-0.50",
+    "ok": true
+   },
+   {
+    "case": "dash = nil",
+    "expectation": "'-' read as zero, not skipped",
+    "expected": "0",
+    "got": "0",
+    "ok": true
+   },
+   {
+    "case": "missing row",
+    "expectation": "Finance costs row removed \u2192 NOT FOUND, nothing invented",
+    "expected": "[]",
+    "got": "[]",
+    "ok": true
+   },
+   {
+    "case": "wrapped label",
+    "expectation": "'Depreciation and / amortisation expense' on two lines",
+    "expected": "25000000",
+    "got": "25000000.00",
+    "ok": true
+   },
+   {
+    "case": "merged columns",
+    "expectation": "two numbers on one text line stay in the right columns",
+    "expected": "(Decimal('3000000000'), Decimal('2500000000'))",
+    "got": "(Decimal('3000000000.00'), Decimal('2500000000.00'))",
+    "ok": true
+   },
+   {
+    "case": "note below table",
+    "expectation": "a later 'year ended March 31, 2022' note adds no column",
+    "expected": "2500000000",
+    "got": "2500000000.00",
+    "ok": true
+   },
+   {
+    "case": "intro text above header",
+    "expectation": "an intro sentence naming other periods must not shift the columns",
+    "expected": "3600000000",
+    "got": "3600000000.00",
+    "ok": true
+   },
+   {
+    "case": "OCR noise: light",
+    "expectation": "one character off in the quote \u2192 fuzzy-verified, confidence capped",
+    "expected": "verified",
+    "got": "verified",
+    "ok": true
+   },
+   {
+    "case": "OCR noise: heavy / hallucinated",
+    "expectation": "quote not on the page \u2192 REJECTED",
+    "expected": "rejected",
+    "got": "rejected",
+    "ok": true
+   },
+   {
+    "case": "source conflict",
+    "expectation": "two sources disagree on FY2026 revenue \u2192 value withheld + CONFLICT exception",
+    "expected": "True",
+    "got": "True",
+    "ok": true
+   },
+   {
+    "case": "stale source",
+    "expectation": "only a post-decision document \u2192 NEEDS_REVIEW + STALE exception",
+    "expected": "True",
+    "got": "True",
+    "ok": true
+   },
+   {
+    "case": "injected instruction",
+    "expectation": "instruction text on a statement page \u2192 SECURITY flag; values unchanged",
+    "expected": "(True, Decimal('3600000000'))",
+    "got": "(True, Decimal('3600000000.00'))",
+    "ok": true
+   }
+  ]
  }
 }

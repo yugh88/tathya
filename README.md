@@ -37,7 +37,7 @@ To run another IPO, put its public RHP under `deals/<id>/inputs/public/` with a 
 All numbers are produced by `make eval`; none is typed by hand. The gold sets are team-labelled, not the organiser's answer key.
 
 - **Tonbo (reference RHP):** extraction 128/129; calculations 47/47 against an independent exact-rational oracle and 10/10 against the issuer's printed figures; 124/124 material facts cited; 10/10 policy statuses; IC note 9/9 sections.
-- **Never-seen RHPs (first run, gold labelled first):** Crystal Crop 44/105, Encube 33/122, TMC 19/105. Two wrong values in 332 fields; every other miss was an explicit NOT FOUND. Fixes made after a first run turn that RHP into a dev set, so later scores on it are optimistic.
+- **Never-seen RHPs (first run, gold labelled first):** Crystal Crop 44/105, Encube 33/122, TMC 19/105. Two wrong values in 332 fields; every other miss was an explicit NOT FOUND. Fixes made after a first run turn that RHP into a dev set, so later scores on it are optimistic. On held-out TMC the model gap fill raised 19 → 32/105 with no wrong value verified, in a run cut short by the free API tier's daily cap.
 - **Prompt injection:** 0/120 attacker values verified when the model fully obeys the attack. The phrase tripwire catches only 4/15 new wordings, so values rely on verification, not detection.
 - **Synthetic edge cases:** all pass (scale labels, bracket negatives, missing rows, merged columns, OCR noise, conflicts, stale sources).
 
