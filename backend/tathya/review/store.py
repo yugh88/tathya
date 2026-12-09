@@ -154,8 +154,8 @@ class ReviewStore:
         """Team time study: 'review_start' opens a timed review (closed by the next approval); 'manual_test' stores a
         stopwatch run of finding fields in the RHP by hand. Recorded like any action, so it is audited."""
         self._authorize("timing", role)
-        if subject not in ("review_start", "manual_test"):
-            raise ReviewError("timing subject must be review_start or manual_test")
+        if subject not in ("review_start", "manual_test", "stage_sample"):
+            raise ReviewError("timing subject must be review_start, manual_test or stage_sample")
         if subject == "manual_test":
             fields = payload.get("fields")
             if not isinstance(fields, list) or not 1 <= len(fields) <= 30:
@@ -166,6 +166,17 @@ class ReviewStore:
                     raise ReviewError("each timed field needs seconds between 0 and 7200")
             payload = {"fields": [{"field_id": str(f.get("field_id", ""))[:80], "seconds": round(float(f["seconds"]), 1),
                                    "answer": str(f.get("answer", ""))[:200]} for f in fields]}
+        elif subject == "stage_sample":
+            from tathya.review.timing import STAGES
+
+            stage, items, sec = payload.get("stage"), payload.get("items"), payload.get("seconds")
+            if stage not in STAGES:
+                raise ReviewError(f"stage must be one of {', '.join(STAGES)}")
+            if not isinstance(items, int) or not 1 <= items <= 500:
+                raise ReviewError("items done must be a whole number from 1 to 500")
+            if not isinstance(sec, (int, float)) or not 1 <= sec <= 36000:
+                raise ReviewError("seconds must be between 1 and 36000")
+            payload = {"stage": stage, "items": items, "seconds": round(float(sec), 1)}
         else:
             payload = {}
         return self._append(run["run_id"], "timing", subject, user, role, None, payload, "team time study")

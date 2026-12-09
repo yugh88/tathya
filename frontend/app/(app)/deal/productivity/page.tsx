@@ -18,11 +18,13 @@ export default function Productivity() {
   const locateAssumed = bd["read RHP & locate fields"];
   const m = tm.manual && !tm.manual.excluded ? tm.manual : null, r = tm.review?.approved && tm.review.full_review_hours ? tm.review : null;
   const locate = m ? m.extrapolated_hours : locateAssumed;
-  const manual = p.baseline_manual_hours_ASSUMPTION - locateAssumed + locate;
+  const sg: Record<string, any> = tm.stages || {};
+  const hoursOf = (k: string) => (k === "read RHP & locate fields" ? locate : sg[k] ? sg[k].extrapolated_hours : bd[k]);
+  const manual = Object.keys(bd).reduce((a, k) => a + hoursOf(k), 0);
   const review = r ? r.full_review_hours : p.reviewer_hours_ASSUMPTION;
   const tathya = p.machine_hours_measured + review;
   const reduction = 1 - tathya / manual;
-  const measured = !!(m || r);
+  const measured = !!(m || r || Object.keys(sg).length);
   return (
     <div className="stack">
       <PageHead eyebrow="Govern" title="Productivity"
@@ -40,8 +42,9 @@ export default function Productivity() {
             {Object.entries(bd).map(([k, v], i) => (
               <tr key={k}>
                 <td>{k}</td>
-                <td className="num">{k === "read RHP & locate fields" ? locate.toFixed(2) : v.toFixed(2)} h</td>
-                <td className="small">{k === "read RHP & locate fields" && m ? <span className="chip pass">Timed: {m.seconds_per_field} s/field × {m.n_fields_total}</span> : <span className="chip">Assumed</span>}</td>
+                <td className="num">{hoursOf(k).toFixed(2)} h</td>
+                <td className="small">{k === "read RHP & locate fields" && m ? <span className="chip pass">Timed: {m.seconds_per_field} s/field × {m.n_fields_total}</span>
+                  : sg[k] ? <span className="chip pass">Timed: {sg[k].seconds_per_item} s/item × {sg[k].total_items}</span> : <span className="chip">Assumed</span>}</td>
                 {i === 0 && <td className="num" rowSpan={Object.keys(bd).length}>{(p.machine_hours_measured * 3600).toFixed(1)} s</td>}
                 {i === 0 && <td className="small" rowSpan={Object.keys(bd).length}><span className="chip pass">Measured</span></td>}
               </tr>
@@ -51,11 +54,12 @@ export default function Productivity() {
             <tr className="total"><td>Total</td><td className="num">{manual.toFixed(2)} h</td><td /><td className="num">{tathya.toFixed(2)} h</td><td className="small">{Math.round(reduction * 100)}% less</td></tr>
           </tbody>
         </table>
-        <p className="small muted">Timed by the project team on Tonbo, not by AU&apos;s DCM analysts; the PoC repeats the study with them. Untimed stages keep the 16-hour assumption.</p>
+        <p className="small muted">Timed by the project team on Tonbo, not by AU&apos;s DCM analysts; the PoC repeats the study with them. Untimed stages keep their assumed hours.</p>
       </div>
       {tm.manual?.excluded && <div className="card small" role="note"><b>Last field-finding test not used:</b> {tm.manual.excluded}</div>}
       <ManualTest fields={tm.manual_fields || []} result={tm.manual} onDone={loadTiming} />
       <ReviewTimer review={tm.review} cap={tm.idle_cap_seconds} onChange={loadTiming} />
+      <StageStudy tasks={tm.stage_tasks || []} results={sg} onDone={loadTiming} />
     </div>
   );
 }
@@ -142,6 +146,56 @@ function ReviewTimer({ review, cap, onChange }: { review: any; cap: number; onCh
           <tr><td>Work done</td><td>{review.actions} actions · {review.fields_touched} field{review.fields_touched === 1 ? "" : "s"} accepted or corrected · {review.sections_marked} sections marked · {review.users.join(", ")}</td></tr>
         </tbody></table>
       )}
+    </div>
+  );
+}
+
+function StageStudy({ tasks, results, onDone }: { tasks: { stage: string; unit: string; task: string; total: number }[]; results: Record<string, any>; onDone: () => void }) {
+  const [running, setRunning] = useState<string | null>(null);
+  const [t0, setT0] = useState(0);
+  const [now, setNow] = useState(0);
+  const [done, setDone] = useState<Record<string, { seconds: number; items: string }>>({});
+  const [msg, setMsg] = useState<string | null>(null);
+  useEffect(() => {
+    if (!running) return;
+    const h = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(h);
+  }, [running]);
+  const start = (k: string) => { setMsg(null); setRunning(k); setT0(Date.now()); setNow(Date.now()); };
+  const stop = (k: string) => { setDone({ ...done, [k]: { seconds: (Date.now() - t0) / 1000, items: done[k]?.items || "" } }); setRunning(null); };
+  const save = async (k: string) => {
+    const d = done[k], items = parseInt(d.items, 10);
+    if (!items || items < 1) { setMsg("Enter how many items you completed."); return; }
+    try { await api("/api/timing", { method: "POST", json: { subject: "stage_sample", payload: { stage: k, items, seconds: Math.round(d.seconds) } } }); setMsg(`Saved: ${k}.`); onDone(); }
+    catch (e: any) { setMsg(`Not saved: ${e.message}`); }
+  };
+  return (
+    <div className="card stack">
+      <h2>Time study 3 · the other manual stages, on a sample</h2>
+      <p className="small">Do each task by hand, outside TATHYA (Excel, the RHP PDF, a blank document), the way an analyst would. Press Start, do the work, press Stop,
+        enter how many items you actually completed, then Save. The time per item is scaled to the stage&apos;s full size on this IPO. One timer runs at a time.</p>
+      <table>
+        <thead><tr><th>Stage</th><th>Sample task</th><th>Timer</th><th>Items done</th><th>Result</th></tr></thead>
+        <tbody>{tasks.map((t) => {
+          const d = done[t.stage], r = results[t.stage], on = running === t.stage;
+          return (
+            <tr key={t.stage}>
+              <td><b>{t.stage}</b><div className="small muted">{t.total} {t.unit}s in this IPO</div></td>
+              <td className="small">{t.task}</td>
+              <td className="nowrap">
+                {on ? <><b className="tabular">{fmt((now - t0) / 1000)}</b> <button className="btn primary" onClick={() => stop(t.stage)}>Stop</button></>
+                  : <button className="btn" disabled={!!running} onClick={() => start(t.stage)}>{d || r ? "Restart" : "Start"}</button>}
+                {d && !on && <div className="small tabular">{fmt(d.seconds)}</div>}
+              </td>
+              <td>{d && !on ? <div className="row"><input style={{ width: 70 }} inputMode="numeric" aria-label={`${t.unit}s completed`} value={d.items}
+                onChange={(e) => setDone({ ...done, [t.stage]: { ...d, items: e.target.value.replace(/[^0-9]/g, "") } })} />
+                <button className="btn primary" onClick={() => save(t.stage)}>Save</button></div> : <span className="muted small">after Stop</span>}</td>
+              <td className="small">{r ? <>{r.items} in {fmt(r.seconds)} → <b>{r.seconds_per_item} s/{t.unit}</b> × {r.total_items} = <b>{r.extrapolated_hours} h</b></> : <span className="muted">not timed</span>}</td>
+            </tr>
+          );
+        })}</tbody>
+      </table>
+      {msg && <p className="small" role="status">{msg}</p>}
     </div>
   );
 }

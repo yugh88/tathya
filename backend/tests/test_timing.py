@@ -54,3 +54,15 @@ def test_timing_rules(tmp_path):
         st.timing(run, "other", {}, "asha", "analyst")
     st.timing(run, "review_start", {}, "asha", "analyst")
     assert st.audit.events[-1].action == "review:timing"
+
+
+def test_stage_sample_scales_to_stage_size(tmp_path):
+    st, run = ReviewStore(tmp_path), _run()
+    run["metrics"] = [{}] * 94
+    st.timing(run, "stage_sample", {"stage": "build IPO Working", "items": 5, "seconds": 600}, "asha", "analyst")
+    g = summary(st.actions("RUN-T"), run=run)["stages"]["build IPO Working"]
+    assert g["seconds_per_item"] == 120 and g["total_items"] == 94 and g["extrapolated_hours"] == round(120 * 94 / 3600, 2)
+    with pytest.raises(ReviewError):
+        st.timing(run, "stage_sample", {"stage": "make tea", "items": 1, "seconds": 60}, "asha", "analyst")
+    with pytest.raises(ReviewError):
+        st.timing(run, "stage_sample", {"stage": "draft IC note", "items": 0, "seconds": 60}, "asha", "analyst")

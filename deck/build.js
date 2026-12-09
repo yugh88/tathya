@@ -27,10 +27,15 @@ const TS = fs.existsSync(TSP) ? JSON.parse(fs.readFileSync(TSP, "utf8")) : {};
 const T_MAN = TS.manual && !TS.manual_excluded ? TS.manual : null, T_REV = TS.review && TS.review.approved && TS.review.full_review_hours ? TS.review : null;
 const LOC_A = pr.baseline_breakdown["read RHP & locate fields"];
 const P = { locate: T_MAN ? T_MAN.extrapolated_hours : LOC_A, review: T_REV ? T_REV.full_review_hours : pr.reviewer_hours_ASSUMPTION };
-P.manual = pr.baseline_manual_hours_ASSUMPTION - LOC_A + P.locate;
+const STG = TS.stages || {};
+P.hours = (k) => (k === "read RHP & locate fields" ? P.locate : STG[k] ? STG[k].extrapolated_hours : pr.baseline_breakdown[k]);
+P.timed = (k) => (k === "read RHP & locate fields" ? !!T_MAN : !!STG[k]);
+P.manual = Object.keys(pr.baseline_breakdown).reduce((a, k) => a + P.hours(k), 0);
+P.allManualTimed = Object.keys(pr.baseline_breakdown).every((k) => P.timed(k));
+P.anyManualTimed = Object.keys(pr.baseline_breakdown).some((k) => P.timed(k));
 P.tathya = pr.machine_hours_measured + P.review;
 P.reduction = 1 - P.tathya / P.manual;
-P.measured = !!(T_MAN || T_REV);
+P.measured = !!(T_MAN || T_REV || Object.keys(STG).length);
 const hm = (h) => (h >= 1 ? `${h.toFixed(1)} h` : `${Math.round(h * 60)} min`);
 const UIJ = (() => { try { return fs.readFileSync(path.join(SHOTS, "journey_result.txt"), "utf8").split("\n")[0].trim(); } catch { return "n/a"; } })();
 const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUAL_REVIEW: "accent5" };
@@ -104,7 +109,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   s = add("CONTENT", "Problem & solution");
   s.addText("Every IPO appraisal is rebuilt by hand from 500+ pages", { placeholder: "title" });
   const probStats = [["554", "pages in the Tonbo RHP alone"], ["8", "source types: RHP, anchor letter, NSE pages, ads, rating, policy, CME, samples"],
-    ["10", "policy tests per IPO: 7 mandatory checks + issuer, annual and CME limits"], [`~${Math.round(P.manual)} h`, T_MAN ? "manual first draft: field search timed by us, other stages assumed" : "assumed manual first draft (to validate with AU DCM)"]];
+    ["10", "policy tests per IPO: 7 mandatory checks + issuer, annual and CME limits"], [`~${Math.round(P.manual)} h`, P.allManualTimed ? "manual first draft, every stage timed by us on samples" : P.anyManualTimed ? "manual first draft: some stages timed by us, the rest assumed" : "assumed manual first draft (to validate with AU DCM)"]];
   probStats.forEach(([b, l], i) => {
     const x = 0.6 + (i % 2) * 3.05, y = 1.4 + Math.floor(i / 2) * 1.9;
     card(pres, s, x, y, 2.85, 1.75, { name: "stat-card" });
@@ -132,7 +137,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     text(s, d, x + 0.8, 5.72, 3.0, 0.72, { size: 10.5, color: C.text1 });
   });
   text(s, "Sources: AU Q2 FY27 results (Oct-2026); AU–Intellect Purple Fabric release (May-2026); Dailoqa + AWS (May-2026); Grant Thornton Bharat FY26 IPO review (Aug-2026).", 0.6, 6.6, 12.1, 0.3, { size: 9, color: MUTED });
-  s.addNotes("The problem in AU's words: DCM reads a 500-plus-page RHP, gathers anchor and market data, applies the Investment Policy and drafts an IC note. For Tonbo that is 554 pages, eight source types and ten policy tests. A manual first draft takes about " + Math.round(P.manual) + " hours: " + (T_MAN ? "we timed the field search ourselves and assume the other stages" : "an assumption") + ", to validate with DCM. The risks are transcription errors, silent conflict resolution and no trail from a number to its page. Why now: AU is growing fast, is openly AI-first on AWS Bedrock, and the IPO market now rewards selective appraisal.");
+  s.addNotes("The problem in AU's words: DCM reads a 500-plus-page RHP, gathers anchor and market data, applies the Investment Policy and drafts an IC note. For Tonbo that is 554 pages, eight source types and ten policy tests. A manual first draft takes about " + Math.round(P.manual) + " hours: " + (P.allManualTimed ? "we timed a sample of every stage ourselves" : P.anyManualTimed ? "we timed some stages ourselves and assume the rest" : "an assumption") + ", to validate with DCM. The risks are transcription errors, silent conflict resolution and no trail from a number to its page. Why now: AU is growing fast, is openly AI-first on AWS Bedrock, and the IPO market now rewards selective appraisal.");
 
   // ============================================================== 3 SOLUTION
   s = add("CONTENT", "Problem & solution");
@@ -223,8 +228,8 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
         `${po.correct}/${po.evaluated} as expected · conclusion BLOCKED`, "Placeholder policy and SYNTHETIC limits until AU's extract"],
       ["Output completeness", "Required outputs filled", "Count of filled items per IC-note section; the 4 files generated and opened",
         `${CO.sections_populated}/${CO.sections_system} sections · ${CO.items_populated}/${CO.items_total} items · 4 files`, "Recommendation left to the IC by design"],
-      ["Productivity", "Less first-draft time", T_MAN && T_REV ? `Machine time measured; stopwatch: ${T_MAN.n_timed} fields found by hand (${T_MAN.seconds_per_field} s each) and a review to approval (${T_REV.seconds_per_field} s per field), scaled up` : T_REV ? `Machine time measured; our timed review: ${T_REV.seconds_per_field} s per field, scaled to all ${T_REV.n_facts} facts` : "Machine time measured on every run; manual time from a 16 h baseline",
-        `${(pr.machine_hours_measured * 3600).toFixed(1)} s machine time · ${pct(P.reduction, 0)} less if review takes ${hm(P.review)}`, T_MAN ? "Timed by our team, not DCM; other manual stages assumed" : T_REV ? "Manual 16 h assumed; review timed by our team, not DCM" : "Baseline assumed; DCM time study in the PoC"],
+      ["Productivity", "Less first-draft time", P.allManualTimed && T_REV ? "Machine time measured; stopwatch on a sample of every manual stage and on a review to approval, each scaled to the full IPO" : T_MAN && T_REV ? `Machine time measured; stopwatch: ${T_MAN.n_timed} fields found by hand (${T_MAN.seconds_per_field} s each) and a review to approval (${T_REV.seconds_per_field} s per field), scaled up` : T_REV ? `Machine time measured; our timed review: ${T_REV.seconds_per_field} s per field, scaled to all ${T_REV.n_facts} facts` : "Machine time measured on every run; manual time from a 16 h baseline",
+        `${(pr.machine_hours_measured * 3600).toFixed(1)} s machine time · ${pct(P.reduction, 0)} less if review takes ${hm(P.review)}`, P.allManualTimed ? "Timed by our team on samples, not by AU's DCM analysts" : T_MAN ? "Timed by our team, not DCM; other manual stages assumed" : T_REV ? "Manual 16 h assumed; review timed by our team, not DCM" : "Baseline assumed; DCM time study in the PoC"],
       ["Usability & audit", "Review, correct, approve, audit", "Scripted browser journey through all 4 roles; tamper test on the audit chain",
         `${UIJ} browser steps · ${US.passed}/${US.steps} backend checks · tampering detected`, "No study with real DCM users yet"]];
     const H = (t) => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk2 }, fontSize: 11, valign: "middle" } });
@@ -457,12 +462,12 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     "anchor & market data": "seconds · schedule parsed", "policy & limit checks": "seconds · 10 rules", "draft IC note": "seconds · labelled sections" };
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   const prodRows = Object.entries(BD).map(([k, h]) => [cell(cap(k), { size: 10.5 }),
-    cell(k === "read RHP & locate fields" && T_MAN ? `${P.locate.toFixed(1)} h†` : `${h} h`, { size: 10.5 }), cell(AUTO[k] || "seconds", { size: 10.5, color: HEX.accent3 })]);
-  s.addTable([[hdr("First-draft stage"), hdr("Manual today*"), hdr("With TATHYA")], ...prodRows,
+    cell(P.timed(k) ? `${P.hours(k).toFixed(1)} h†` : `${h} h*`, { size: 10.5 }), cell(AUTO[k] || "seconds", { size: 10.5, color: HEX.accent3 })]);
+  s.addTable([[hdr("First-draft stage"), hdr(P.anyManualTimed ? "Manual" : "Manual today*"), hdr("With TATHYA")], ...prodRows,
     [cell("Reviewer checks, corrects, approves", { size: 10.5 }), cell("in the above", { size: 10.5, color: MUTED }), cell(T_REV ? `${hm(P.review)}†` : `${pr.reviewer_hours_ASSUMPTION} h*`, { size: 10.5, color: T_REV ? HEX.accent3 : undefined })],
     [cell("Total", { bold: true, size: 11 }), cell(`${P.manual.toFixed(1)} h`, { bold: true, size: 11 }), cell(`${hm(P.review)} + ${(pr.machine_hours_measured * 3600).toFixed(1)} s → ${pct(P.reduction, 0)} less`, { bold: true, size: 11, color: HEX.accent3, fill: "EAF5EF" })]],
   { x: 0.6, y: 1.35, w: 5.6, colW: [2.45, 1.25, 1.9], rowH: 0.36, border: BORDER, margin: 0.05 });
-  text(s, P.measured ? `†Stopwatch, our team on Tonbo${T_MAN ? `: ${T_MAN.n_timed} fields found by hand, ${T_MAN.seconds_per_field} s each ×${T_MAN.n_fields_total}` : ""}${T_REV ? `; review to approval, ${T_REV.seconds_per_field} s per field ×${T_REV.n_facts}` : ""}. *Assumed until AU's DCM times a draft. ${hoursSaved} h freed per IPO.` : `*Assumed until a timed DCM study in the PoC; machine time is measured. ${hoursSaved} analyst hours freed per IPO.`, 0.6, 4.3, 5.6, 0.45, { size: 9.5, italic: true, color: MUTED });
+  text(s, P.measured ? `†Stopwatch, our team on Tonbo: a sample of each stage done by hand, time per item scaled to the full IPO${T_REV ? "; review to approval likewise" : ""}.${P.allManualTimed ? "" : " *Assumed."} AU's DCM repeats it in the PoC. ${hoursSaved} h freed per IPO.` : `*Assumed until a timed DCM study in the PoC; machine time is measured. ${hoursSaved} analyst hours freed per IPO.`, 0.6, 4.3, 5.6, 0.45, { size: 9.5, italic: true, color: MUTED });
   const phases = [["MVP · built now", C.accent3, ["Cited extraction + verifier", "Calc + policy engines", "4 outputs + audit chain", "Reviewer app, 10 screens"]],
     ["PoC · 8–10 weeks", C.accent6, ["AU AWS account, Bedrock", "AU SSO, real policy + CME", "Licensed NSE/BSE snapshots", "DCM time study, pen-test"]],
     ["Scale · 2–3 quarters", C.accent5, ["Bond / CP / NCD notes", "Credit appraisal memos", "Vendor due-diligence packs", "Multi-desk dashboards"]]];
@@ -482,7 +487,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   links(s, 0.6, 5.75, 12.1, C.text1, "center");
   card(pres, s, 0.6, 6.25, 12.1, 0.6, { fill: C.text2, name: "tagline" });
   text(s, "TATHYA · Every number has a page. Every decision has a human.", 0.8, 6.25, 11.7, 0.62, { size: 16, bold: true, italic: true, color: C.accent2, font: "Cambria", valign: "middle", align: "center" });
-  s.addNotes("Impact: against a " + P.manual.toFixed(1) + "-hour manual first draft" + (P.measured ? " (stopwatch-timed by our team where marked, assumed elsewhere)" : " (assumed)") + ", TATHYA needs seconds of compute plus " + hm(P.review) + " of review, about " + pct(P.reduction, 0) + " less, or " + hoursSaved + " analyst hours per IPO; the baseline needs AU's validation, so we show the formula rather than a rupee figure. The bigger value is risk: limits always tested, uncertainty blocked, and an audit trail an inspector can follow. The PoC takes eight to ten weeks in AU's own AWS account, and the same engine extends to bond notes and credit appraisal memos. Our ask: a DCM mentor, the UC2 data package and a Bedrock sandbox. Every number has a page; every decision has a human. Thank you.");
+  s.addNotes("Impact: against a " + P.manual.toFixed(1) + "-hour manual first draft" + (P.allManualTimed ? " (every stage stopwatch-timed by our team on a sample)" : P.measured ? " (stopwatch-timed by our team where marked, assumed elsewhere)" : " (assumed)") + ", TATHYA needs seconds of compute plus " + hm(P.review) + " of review, about " + pct(P.reduction, 0) + " less, or " + hoursSaved + " analyst hours per IPO; the baseline needs AU's validation, so we show the formula rather than a rupee figure. The bigger value is risk: limits always tested, uncertainty blocked, and an audit trail an inspector can follow. The PoC takes eight to ten weeks in AU's own AWS account, and the same engine extends to bond notes and credit appraisal memos. Our ask: a DCM mentor, the UC2 data package and a Bedrock sandbox. Every number has a page; every decision has a human. Thank you.");
 
   const out = path.join(__dirname, "TATHYA_UC2_Deck.pptx");
   await pres.writeFile({ fileName: out });

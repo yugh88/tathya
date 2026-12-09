@@ -28,6 +28,28 @@ MANUAL_FIELDS = [
 ]
 
 
+# Time study 3: a timed sample of each remaining manual stage, scaled to the stage's size in the run.
+# key = the baseline stage name; (unit, sample task shown to the person, how the total is counted)
+STAGES = {
+    "build IPO Working": ("ratio", "Build 5 ratios in Excel from the RHP figures (e.g. P/E at floor, EBITDA margin FY2026, "
+                          "RoE FY2026, PAT CAGR FY2024–26, post-issue market cap)", "metrics"),
+    "anchor & market data": ("anchor row", "Type 5 anchor investor rows (name, shares, amount) from the anchor letter into a sheet",
+                             "anchor_rows"),
+    "policy & limit checks": ("rule", "Check 2 policy rules by hand against the numbers (e.g. free float ≥ 10%, "
+                              "post-issue market cap ≥ ₹2,000 cr)", "rules"),
+    "draft IC note": ("section", "Write 1 IC-note section by hand (e.g. Issue details) from the RHP", "sections"),
+}
+IC_NOTE_SECTIONS = 10
+
+
+def stage_totals(run: dict | None) -> dict[str, int]:
+    run = run or {}
+    n = {"metrics": len(run.get("metrics", [])),
+         "anchor_rows": sum(1 for k in run.get("facts", {}) if k.startswith("anchor_row_")),
+         "rules": len((run.get("policy") or {}).get("tests", [])), "sections": IC_NOTE_SECTIONS}
+    return {k: n[v[2]] for k, v in STAGES.items()}
+
+
 def _ts(s: str) -> dt.datetime:
     return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
 
@@ -60,6 +82,16 @@ def summary(actions: list, now: dt.datetime | None = None, run: dict | None = No
             "extrapolated_hours": _q(per * n / 3600, "0.01"),
             "rows": [dict(r, engine_value=(facts.get(r["field_id"]) or {}).get("value")) for r in rows],
         }
+    totals = stage_totals(run)
+    out["stage_tasks"] = [{"stage": k, "unit": u, "task": t, "total": totals[k]} for k, (u, t, _) in STAGES.items()]
+    out["stages"] = {}
+    for a in actions:
+        if a.kind == "timing" and a.subject == "stage_sample":
+            k, items, sec = a.after["stage"], a.after["items"], Decimal(str(a.after["seconds"]))
+            per = sec / items
+            out["stages"][k] = {"by": a.user, "at": a.timestamp, "items": items, "seconds": _q(sec),
+                                "seconds_per_item": _q(per), "total_items": totals.get(k, 0),
+                                "extrapolated_hours": _q(per * totals.get(k, 0) / 3600, "0.01")}
     starts = [a for a in actions if a.kind == "timing" and a.subject == "review_start"]
     if starts:
         s = starts[-1]
