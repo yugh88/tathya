@@ -202,5 +202,6 @@
    "extrapolated_hours": 0.06,
    "run_id": "RUN-20261209T140335Z"
   }
- }
+ },
+ "stages_excluded": "Samples were timed while distracted and rushed, so they are not a fair measure of manual work; to be re-timed"
 }

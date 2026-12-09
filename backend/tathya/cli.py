@@ -41,6 +41,9 @@ def main(argv: list[str]) -> int:
         if "--exclude-manual" in argv and out.get("manual"):  # e.g. answers were known before the stopwatch ran
             i = argv.index("--exclude-manual") + 1
             out["manual_excluded"] = argv[i] if i < len(argv) else "excluded"
+        if "--exclude-stages" in argv and out.get("stages"):  # samples judged not usable; kept in the audit log
+            i = argv.index("--exclude-stages") + 1
+            out["stages_excluded"] = argv[i] if i < len(argv) else "excluded"
         (ROOT / "eval" / "timing_study.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
         print(json.dumps({k: out[k] for k in ("manual", "review")}, indent=1, ensure_ascii=False))
     if cmd in ("eval", "all"):

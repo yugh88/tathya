@@ -27,7 +27,7 @@ const TS = fs.existsSync(TSP) ? JSON.parse(fs.readFileSync(TSP, "utf8")) : {};
 const T_MAN = TS.manual && !TS.manual_excluded ? TS.manual : null, T_REV = TS.review && TS.review.approved && TS.review.full_review_hours ? TS.review : null;
 const LOC_A = pr.baseline_breakdown["read RHP & locate fields"];
 const P = { locate: T_MAN ? T_MAN.extrapolated_hours : LOC_A, review: T_REV ? T_REV.full_review_hours : pr.reviewer_hours_ASSUMPTION };
-const STG = TS.stages || {};
+const STG = TS.stages_excluded ? {} : TS.stages || {};
 P.hours = (k) => (k === "read RHP & locate fields" ? P.locate : STG[k] ? STG[k].extrapolated_hours : pr.baseline_breakdown[k]);
 P.timed = (k) => (k === "read RHP & locate fields" ? !!T_MAN : !!STG[k]);
 P.manual = Object.keys(pr.baseline_breakdown).reduce((a, k) => a + P.hours(k), 0);
@@ -467,7 +467,8 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     [cell("Reviewer checks, corrects, approves", { size: 10.5 }), cell("in the above", { size: 10.5, color: MUTED }), cell(T_REV ? `${hm(P.review)}†` : `${pr.reviewer_hours_ASSUMPTION} h*`, { size: 10.5, color: T_REV ? HEX.accent3 : undefined })],
     [cell("Total", { bold: true, size: 11 }), cell(`${P.manual.toFixed(1)} h`, { bold: true, size: 11 }), cell(`${hm(P.review)} + ${(pr.machine_hours_measured * 3600).toFixed(1)} s → ${pct(P.reduction, 0)} less`, { bold: true, size: 11, color: HEX.accent3, fill: "EAF5EF" })]],
   { x: 0.6, y: 1.35, w: 5.6, colW: [2.45, 1.25, 1.9], rowH: 0.36, border: BORDER, margin: 0.05 });
-  text(s, P.measured ? `†Stopwatch, our team on Tonbo: a sample of each stage done by hand, time per item scaled to the full IPO${T_REV ? "; review to approval likewise" : ""}.${P.allManualTimed ? "" : " *Assumed."} AU's DCM repeats it in the PoC. ${hoursSaved} h freed per IPO.` : `*Assumed until a timed DCM study in the PoC; machine time is measured. ${hoursSaved} analyst hours freed per IPO.`, 0.6, 4.3, 5.6, 0.45, { size: 9.5, italic: true, color: MUTED });
+  text(s, P.measured ? (P.allManualTimed ? `†Stopwatch, our team on Tonbo: a sample of each stage done by hand, time per item scaled to the full IPO${T_REV ? "; review to approval likewise" : ""}. AU's DCM repeats it in the PoC. ${hoursSaved} h freed per IPO.`
+      : `†Stopwatch, our team on Tonbo${T_MAN ? `: ${T_MAN.n_timed} fields found by hand, scaled to ${T_MAN.n_fields_total}` : ""}${T_REV ? `; a review to approval, scaled to ${T_REV.n_facts} facts` : ""}. *Assumed; AU's DCM times these in the PoC. ${hoursSaved} h freed per IPO.`) : `*Assumed until a timed DCM study in the PoC; machine time is measured. ${hoursSaved} analyst hours freed per IPO.`, 0.6, 4.3, 5.6, 0.45, { size: 9.5, italic: true, color: MUTED });
   const phases = [["MVP · built now", C.accent3, ["Cited extraction + verifier", "Calc + policy engines", "4 outputs + audit chain", "Reviewer app, 10 screens"]],
     ["PoC · 8–10 weeks", C.accent6, ["AU AWS account, Bedrock", "AU SSO, real policy + CME", "Licensed NSE/BSE snapshots", "DCM time study, pen-test"]],
     ["Scale · 2–3 quarters", C.accent5, ["Bond / CP / NCD notes", "Credit appraisal memos", "Vendor due-diligence packs", "Multi-desk dashboards"]]];

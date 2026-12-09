@@ -432,14 +432,17 @@ def timing_metrics(who: dict = Depends(current)) -> dict:
     run = _run()
     out = summary(_store().actions(run["run_id"]), run=run)  # for the current run's task lists and live review timer
     merged = study(_store(), VAR / "runs")
+    study_file = ROOT / "eval" / "timing_study.json"  # a test excluded from the study, with its reason
     if not (out["review"] and not out["review"].get("approved")):  # keep a running timer visible; else latest results
         out["review"] = merged["review"] or out["review"]
     out["manual"] = merged["manual"] or out["manual"]
     out["stages"] = {**merged["stages"], **out["stages"]}
-    study = ROOT / "eval" / "timing_study.json"  # a run excluded from the study (e.g. answers known in advance)
-    if study.exists() and out.get("manual"):
-        reason = json.loads(study.read_text()).get("manual_excluded")
-        if reason and json.loads(study.read_text()).get("manual", {}).get("at") == out["manual"]["at"]:
+    if study_file.exists() and json.loads(study_file.read_text()).get("stages_excluded"):
+        out["stages_excluded"] = json.loads(study_file.read_text())["stages_excluded"]
+        out["stages"] = {}
+    if study_file.exists() and out.get("manual"):
+        reason = json.loads(study_file.read_text()).get("manual_excluded")
+        if reason and json.loads(study_file.read_text()).get("manual", {}).get("at") == out["manual"]["at"]:
             out["manual"]["excluded"] = reason
     return out
 

@@ -59,6 +59,7 @@ export default function Productivity() {
       {tm.manual?.excluded && <div className="card small" role="note"><b>Last field-finding test not used:</b> {tm.manual.excluded}</div>}
       <ManualTest fields={tm.manual_fields || []} result={tm.manual} onDone={loadTiming} />
       <ReviewTimer review={tm.review} cap={tm.idle_cap_seconds} onChange={loadTiming} />
+      {tm.stages_excluded && <div className="card small" role="note"><b>Stage samples not used:</b> {tm.stages_excluded}</div>}
       <StageStudy tasks={tm.stage_tasks || []} results={sg} onDone={loadTiming} />
     </div>
   );
