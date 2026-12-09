@@ -1,5 +1,5 @@
 {
- "run_id": "RUN-20261209T055505Z",
+ "run_id": "RUN-20261209T060939Z",
  "extraction": {
   "n": 129,
   "correct": 128,
@@ -564,7 +564,7 @@
   "run_id": "RUN-20261208T205037Z"
  },
  "timing": {
-  "rhp_cold_parse_seconds": 6.94,
+  "rhp_cold_parse_seconds": 6.89,
   "rhp_pages": 554,
   "pipeline_warm_seconds": 4.14
  },
@@ -579,7 +579,7 @@
   },
   "machine_hours_measured": 0.0031,
   "reviewer_hours_ASSUMPTION": 3.0,
-  "reduction": 0.8123076388888889
+  "reduction": 0.8123085069444445
  },
  "exceptions_by_type": {
   "stale_market_data": 6,

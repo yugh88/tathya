@@ -12,7 +12,8 @@
 ## Provider and version
 
 - Prototype: Google Gemini via REST (`GEMINI_MODEL`, default `gemini-flash-latest`; the response on 9-Dec reported `gemini-3.8-flash`). Temperature 0, JSON output, thinking disabled, 180 s timeout, 3 attempts with back-off, then a deterministic fallback.
-- PoC: Amazon Bedrock in AU's AWS account (ap-south-1, VPC endpoint), behind the same `ModelGateway` interface.
+- Target deployments, behind the same `ModelGateway` interface (stubs in this build, disabled by config; not integrated): Amazon Bedrock in AU's AWS account (ap-south-1, VPC endpoints, no training on bank data); AU's enterprise multi-model LLM hub through an OpenAI-compatible adapter; a self-hosted open-weight model via Ollama for air-gapped use.
+- Prompt version: `PROMPT_VERSION` (`extract-v1.<sha256 of the system prompt, 8 chars>`), so any prompt change gets a new version. Every model-extracted value stores `llm:<provider>/<model>@<prompt version>`, and the audit trail records one `llm_extract` event per value with that tag, file and page.
 - The provider, model and call statistics of each run are written to the run file and the audit chain.
 
 ## Data rules

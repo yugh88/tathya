@@ -5,6 +5,7 @@
 # inputs: originals are re-fetchable (public) or confidential (organiser package)
 inputs/**
 !inputs/README.md
+!inputs/public/
 !inputs/public/manifest.json
 !inputs/synthetic/
 !inputs/synthetic/**

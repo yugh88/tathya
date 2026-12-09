@@ -16,7 +16,20 @@ A prototype for AU Small Finance Bank's AUreka 2026 problem statement UC2, AI-po
 6. **Draft.** The IPO Working uses live Excel formulas, each checked against the engine. The IC Note labels every line as Extracted / Calculated / Narrative, and its recommendation fields are human-only.
 7. **Review.** The reviewer app has 10 screens and keyboard-first review. Corrections need a reason, maker ≠ checker, outputs can be regenerated, and the audit is hash-chained.
 
-An optional model path (Gemini now, Bedrock in the AWS PoC) does a second read and **fills gaps**. It only ever receives Public documents. Its values must pass the same verbatim check, and anything only the model found is queued for review.
+An optional model path does a second read and **fills gaps**, through a swappable model gateway. It only ever receives Public documents; Internal, Confidential and Restricted documents (policy extract, CME summary) use deterministic extraction only. Model values must pass the same verbatim check, anything only the model found is queued for review, and each one is logged in the audit trail with provider, model and prompt version.
+
+## Deployment
+
+**Prototype deployed on Vercel (UI) + Render (API)**, using public data and SYNTHETIC limits only. **Production target: AWS ap-south-1 (Mumbai)**, a design, not yet deployed.
+
+| Model provider | Status |
+|---|---|
+| Gemini API | enabled in the prototype, Public documents only |
+| Amazon Bedrock in AU's AWS account (ap-south-1, VPC endpoints) | stub, disabled by config (target deployment) |
+| OpenAI-compatible endpoint, e.g. AU's enterprise multi-model LLM hub | stub, disabled by config (designed to plug into) |
+| Self-hosted open-weight model via Ollama (air-gapped) | stub, disabled by config (target deployment) |
+
+Switching provider is one setting: `TATHYA_LLM_PROVIDER` (+ `TATHYA_LLM_MODEL`).
 
 ## Run it
 
@@ -43,7 +56,7 @@ All numbers are produced by `make eval`; none is typed by hand. The gold sets ar
 
 ## Layout
 
-`backend/tathya`: ingest, extract, validate, calc, policy, outputs, review, audit, api, eval · `frontend/`: Next.js reviewer app · `policies/`: versioned rule files · `deals/`: generalisation RHPs with gold labels · `eval/`: gold, red team, reports · `deck/`: submission deck (built from `eval/metrics.json`) · `docs/`: threat model, cost plan, compliance matrix, model card, demo script, security scans. The AWS target is a design on the deck; no infrastructure code yet.
+`backend/tathya`: ingest, extract, validate, calc, policy, outputs, review, audit, api, eval · `frontend/`: Next.js reviewer app · `policies/`: versioned rule files · `deals/`: generalisation RHPs with gold labels · `eval/`: gold, red team, reports · `deck/`: submission deck (built from `eval/metrics.json`) · `docs/`: threat model, cost plan, compliance matrix, model card, demo script, security scans. The AWS production target is a design on the deck; no infrastructure code yet.
 
 ## Limitations
 

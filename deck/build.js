@@ -329,7 +329,8 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   // ============================================================== 11 ARCHITECTURE
   pres.addSection({ title: "Architecture & AI" });
   s = add("CONTENT", "Architecture & AI");
-  s.addText("Target architecture on AWS Mumbai (ap-south-1)", { placeholder: "title" });
+  s.addText("Production architecture (target): AWS Mumbai, ap-south-1", { placeholder: "title" });
+  pill(pres, s, "TARGET · not the current deployment", 2.75, 6.5, 3.8, C.accent2, { size: 10.5, h: 0.3 });
   const box = (label, x, y, w, h, fill, sub, txt) => {
     card(pres, s, x, y, w, h, { fill, name: "arch-" + label });
     text(s, label, x + 0.1, y + 0.06, w - 0.2, 0.34, { size: 12, bold: true, color: txt || C.text1, align: "center" });
@@ -345,17 +346,53 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   box("Step Functions + SQS", 5.55, 1.85, 2.3, 1.0, C.text2, "pipeline state · retries", C.background1);
   box("Workers on Fargate", 8.1, 1.85, 2.15, 1.0, C.text2, "parse · extract · calc · policy · generate", C.background1);
   box("Amazon Textract", 3.0, 3.2, 2.3, 0.9, C.background2, "scanned pages only");
-  box("Amazon Bedrock", 5.55, 3.2, 2.3, 0.9, C.background2, "Claude · Guardrails (grounding)");
+  box("Amazon Bedrock", 5.55, 3.2, 2.3, 0.9, C.background2, "via the model gateway · Guardrails");
   box("Deterministic engines", 8.1, 3.2, 2.15, 0.9, C.background2, "Decimal calc · YAML policy");
   box("RDS PostgreSQL 16", 3.0, 4.45, 2.3, 0.9, C.background2, "pgvector · row-level security");
   box("S3 + Object Lock", 5.55, 4.45, 2.3, 0.9, C.background2, "WORM originals · audit anchors");
   box("KMS · Secrets Manager", 8.1, 4.45, 2.15, 0.9, C.background2, "CMK · rotation");
   text(s, "CloudTrail · GuardDuty · Security Hub · CloudWatch/X-Ray · AWS Budgets", 3.0, 5.65, 7.25, 0.5, { size: 11, bold: true, color: C.text2, align: "center", valign: "middle" });
   box("Why AWS", 10.75, 1.35, 1.95, 2.45, C.accent2, "AU already runs Bedrock (AI-native LOS) · RBI data localisation · data not used for training");
-  box("Prototype today", 10.75, 3.95, 1.95, 2.4, C.background2, "Same containers on Vercel (UI) + Render (API) for the demo; IaC targets AWS for the PoC");
+  box("Prototype today", 10.75, 3.95, 1.95, 2.4, C.background2, "Prototype deployed on Vercel (UI) + Render (API), public data only. Production target: AWS ap-south-1");
   [[2.5, 2.35, 3.0, 2.35], [5.3, 2.35, 5.55, 2.35], [7.85, 2.35, 8.1, 2.35]].forEach(([x1, y1, x2, y2]) =>
     s.addShape(pres.shapes.LINE, { x: x1, y: y1, w: x2 - x1, h: y2 - y1, line: { color: C.text2, width: 1.5, endArrowType: "triangle" } }));
-  s.addNotes("Target architecture is AWS Mumbai, because AU already runs Bedrock for its loan origination and because of RBI data localisation. Users come through CloudFront and WAF with Cognito MFA; the FastAPI service and the pipeline workers run on Fargate in private subnets, orchestrated by Step Functions and SQS. Textract handles only scanned pages; Bedrock does extraction and narrative behind Guardrails; all arithmetic and policy is in deterministic engines. Originals and audit anchors sit in S3 with Object Lock, keys in KMS, and model and document traffic stays on VPC endpoints. For the hackathon demo we run the same containers on Vercel and Render; the PoC moves into AU's own AWS account.");
+  s.addNotes("This slide is the production target, not the current deployment: the prototype runs on Vercel and Render with public data only. The target is AWS Mumbai, because AU already runs Bedrock for its loan origination and because of RBI data localisation. Users come through CloudFront and WAF with Cognito MFA; the FastAPI service and the pipeline workers run on Fargate in private subnets, orchestrated by Step Functions and SQS. Textract handles only scanned pages; Bedrock does extraction and narrative behind Guardrails; all arithmetic and policy is in deterministic engines. Originals and audit anchors sit in S3 with Object Lock, keys in KMS, and model and document traffic stays on VPC endpoints. For the hackathon demo we run the same containers on Vercel and Render; the PoC moves into AU's own AWS account.");
+
+  // ============================================================== 11b MODEL GATEWAY
+  s = add("CONTENT", "Architecture & AI");
+  s.addText("Sovereign-by-design model gateway", { placeholder: "title" });
+  const gwArrow = (x1, y1, x2, y2, dash) => s.addShape(pres.shapes.LINE, { x: x1, y: Math.min(y1, y2), w: x2 - x1, h: Math.max(Math.abs(y2 - y1), 0.001),
+    flipV: y2 < y1, line: { color: C.text2, width: 1.5, endArrowType: "triangle", dashType: dash ? "dash" : "solid" } });
+  card(pres, s, 0.6, 1.75, 2.2, 1.5, { fill: C.background2, name: "gw-tathya" });
+  text(s, "TATHYA", 0.7, 1.85, 2.0, 0.4, { size: 16, bold: true, color: C.text2, align: "center" });
+  text(s, "extract · verify · calculate · policy · draft", 0.75, 2.3, 1.9, 0.9, { size: 11, color: C.text1, align: "center" });
+  card(pres, s, 3.3, 1.35, 2.6, 2.3, { fill: C.text2, name: "gw-gateway" });
+  text(s, "Model gateway", 3.4, 1.45, 2.4, 0.4, { size: 16, bold: true, color: C.background1, align: "center" });
+  text(s, "Egress guard: Public only\n\nLogs provider, model and prompt version per value\n\nVerbatim page check on every answer\n\nAny error → deterministic fallback",
+    3.5, 1.95, 2.2, 1.65, { size: 10, color: C.background1, align: "center" });
+  gwArrow(2.8, 2.5, 3.3, 2.5);
+  const prov = [["TODAY · Gemini API", "Prototype: public documents only", true],
+    ["Amazon Bedrock in AU's AWS account", "Target: ap-south-1 (Mumbai), VPC endpoints, no training on bank data", false],
+    ["AU's enterprise multi-model LLM hub", "Designed to plug into, e.g. Intellect Purple Fabric, which AU adopted in May 2026", false],
+    ["Self-hosted open-weight model", "Target: inside AU's private network, fully air-gapped", false]];
+  prov.forEach(([h, d, live], i) => {
+    const y = 1.2 + i * 0.95;
+    card(pres, s, 6.45, y, 3.55, 0.82, { fill: live ? C.background1 : C.background2, line: live ? C.accent3 : C.background2, lineW: live ? 2 : 0.75, name: "gw-prov" });
+    text(s, h, 6.6, y + 0.07, 3.3, 0.3, { size: 12, bold: true, color: live ? C.accent3 : C.text1 });
+    text(s, d, 6.6, y + 0.38, 3.3, 0.42, { size: 10, color: MUTED });
+    gwArrow(5.9, 2.5, 6.45, y + 0.41, !live);
+  });
+  card(pres, s, 0.6, 4.05, 5.3, 1.05, { fill: C.background1, line: C.accent2, lineW: 1.5, name: "gw-confidential" });
+  text(s, "Internal, Confidential and Restricted documents never leave", 0.75, 4.13, 5.0, 0.32, { size: 12.5, bold: true, color: C.text1 });
+  text(s, "Policy extract and CME summary are read by deterministic extraction only (regex, table anchors, rules) and are never sent to any model, today or in production.", 0.75, 4.45, 5.0, 0.62, { size: 10.5, color: MUTED });
+  card(pres, s, 10.3, 1.2, 2.4, 3.67, { fill: C.text2, name: "gw-why" });
+  text(s, "Why swapping models is safe", 10.45, 1.3, 2.1, 0.6, { size: 13, bold: true, color: C.background1 });
+  text(s, "The model only finds and copies text and drafts labelled narrative.\n\nEvery value is verified against its cited page.\n\nAll maths and policy checks are deterministic.\n\nHumans make every decision.",
+    10.45, 1.95, 2.1, 2.85, { size: 10.5, color: C.background1 });
+  text(s, "Switching provider is one config value. Bedrock, OpenAI-compatible hub and local (Ollama) adapters exist today as stubs, disabled by config; only Gemini is enabled in the prototype.",
+    0.6, 5.4, 12.1, 0.5, { size: 11, color: C.text1 });
+  text(s, "Solid line: prototype today. Dashed: target deployments (designed to plug into; not integrated).", 0.6, 5.9, 12.1, 0.35, { size: 10, italic: true, color: MUTED });
+  s.addNotes("We prototyped with Gemini on public data only; in AU's environment the same gateway points to bank-approved models with no code change. The gateway enforces that only Public documents can leave; the policy extract and CME summary are handled by deterministic extraction only. The targets are Bedrock inside AU's own AWS account in Mumbai, AU's enterprise multi-model LLM hub, or a self-hosted open-weight model for an air-gapped setup. These are target deployments; we have not integrated them. Swapping is safe because the model never decides a number: it copies text that must appear verbatim on the cited page, the maths and policy checks are deterministic, and a human approves every output.");
 
   // ============================================================== 12 FLOW
   s = add("CONTENT", "Architecture & AI");
@@ -403,7 +440,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   s.addText("Security and responsible AI, layer by layer", { placeholder: "title" });
   const sec = [["keyI", "Identity & access", "Built: JWT sessions, argon2 password hashes, 4 roles checked server-side, maker ≠ checker, auditor read-only. PoC: Cognito + TOTP MFA, AU SSO, 15-min idle timeout, Postgres RLS", "OWASP A01, A07"],
     ["lock", "Data protection", "Built: WORM originals keyed by SHA-256, hash-chained audit with verify, only Public docs reach an external model. PoC: SSE-KMS customer key, TLS 1.3, presigned URLs ≤ 5 min", "DPDP Act · A02"],
-    ["shield", "Application", "Built: upload quarantine (magic bytes, JS/Launch/embedded-file and encrypted-PDF rejection, size & page caps), Pydantic validation, CORS allowlist, path-traversal test. PoC: WAF, CSP", "A03, A05, A08"],
+    ["shield", "Application", "Built: upload quarantine (magic bytes, JS/Launch/embedded-file and encrypted-PDF rejection, size & page caps), Pydantic validation, CORS allowlist, CSP headers, path-traversal test. PoC: WAF", "A03, A05, A08"],
     ["robot", "LLM-specific", (RTC ? `Built: red team ${RTC.landed}/${RTC.trials} injected values verified; ` : "Built: ") + "verbatim quote check, injection tripwire, public-only egress, model-only values go to review. PoC: Bedrock Guardrails", "OWASP LLM01, 02, 06, 09"],
     ["eye", "Detect & respond", "Built: tamper-evident audit chain (tamper detected in tests), CSV export. PoC: CloudTrail, GuardDuty, Security Hub, incident runbook (CERT-In 6 h, FREE-AI reporting)", "RBI IT-Gov MD · CERT-In"],
     ["list", "Supply chain & SDLC", "Built: pinned lockfile; pip-audit, npm audit (app), gitleaks, Semgrep all clean; CycloneDX SBOM; CI workflow written (runs once on GitHub). PoC: Trivy, ZAP", "A06 · FREE-AI Accountability"]];

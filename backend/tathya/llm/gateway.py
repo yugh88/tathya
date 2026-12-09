@@ -1,4 +1,8 @@
-"""Model gateway: one interface, pluggable providers (gemini now; bedrock / anthropic slots for the AWS PoC).
+"""Model gateway: one interface, swappable providers.
+
+Prototype: Gemini, on Public documents only. Target deployments plug in behind the same interface with no change to
+callers: Amazon Bedrock in the bank's own AWS account (ap-south-1), the bank's enterprise multi-model LLM hub, or a
+self-hosted open-weight model on the bank's private network. Those providers are stubs here, disabled by config.
 
 Hard rules enforced here, not by callers:
   * egress guard – only documents whose confidentiality is Public may be sent to an external model;
@@ -8,6 +12,7 @@ Hard rules enforced here, not by callers:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import time
@@ -27,6 +32,18 @@ SYSTEM = (
 )
 
 
+PROMPT_VERSION = "extract-v1." + hashlib.sha256(SYSTEM.encode()).hexdigest()[:8]  # changes whenever SYSTEM changes
+
+# provider -> (status, what it is). Only "active" providers can be called; stubs fail closed → deterministic fallback.
+PROVIDERS: dict[str, tuple[str, str]] = {
+    "gemini": ("active", "Google Gemini API (prototype; Public documents only)"),
+    "bedrock": ("stub", "Amazon Bedrock in the bank's AWS account, ap-south-1, via VPC endpoint (target)"),
+    "openai": ("stub", "OpenAI-compatible endpoint, e.g. an enterprise multi-model LLM hub (target)"),
+    "ollama": ("stub", "self-hosted open-weight model on the bank's private network, air-gapped (target)"),
+    "anthropic": ("stub", "Anthropic API or Claude on Bedrock (target)"),
+}
+
+
 class GatewayError(RuntimeError):
     pass
 
@@ -43,6 +60,7 @@ class Usage:
     seconds: float = 0.0
     provider: str = "none"
     model: str = ""
+    prompt_version: str = PROMPT_VERSION
     errors: list[str] = field(default_factory=list)
 
 
@@ -57,7 +75,8 @@ class ModelGateway:
     def __init__(self, provider: str | None = None, model: str | None = None, min_interval: float = 6.5,
                  timeout: float = 180.0):
         self.provider = (provider or os.environ.get("TATHYA_LLM_PROVIDER", "none")).lower()
-        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+        default = os.environ.get("GEMINI_MODEL", "gemini-flash-latest") if self.provider == "gemini" else ""
+        self.model = model or os.environ.get("TATHYA_LLM_MODEL") or default
         self.min_interval = min_interval
         self.timeout = timeout
         self.usage = Usage(provider=self.provider, model=self.model)
@@ -81,9 +100,15 @@ class ModelGateway:
                     if attempt == 2 or str(e) not in ("HTTP 429", "HTTP 503", "HTTP 500", "TimeoutError"):
                         raise
                     time.sleep(10 * (attempt + 1))
-        if self.provider in ("bedrock", "anthropic"):
-            raise GatewayError(f"provider '{self.provider}' is reserved for the AWS PoC and not configured in this build")
+        if PROVIDERS.get(self.provider, ("",))[0] == "stub":
+            raise GatewayError(f"provider '{self.provider}' is a stub, disabled by config in this build "
+                               f"({PROVIDERS[self.provider][1]})")
         raise GatewayError(f"LLM provider '{self.provider}' disabled")
+
+    @property
+    def tag(self) -> str:
+        """What produced a value: provider, model and prompt version (stored on every model-extracted record)."""
+        return f"llm:{self.provider}/{self.model}@{PROMPT_VERSION}"
 
     # ------------------------------------------------------------------ providers
     def _gemini(self, prompt: str) -> dict[str, Any]:

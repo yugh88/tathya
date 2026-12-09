@@ -2,7 +2,7 @@
 
 1. **Submit the idea deck on HackerEarth before 9 Dec EOD.**
    Files: `deck/TATHYA_UC2_Deck.pptx` (speaker notes inside) and `deck/TATHYA_UC2_Deck.pdf`.
-   It has 20 main slides plus 3 backup slides (hard questions, sources). If the form caps the slide count, delete the last 3 slides first.
+   It has 21 main slides plus 3 backup slides (hard questions, sources). If the form caps the slide count, delete the last 3 slides first.
 2. Open the deck in PowerPoint and look at slide 1. The Devanagari "तथ्य" uses Nirmala UI; if your machine lacks it, any Devanagari font works.
 3. **Rotate the Gemini API key** after the hackathon, since it was pasted in chat. It lives only in `.env` (gitignored, chmod 600).
 4. The pending team invite from Sanjay Aski (HackerEarth mail): accept or decline it. You chose Solo, so the deck says Solo.

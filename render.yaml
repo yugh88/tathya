@@ -1,0 +1,30 @@
+# Render Blueprint: TATHYA reviewer API (prototype; public data + SYNTHETIC limits only).
+# The build re-downloads the public Tonbo filings (scripts/fetch_public.sh, curated manifest in git) and runs the
+# deterministic pipeline, so the deployed API serves exactly what `make ingest && make outputs` produces locally.
+services:
+  - type: web
+    name: tathya-api
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: >-
+      pip install -r backend/requirements.lock &&
+      pip install --no-deps -e backend &&
+      PY=python bash scripts/fetch_public.sh &&
+      PYTHONPATH=backend python -m tathya.cli ingest &&
+      PYTHONPATH=backend python -m tathya.cli outputs
+    startCommand: cd backend && uvicorn tathya.api.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: TATHYA_ENV
+        value: production
+      - key: TATHYA_JWT_SECRET
+        generateValue: true
+      - key: TATHYA_DEMO_PASSWORD   # set in the Render dashboard; never committed
+        sync: false
+      - key: TATHYA_CORS            # the Vercel URL of the reviewer app
+        sync: false
+      - key: TATHYA_LLM_PROVIDER    # model path off on the hosted demo (deterministic only)
+        value: none

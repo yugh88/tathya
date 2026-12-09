@@ -8,9 +8,12 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hashlib
+import http.client
 import json
 import pathlib
 import subprocess
+import time
+import urllib.error
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -49,9 +52,16 @@ def main() -> None:
     dest = OUT / a.name
     req = urllib.request.Request(a.url, headers={"User-Agent": UA, "Accept": "*/*"})
     retrieved_at = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-    with urllib.request.urlopen(req, timeout=120) as r:
-        ctype = r.headers.get("Content-Type", "")
-        data = r.read()
+    for attempt in range(4):  # public sites drop large downloads now and then; retry with back-off
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                ctype = r.headers.get("Content-Type", "")
+                data = r.read()
+            break
+        except (http.client.IncompleteRead, urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt == 3:
+                raise
+            time.sleep(5 * (attempt + 1))
     dest.write_bytes(data)
     entry = {
         "file": a.name,

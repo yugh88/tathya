@@ -289,6 +289,13 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
             gap, gstats = llm_gap_fill(per_doc, have, ModelGateway(), log=log)
             gstats["merge"] = merge_llm(facts, gap, book)
             llm_stats["gap_fill"] = gstats
+        for fid, f in facts.items():  # one audit entry per value that came from a model: provider, model, prompt version
+            if f.extractor.startswith("llm") and f.value is not None:
+                audit.append(actor="system:llm_gateway", action="llm_extract", subject=fid,
+                             source_file=f.source.file if f.source else None,
+                             page_or_section=str(f.source.page) if f.source else None, after=str(f.value),
+                             reason=f"{f.extractor} · status {f.validation_status.value} · public documents only",
+                             version=1)
         audit.append(actor="system:llm_gateway", action="llm_pass", subject=run_id,
                      after={k: v for k, v in llm_stats.items() if k not in ("errors",)},
                      reason="public documents only; deterministic fallback on error", version=1)

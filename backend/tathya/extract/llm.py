@@ -17,7 +17,7 @@ from decimal import Decimal
 from typing import Any
 
 from tathya.extract.common import Doc, rec
-from tathya.llm.gateway import EgressBlocked, GatewayError, ModelGateway
+from tathya.llm.gateway import PROMPT_VERSION, EgressBlocked, GatewayError, ModelGateway
 from tathya.models import Confidentiality, ExceptionType, ExtractedFieldRecord, Severity, ValidationStatus
 from tathya.numbers import NumberParseError, parse_number
 from tathya.validate.verify import ExceptionBook, _same, verify_citation
@@ -75,7 +75,8 @@ def _plan(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], max_calls: int)
 def llm_pass(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], max_calls: int = 12, log=print,
              gateway: ModelGateway | None = None) -> tuple[list[tuple[Doc, list[ExtractedFieldRecord]]], dict[str, Any]]:
     gw = gateway or ModelGateway()
-    stats: dict[str, Any] = {"enabled": gw.enabled, "provider": gw.provider, "model": gw.model, "pages_planned": 0,
+    stats: dict[str, Any] = {"enabled": gw.enabled, "provider": gw.provider, "model": gw.model,
+                             "prompt_version": PROMPT_VERSION, "pages_planned": 0,
                              "records": 0, "fallback": None}
     if not gw.enabled:
         stats["fallback"] = "provider disabled"
@@ -114,7 +115,7 @@ def llm_pass(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], max_calls: i
                     value, unit=None if isinstance(f, tuple) else f.unit, period=None if isinstance(f, tuple) else f.period,
                     raw=raw if len(raw) < 40 else None, confidence=0.8,
                     source=doc.cite(page, quote, section="LLM second read", bbox_needle=quote[:60]))
-            r.extractor = f"llm:{gw.provider}"
+            r.extractor = gw.tag
             recs.append(verify_citation(r, doc))
     stats.update({"calls": gw.usage.calls, "failures": gw.usage.failures, "seconds": round(gw.usage.seconds, 1),
                   "blocked_egress": gw.usage.blocked_egress, "errors": gw.usage.errors[-3:]})
@@ -346,7 +347,7 @@ def llm_gap_fill(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], have: se
                     r = rec(fid, desc, "gap_fill", v, unit=unit, raw=raw if len(raw) < 40 else None, critical=crit,
                             confidence=0.7, source=doc.cite(page, quote, section=f"LLM gap fill ({loc})",
                                                              bbox_needle=quote[:60]))
-                    r.extractor = f"llm:{gateway.provider}"
+                    r.extractor = gateway.tag
                     recs.append(verify_citation(r, doc))
                     stats["returned"] += 1
             else:
@@ -376,7 +377,7 @@ def llm_gap_fill(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], have: se
                                 source=doc.cite(page, str(e["quote"]), section="LLM gap fill (statement)",
                                                 bbox_needle=str(e["quote"])[:40]),
                                 note="" if is_eps else f"scale: ₹ {sc[0] if sc else 'million (assumed)'}")
-                        r.extractor = f"llm:{gateway.provider}"
+                        r.extractor = gateway.tag
                         recs.append(verify_citation(r, doc))
                         stats["returned"] += 1
         stats["rejected"] += sum(r.validation_status == ValidationStatus.REJECTED for r in recs)
