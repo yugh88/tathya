@@ -33,7 +33,9 @@ PROD = os.environ.get("TATHYA_ENV") == "production"
 if PROD and not os.environ.get("TATHYA_JWT_SECRET"):
     raise RuntimeError("TATHYA_JWT_SECRET must be set in production")
 
-_ph = PasswordHasher()
+# argon2id at the OWASP Password Storage minimum (19 MiB, t=2, p=1): the library default (64 MiB, p=4) took ~1.7 s per
+# sign-in on the hosted demo's shared CPU. Production sign-in is AU SSO + MFA, so this hash only guards the demo accounts.
+_ph = PasswordHasher(time_cost=2, memory_cost=19456, parallelism=1)
 # Hosted prototype (TATHYA_PUBLIC_DEMO=1): fictional demo accounts with the published demo password, on public data and
 # SYNTHETIC limits only. A real deployment leaves it unset and uses SSO + MFA; production then refuses the default password.
 PUBLIC_DEMO = os.environ.get("TATHYA_PUBLIC_DEMO") == "1"

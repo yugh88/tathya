@@ -1,6 +1,7 @@
 "use client";
-import { useState } from "react";
-import { api } from "@/lib/api";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { API, api } from "@/lib/api";
 
 const DEMO = [["asha", "Asha", "Analyst", "extracts & corrects values"], ["ravi", "Ravi", "Reviewer", "reviews sections, resolves conflicts"],
   ["meera", "Meera", "Approver", "approves the draft for IC (maker ≠ checker)"], ["audit", "Audit", "Auditor", "read-only"]];
@@ -13,12 +14,28 @@ export default function Login() {
   const [p, setP] = useState(DEMO_MODE ? DEMO_PASSWORD : "");
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  const router = useRouter();
+  // Wake the API as soon as the page opens: free hosting sleeps when idle, so the wake-up overlaps with reading the page.
+  const [server, setServer] = useState<"checking" | "waking" | "ready" | "down">("checking");
+  const warm = useRef<Promise<void> | null>(null);
+  useEffect(() => {
+    router.prefetch("/");
+    const slow = setTimeout(() => setServer((s) => (s === "checking" ? "waking" : s)), 1200);
+    const ping = async (tries: number): Promise<void> => {
+      try { const r = await fetch(API + "/api/health", { cache: "no-store" }); if (r.ok) { setServer("ready"); return; } } catch { /* asleep or starting */ }
+      if (tries > 0) { await new Promise((ok) => setTimeout(ok, 3000)); return ping(tries - 1); }
+      setServer("down");
+    };
+    warm.current = ping(30).finally(() => clearTimeout(slow));
+    return () => clearTimeout(slow);
+  }, [router]);
   const signIn = async (user: string, password: string) => {
     setBusy(user); setErr(null);
     try {
+      await warm.current; // a click during wake-up waits for the server instead of failing
       const r = await api("/api/auth/login", { method: "POST", json: { username: user, password } });
       sessionStorage.setItem("tathya.session", JSON.stringify(r));
-      window.location.href = "/";
+      router.replace("/");
     } catch (e: any) {
       setErr(DEMO_MODE ? `${e.message}. The demo server sleeps when idle; wait about a minute and click again.` : e.message);
     } finally { setBusy(null); }
@@ -51,6 +68,11 @@ export default function Login() {
               ))}
             </div>
             <p className="small muted" style={{ margin: 0 }}>Start as the Analyst. To show maker ≠ checker, sign out and approve as Meera.</p>
+            <p className="small" role="status" aria-live="polite" style={{ margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
+              <i className={`dot ${server === "ready" ? "pass" : server === "down" ? "fail" : ""}`} aria-hidden="true" />
+              {server === "ready" ? "Demo server ready." : server === "waking" ? "Waking the demo server (free hosting sleeps when idle; up to a minute)…"
+                : server === "down" ? "The demo server is not answering. Try again in a minute." : "Connecting to the demo server…"}
+            </p>
           </>
         )}
         {!DEMO_MODE && (
