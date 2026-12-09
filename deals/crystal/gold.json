@@ -1,0 +1,1017 @@
+{
+ "case": "Crystal Crop Protection Limited (mainboard, fresh issue + OFS, Reg 6(1), CRISIL-rated, ₹ million)",
+ "labelled_by": "Team TATHYA (Yugh Juneja) – hand-labelled from the cited RHP pages BEFORE the engine was run on this issuer",
+ "status": "generalisation set: team-labelled, not an organiser answer key",
+ "labelled_on": "2026-12-09",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "notes": [
+  "pat = 'Profit for the period/ year' (total, incl. non-controlling interest); owners' share is shown separately in the RHP.",
+  "Balance sheet 'Other current assets' at 30-Jun-2026 is printed as '1,962,02' (typo in the filing); not labelled."
+ ],
+ "fields": [
+  {
+   "field_id": "company_name",
+   "expected_contains": [
+    "CRYSTAL CROP PROTECTION LIMITED"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 1
+  },
+  {
+   "field_id": "cin",
+   "expected_contains": [
+    "U72100GJ1994PLC097033"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 1
+  },
+  {
+   "field_id": "promoters",
+   "expected_contains": [
+    "NAND KISHORE AGGARWAL",
+    "ANKUR AGGARWAL",
+    "KOMAL AGGARWAL"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 1
+  },
+  {
+   "field_id": "issue_type",
+   "expected_contains": [
+    "Book Buil"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 3
+  },
+  {
+   "field_id": "face_value",
+   "expected": "10",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 1,
+   "period": null
+  },
+  {
+   "field_id": "ofs_shares",
+   "expected": "3702694",
+   "type": "number",
+   "unit": "shares",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 1,
+   "period": null
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "expected": "3702694",
+   "type": "number",
+   "unit": "shares",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 1,
+   "period": null
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "absent",
+   "note": "Fresh issue is stated only as an amount (up to ₹3,550.03 million); the share count is [●] until pricing."
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "expected": "150116700",
+   "type": "number",
+   "unit": "shares",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 102,
+   "period": null
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "absent",
+   "note": "[●] in the RHP (depends on the offer price)."
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "expected": "127463651",
+   "type": "number",
+   "unit": "shares",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 146,
+   "period": null
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "expected": "50",
+   "type": "number",
+   "unit": "%",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 3,
+   "period": null
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "expected": "15",
+   "type": "number",
+   "unit": "%",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 3,
+   "period": null
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "expected": "35",
+   "type": "number",
+   "unit": "%",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 3,
+   "period": null
+  },
+  {
+   "field_id": "listing_exchanges",
+   "expected_contains": [
+    "BSE",
+    "National Stock Exchange"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 2
+  },
+  {
+   "field_id": "brlms",
+   "expected_contains": [
+    "IIFL Capital Services Limited",
+    "DAM Capital Advisors Limited",
+    "Motilal Oswal Investment Advisors Limited"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 2
+  },
+  {
+   "field_id": "registrar",
+   "expected_contains": [
+    "MUFG Intime India"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 2
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "expected_contains": [
+    "November 17, 2026"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 2
+  },
+  {
+   "field_id": "bid_open_date",
+   "expected_contains": [
+    "November 18, 2026"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 2
+  },
+  {
+   "field_id": "bid_close_date",
+   "expected_contains": [
+    "November 20, 2026"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 2
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "expected": "11971490000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "3M-2026-06-30",
+   "printed": "11,971.49"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "expected": "31519680000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2026",
+   "printed": "31,519.68"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "expected": "26905100000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2025",
+   "printed": "26,905.10"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "expected": "22299270000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2024",
+   "printed": "22,299.27"
+  },
+  {
+   "field_id": "other_income@3M-2026-06-30",
+   "expected": "120620000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "3M-2026-06-30",
+   "printed": "120.62"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "expected": "290110000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2026",
+   "printed": "290.11"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "expected": "414260000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2025",
+   "printed": "414.26"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "expected": "417860000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2024",
+   "printed": "417.86"
+  },
+  {
+   "field_id": "total_income@3M-2026-06-30",
+   "expected": "12092110000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "3M-2026-06-30",
+   "printed": "12,092.11"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "expected": "31809790000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2026",
+   "printed": "31,809.79"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "expected": "27319360000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2025",
+   "printed": "27,319.36"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "expected": "22717130000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2024",
+   "printed": "22,717.13"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "expected": "206370000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "3M-2026-06-30",
+   "printed": "206.37"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "expected": "891600000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2026",
+   "printed": "891.60"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "expected": "617940000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2025",
+   "printed": "617.94"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "expected": "490390000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2024",
+   "printed": "490.39"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "expected": "508020000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "3M-2026-06-30",
+   "printed": "508.02"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "expected": "1983510000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2026",
+   "printed": "1,983.51"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "expected": "1271310000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2025",
+   "printed": "1,271.31"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "expected": "955920000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2024",
+   "printed": "955.92"
+  },
+  {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "expected": "10268120000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "3M-2026-06-30",
+   "printed": "10,268.12"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "expected": "29832500000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2026",
+   "printed": "29,832.50"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "expected": "25643320000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2025",
+   "printed": "25,643.32"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "expected": "21654970000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2024",
+   "printed": "21,654.97"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "expected": "1822970000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "3M-2026-06-30",
+   "printed": "1,822.97"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "expected": "1933910000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2026",
+   "printed": "1,933.91"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "expected": "1674060000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2025",
+   "printed": "1,674.06"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "expected": "1062160000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2024",
+   "printed": "1,062.16"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "expected": "1357830000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "3M-2026-06-30",
+   "printed": "1,357.83"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "expected": "1449140000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2026",
+   "printed": "1,449.14"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "expected": "1183920000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2025",
+   "printed": "1,183.92"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "expected": "872370000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 106,
+   "period": "FY2024",
+   "printed": "872.37"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "expected": "10.66",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 107,
+   "period": "3M-2026-06-30",
+   "printed": "10.66"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "expected": "11.43",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 107,
+   "period": "FY2026",
+   "printed": "11.43"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "expected": "9.37",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 107,
+   "period": "FY2025",
+   "printed": "9.37"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "expected": "7.02",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 107,
+   "period": "FY2024",
+   "printed": "7.02"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "expected": "9.72",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 107,
+   "period": "3M-2026-06-30",
+   "printed": "9.72"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "expected": "11.06",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 107,
+   "period": "FY2026",
+   "printed": "11.06"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "expected": "9.37",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 107,
+   "period": "FY2025",
+   "printed": "9.37"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "expected": "7.02",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 107,
+   "period": "FY2024",
+   "printed": "7.02"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "expected": "19644070000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "AT-2026-06-30",
+   "printed": "19,644.07"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "expected": "18256780000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2026",
+   "printed": "18,256.78"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "expected": "14243590000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2025",
+   "printed": "14,243.59"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "expected": "13246980000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2024",
+   "printed": "13,246.98"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "expected": "1411420000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "AT-2026-06-30",
+   "printed": "1,411.42"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "expected": "749780000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2026",
+   "printed": "749.78"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "expected": "243050000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2025",
+   "printed": "243.05"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "expected": "296910000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2024",
+   "printed": "296.91"
+  },
+  {
+   "field_id": "total_assets@AT-2026-06-30",
+   "expected": "44982710000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "AT-2026-06-30",
+   "printed": "44,982.71"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "expected": "39272440000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2026",
+   "printed": "39,272.44"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "expected": "35384250000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2025",
+   "printed": "35,384.25"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "expected": "25419210000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2024",
+   "printed": "25,419.21"
+  },
+  {
+   "field_id": "inventories@AT-2026-06-30",
+   "expected": "15713000000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "AT-2026-06-30",
+   "printed": "15,713.00"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "expected": "13790720000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2026",
+   "printed": "13,790.72"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "expected": "11032200000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2025",
+   "printed": "11,032.20"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "expected": "7447630000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2024",
+   "printed": "7,447.63"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "expected": "8106560000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "AT-2026-06-30",
+   "printed": "8,106.56"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "expected": "6046070000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2026",
+   "printed": "6,046.07"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "expected": "6629800000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2025",
+   "printed": "6,629.80"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "expected": "5795170000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2024",
+   "printed": "5,795.17"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "expected": "2623780000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "AT-2026-06-30",
+   "printed": "2,623.78"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "expected": "2642180000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2026",
+   "printed": "2,642.18"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "expected": "6274810000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2025",
+   "printed": "6,274.81"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "expected": "3416010000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 104,
+   "period": "FY2024",
+   "printed": "3,416.01"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "expected": "6896450000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 105,
+   "period": "AT-2026-06-30",
+   "printed": "6,896.45"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "expected": "5558210000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 105,
+   "period": "FY2026",
+   "printed": "5,558.21"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "expected": "3195420000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 105,
+   "period": "FY2025",
+   "printed": "3,195.42"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "expected": "2356920000.00",
+   "type": "number",
+   "unit": "INR",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 105,
+   "period": "FY2024",
+   "printed": "2,356.92"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "expected": "20.07",
+   "type": "number",
+   "unit": "x",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 189,
+   "period": null
+  },
+  {
+   "field_id": "peer_pe_low",
+   "expected": "12.13",
+   "type": "number",
+   "unit": "x",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 189,
+   "period": null
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "expected": "7.14",
+   "type": "number",
+   "unit": "%",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 189,
+   "period": "FY2026",
+   "printed": "7.14"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "expected": "7.46",
+   "type": "number",
+   "unit": "%",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 189,
+   "period": "FY2025",
+   "printed": "7.46"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "expected": "5.99",
+   "type": "number",
+   "unit": "%",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 189,
+   "period": "FY2024",
+   "printed": "5.99"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "expected": "160.03",
+   "type": "number",
+   "unit": "INR/share",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 189,
+   "period": "FY2026",
+   "printed": "160.03"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "expected_contains": [
+    "repayment",
+    "borrowings"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": "164-166"
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "expected_contains": [
+    "Yes"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": "164-166"
+  },
+  {
+   "field_id": "risk_01",
+   "expected_contains": [
+    "criminal and regulatory proceedings"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 34
+  },
+  {
+   "field_id": "risk_02",
+   "expected_contains": [
+    "domestic business in India"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 36
+  },
+  {
+   "field_id": "risk_03",
+   "expected_contains": [
+    "climatic conditions"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 38
+  },
+  {
+   "field_id": "business_summary",
+   "expected_contains": [
+    "crop solutions company"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 309
+  },
+  {
+   "field_id": "industry_summary",
+   "expected_contains": [
+    "crop protection"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": "229-303"
+  },
+  {
+   "field_id": "issuer_rating",
+   "expected_contains": [
+    "CRISIL A+"
+   ],
+   "type": "text",
+   "doc": "crystal_RHP_SEBI.pdf",
+   "page": 60
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "The RHP leaves this as [●]; the price-band advertisement is not in this input set. Correct output: NOT FOUND, never a guess."
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "The RHP leaves this as [●]; the price-band advertisement is not in this input set. Correct output: NOT FOUND, never a guess."
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "The RHP leaves this as [●]; the price-band advertisement is not in this input set. Correct output: NOT FOUND, never a guess."
+  }
+ ]
+}

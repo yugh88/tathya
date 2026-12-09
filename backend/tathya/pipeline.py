@@ -217,11 +217,25 @@ def certified_cross_checks(facts, ms: MetricSet, book: ExceptionBook) -> list[di
     return checks
 
 
-def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, log=print) -> RunResult:
-    t0 = time.perf_counter()
+def load_deal(deal: str) -> tuple[dict[str, Any], pathlib.Path, pathlib.Path]:
+    """Config, inputs folder and run folder for deals/<deal>/ (the generalisation set). The reference deal
+    (config/tathya.yaml + inputs/) keeps var/ so the reviewer app and outputs are unaffected."""
+    base = ROOT / "deals" / deal
     cfg = _load_config()
-    inputs = pathlib.Path(inputs or ROOT / "inputs")
-    var = ROOT / "var"
+    over = yaml.safe_load((base / "deal.yaml").read_text())
+    cfg = {**cfg, **{k: ({**cfg.get(k, {}), **v} if isinstance(v, dict) else v) for k, v in over.items()}}
+    return cfg, base / "inputs", ROOT / "var" / "deals" / deal
+
+
+def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, log=print,
+        deal: str | None = None) -> RunResult:
+    t0 = time.perf_counter()
+    if deal:
+        cfg, inputs, var = load_deal(deal)
+    else:
+        cfg = _load_config()
+        inputs = pathlib.Path(inputs or ROOT / "inputs")
+        var = ROOT / "var"
     run_id = dt.datetime.now(dt.UTC).strftime("RUN-%Y%m%dT%H%M%SZ")
     audit = AuditChain(var / "audit" / "audit.jsonl")
     docs, rejected = scan_inputs(inputs, var / "store")

@@ -27,3 +27,8 @@ node_modules/
 out/
 # os
 .DS_Store
+
+# extra deals for the generalisation test: keep config, gold and manifest; PDFs are re-fetchable
+deals/*/inputs/**
+!deals/*/inputs/public/
+!deals/*/inputs/public/manifest.json

@@ -70,25 +70,39 @@ def try_num(s: str) -> ParsedNumber | None:
         return None
 
 
-def table_row(page: Page, label_rx: str, ncols: int, max_label_lines: int = 2, occurrence: int = 1
-              ) -> tuple[list[ParsedNumber], str, str] | None:
+def table_row(page: Page, label_rx: str, ncols: int, max_label_lines: int = 2, occurrence: int = 1,
+              after_rx: str | None = None) -> tuple[list[ParsedNumber], str, str] | None:
     """Find a row label in a text-extracted table and return its next `ncols` numbers.
 
+    The label may wrap onto a second line ("Depreciation and / amortisation expense"). With `after_rx`, only
+    rows below a section line are considered (Ind AS "Borrowings" under "Non-current liabilities").
     Returns (numbers, verbatim snippet, label line) or None.
     """
     lines = page.lines
     rx = re.compile(label_rx, re.I)
+    start = 0
+    if after_rx:
+        arx = re.compile(after_rx, re.I)
+        hit = next((i for i, ln in enumerate(lines) if arx.search(normalise(ln))), None)
+        if hit is None:
+            return None
+        start = hit + 1
     seen = 0
-    for i, ln in enumerate(lines):
+    for i in range(start, len(lines)):
+        ln = lines[i]
+        label_lines = 1
         if not rx.search(normalise(ln)):
-            continue
+            nxt = lines[i + 1] if i + 1 < len(lines) else ""
+            if not nxt or try_num(nxt) is not None or not rx.search(normalise(ln + " " + nxt)):
+                continue
+            label_lines = 2
         seen += 1
         if seen < occurrence:
             continue
         nums: list[ParsedNumber] = []
-        used = [ln]
+        used = lines[i: i + label_lines]
         skipped = 0
-        j = i + 1
+        j = i + label_lines
         while j < len(lines) and len(nums) < ncols:
             pn = try_num(lines[j])
             if pn is None:
@@ -101,38 +115,41 @@ def table_row(page: Page, label_rx: str, ncols: int, max_label_lines: int = 2, o
                 used.append(lines[j])
             j += 1
         if len(nums) == ncols:
-            return nums, "\n".join(used), ln
+            return nums, "\n".join(used), " ".join(x.strip() for x in lines[i: i + label_lines])
     return None
 
 
 def statement_periods(text: str) -> list[str]:
     """Period ids in column order from a statement header.
 
-    'For the period ended June 30, 2026 | For the year ended March 31, 2026 2025 2024'
-      -> ['3M-2026-06-30', 'FY2026', 'FY2025', 'FY2024']
-    'As at June 30, 2026 | As at March 31, 2026 2025 2024' -> ['AT-2026-06-30', 'AT-2026-03-31', ...]
+    Handles the compact header ('For the period ended June 30, 2026 | For the year ended March 31, 2026 2025 2024')
+    and one-heading-per-column ('For the three months ended June 30, 2026 For the year ended March 31, 2026 For the
+    year ended March 31, 2025 ...'):  -> ['3M-2026-06-30', 'FY2026', 'FY2025', 'FY2024']
+    Balance sheets: 'As at June 30, 2026 | As at March 31, 2026 ...' -> ['AT-2026-06-30', 'AT-2026-03-31', ...]
+    Only the header window (from the first period phrase, ~500 chars) is read, so notes below a table don't add columns.
     """
     t = normalise(text)
     out: list[str] = []
-    m = re.search(r"(?:period|months) ended (\w+) (\d{1,2}),? (\d{4})", t, re.I)
-    if m and m.group(1).lower() in MONTHS and m.group(1).lower() != "march":
-        mon = MONTHS[m.group(1).lower()]
-        months = (mon - 3) % 12 or 12
-        out.append(f"{months}M-{m.group(3)}-{mon:02d}-{int(m.group(2)):02d}")
-    m2 = re.search(r"year ended March 31,?((?:\s+\d{4}){1,5})", t, re.I)
-    if m2:
-        out += [f"FY{y}" for y in m2.group(1).split()]
-    if out:
+    first = re.search(r"(?:period|months|year) ended \w+ \d|As at \w+ \d", t, re.I)
+    if not first:
         return out
-    # balance-sheet style
-    m = re.search(r"As at (\w+) (\d{1,2}),? (\d{4})", t)
-    if m and m.group(1).lower() in MONTHS and m.group(1).lower() != "march":
-        mon = MONTHS[m.group(1).lower()]
-        out.append(f"AT-{m.group(3)}-{mon:02d}-{int(m.group(2)):02d}")
-    m2 = re.search(r"As at March 31,?((?:\s+\d{4}){1,5})", t)
-    if m2:
-        out += [f"AT-{y}-03-31" for y in m2.group(1).split()]
-    return out
+    win = t[first.start(): first.start() + 500]
+    for m in re.finditer(r"(?:period|months) ended (\w+) (\d{1,2}),? (\d{4})|year ended March 31,?((?:\s+\d{4}){1,5})",
+                         win, re.I):
+        if m.group(4):
+            out += [f"FY{y}" for y in m.group(4).split()]
+        elif m.group(1).lower() in MONTHS and m.group(1).lower() != "march":
+            mon = MONTHS[m.group(1).lower()]
+            months = (mon - 3) % 12 or 12
+            out.append(f"{months}M-{m.group(3)}-{mon:02d}-{int(m.group(2)):02d}")
+    if out:
+        return list(dict.fromkeys(out))
+    for m in re.finditer(r"As at (\w+) (\d{1,2}),?((?:\s+\d{4}){1,5})", win):
+        if m.group(1).lower() not in MONTHS:
+            continue
+        mon, day = MONTHS[m.group(1).lower()], int(m.group(2))
+        out += [f"AT-{y}-{mon:02d}-{day:02d}" for y in m.group(3).split()]
+    return list(dict.fromkeys(out))
 
 
 def fy_of(period: str) -> str:

@@ -64,10 +64,10 @@ def _plan(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], max_calls: int)
             crit = sum(r.criticality.value == "critical" for r in rs)
             jobs.append((crit * 10 + len(rs), doc, page, rs[:30]))
         if doc.record.doc_type == "rhp" and not any(r.field_id == "industry_summary" and r.value for r in recs):
-            pages = doc.find_pages(r"defence electronics market", start=150, end=260)[:1]
+            pages = doc.find_pages(r"\bmarket\b[^.]{0,200}\bCAGR\b", start=150, end=320)[:1]
             for p in pages:
                 jobs.append((5, doc, p, [("industry_summary", "one to three consecutive sentences, copied verbatim, that state "
-                                                              "the size and/or growth (CAGR) of the Indian defence electronics market")]))
+                                                              "the size and/or growth (CAGR) of the issuer's main Indian market")]))
     jobs.sort(key=lambda j: -j[0])
     return [(d, p, fs) for _, d, p, fs in jobs[:max_calls]]
 

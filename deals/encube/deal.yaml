@@ -1,0 +1,6 @@
+# Held-out generalisation deal: labelled before the first run, scored once, no extractor changes after.
+deal:
+  id: ENCUBE-2026
+  issuer: Encube Ethicals Limited
+  board: mainboard
+  as_of: "2026-12-02"   # anchor bidding day, before bid open (03-Dec)

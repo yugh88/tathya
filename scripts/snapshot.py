@@ -15,7 +15,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "inputs" / "public"
-MANIFEST = OUT / "manifest.json"
+MANIFEST = OUT / "manifest.json"  # rebound by --out-dir (e.g. deals/<id>/inputs/public)
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 
 
@@ -38,7 +38,13 @@ def main() -> None:
     ap.add_argument("--kind", default="other")
     ap.add_argument("--source-owner", default="public")
     ap.add_argument("--note", default="")
+    ap.add_argument("--doc-date", default="")
+    ap.add_argument("--out-dir", default="")
     a = ap.parse_args()
+    global OUT, MANIFEST
+    if a.out_dir:
+        OUT = (ROOT / a.out_dir).resolve()
+        MANIFEST = OUT / "manifest.json"
     OUT.mkdir(parents=True, exist_ok=True)
     dest = OUT / a.name
     req = urllib.request.Request(a.url, headers={"User-Agent": UA, "Accept": "*/*"})
@@ -58,6 +64,8 @@ def main() -> None:
         "retrieved_at": retrieved_at,
         "note": a.note,
     }
+    if a.doc_date:
+        entry["doc_date"] = a.doc_date
     if "html" in ctype and dest.suffix != ".pdf":
         pdf = dest.with_suffix(".pdf")
         chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"

@@ -1,0 +1,13 @@
+[
+  {
+    "file": "encube_RHP_SEBI.pdf",
+    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796012913005.pdf",
+    "kind": "rhp",
+    "source_owner": "SEBI (issuer filing)",
+    "content_type": "application/pdf",
+    "bytes": 10111952,
+    "sha256": "600884859f2d96e56e3cfe9a05aaa420daebd982885da308327dc7267e552a8e",
+    "retrieved_at": "2026-12-09T05:26:36+00:00",
+    "note": ""
+  }
+]

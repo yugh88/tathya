@@ -24,17 +24,22 @@ PL_ROWS = [
     ("total_expenses", "Total expenses", r"^Total expenses\b", False),
     ("pbt", "Restated profit before tax", r"^(Restated )?Profit before tax\b", True),
     ("pat", "Restated profit after tax", r"^(Restated )?Profit (/ \(Loss\) )?for the (year|period)", True),
-    ("eps_basic", "Basic EPS", r"^Basic earnings per share", True),
-    ("eps_diluted", "Diluted EPS", r"^Diluted earnings per share", True),
+    ("eps_basic", "Basic EPS", r"^(?:-\s*)?Basic(?: earnings per share| EPS| \(in ₹\)| \(₹\))", True),
+    ("eps_diluted", "Diluted EPS", r"^(?:-\s*)?Diluted(?: earnings per share| EPS| \(in ₹\)| \(₹\))", True),
 ]
+# Ind AS statements prefix sub-rows with "i)", "(ii)", "a)" or "-"
+PFX = r"^(?:-\s*|\(?[ivx]{1,4}\)\s*|\(?[a-h]\)\s*)?"
+# (field, name, label regex, critical, occurrence[, section line the row must sit under])
 BS_ROWS = [
     ("total_equity", "Total equity (net worth per statement)", r"^Total Equity\b", True, 1),
-    ("lt_borrowings", "Long-term borrowings", r"^-?\s*Long Term Borrowings", False, 1),
-    ("st_borrowings", "Short-term borrowings", r"^-?\s*Short Term Borrowings", False, 1),
-    ("cash", "Cash and bank balances", r"^-?\s*Cash and (Bank Balances|Cash Equivalents)", True, 1),
+    ("lt_borrowings", "Long-term borrowings", PFX + r"Long Term Borrowings", False, 1),
+    ("lt_borrowings", "Long-term borrowings", PFX + r"Borrowings\b", False, 1, r"^Non-current liabilities\b"),
+    ("st_borrowings", "Short-term borrowings", PFX + r"Short Term Borrowings", False, 1),
+    ("st_borrowings", "Short-term borrowings", PFX + r"Borrowings\b", False, 1, r"^Current liabilities\b"),
+    ("cash", "Cash and bank balances", PFX + r"Cash and (Bank Balances|Cash Equivalents)", True, 1),
     ("total_assets", "Total assets", r"^Total Assets\b", False, 1),
-    ("inventories", "Inventories", r"^Inventories\b", False, 1),
-    ("trade_receivables", "Trade receivables", r"^-?\s*Trade Receivables", False, 1),
+    ("inventories", "Inventories", PFX + r"Inventories\b", False, 1),
+    ("trade_receivables", "Trade receivables", PFX + r"Trade Receivables", False, 1),
 ]
 
 
@@ -53,17 +58,22 @@ def _statement(doc: Doc, heading_rx: str, rows, *, unit_map, end_page: int = 140
     periods = statement_periods(pg.text)
     scale_word, _ = _scale_of(pg.text)
     cont = [pno] + ([pno + 1] if pno + 1 <= len(doc.pages) else [])  # statements may continue
+    done: set[str] = set()
     for spec in rows:
         fid, name, rx, critical = spec[:4]
+        after = spec[5] if len(spec) > 5 else None
+        if fid in done:  # an earlier alternative already matched (e.g. "Long Term Borrowings")
+            continue
         found = None
         for p in cont:
-            r = table_row(doc.page(p), rx, len(periods))
+            r = table_row(doc.page(p), rx, len(periods), after_rx=after)
             if r:
                 found = (p, r)
                 break
         if not found:
             continue
         p, (nums, snippet, label) = found
+        done.add(fid)
         for per, pn in zip(periods, nums, strict=False):
             is_eps = fid.startswith("eps")
             unit = "INR/share" if is_eps else "INR"
@@ -109,7 +119,8 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
         pages=[1], section="Cover page")
     add("cin", "Corporate Identity Number", G, r"CORPORATE IDENTITY NUMBER:\s*([LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6})",
         pages=[1], section="Cover page")
-    add("promoters", "Promoters", G, r"OUR PROMOTERS?:\s*(.+?)\s+DETAILS OF THE OFFER", pages=[1], section="Cover page")
+    add("promoters", "Promoters", G, r"(?:OUR PROMOTERS?|PROMOTERS? OF OUR COMPANY):\s*(.+?)\s+DETAILS OF (?:THE )?OFFER",
+        pages=[1], section="Cover page")
     add("issue_type", "Issue type", "issue", r"(100% Book Built Offer)", pages=[1], section="Cover page")
     add("face_value", "Face value per share", "issue", r"face value of ₹\s?(\d+(?:\.\d+)?) each", conv=_num,
         unit="INR/share", pages=[1], section="Cover page")
@@ -118,6 +129,10 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
     add("pre_offer_shares", "Paid-up equity shares before the offer", "capital",
         r"PAID-UP SHARE CAPITAL BEFORE THE OFFER\s*1\.\s*([\d,]+) Equity Shares", conv=_num, unit="shares",
         section="Capital Structure")
+    if not any(r.field_id == "pre_offer_shares" for r in out):
+        add("pre_offer_shares", "Paid-up equity shares before the offer", "capital",
+            r"Equity Shares outstanding prior to the Offer(?: \([^)]{0,80}\))? ([\d,]+) Equity Shares", conv=_num,
+            unit="shares", section="The Offer")
     add("post_offer_shares", "Paid-up equity shares after the offer", "capital",
         r"PAID-UP SHARE CAPITAL AFTER THE OFFER\*?\s*1\.\s*([\d,]+) Equity Shares", conv=_num, unit="shares",
         section="Capital Structure")
@@ -157,6 +172,17 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
                        _num(m.group(4)), unit="%", raw=m.group(4), critical=False,
                        source=doc.cite(n, m.group(0), section="Capital Structure – Shareholding pattern",
                                        bbox_needle="(A) Promoters and Promoter Group"), confidence=0.9))
+    if not any(r.field_id == "promoter_group_pre_shares" for r in out):
+        # fallback: the "Shareholding of our Promoters and Promoter Group" table total (A + B)
+        hit = first_match(doc, r"Promoter Group .{0,3000}?Total \(A ?\+ ?B\) ([\d,]{7,}) (\d{1,2}\.\d{2})", range(100, 200))
+        if hit:
+            n, m = hit
+            src = doc.cite(n, m.group(0)[-80:], section="Capital Structure – Promoter & group holding",
+                           bbox_needle="Total (A + B)")
+            out.append(rec("promoter_group_pre_shares", "Promoter & group shares (pre-offer)", "capital",
+                           _num(m.group(1)), unit="shares", raw=m.group(1), critical=True, source=src, confidence=0.88))
+            out.append(rec("promoter_group_pre_pct", "Promoter & group holding (pre-offer)", "capital",
+                           _num(m.group(2)), unit="%", raw=m.group(2), source=src, confidence=0.88))
     hit = first_match(doc, r"\(C2\) Shares held by Employee Trusts (\d+) ([\d,]+)", range(100, 160))
     if hit:
         n, m = hit
@@ -182,7 +208,7 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
     add("listing_exchanges", "Proposed listing", "issue",
         r"proposed to be listed on (?:the Stock Exchanges, being )?(BSE Limited .{0,20}?and National Stock Exchange of India Limited|BSE and NSE|NSE and BSE)",
         critical=False, pages=range(1, 6))
-    hit = first_match(doc, r"BOOK RUNNING LEAD MANAGERS NAME AND LOGO.+?REGISTRAR TO THE OFFER", range(1, 6))
+    hit = first_match(doc, r"BOOK RUNNING LEAD MANAGERS NAMES? AND LOGOS?.+?REGISTRAR TO THE OFFER", range(1, 6))
     if hit:
         n, m = hit
         seg = re.sub(r"\(formerly known as [^)]*\)", " ", m.group(0)).replace("E-MAIL", " ").replace("E-mail", " ")
@@ -192,15 +218,15 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
             out.append(rec("brlms", "Book running lead managers", "issue", "; ".join(names), raw=m.group(0)[:300],
                            source=doc.cite(n, names[0], section="Cover page – BRLMs"), critical=True, confidence=0.9))
     add("registrar", "Registrar to the offer", "issue",
-        r"NAME OF THE REGISTRAR CONTACT PERSON TELEPHONE AND E-MAIL ([A-Z][A-Za-z&. ]+? Limited)", critical=False,
+        r"NAME OF (?:THE )?REGISTRAR CONTACT PERSON TELEPHONE AND E-MAIL ([A-Z][A-Za-z&. ]+? Limited)", critical=False,
         pages=range(1, 6), section="Cover page – Registrar")
     # Dates
     add("anchor_bid_date", "Anchor investor bidding date", "issue",
-        r"ANCHOR INVESTOR BIDDING DATE\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=False, pages=range(1, 6))
+        r"ANCHOR INVESTOR BIDDING DATE\*?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=False, pages=range(1, 6))
     add("bid_open_date", "Bid/offer opening date", "issue",
-        r"BID/ ?OFFER OPEN(?:S|ING DATE)? ON\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=True)
+        r"BID/ ?OFFER OPEN(?:S|ING DATE)? ON\*?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=True)
     add("bid_close_date", "Bid/offer closing date", "issue",
-        r"BID/ ?OFFER CLOS(?:ES|ING DATE)? ON(?:\(\d\))?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=True)
+        r"BID/ ?OFFER CLOS(?:ES|ING DATE)? ON(?:\(\d\))?\*?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=True)
     return out
 
 
@@ -225,13 +251,12 @@ def basis_for_offer_price(doc: Doc) -> list[ExtractedFieldRecord]:
                            period=fy, raw=m.group(i), confidence=0.9,
                            source=doc.cite(n, f"March 31, {fy[2:]} {m.group(i)}", section="Basis for Offer Price – RoNW",
                                            bbox_needle="Return on Net Worth")))
-    hit = first_match(doc, r"Net Asset Value .{0,300}?As on (\w+ \d{1,2}, \d{4}) ([\d.,]+) As on March 31, (\d{4}) ([\d.,]+)",
-                      rng)
+    hit = first_match(doc, r"Net Asset Value .{0,400}?(As (?:on|at) March 31, (\d{4})) ([\d.,]+)", rng)
     if hit:
         n, m = hit
-        out.append(rec("nav_per_share@FY" + m.group(3), "NAV per share", "valuation", _num(m.group(4)),
-                       unit="INR/share", period="FY" + m.group(3), raw=m.group(4), confidence=0.9,
-                       source=doc.cite(n, f"As on March 31, {m.group(3)} {m.group(4)}", section="Basis for Offer Price – NAV",
+        out.append(rec("nav_per_share@FY" + m.group(2), "NAV per share", "valuation", _num(m.group(3)),
+                       unit="INR/share", period="FY" + m.group(2), raw=m.group(3), confidence=0.9,
+                       source=doc.cite(n, f"{m.group(1)} {m.group(3)}", section="Basis for Offer Price – NAV",
                                        bbox_needle="Net Asset Value")))
     # peers: one verbatim-cited fact per peer row (P/E as printed); the set and average are derived/cross-checked
     peers_hit = first_match(doc, r"Comparison of accounting ratios with listed industry peers Name of the", range(rng.start, rng.stop + 3))
@@ -280,18 +305,38 @@ def objects_and_profile(doc: Doc) -> list[ExtractedFieldRecord]:
         n, m = hit
         out.append(rec("objects_of_offer", "Objects of the offer", "objects", m.group(1), raw=m.group(1),
                        source=doc.cite(n, m.group(1), section="Objects of the Offer"), critical=True, confidence=0.9))
-    hit = first_match(doc, r"(Our Company will not receive any (?:proceeds|amount) from the Offer[^.]*\.)", range(100, 200))
+    else:
+        # fresh issue: "Our Company proposes to utilise the Net Proceeds ... towards funding the following objects: 1. ..."
+        hit = first_match(doc, r"proposes to utili[sz]e the Net Proceeds[^:]{0,120}?following objects[^:]{0,60}?: "
+                               r"((?:[^.]|\.(?=\d)|\.(?= [a-z]))+?\.)(?= [A-Z])", range(100, 200), flags=0)
+        if hit:
+            n, m = hit
+            out.append(rec("objects_of_offer", "Objects of the offer", "objects", m.group(1), raw=m.group(1),
+                           source=doc.cite(n, m.group(1), section="Objects of the Offer"), critical=True,
+                           confidence=0.88))
+    # Does the company get money? Only "not receive ... from the Offer" (not "from the Offer for Sale") means No;
+    # a stated use of Net Proceeds means Yes.
+    hit = first_match(doc, r"(Our Company will not receive any (?:proceeds|amount) from the Offer(?! for Sale)[^.]*\.)",
+                      range(100, 200))
     if hit:
         n, m = hit
         out.append(rec("company_receives_proceeds", "Company receives offer proceeds", "objects", "No",
                        raw=m.group(1), source=doc.cite(n, m.group(1), section="Objects of the Offer"),
                        critical=True, confidence=0.93))
+    else:
+        hit = first_match(doc, r"(Our Company proposes to utili[sz]e the Net Proceeds[^:]{0,120}?following objects)",
+                          range(100, 200))
+        if hit:
+            n, m = hit
+            out.append(rec("company_receives_proceeds", "Company receives offer proceeds", "objects", "Yes",
+                           raw=m.group(1), source=doc.cite(n, m.group(1), section="Objects of the Offer"),
+                           critical=True, confidence=0.9, note="Fresh issue: Net Proceeds go to the Company"))
     smap = section_map(doc)
     start = smap.get("OUR BUSINESS")
     if start:
         for pno in range(start, min(start + 4, len(doc.pages) + 1)):
             t = doc.page(pno).norm()
-            m = re.search(r"\bOverview (.{60,}?\.(?: [A-Z][^.]{30,}?\.){1,2})", t)
+            m = re.search(r"\b(?:Overview|OVERVIEW) ([A-Z].{60,}?\.(?: [A-Z][^.]{30,}?\.){1,2})", t)
             if m:
                 out.append(rec("business_summary", "Business summary", "issuer", m.group(1), raw=m.group(1),
                                confidence=0.85, source=doc.cite(pno, m.group(1), section="Our Business – Overview",
@@ -302,8 +347,7 @@ def objects_and_profile(doc: Doc) -> list[ExtractedFieldRecord]:
     if ind:
         for pno in range(ind, min(end, len(doc.pages) + 1)):
             t = doc.page(pno).norm()
-            m = re.search(r"([A-Z][^.]{0,200}?(?:Indian|India's) defence electronics market[^.]{20,300}?CAGR[^.]{0,200}\.)",
-                          t, re.I)
+            m = re.search(INDUSTRY_RX, t)
             if m:
                 out.append(rec("industry_summary", "Industry summary (market size/growth)", "issuer", m.group(1),
                                raw=m.group(1), confidence=0.8,
@@ -331,6 +375,29 @@ def objects_and_profile(doc: Doc) -> list[ExtractedFieldRecord]:
             if k >= 10:
                 break
     return out
+
+
+_S = r"(?:[^.]|\.(?=\d))"  # sentence character: a full stop only inside a decimal number
+# first sentence in Industry Overview that sizes an Indian market and gives a CAGR
+INDUSTRY_RX = re.compile(rf"([A-Z]{_S}{{0,250}}?\b(?:Indian|India's|India)\b{_S}{{0,150}}?\bmarket\b{_S}{{0,250}}?"
+                         rf"\bCAGR\b{_S}{{0,200}}?\.)(?!\d)")
+RATING_RX = re.compile(r"Long[- ]term (?:credit |bank facilit(?:y|ies) |issuer )?ratings?\s*:?\s*"
+                       r"((?:CRISIL|ICRA|CARE|IND|India Ratings|ACUITE|Acuite|Infomerics|INFOMERICS|BWR|Brickwork)\s?"
+                       r"\[?(?:AAA|AA|A|BBB|BB|B|C|D)[+\-−]?\]?)\s?(?:/|\()\s?(Stable|Positive|Negative|Developing)")
+
+
+def credit_rating(doc: Doc) -> list[ExtractedFieldRecord]:
+    """Latest long-term rating disclosed in the RHP (first column of a ratings table, or a stated rating)."""
+    hit = first_match(doc, RATING_RX.pattern, flags=0)
+    if not hit:
+        return []
+    n, m = hit
+    src = doc.cite(n, m.group(0), section="Credit rating (as disclosed)", bbox_needle=m.group(1))
+    note = "Long-term rating as disclosed in the RHP; reviewer to confirm it is the rating the policy refers to"
+    return [rec("issuer_rating", "Issuer long-term rating", "issuer", m.group(1), raw=m.group(1), source=src,
+                confidence=0.85, note=note),
+            rec("issuer_rating_outlook", "Rating outlook", "issuer", m.group(2), raw=m.group(2), source=src,
+                confidence=0.85, note=note)]
 
 
 def prospectus_pricing(doc: Doc) -> list[ExtractedFieldRecord]:
@@ -436,7 +503,8 @@ def exchange_notice(doc: Doc) -> list[ExtractedFieldRecord]:
 def extract_document(doc: Doc) -> list[ExtractedFieldRecord]:
     kind = doc.record.doc_type
     if kind == "rhp":
-        return financials(doc) + issue_and_capital(doc) + basis_for_offer_price(doc) + objects_and_profile(doc)
+        return (financials(doc) + issue_and_capital(doc) + basis_for_offer_price(doc) + objects_and_profile(doc)
+                + credit_rating(doc))
     if kind in ("prospectus", "price_band_ad"):
         return prospectus_pricing(doc)
     if kind == "anchor_filing":

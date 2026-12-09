@@ -1,0 +1,6 @@
+# Generalisation deal: overrides the `deal` block of config/tathya.yaml; everything else is inherited.
+deal:
+  id: CRYSTAL-2026
+  issuer: Crystal Crop Protection Limited
+  board: mainboard
+  as_of: "2026-11-17"   # anchor bidding day, before bid open (18-Nov)
