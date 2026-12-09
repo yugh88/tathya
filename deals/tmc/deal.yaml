@@ -1,0 +1,6 @@
+# Held-out generalisation deal (round 2): labelled before the first run, scored once, no extractor changes after.
+deal:
+  id: TMC-2026
+  issuer: TMC Transformers (India) Limited
+  board: mainboard
+  as_of: "2026-12-03"   # anchor bid day, before bid open (04-Dec)

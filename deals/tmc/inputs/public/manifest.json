@@ -1,0 +1,13 @@
+[
+  {
+    "file": "tmc_RHP_SEBI.pdf",
+    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796015464544.pdf",
+    "kind": "rhp",
+    "source_owner": "SEBI (issuer filing)",
+    "content_type": "application/pdf",
+    "bytes": 10730856,
+    "sha256": "42eda99f00920fa1a27212fb8e0df80405d21d0c29e3e4927c6791c1162954b1",
+    "retrieved_at": "2026-12-09T05:32:32+00:00",
+    "note": ""
+  }
+]
