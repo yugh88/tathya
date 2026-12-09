@@ -94,6 +94,10 @@ def render(g: dict[str, Any]) -> list[str]:
         fr = d.get("first_run")
         first = f"**{fr['correct']}/{fr['n']}** ({fr['correct'] / fr['n']:.0%})" if fr else "n/a"
         fw = ", ".join(fr["wrong_values"]) if fr and fr["wrong_values"] else ("0" if fr else "n/a")
+        if fr and fr.get("crash"):
+            ac = fr["after_crash_fix"]
+            first = f"**crashed** ({fr['crash'].split(':')[0]}); after a generic crash fix **{ac['correct']}/{ac['n']}**"
+            fw = ", ".join(ac["wrong_values"]) + " (" + ac["wrong_reason"] + ")"
         now_w = d["wrong_verified"] + d["wrong_flagged"]
         L.append(f"| {name} | {fr['role_at_first_run'] if fr else d['role']} | {first} | {fw} | {d['correct']}/{d['n']} "
                  f"({d['accuracy']:.0%}) | {', '.join(now_w) if now_w else '0'} |")

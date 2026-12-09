@@ -243,20 +243,21 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     s = add("CONTENT", "Coverage & results");
     s.addText("On IPOs it has never seen: precise, not yet complete", { placeholder: "title" });
     const firsts = Object.entries(GEN.deals).filter(([, d]) => d.first_run).map(([k, d]) => [k, d]);
-    const label = { crystal: "Crystal Crop", encube: "Encube Ethicals", tmc: "TMC Transformers" };
+    const label = { crystal: "Crystal Crop", encube: "Encube Ethicals", tmc: "TMC Transformers", icel: "IC Electricals (SME)" };
     text(s, "First run on a new RHP: gold labelled first, scored before any fix", 0.6, 1.35, 7.4, 0.35, { size: 13, bold: true, color: C.text2 });
+    const eff = (fr) => fr.after_crash_fix ? { ...fr.after_crash_fix } : fr;  // a crash is reported, then the crash-fix score
     firsts.forEach(([k, d], i) => {
-      const y = 1.85 + i * 0.95, fr = d.first_run, share = fr.correct / fr.n, now = d.correct / d.n;
+      const y = 1.8 + i * 0.86, fr = d.first_run, share = eff(fr).correct / fr.n, now = d.correct / d.n;
       text(s, label[k] || k, 0.6, y, 2.0, 0.32, { size: 12.5, bold: true, color: C.text1 });
       text(s, fr.role_at_first_run, 0.6, y + 0.32, 2.0, 0.3, { size: 10, color: MUTED });
       s.addShape(pres.shapes.RECTANGLE, { x: 2.7, y: y + 0.05, w: 4.6, h: 0.26, fill: { color: "E6E9F0" }, line: { color: "E6E9F0" } });
       s.addShape(pres.shapes.RECTANGLE, { x: 2.7, y: y + 0.05, w: Math.max(0.05, 4.6 * share), h: 0.26, fill: { color: HEX.accent2 }, line: { color: HEX.accent2 } });
-      text(s, `${fr.correct}/${fr.n} first run · ${fr.wrong_values.length} wrong`, 7.4, y, 2.6, 0.32, { size: 11.5, bold: true, color: C.text1 });
+      text(s, fr.crash ? `crashed · ${eff(fr).correct}/${fr.n} after crash fix · ${eff(fr).wrong_values.length} wrong` : `${fr.correct}/${fr.n} first run · ${fr.wrong_values.length} wrong`, 7.4, y, 2.8, 0.32, { size: fr.crash ? 10.5 : 11.5, bold: true, color: fr.crash ? C.accent2 : C.text1 });
       s.addShape(pres.shapes.RECTANGLE, { x: 2.7, y: y + 0.4, w: 4.6, h: 0.2, fill: { color: "E6E9F0" }, line: { color: "E6E9F0" } });
       s.addShape(pres.shapes.RECTANGLE, { x: 2.7, y: y + 0.4, w: Math.max(0.05, 4.6 * now), h: 0.2, fill: { color: HEX.accent3 }, line: { color: HEX.accent3 } });
       text(s, `${d.correct}/${d.n} now · ${d.role.startsWith("held-out") ? "never tuned on" : "after fixes (dev)"}`, 7.4, y + 0.33, 2.6, 0.3, { size: 10.5, color: MUTED });
     });
-    const yk = 1.85 + firsts.length * 0.95;
+    const yk = 1.8 + firsts.length * 0.86;
     s.addShape(pres.shapes.RECTANGLE, { x: 2.7, y: yk + 0.04, w: 0.14, h: 0.14, fill: { color: HEX.accent2 }, line: { color: HEX.accent2 } });
     text(s, "first run", 2.9, yk, 1.0, 0.3, { size: 10, color: MUTED });
     s.addShape(pres.shapes.RECTANGLE, { x: 3.85, y: yk + 0.04, w: 0.14, h: 0.14, fill: { color: HEX.accent3 }, line: { color: HEX.accent3 } });
@@ -264,14 +265,14 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     const lg = GEN.deals.tmc && GEN.deals.tmc.llm_gap_fill;
     card(pres, s, 10.2, 1.35, 2.5, 2.45, { fill: C.text2, name: "gen-safe" });
     const wrongNow = firsts.reduce((a, [, d]) => a + d.wrong_verified.length, 0);
-    text(s, String(firsts.reduce((a, [, d]) => a + d.first_run.wrong_values.length, 0)), 10.4, 1.45, 2.1, 0.8, { size: 40, bold: true, color: C.accent2, font: "Cambria" });
-    text(s, `wrong values in ${firsts.reduce((a, [, d]) => a + d.first_run.n, 0)} first-run fields; every other miss was an explicit NOT FOUND, never a guess`, 10.4, 2.25, 2.15, 1.5, { size: 10.5, color: C.background1 });
+    text(s, String(firsts.reduce((a, [, d]) => a + eff(d.first_run).wrong_values.length, 0)), 10.4, 1.45, 2.1, 0.8, { size: 40, bold: true, color: C.accent2, font: "Cambria" });
+    text(s, `wrong values in ${firsts.reduce((a, [, d]) => a + d.first_run.n, 0)} first-run fields (3 are SME risk factors read from a preamble); every other miss was an explicit NOT FOUND, never a guess`, 10.4, 2.25, 2.15, 1.5, { size: 10.5, color: C.background1 });
     card(pres, s, 10.2, 3.95, 2.5, 2.45, { name: "gen-llm" });
     text(s, lg ? `${lg.correct}/${lg.n}` : "running", 10.4, 4.05, 2.1, 0.8, { size: 34, bold: true, color: C.accent3, font: "Cambria" });
     text(s, lg ? `TMC with the model gap fill, up from ${GEN.deals.tmc.first_run.correct}: ${lg.llm.filled + lg.llm.gap_fill.merge.filled} values only the model found, all queued for review; ${lg.wrong_verified.length} wrong verified. Partial: free-tier cap hit after ${lg.llm.gap_fill.calls} calls` : "model gap fill on TMC", 10.4, 4.85, 2.15, 1.5, { size: 10.5, color: C.text1 });
     const cal = GEN.calibration;
-    text(s, `Calibration: ${cal.predictions} committed values pooled, ${cal.wrong} wrong, Brier ${cal.brier.toFixed(3)}  ·  Synthetic edge cases: ${SYN ? SYN.passed + "/" + SYN.n : "n/a"} behave as stated in advance  ·  Next: an SME RHP, and a reviewer study on model-filled fields`, 0.6, 6.25, 9.4, 0.6, { size: 11, color: C.text1 });
-    s.addNotes("This is the honest answer to 'will it work on another IPO'. We hand-labelled three more public RHPs and scored the engine before fixing anything. On first contact the rule-based extractor found " + firsts.map(([k, d]) => d.first_run.correct + " of " + d.first_run.n).join(", ") + " fields. What matters for a bank: in those runs it committed to only " + firsts.reduce((a, [, d]) => a + d.first_run.wrong_values.length, 0) + " wrong values; everything else it could not read came back as NOT FOUND, never a guess. After fixing on the first two, they read almost completely, but those are dev numbers. TMC we never tuned on. That is why recall on a new issuer comes from the model gap fill: it reads the right SEBI section, must quote the page verbatim, and every value it alone found goes to a reviewer." + (lg ? " On TMC it brought the score from " + GEN.deals.tmc.first_run.correct + " to " + lg.correct + " of " + lg.n + ", with no wrong value verified, and that was a partial run: the free API tier's daily cap of 20 requests stopped the gap fill after " + lg.llm.gap_fill.calls + " calls, so this is a floor, not a ceiling." : ""));
+    text(s, `Calibration: ${cal.predictions} committed values pooled, ${cal.wrong} wrong, Brier ${cal.brier.toFixed(3)}  ·  Synthetic edge cases: ${SYN ? SYN.passed + "/" + SYN.n : "n/a"} behave as stated in advance  ·  Next: SME layouts (₹ lakh, Indian GAAP) and a reviewer study on model-filled fields`, 0.6, 6.25, 9.4, 0.6, { size: 11, color: C.text1 });
+    s.addNotes("This is the honest answer to 'will it work on another IPO'. We hand-labelled four more public RHPs, including our first SME IPO, and scored the engine before fixing anything. The SME one crashed on first contact: its page numbering fooled the section finder. We fixed that generically, so one unreadable section can no longer stop a run, and it then read only 6 of 88 fields, three of them wrongly: it took risk factors from a boilerplate list. That is our clearest gap and we say so. On first contact the rule-based extractor found " + firsts.map(([k, d]) => d.first_run.correct + " of " + d.first_run.n).join(", ") + " fields. What matters for a bank: in those runs it committed to only " + firsts.reduce((a, [, d]) => a + d.first_run.wrong_values.length, 0) + " wrong values; everything else it could not read came back as NOT FOUND, never a guess. After fixing on the first two, they read almost completely, but those are dev numbers. TMC we never tuned on. That is why recall on a new issuer comes from the model gap fill: it reads the right SEBI section, must quote the page verbatim, and every value it alone found goes to a reviewer." + (lg ? " On TMC it brought the score from " + GEN.deals.tmc.first_run.correct + " to " + lg.correct + " of " + lg.n + ", with no wrong value verified, and that was a partial run: the free API tier's daily cap of 20 requests stopped the gap fill after " + lg.llm.gap_fill.calls + " calls, so this is a floor, not a ceiling." : ""));
   }
 
   // ============================================================== 9 REAL RUN
@@ -536,7 +537,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     ["Hallucinated citations?", "Each quote must appear verbatim on the cited page and contain the value, or the record is rejected (2 caught in development)."],
     ["Does data leave the bank?", "PoC: Bedrock via VPC endpoint in Mumbai, no training on inputs. Prototype: only Public documents reach an external model."],
     ["Does it decide to invest?", "No. Recommendation fields are human-only; the conclusion is BLOCKED while policy or inputs are uncertain."],
-    ["Will it work on another IPO or an SME IPO?", GEN ? `Tested on 3 unseen public RHPs, labelled first. Rules alone: ${Object.values(GEN.deals).filter((d) => d.first_run).map((d) => Math.round(100 * d.first_run.correct / d.first_run.n) + "%").join(" / ")} on first run, almost no wrong values. The model gap fill adds recall under review (TMC ${GEN.deals.tmc.first_run.correct} → ${GEN.deals.tmc.llm_gap_fill ? GEN.deals.tmc.llm_gap_fill.correct : "?"}/105 in a quota-capped run). SME not yet tested.` : "Anchors follow SEBI ICDR section names and statement layouts; a second public RHP run is our next generalisation test."],
+    ["Will it work on another IPO or an SME IPO?", GEN ? `Tested on 4 unseen public RHPs, labelled first. Mainboard, rules alone: ${["crystal", "encube", "tmc"].filter((k) => GEN.deals[k]).map((k) => Math.round(100 * GEN.deals[k].first_run.correct / GEN.deals[k].first_run.n) + "%").join(" / ")} on first run; model gap fill adds recall under review. First SME RHP (₹ lakh, Indian GAAP): crashed, then ${GEN.deals.icel ? GEN.deals.icel.first_run.after_crash_fix.correct : "?"}/88 after a crash fix. SME needs work.` : "a second public RHP run is our next generalisation test"],
     ["Prompt injection via a document?", RTC ? `Tested with a model that obeys the attack: ${RTC.landed}/${RTC.trials} attacker values verified; the rest rejected or sent to a human. The phrase tripwire catches only ${RT.scanner_heldout.caught}/${RT.scanner_heldout.attacks} new wordings, so values rely on verification, not detection.` : "Document text is spotlighted as data; instruction-like text raises a security exception; values still need a verbatim quote."],
     ["Hindi scanned ad?", "OCR route (Tesseract hin / vision model) with confidence; below threshold → manual review with the page image."]];
   for (let k = 0; k < 2; k++) {

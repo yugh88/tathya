@@ -288,6 +288,8 @@ def section_map(doc: Doc) -> dict[str, int]:
     if not toc or not offsets:
         return {}
     off = max(set(offsets), key=offsets.count)
+    if offsets.count(off) < max(5, len(offsets) // 2):  # no consistent folio numbering: don't guess an offset
+        return {}
     smap = {}
     for title, folio in toc.items():
         pdf = folio + off
@@ -297,7 +299,8 @@ def section_map(doc: Doc) -> dict[str, int]:
                 smap[title] = cand
                 break
         else:
-            smap[title] = pdf
+            if 1 <= pdf <= len(doc.pages):
+                smap[title] = pdf
     return smap
 
 
@@ -503,11 +506,21 @@ def exchange_notice(doc: Doc) -> list[ExtractedFieldRecord]:
                 raw=m.group(2), source=src, critical=True, confidence=0.95)]
 
 
+def _isolated(doc: Doc, *groups) -> list[ExtractedFieldRecord]:
+    """Run each extractor group on its own: a failure in one section is recorded, never fatal to the run."""
+    out: list[ExtractedFieldRecord] = []
+    for g in groups:
+        try:
+            out += g(doc)
+        except Exception as e:  # noqa: BLE001 - any parser failure on an unseen layout must degrade to NOT FOUND
+            doc.errors.append(f"{g.__name__}: {type(e).__name__}: {e}")
+    return out
+
+
 def extract_document(doc: Doc) -> list[ExtractedFieldRecord]:
     kind = doc.record.doc_type
     if kind == "rhp":
-        return (financials(doc) + issue_and_capital(doc) + basis_for_offer_price(doc) + objects_and_profile(doc)
-                + credit_rating(doc))
+        return _isolated(doc, financials, issue_and_capital, basis_for_offer_price, objects_and_profile, credit_rating)
     if kind in ("prospectus", "price_band_ad"):
         return prospectus_pricing(doc)
     if kind == "anchor_filing":

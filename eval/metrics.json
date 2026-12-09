@@ -1,5 +1,5 @@
 {
- "run_id": "RUN-20261209T060939Z",
+ "run_id": "RUN-20261209T062353Z",
  "extraction": {
   "n": 129,
   "correct": 128,
@@ -564,9 +564,9 @@
   "run_id": "RUN-20261208T205037Z"
  },
  "timing": {
-  "rhp_cold_parse_seconds": 6.89,
+  "rhp_cold_parse_seconds": 6.84,
   "rhp_pages": 554,
-  "pipeline_warm_seconds": 4.14
+  "pipeline_warm_seconds": 4.12
  },
  "productivity": {
   "baseline_manual_hours_ASSUMPTION": 16.0,
@@ -577,9 +577,9 @@
    "policy & limit checks": 1.5,
    "draft IC note": 3.0
   },
-  "machine_hours_measured": 0.0031,
+  "machine_hours_measured": 0.003,
   "reviewer_hours_ASSUMPTION": 3.0,
-  "reduction": 0.8123085069444445
+  "reduction": 0.8123097222222222
  },
  "exceptions_by_type": {
   "stale_market_data": 6,
@@ -759,6 +759,45 @@
     },
     "role": "dev (fixed after its first run)"
    },
+   "icel": {
+    "correct": 6,
+    "n": 88,
+    "accuracy": 0.06818181818181818,
+    "missing": 79,
+    "wrong_verified": [
+     "risk_01",
+     "risk_02",
+     "risk_03"
+    ],
+    "wrong_flagged": [],
+    "case": "IC Electricals Company Limited (SME, NSE Emerge; fresh issue only, Reg 229(2); Indian GAAP consolidated statements in \u20b9 lakh; no stub period; unrated)",
+    "first_run": {
+     "deal": "icel",
+     "role_at_first_run": "held-out round 3 (first SME)",
+     "extractor_commit": "dd72d01",
+     "gold_commit": "d498382",
+     "run_id": "crashed (no run file)",
+     "correct": 0,
+     "n": 88,
+     "wrong_values": [],
+     "crash": "IndexError: one stray number read as a printed folio gave a page offset of -1707; section pages went negative",
+     "after_crash_fix": {
+      "run_id": "RUN-20261209T062248Z",
+      "correct": 6,
+      "n": 88,
+      "wrong_values": [
+       "risk_01",
+       "risk_02",
+       "risk_03"
+      ],
+      "fix": "generic robustness only: page bounds check, section map needs a folio majority, extractor groups isolated; no extraction rule changed",
+      "wrong_reason": "risk factors read from the RHP's materiality preamble list; quotes are on the page, so the verifier passed them"
+     },
+     "note": "Deterministic path only. First SME RHP: \u20b9 lakh, Indian GAAP, 'FY 25-26' headers, 'Page N of M' folios. No extraction rule changed after this result.",
+     "still_heldout": true
+    },
+    "role": "held-out (never tuned on)"
+   },
    "tmc": {
     "correct": 19,
     "n": 105,
@@ -902,9 +941,9 @@
    }
   },
   "calibration": {
-   "predictions": 357,
-   "wrong": 3,
-   "brier": 0.012084873949579834,
+   "predictions": 361,
+   "wrong": 6,
+   "brier": 0.017982825484764545,
    "table": [
     {
      "bin": "0.70\u20130.80",
@@ -914,14 +953,14 @@
     },
     {
      "bin": "0.80\u20130.90",
-     "n": 24,
-     "mean_conf": 0.84875,
-     "accuracy": 0.875
+     "n": 27,
+     "mean_conf": 0.8488888888888888,
+     "accuracy": 0.7777777777777778
     },
     {
      "bin": "0.90\u20130.95",
-     "n": 100,
-     "mean_conf": 0.9181,
+     "n": 101,
+     "mean_conf": 0.917920792079208,
      "accuracy": 1.0
     },
     {
@@ -932,7 +971,7 @@
     }
    ],
    "fit": "not fitted",
-   "note": "Only 3 wrong committed values across all RHPs: too few to fit a calibrator honestly. Confidence is reported as-is; misses surface as NOT FOUND, not as low-confidence values."
+   "note": "Only 6 wrong committed values across all RHPs: too few to fit a calibrator honestly. Confidence is reported as-is; misses surface as NOT FOUND, not as low-confidence values."
   }
  },
  "synthetic": {

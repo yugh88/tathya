@@ -45,7 +45,7 @@ Status: ✅ built and tested · 🟡 partly built (gap stated) · ⏳ waiting on
 | PS requirement | Where | Evidence | Status |
 |---|---|---|---|
 | IPO Working (Excel) and IC Note (Word/PDF) from configurable templates | `outputs/build.py`, `templates/` | `test_outputs_complete_and_human_only_recommendation`, `07_ic_note.png` | ✅ · ⏳ re-map to AU's sample templates when released |
-| Adapts to any Mainboard or SME IPO | deal config `deals/<id>/deal.yaml`; same templates for every deal | three further mainboard RHPs run end to end | 🟡 no SME RHP tested; SME-specific sections (market maker, SME eligibility) not yet in the template |
+| Adapts to any Mainboard or SME IPO | deal config `deals/<id>/deal.yaml`; same templates for every deal | three mainboard RHPs and one SME RHP run end to end | 🟡 SME RHP (₹ lakh, Indian GAAP) crashed on first run, 6/88 after a crash fix; SME sections (market maker) not yet in the template |
 | Labels: extracted / calculated / AI narrative; source and page per material fact | line labels in the IC note | 124/124 material facts cited | ✅ |
 | Unavailable or N/A fields marked without breaking the rest | NOT FOUND / N/A cells | `test_outputs_complete_and_human_only_recommendation` | ✅ |
 

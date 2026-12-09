@@ -393,7 +393,7 @@ def render(o: dict, ex: dict) -> str:
           "the first-run scores on other RHPs (Generalisation section) are the honest measure.",
           "- Productivity baseline hours are assumptions to validate with AU DCM; machine time is measured.",
           "- Price band and lot evidenced by the final Prospectus (post-decision) because the price-band ad is missing.",
-          "- Generalisation: 3 further public mainboard RHPs labelled by the team; no SME RHP yet (exchange-hosted).", ""]
+          "- Generalisation: 3 further mainboard RHPs and 1 SME RHP labelled by the team; the SME RHP crashed on first run (fixed generically) and scores 6/88: SME layouts are the clearest gap.", ""]
     return "\n".join(L)
 
 

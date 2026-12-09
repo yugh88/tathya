@@ -4,7 +4,7 @@ from __future__ import annotations
 import calendar
 import re
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from decimal import Decimal
 
 import pymupdf
@@ -23,6 +23,7 @@ class Doc:
     path: str
 
     _pdf: pymupdf.Document | None = None
+    errors: list[str] = field(default_factory=list)  # extractor failures on this document (reported, never fatal)
 
     @property
     def pdf(self) -> pymupdf.Document:
@@ -31,6 +32,8 @@ class Doc:
         return self._pdf
 
     def page(self, n: int) -> Page:
+        if not 1 <= n <= len(self.pages):  # never wrap around: pages[-k] would silently cite the wrong page
+            raise IndexError(f"page {n} outside 1..{len(self.pages)} of {self.record.filename}")
         return self.pages[n - 1]
 
     def find_pages(self, pattern: str, flags: int = re.I, start: int = 1, end: int | None = None) -> list[int]:

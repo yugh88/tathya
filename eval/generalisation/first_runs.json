@@ -1,14 +1,67 @@
 {
  "_note": "Immutable record of each RHP's FIRST engine run, before any extractor change was made in response to it. These are the honest generalisation numbers. Gold files were labelled before these runs (see commit order). Later scores on the same RHP are dev scores.",
  "runs": [
-  {"deal": "crystal", "role_at_first_run": "unseen (first new RHP)", "extractor_commit": "f8d0660", "run_id": "RUN-20261209T052139Z",
-   "correct": 44, "n": 105, "wrong_values": ["company_receives_proceeds"],
-   "note": "Gold labelled before the run but not committed before it; extractor then fixed on this RHP (dev)."},
-  {"deal": "encube", "role_at_first_run": "held-out round 1", "extractor_commit": "f64de1a", "gold_commit": "f64de1a", "run_id": "RUN-20261209T052918Z",
-   "correct": 33, "n": 122, "wrong_values": [],
-   "note": "Then used to fix the extractor (commit 9562612), so later Encube scores are dev scores."},
-  {"deal": "tmc", "role_at_first_run": "held-out round 2", "extractor_commit": "9562612", "gold_commit": "a437a72", "run_id": "RUN-20261209T053432Z",
-   "correct": 19, "n": 105, "wrong_values": ["objects_of_offer"],
-   "note": "Deterministic path only. Extractor not changed from this result.", "still_heldout": true}
+  {
+   "deal": "crystal",
+   "role_at_first_run": "unseen (first new RHP)",
+   "extractor_commit": "f8d0660",
+   "run_id": "RUN-20261209T052139Z",
+   "correct": 44,
+   "n": 105,
+   "wrong_values": [
+    "company_receives_proceeds"
+   ],
+   "note": "Gold labelled before the run but not committed before it; extractor then fixed on this RHP (dev)."
+  },
+  {
+   "deal": "encube",
+   "role_at_first_run": "held-out round 1",
+   "extractor_commit": "f64de1a",
+   "gold_commit": "f64de1a",
+   "run_id": "RUN-20261209T052918Z",
+   "correct": 33,
+   "n": 122,
+   "wrong_values": [],
+   "note": "Then used to fix the extractor (commit 9562612), so later Encube scores are dev scores."
+  },
+  {
+   "deal": "tmc",
+   "role_at_first_run": "held-out round 2",
+   "extractor_commit": "9562612",
+   "gold_commit": "a437a72",
+   "run_id": "RUN-20261209T053432Z",
+   "correct": 19,
+   "n": 105,
+   "wrong_values": [
+    "objects_of_offer"
+   ],
+   "note": "Deterministic path only. Extractor not changed from this result.",
+   "still_heldout": true
+  },
+  {
+   "deal": "icel",
+   "role_at_first_run": "held-out round 3 (first SME)",
+   "extractor_commit": "dd72d01",
+   "gold_commit": "d498382",
+   "run_id": "crashed (no run file)",
+   "correct": 0,
+   "n": 88,
+   "wrong_values": [],
+   "crash": "IndexError: one stray number read as a printed folio gave a page offset of -1707; section pages went negative",
+   "after_crash_fix": {
+    "run_id": "RUN-20261209T062248Z",
+    "correct": 6,
+    "n": 88,
+    "wrong_values": [
+     "risk_01",
+     "risk_02",
+     "risk_03"
+    ],
+    "fix": "generic robustness only: page bounds check, section map needs a folio majority, extractor groups isolated; no extraction rule changed",
+    "wrong_reason": "risk factors read from the RHP's materiality preamble list; quotes are on the page, so the verifier passed them"
+   },
+   "note": "Deterministic path only. First SME RHP: ₹ lakh, Indian GAAP, 'FY 25-26' headers, 'Page N of M' folios. No extraction rule changed after this result.",
+   "still_heldout": true
+  }
  ]
 }

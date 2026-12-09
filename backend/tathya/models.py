@@ -160,6 +160,7 @@ class ExceptionType(StrEnum):
     POLICY_UNCERTAIN = "policy_uncertain"
     SECURITY = "security"
     CITATION_REJECTED = "citation_rejected"
+    EXTRACTION_ERROR = "extraction_error"
 
 
 class Severity(StrEnum):

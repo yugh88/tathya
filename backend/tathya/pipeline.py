@@ -264,6 +264,9 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
         pages = parse_pdf(path, var / "cache", d.sha256, ocr=True)
         doc = Doc(d, pages, str(path))
         recs = [verify_citation(r, doc) for r in extract_document(doc)]
+        for err in doc.errors:  # a section the parser could not read: visible to the reviewer, never silent
+            book.add(ExceptionType.EXTRACTION_ERROR, Severity.HIGH, d.filename,
+                     f"Extractor failed on part of this document and was skipped (fields fall to NOT FOUND): {err}")
         counts[d.filename] = len(recs)
         per_doc.append((doc, recs))
         log(f"  extracted {len(recs):4d} fields from {d.filename} ({len(pages)} pages)")
