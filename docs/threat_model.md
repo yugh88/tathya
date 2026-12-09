@@ -52,5 +52,5 @@ Scope: the TATHYA prototype (FastAPI reviewer API, Next.js reviewer app, ingesti
 - **Model gap-fill column errors.** On a wide statement the model could quote the right row but pick the wrong column. The verbatim check passes because the value is in the quote. Mitigation: model-only values are always NEEDS_REVIEW, never auto-verified. Planned: arithmetic cross-checks (total income = revenue + other income, PBT − tax = PAT) per column.
 - **Free-tier model provider may use inputs for training.** Accepted only for Public documents. The PoC moves to Bedrock in AU's account.
 - **Deck-builder dependency** (`image-size`, high, DoS on crafted images). Accepted: offline tool on our own images (`docs/security/scans.md`).
-- **No MFA in the prototype.** Demo users only, with no real data. MFA arrives with Cognito in the PoC.
+- **Hosted demo has open, one-click demo accounts** (`TATHYA_PUBLIC_DEMO=1`, published demo password, no MFA). Accepted because the server holds only public filings and SYNTHETIC limits, its review state is lost on restart, and roles, maker ≠ checker and the audit chain still apply. With the flag unset, production refuses the default password. AU SSO with mandatory MFA replaces it in the PoC.
 - **Gemini key pasted in chat during setup.** Rotate after the hackathon (MORNING_TODO).

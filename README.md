@@ -20,7 +20,7 @@ An optional model path does a second read and **fills gaps**, through a swappabl
 
 ## Deployment
 
-**Prototype deployed on Vercel (UI) + Render (API)**, using public data and SYNTHETIC limits only. **Production target: AWS ap-south-1 (Mumbai)**, a design, not yet deployed.
+**Prototype deployed on Vercel (UI) + Render (API)**, using public data and SYNTHETIC limits only: https://tathya-red.vercel.app. Pick a role and click: the accounts are fictional and the demo password is public, so nothing personal is asked. The first click after idle can take about a minute while the free API server wakes up. **Production target: AWS ap-south-1 (Mumbai)**, a design, not yet deployed.
 
 | Model provider | Status |
 |---|---|

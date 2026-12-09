@@ -22,8 +22,8 @@ services:
         value: production
       - key: TATHYA_JWT_SECRET
         generateValue: true
-      - key: TATHYA_DEMO_PASSWORD   # set in the Render dashboard; never committed
-        sync: false
+      - key: TATHYA_PUBLIC_DEMO     # fictional demo accounts, published demo password; public + SYNTHETIC data only
+        value: "1"
       - key: TATHYA_CORS            # the Vercel URL of the reviewer app
         sync: false
       - key: TATHYA_LLM_PROVIDER    # model path off on the hosted demo (deterministic only)

@@ -34,7 +34,10 @@ if PROD and not os.environ.get("TATHYA_JWT_SECRET"):
     raise RuntimeError("TATHYA_JWT_SECRET must be set in production")
 
 _ph = PasswordHasher()
-_demo_pw = os.environ.get("TATHYA_DEMO_PASSWORD") or ("" if PROD else "tathya-demo")
+# Hosted prototype (TATHYA_PUBLIC_DEMO=1): fictional demo accounts with the published demo password, on public data and
+# SYNTHETIC limits only. A real deployment leaves it unset and uses SSO + MFA; production then refuses the default password.
+PUBLIC_DEMO = os.environ.get("TATHYA_PUBLIC_DEMO") == "1"
+_demo_pw = os.environ.get("TATHYA_DEMO_PASSWORD") or ("" if PROD and not PUBLIC_DEMO else "tathya-demo")
 USERS = {u: {"role": r, "name": n, "hash": _ph.hash(_demo_pw) if _demo_pw else None}
          for u, r, n in (("asha", "analyst", "Asha (DCM analyst)"), ("ravi", "reviewer", "Ravi (reviewer)"),
                          ("meera", "approver", "Meera (approver)"), ("audit", "auditor", "Internal audit (read-only)"))}
