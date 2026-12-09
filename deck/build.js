@@ -239,23 +239,17 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   // ============================================================== 7 WALKTHROUGH
   s = add("CONTENT", "Coverage & results");
   s.addText("Live product: the reviewer app on Tonbo", { placeholder: "title" });
-  const shot = (file, x, y, w, cap, alt) => {
-    const h = w / 1.6;
+  // High-resolution crops (2x captures cut to the part that matters), 2 x 2, each ~6 in wide so the text is readable.
+  const HD = path.join(__dirname, "shots");
+  const frame = (file, x, y, w, h, cap, alt) => {
     s.addShape(pres.shapes.RECTANGLE, { x: x - 0.02, y: y - 0.02, w: w + 0.04, h: h + 0.04, fill: { color: C.background2 }, line: { color: "C9CFDC", width: 0.75 }, objectName: "shot-frame" });
-    s.addImage({ path: path.join(SHOTS, file), x, y, w, h, altText: alt });
-    text(s, cap, x, y + h + 0.06, w, 0.3, { size: 11, bold: true, color: C.text2 });
+    s.addImage({ path: path.join(HD, file), x, y, w, h, altText: alt });
+    text(s, cap, x, y + h + 0.05, w, 0.28, { size: 11, bold: true, color: C.text2 });
   };
-  shot("02_evidence.png", 0.6, 1.35, 6.4, "Evidence workspace: field ↔ PDF page with highlighted bbox + verbatim quote · J/K/A/C keys", "Evidence workspace screenshot");
-  shot("06_policy.png", 7.35, 1.35, 2.6, "Policy cards · BLOCKED banner", "Policy compliance screenshot");
-  shot("07_ic_note.png", 10.1, 1.35, 2.6, "IC note: section table + rail", "IC note builder screenshot");
-  shot("09_audit.png", 7.35, 3.3, 2.6, "Audit timeline · chain verified", "Audit screenshot");
-  shot("05b_calculation_detail.png", 10.1, 3.3, 2.6, "Formula · inputs · unrounded", "Calculations screenshot");
-  card(pres, s, 7.35, 5.3, 5.35, 1.45, { fill: C.text2, name: "ui-proof" });
-  text(s, UIJ, 7.55, 5.3, 1.6, 1.45, { size: 32, bold: true, color: C.accent2, font: "Cambria", valign: "middle" });
-  text(s, "browser-journey steps pass (Playwright): roles, keyboard accept, correct with reason, reviewer sign-off, maker ≠ checker, regenerate, chain verified, real routes, drafts kept, focus trap, 390px phone", 9.2, 5.42, 3.4, 1.3, { size: 10.5, color: C.background1, valign: "middle" });
-  text(s, "10 screens in 5 stages: Intake · Evidence · Analysis · Output · Govern. ₹ crore ↔ million · WCAG AA contrast measured on every screen · keyboard-first · roles: analyst / reviewer / approver / auditor (read-only)", 0.6, 5.72, 6.4, 0.65, { size: 11, color: MUTED });
-  text(s, "Try it: tathya-red.vercel.app · one-click demo roles, no sign-up · public + SYNTHETIC data only", 0.6, 6.4, 6.4, 0.4, { size: 11.5, bold: true, color: C.text1 });
-  s.addNotes("This is the working reviewer app, live at tathya-red.vercel.app. On the hosted prototype you pick a role and click: the accounts are fictional and the server holds only public Tonbo filings and synthetic bank limits. In production this becomes AU single sign-on with MFA. The hero is the evidence workspace: every extracted field with status and confidence beside the RHP page with the cited region highlighted. A correction cannot be saved without a reason and the original stays in the record. The IC note opens on an overview table and shows each section as a summary plus tables, with periods as columns. Our automated browser journey passes " + UIJ + " steps, including maker-checker.");
+  frame("evidence.png", 0.6, 1.3, 6.25, 5.15, "Evidence: value, source page, verbatim quote, and the cited line boxed on the RHP page", "Evidence workspace: Revenue from operations with its source, quote and the RHP page with the cited line highlighted");
+  frame("policy.png", 7.05, 1.3, 5.65, 2.38, "Policy: clause, threshold and actual per rule · BLOCKED when unsure", "Policy compliance: rule cards with thresholds and actual values");
+  frame("note.png", 7.05, 4.07, 5.65, 2.38, "IC note: period table, each line Fact (with page) or Calc (with formula)", "IC note builder: Financial analysis with a period table");
+  s.addNotes("Three of the ten screens, cropped to what matters. This is the working reviewer app, live at tathya-red.vercel.app. On the hosted prototype you pick a role and click: the accounts are fictional and the server holds only public Tonbo filings and synthetic bank limits. In production this becomes AU single sign-on with MFA. The hero is the evidence workspace: every extracted field with status and confidence beside the RHP page with the cited region highlighted. A correction cannot be saved without a reason and the original stays in the record. The IC note opens on an overview table and shows each section as a summary plus tables, with periods as columns. Our automated browser journey passes " + UIJ + " steps, including maker-checker.");
 
   // ============================================================== 8 TONBO RESULTS + POLICY
   s = add("CONTENT", "Coverage & results");
