@@ -56,7 +56,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   text(s, "तथ्य  ·  fact", 0.62, 2.35, 7, 0.5, { size: 20, color: C.accent2, font: "Nirmala UI" });
   text(s, "Every number has a page. Every decision has a human.", 0.6, 3.0, 7.2, 1.0, { size: 24, italic: true, color: C.background1, font: "Cambria" });
   text(s, "AI-powered IPO Note & Investment Working Automation\nAUreka 2026 – AU Small Finance Bank · Problem Statement UC2", 0.6, 4.25, 7.2, 0.8, { size: 15, color: C.background2 });
-  text(s, "Team Legit  ·  Yugh Juneja  ·  Hardik Gupta", 0.6, 5.35, 7.2, 0.4, { size: 16, bold: true, color: C.background1 });
+  text(s, "Team Legit  ·  Yugh Juneja (lead: engine, AI, backend)  ·  Hardik Gupta (UI/UX)", 0.6, 5.35, 7.2, 0.4, { size: 16, bold: true, color: C.background1 });
   card(pres, s, 8.35, 1.25, 4.4, 4.7, { fill: C.background1, shadow: true, name: "proof-card" });
   text(s, "Already running on the real Tonbo Imaging filings", 8.65, 1.45, 3.9, 0.7, { size: 14, bold: true, color: C.text2 });
   const proof = [[pct(ex.accuracy), `extraction accuracy (${ex.correct}/${ex.n} gold fields)`],
@@ -67,7 +67,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     text(s, b, 8.65, 2.2 + i * 0.92, 1.35, 0.6, { size: 26, bold: true, color: i === 3 ? C.accent4 : C.accent3, font: "Cambria", valign: "middle" });
     text(s, l, 10.05, 2.2 + i * 0.92, 2.55, 0.75, { size: 11.5, color: C.text1, valign: "middle" });
   });
-  s.addNotes("Good morning. We are Team Legit, Yugh Juneja and Hardik Gupta, presenting TATHYA, which means 'fact' in Hindi. It answers UC2: automating the IPO working and IC note for AU's DCM team. Our promise is two lines: every number has a page, and every decision has a human. This is not a mock-up: the card on the right is measured on the real 554-page Tonbo Imaging RHP and anchor filing. Extraction is " + pct(ex.accuracy) + " on our labelled gold set, every calculation matches an independent oracle, and every material fact is cited to a page.");
+  s.addNotes("Good morning. We are Team Legit: I'm Yugh Juneja, who built the engine, AI pipeline and backend, with Hardik Gupta on UI and UX. We're presenting TATHYA, which means 'fact' in Hindi. It answers UC2: automating the IPO working and IC note for AU's DCM team. Our promise is two lines: every number has a page, and every decision has a human. This is not a mock-up: the card on the right is measured on the real 554-page Tonbo Imaging RHP and anchor filing. Extraction is " + pct(ex.accuracy) + " on our labelled gold set, every calculation matches an independent oracle, and every material fact is cited to a page.");
 
   // 12 slides: every PS task, required output and evaluation criterion, each with measured evidence.
   const hdr = (t) => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk2 }, fontSize: 12, valign: "middle" } });

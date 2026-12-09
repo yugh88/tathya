@@ -6,7 +6,7 @@
    Form fields: Title, Description, Theme ("AI-Powered IPO Note and Investment Working Automation"), Presentation.
 2. Open the deck in PowerPoint and look at slide 1. The Devanagari "तथ्य" uses Nirmala UI; if your machine lacks it, any Devanagari font works.
 3. **Rotate the Gemini API key** after the hackathon, since it was pasted in chat. It lives only in `.env` (gitignored, chmod 600).
-4. Team: Legit (Yugh Juneja, Hardik Gupta); the deck title slide lists both.
+4. Team: Legit. Yugh Juneja (lead: engine, AI, backend), Hardik Gupta (UI/UX); the deck title slide lists both.
 5. When the UC2 data package is released, drop the files into `inputs/` and run `make ingest && make eval`.
    Expected files: the policy extract, the CME summary, the sample Working and IC note, and the NSE pages.
    - The placeholder policy and SYNTHETIC limits are replaced automatically.
