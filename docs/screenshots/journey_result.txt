@@ -1,9 +1,9 @@
-28/29
+29/29
 PASS login as analyst
 PASS inbox shows deal and BLOCKED
 PASS evidence page renders cited quote + page image
 PASS keyboard A accepts a field
-FAIL correction requires reason and saves a version
+PASS correction requires reason and saves a version
 PASS /deal/conflicts renders
 PASS /deal/calculations renders
 PASS /deal/policy renders

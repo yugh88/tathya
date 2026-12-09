@@ -58,8 +58,11 @@ with sync_playwright() as p:
     def correct_with_reason():
         page.goto(WEB + "/deal/evidence?f=lot_size")
         expect(page.locator(".quote")).to_be_visible()
+        expect(page.locator(".field.sel")).to_be_visible()  # the deep-linked field is selected before the shortcut is used
+        page.wait_for_timeout(300)
         page.keyboard.press("c")
         dlg = page.get_by_role("dialog")
+        expect(dlg).to_be_visible()
         expect(dlg.get_by_role("button", name="Save")).to_be_disabled()
         dlg.locator("input").fill("21")
         dlg.locator("textarea").fill("Confirmed against the 12-Oct price band advertisement")

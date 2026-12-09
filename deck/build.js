@@ -48,6 +48,13 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     ic(s, k, x + d * 0.22, y + d * 0.22, d * 0.56);
   };
   const add = (master, section) => pres.addSlide({ masterName: master, sectionTitle: section });
+  // Links shown on the title and closing slides. The video link is passed at build time (TATHYA_VIDEO_URL).
+  const LINKS = [["Live demo", "https://tathya-red.vercel.app"], ["Code", "https://github.com/yugh88/tathya"]]
+    .concat(process.env.TATHYA_VIDEO_URL ? [["Demo video", process.env.TATHYA_VIDEO_URL]] : []);
+  const links = (sl, x, y, w, color, align = "left", size = 12) => sl.addText(LINKS.flatMap(([l, u], i) => [
+      { text: (i ? "   ·   " : "") + l + ": ", options: { bold: true, color } },
+      { text: u.replace(/^https?:\/\//, ""), options: { color, hyperlink: { url: u, tooltip: l } } }]),
+    { x, y, w, h: 0.38, isTextBox: true, fontSize: size, margin: 0, align, valign: "middle" });
 
   // ============================================================== 1 TITLE
   pres.addSection({ title: "Opening" });
@@ -56,7 +63,8 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   text(s, "तथ्य  ·  fact", 0.62, 2.35, 7, 0.5, { size: 20, color: C.accent2, font: "Nirmala UI" });
   text(s, "Every number has a page. Every decision has a human.", 0.6, 3.0, 7.2, 1.0, { size: 24, italic: true, color: C.background1, font: "Cambria" });
   text(s, "AI-powered IPO Note & Investment Working Automation\nAUreka 2026 – AU Small Finance Bank · Problem Statement UC2", 0.6, 4.25, 7.2, 0.8, { size: 15, color: C.background2 });
-  text(s, "Team Legit  ·  Yugh Juneja (lead: engine, AI, backend)  ·  Hardik Gupta (UI/UX)", 0.6, 5.35, 7.2, 0.4, { size: 16, bold: true, color: C.background1 });
+  text(s, "Team Legit  ·  Yugh Juneja (lead: engine, AI, backend)  ·  Hardik Gupta (UI/UX)", 0.6, 5.2, 7.2, 0.4, { size: 16, bold: true, color: C.background1 });
+  links(s, 0.6, 5.75, 7.6, C.background2, "left", 11.5);
   card(pres, s, 8.35, 1.25, 4.4, 4.7, { fill: C.background1, shadow: true, name: "proof-card" });
   text(s, "Already running on the real Tonbo Imaging filings", 8.65, 1.45, 3.9, 0.7, { size: 14, bold: true, color: C.text2 });
   const proof = [[pct(ex.accuracy), `extraction accuracy (${ex.correct}/${ex.n} gold fields)`],
@@ -75,7 +83,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   const built = (t, size = 11) => ({ text: t, options: { fontSize: size, color: HEX.accent3, bold: true, valign: "middle" } });
   const BORDER = { type: "solid", color: "D9DEE8", pt: 0.75 };
   const bullets = (s, items, x, y, w, h, size = 12, color = C.text1, gap = 6) =>
-    s.addText(items.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < items.length - 1 } })),
+    s.addText(items.map((t, j) => ({ text: t, options: { bullet: { indent: 13 }, breakLine: j < items.length - 1 } })),
       { x, y, w, h, isTextBox: true, fontSize: size, color, paraSpaceAfter: gap, margin: 0, valign: "top" });
   const OUT_DONE = !!comp;
   const GEN = EVAL.generalisation, SYN = EVAL.synthetic;
@@ -129,17 +137,14 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     text(s, h, x + 0.22, 1.45, 1.4, 0.85, { size: 14, bold: true, color: C.background1, valign: "middle", align: "center" });
     text(s, d, x + 0.05, 2.4, 1.62, 0.8, { size: 10.5, color: C.text1, align: "center" });
   });
-  const pillars = [["link", "Every number has a page", `File, page, bbox and verbatim quote; the verifier rejects any value not on its page (${tr.verbatim_verified}/${tr.facts} verified).`],
-    ["calc", "Zero LLM arithmetic", `Decimal engine on unrounded inputs: ${nu.correct}/${nu.n} exact vs an oracle, ${nu.certified_match}/${nu.certified_n} match issuer-printed ratios.`],
-    ["scale", "Knows when to stop", "Clause-referenced rules: PASS / FAIL / CONDITIONAL / MANUAL REVIEW. Uncertain policy or inputs BLOCK the conclusion."],
-    ["user", "A human decides", "Accept or correct with a reason, resolve conflicts, approve (maker ≠ checker), regenerate. Originals never overwritten."]];
-  pillars.forEach(([k, h, d], i) => {
-    const x = 0.6 + i * 3.05;
-    card(pres, s, x, 3.35, 2.9, 2.35, { fill: i === 3 ? C.accent2 : C.background1, line: C.background2, shadow: true, name: "pillar" });
-    circleIcon(s, k, x + 0.2, 3.55, 0.6, i === 3 ? C.text2 : C.background2);
-    text(s, h, x + 0.95, 3.58, 1.85, 0.6, { size: 14, bold: true, color: C.text2, valign: "middle" });
-    text(s, d, x + 0.2, 4.3, 2.55, 1.35, { size: 11, color: C.text1 });
-  });
+  const cmpRows = [["Numbers traceable to a page", "Rarely recorded", "Paragraph-level sources, unverified", `Page + bbox + verbatim quote, verified (${tr.verbatim_verified}/${tr.facts})`],
+    ["Arithmetic", "Excel with re-typed inputs", "The model may compute", `Decimal engine: ${nu.correct}/${nu.n} exact vs an independent oracle`],
+    ["Conflicting sources", "Analyst picks silently", "Model blends or picks", "Exception raised; a human picks, with a rationale"],
+    ["Policy checks", "From memory", "Free-text opinion", "Clause-referenced rules; conclusion BLOCKED when unsure"],
+    ["Decision & audit trail", "Email and file versions", "Chat logs", "Human approves (maker ≠ checker); hash-chained audit"]];
+  s.addTable([[hdr(""), hdr("Manual today"), hdr("Generic RAG chatbot"), hdr("TATHYA")],
+    ...cmpRows.map((r) => [cell(r[0], { bold: true, size: 11 }), cell(r[1], { size: 11, color: MUTED }), cell(r[2], { size: 11, color: MUTED }), cell(r[3], { bold: true, size: 11, color: HEX.accent3, fill: "EAF5EF" })])],
+  { x: 0.6, y: 3.3, w: 12.1, colW: [2.55, 2.45, 2.85, 4.25], rowH: [0.36, 0.42, 0.42, 0.42, 0.42, 0.42], border: BORDER, margin: 0.06 });
   card(pres, s, 0.6, 5.9, 12.1, 0.68, { fill: C.text2, name: "measured-strip" });
   const strip = [[nDocs, "documents"], [tm.rhp_pages, "RHP pages"], [nFacts, "cited facts"], [nMetrics, "metrics"], [10, "policy tests"], [nExc, "exceptions"], [tr.citations_rejected, "bad citations"], [tm.pipeline_warm_seconds + " s", "end-to-end"]];
   strip.forEach(([v, l], i) => {
@@ -157,10 +162,10 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     ["3 · Source validation & exceptions", "PS source hierarchy; conflicts withheld for a reviewer's choice + rationale; as-of guard on post-decision docs; exception report by type", built(`${nExc} exceptions raised on Tonbo; ${nu.certified_n} cross-source checks, ${nu.certified_match} agree`)],
     ["4 · Calculation & policy engine", "Formula, inputs, unit, period, lineage; div-by-zero / negative / non-comparable flags; 7 checks + 3 limits with utilisation & headroom; BLOCK when uncertain", built(`${nMetrics} metrics; ${nu.correct}/${nu.n} oracle-exact; ${po.correct}/${po.rules_in_policy} rule statuses as expected`)],
     ["5 · IPO Working & IC Note", "Excel with live formulas, sources & exceptions sheets; Word/PDF IC note labelled Extracted / Calculated / Narrative; NOT FOUND marked; Mainboard or SME templates", OUT_DONE ? built(`IC note ${CO.sections_populated}/${CO.sections_system} sections, ${CO.item_populated_pct}% items; ${XL.ok}/${XL.checks} Excel formulas = engine`) : cell("in build")],
-    ["6 · Reviewer workflow (good-to-have)", "Comment, correct with reason, approve (maker ≠ checker), regenerate, version history, hash-chained audit export, access by confidentiality level", built(`${US.passed}/${US.steps} backend + ${UIJ} browser journey steps pass (maker-checker, versions, tamper detect)`)]];
+    ["6 · Reviewer workflow (good-to-have)", "Comment, correct with reason, approve (maker ≠ checker), regenerate, versions, hash-chained audit; confidentiality gates model access (view clearance: PoC)", built(`${US.passed}/${US.steps} backend + ${UIJ} browser journey steps pass (maker-checker, versions, tamper detect)`)]];
   s.addTable([[hdr("Task (PS §2)"), hdr("What TATHYA does"), hdr("Evidence on Tonbo (measured)")],
     ...tasks.map((r) => [cell(r[0], { bold: true }), cell(r[1]), r[2]])],
-  { x: 0.6, y: 1.35, w: 12.1, colW: [2.55, 6.05, 3.5], rowH: [0.42, 0.78, 0.78, 0.78, 0.82, 0.78, 0.78], border: BORDER, margin: 0.07 });
+  { x: 0.6, y: 1.35, w: 12.1, colW: [2.55, 6.05, 3.5], rowH: [0.42, 0.74, 0.72, 0.72, 0.74, 0.74, 0.74], border: BORDER, margin: 0.06 });
   card(pres, s, 0.6, 6.32, 12.1, 0.5, { fill: C.background2, name: "mvp" });
   text(s, "MVP journey (PS §4), all 7 stages built: Ingestion → Public inputs (time-stamped snapshots) → Extraction → Analytics → Compliance → Output → Review", 0.8, 6.32, 11.7, 0.5, { size: 11.5, bold: true, color: C.text2, valign: "middle" });
   s.addNotes("Every task in the problem statement mapped to what we built, with evidence measured on the real Tonbo filings. All five must-haves run end to end, and the good-to-have reviewer workflow is complete: corrections need a reason, versions are kept, self-approval is blocked, outputs regenerate without overwriting the originals, and tampering is detected. The bottom strip shows that all seven MVP journey stages are covered.");
@@ -319,10 +324,11 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     ["OCR", "Tesseract (eng + hin) on scanned pages", "Amazon Textract, scanned pages only"],
     ["Models", "Gemini API via the gateway, Public docs only", "Amazon Bedrock via VPC endpoint, Guardrails, no training on bank data"],
     ["Data & audit", "Append-only JSONL + SHA-256 hash chain; originals read-only", "RDS PostgreSQL, S3 Object Lock (WORM), KMS customer keys"],
-    ["Monitoring", "Logs, audit verify, CI scans", "CloudTrail, GuardDuty, Security Hub, CloudWatch"]];
+    ["Monitoring", "Logs, audit verify, CI scans", "CloudTrail, GuardDuty, Security Hub, CloudWatch"],
+    ["Scale", "One instance, one IPO at a time", "Stateless API autoscaling; page batches on SQS workers; parse cache by SHA-256; tenant per entity with its own KMS key"]];
   s.addTable([[hdr("Layer"), hdr("Prototype today (live)"), hdr("Target deployment (AWS ap-south-1)")],
     ...arch.map((r) => [cell(r[0], { bold: true, size: 10.5 }), cell(r[1], { size: 10.5 }), cell(r[2], { size: 10.5 })])],
-  { x: 0.6, y: 1.35, w: 8.0, colW: [1.55, 3.0, 3.45], rowH: [0.4, 0.62, 0.55, 0.62, 0.55, 0.62, 0.62, 0.55], border: BORDER, margin: 0.06 });
+  { x: 0.6, y: 1.35, w: 8.0, colW: [1.55, 3.0, 3.45], rowH: [0.36, 0.55, 0.42, 0.55, 0.42, 0.55, 0.55, 0.42, 0.62], border: BORDER, margin: 0.05 });
   card(pres, s, 8.9, 1.35, 3.8, 3.15, { fill: C.text2, name: "gw" });
   text(s, "Sovereign-by-design model gateway", 9.05, 1.45, 3.5, 0.6, { size: 13.5, bold: true, color: C.background1 });
   bullets(s, ["Egress guard: only Public documents reach any model", "Policy extract & CME summary: deterministic extraction only, never sent to a model", "Every answer's quote checked verbatim on its page", "Logs provider, model and prompt version per value", "Error → deterministic fallback"], 9.05, 2.1, 3.5, 2.35, 10.5, C.background1, 4);
@@ -348,13 +354,13 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   { x: 0.6, y: 1.35, w: 12.1, colW: [2.75, 4.55, 1.35, 3.45], rowH: [0.34, 0.42, 0.42, 0.38, 0.38, 0.38, 0.38], border: BORDER, margin: 0.05 });
   card(pres, s, 0.6, 4.15, 12.1, 0.5, { fill: "FBE9E7", name: "ai-never" });
   text(s, "No model ever does: arithmetic · conflict resolution · investment decisions · writes to values, rules, approvals or audit. Document text is untrusted data.", 0.8, 4.15, 11.7, 0.5, { size: 11, bold: true, color: C.accent4, valign: "middle" });
-  const sec = [["Identity & access", "JWT, argon2 hashes, 4 roles checked server-side, maker ≠ checker, auditor read-only", "AU SSO + MFA"],
+  const sec = [["Identity & access", "JWT, argon2 hashes, 4 roles checked server-side, maker ≠ checker, auditor read-only", "AU SSO + MFA; view clearance by confidentiality"],
     ["Data protection", "Read-only originals keyed by SHA-256, hash-chained audit with verify, Public-only model egress", "KMS customer keys"],
     ["Application & LLM", "Upload quarantine (JS / embedded / encrypted PDFs rejected), validation, CSP" + (RTC ? `; red team ${RTC.landed}/${RTC.trials} injected values verified` : ""), "WAF, Guardrails"],
     ["Supply chain", "Pinned lockfiles; pip-audit, npm audit, gitleaks, Semgrep clean; CycloneDX SBOM", "Trivy, ZAP, pen-test"]];
   s.addTable([[hdr("Security layer"), hdr("Built and tested in the prototype"), hdr("Added in the PoC")],
     ...sec.map((r) => [cell(r[0], { bold: true, size: 10 }), cell(r[1], { size: 10 }), cell(r[2], { size: 10 })])],
-  { x: 0.6, y: 4.8, w: 12.1, colW: [1.9, 7.8, 2.4], rowH: [0.32, 0.36, 0.36, 0.36, 0.36], border: BORDER, margin: 0.05 });
+  { x: 0.6, y: 4.8, w: 12.1, colW: [1.75, 7.25, 3.1], rowH: [0.32, 0.36, 0.36, 0.36, 0.36], border: BORDER, margin: 0.05 });
   text(s, "Mapped to OWASP Top 10, OWASP LLM Top 10, RBI FREE-AI sutras, DPDP and CERT-In. We claim tested controls and documented residual risks.", 0.6, 6.65, 12.1, 0.28, { size: 10, italic: true, color: C.text2 });
   s.addNotes("Where deep learning fits. Two neural models run today: Tesseract 5, an LSTM network, reads scanned pages in English and Hindi; and a transformer LLM gives a second-opinion extraction on public documents. The proposed models target our measured gaps: a Table Transformer for table structure, LayoutLMv3 or Donut fine-tuned on the gold sets we already labelled, embedding retrieval with a reranker to find the right section on unfamiliar SME layouts, and a FinBERT-style classifier for risk factors and anchor categories. Every one stays behind the same guardrail: a value counts only if its quote is on the cited page, and maths, conflicts and decisions are never given to a model." + (RTC ? " Red team: with a model that obeys every injected instruction, " + RTC.landed + " of " + RTC.trials + " attacker values got through verification." : ""));
 
@@ -363,28 +369,34 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   s = add("CONTENT", "Impact & roadmap");
   s.addText("Impact, roadmap and the ask", { placeholder: "title" });
   const hoursSaved = pr.baseline_manual_hours_ASSUMPTION - pr.reviewer_hours_ASSUMPTION;
-  card(pres, s, 0.6, 1.35, 3.6, 3.3, { name: "impact" });
-  stat(pres, s, 0.8, 1.45, 3.2, pct(pr.reduction, 0), "less first-draft time per IPO (16 h assumed manual → 3 h review + seconds of compute)", C.accent3, { bigSize: 44, bigH: 0.8, labelSize: 11, labelH: 0.75 });
-  stat(pres, s, 0.8, 3.05, 3.2, `${hoursSaved} h`, "analyst time freed per IPO (assumption, to validate with DCM)", C.text2, { bigSize: 44, bigH: 0.8, labelSize: 11, labelH: 0.6 });
-  const phases = [["MVP · built now", C.accent3, ["Cited extraction + verifier", "Calc + policy engines, BLOCK logic", "4 outputs + audit hash chain", "Reviewer app, 10 screens"]],
-    ["PoC with AU · 8–10 weeks", C.accent6, ["AU AWS account, Bedrock", "AU SSO, real policy + CME", "Licensed NSE/BSE snapshots", "DCM time study, pen-test"]],
-    ["Scale · 2–3 quarters", C.accent5, ["Bond / CP / NCD notes", "Credit appraisal memos (MSME, LAP)", "Vendor due-diligence packs", "Multi-desk dashboards"]]];
+  const BD = pr.baseline_breakdown, AUTO = { "read RHP & locate fields": "seconds · cited, verified", "build IPO Working": "seconds · live formulas",
+    "anchor & market data": "seconds · schedule parsed", "policy & limit checks": "seconds · 10 rules", "draft IC note": "seconds · labelled sections" };
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const prodRows = Object.entries(BD).map(([k, h]) => [cell(cap(k), { size: 10.5 }), cell(`${h} h`, { size: 10.5 }), cell(AUTO[k] || "seconds", { size: 10.5, color: HEX.accent3 })]);
+  s.addTable([[hdr("First-draft stage"), hdr("Manual today*"), hdr("With TATHYA")], ...prodRows,
+    [cell("Reviewer checks, corrects, approves", { size: 10.5 }), cell("in the above", { size: 10.5, color: MUTED }), cell(`${pr.reviewer_hours_ASSUMPTION} h*`, { size: 10.5 })],
+    [cell("Total", { bold: true, size: 11 }), cell(`${pr.baseline_manual_hours_ASSUMPTION} h`, { bold: true, size: 11 }), cell(`${pr.reviewer_hours_ASSUMPTION} h + ${tm.pipeline_warm_seconds} s → ${pct(pr.reduction, 0)} less`, { bold: true, size: 11, color: HEX.accent3, fill: "EAF5EF" })]],
+  { x: 0.6, y: 1.35, w: 5.6, colW: [2.45, 1.25, 1.9], rowH: 0.36, border: BORDER, margin: 0.05 });
+  text(s, `*Assumed until a timed DCM study in the PoC; machine time is measured. ${hoursSaved} analyst hours freed per IPO.`, 0.6, 4.3, 5.6, 0.45, { size: 9.5, italic: true, color: MUTED });
+  const phases = [["MVP · built now", C.accent3, ["Cited extraction + verifier", "Calc + policy engines", "4 outputs + audit chain", "Reviewer app, 10 screens"]],
+    ["PoC · 8–10 weeks", C.accent6, ["AU AWS account, Bedrock", "AU SSO, real policy + CME", "Licensed NSE/BSE snapshots", "DCM time study, pen-test"]],
+    ["Scale · 2–3 quarters", C.accent5, ["Bond / CP / NCD notes", "Credit appraisal memos", "Vendor due-diligence packs", "Multi-desk dashboards"]]];
   phases.forEach(([h, col, items], i) => {
-    const x = 4.45 + i * 2.78;
-    card(pres, s, x, 1.35, 2.65, 3.3, { name: "phase" });
-    pill(pres, s, h, x + 0.12, 1.5, 2.41, col, { h: 0.38, size: 10.5 });
-    bullets(s, items, x + 0.18, 2.05, 2.35, 2.5, 11, C.text1, 6);
+    const x = 6.45 + i * 2.1;
+    card(pres, s, x, 1.35, 1.98, 3.4, { name: "phase" });
+    pill(pres, s, h, x + 0.1, 1.48, 1.78, col, { h: 0.36, size: 9.5 });
+    bullets(s, items, x + 0.14, 2.0, 1.75, 2.7, 10.5, C.text1, 6);
   });
-  const asks = [["Mentor from DCM", "validate fields, baseline hours and note format"], ["The UC2 data package", "policy extract, CME summary, sample Working & IC note"], ["Sandbox access", "AWS ap-south-1 with Bedrock for the PoC"]];
-  text(s, "The ask", 0.6, 4.8, 3, 0.35, { size: 14, bold: true, color: C.text2 });
+  const asks = [["Ask · a DCM mentor", "validate fields, baseline hours and note format"], ["Ask · the UC2 data package", "policy extract, CME summary, sample Working & IC note"], ["Ask · a Bedrock sandbox", "AWS ap-south-1 for the PoC build"]];
   asks.forEach(([h, d], i) => {
     const x = 0.6 + i * 4.1;
-    card(pres, s, x, 5.2, 3.9, 0.85, { fill: C.background2, name: "ask" });
-    text(s, h, x + 0.2, 5.24, 3.5, 0.35, { size: 13, bold: true, color: C.text2 });
-    text(s, d, x + 0.2, 5.58, 3.6, 0.42, { size: 10.5, color: C.text1 });
+    card(pres, s, x, 4.85, 3.9, 0.8, { fill: C.background2, name: "ask" });
+    text(s, h, x + 0.2, 4.88, 3.5, 0.33, { size: 12.5, bold: true, color: C.text2 });
+    text(s, d, x + 0.2, 5.2, 3.6, 0.4, { size: 10.5, color: C.text1 });
   });
-  card(pres, s, 0.6, 6.2, 12.1, 0.62, { fill: C.text2, name: "tagline" });
-  text(s, "TATHYA · Every number has a page. Every decision has a human.", 0.8, 6.2, 11.7, 0.62, { size: 16, bold: true, italic: true, color: C.accent2, font: "Cambria", valign: "middle", align: "center" });
+  links(s, 0.6, 5.75, 12.1, C.text1, "center");
+  card(pres, s, 0.6, 6.25, 12.1, 0.6, { fill: C.text2, name: "tagline" });
+  text(s, "TATHYA · Every number has a page. Every decision has a human.", 0.8, 6.25, 11.7, 0.62, { size: 16, bold: true, italic: true, color: C.accent2, font: "Cambria", valign: "middle", align: "center" });
   s.addNotes("Impact: against an assumed 16-hour manual first draft, TATHYA needs seconds of compute plus about three hours of review, about " + pct(pr.reduction, 0) + " less, or " + hoursSaved + " analyst hours per IPO; the baseline needs AU's validation, so we show the formula rather than a rupee figure. The bigger value is risk: limits always tested, uncertainty blocked, and an audit trail an inspector can follow. The PoC takes eight to ten weeks in AU's own AWS account, and the same engine extends to bond notes and credit appraisal memos. Our ask: a DCM mentor, the UC2 data package and a Bedrock sandbox. Every number has a page; every decision has a human. Thank you.");
 
   const out = path.join(__dirname, "TATHYA_UC2_Deck.pptx");
