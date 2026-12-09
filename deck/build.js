@@ -334,29 +334,93 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     s.addNotes("The honest answer to 'will it work on another IPO'. We hand-labelled four more public RHPs, including our first SME IPO, and scored before fixing anything. The SME one crashed on first contact; we fixed that generically, and it then read only 6 of 88 fields, three wrongly, taking risk factors from a boilerplate list. That is our clearest gap, and the bottom of the slide is the fix: a cleaning stage for each failure we saw, lakh units, Indian GAAP names, period headers, the preamble trap, folios and split tables, each to be scored on SME RHPs it has never seen. What matters for a bank: on first contact it committed to only " + firsts.reduce((a, [, d]) => a + eff(d.first_run).wrong_values.length, 0) + " wrong values; everything else came back NOT FOUND, never a guess. Recall on a new issuer comes from the model gap fill, which must quote the page verbatim and sends every value it alone found to a reviewer.");
   }
 
-  // ============================================================== 10 ARCHITECTURE + MODEL GATEWAY
+  // ============================================================== 10 ARCHITECTURE DIAGRAM + DESIGN REASONING
   pres.addSection({ title: "Architecture & trust" });
   s = add("CONTENT", "Architecture & trust");
-  s.addText("Architecture: prototype today, AWS Mumbai as the target", { placeholder: "title" });
-  const arch = [["Users & access", "One-click fictional demo roles (public data only)", "AU SSO + mandatory MFA (Cognito), RBAC + row-level security"],
-    ["Edge & UI", "Next.js on Vercel", "CloudFront + WAF, TLS 1.3, rate limits"],
-    ["API & pipeline", "FastAPI on Render, in-process pipeline", "FastAPI + workers on Fargate (private subnets), Step Functions + SQS"],
-    ["OCR", "Tesseract (eng + hin) on scanned pages", "Amazon Textract, scanned pages only"],
-    ["Models", "Gemini API via the gateway, Public docs only", "Amazon Bedrock via VPC endpoint, Guardrails, no training on bank data"],
-    ["Data & audit", "Append-only JSONL + SHA-256 hash chain; originals read-only", "RDS PostgreSQL, S3 Object Lock (WORM), KMS customer keys"],
-    ["Monitoring", "Logs, audit verify, CI scans", "CloudTrail, GuardDuty, Security Hub, CloudWatch"],
-    ["Scale", "One instance, one IPO at a time", "Stateless API autoscaling; page batches on SQS workers; parse cache by SHA-256; tenant per entity with its own KMS key"]];
-  s.addTable([[hdr("Layer"), hdr("Prototype today (live)"), hdr("Target deployment (AWS ap-south-1)")],
-    ...arch.map((r) => [cell(r[0], { bold: true, size: 10.5 }), cell(r[1], { size: 10.5 }), cell(r[2], { size: 10.5 })])],
-  { x: 0.6, y: 1.35, w: 8.0, colW: [1.55, 3.0, 3.45], rowH: [0.36, 0.55, 0.42, 0.55, 0.42, 0.55, 0.55, 0.42, 0.62], border: BORDER, margin: 0.05 });
-  card(pres, s, 8.9, 1.35, 3.8, 3.15, { fill: C.text2, name: "gw" });
-  text(s, "Sovereign-by-design model gateway", 9.05, 1.45, 3.5, 0.6, { size: 13.5, bold: true, color: C.background1 });
-  bullets(s, ["Egress guard: only Public documents reach any model", "Policy extract & CME summary: deterministic extraction only, never sent to a model", "Every answer's quote checked verbatim on its page", "Logs provider, model and prompt version per value", "Error → deterministic fallback"], 9.05, 2.1, 3.5, 2.35, 10.5, C.background1, 4);
-  card(pres, s, 8.9, 4.65, 3.8, 1.9, { fill: C.background1, line: C.background2, name: "gw-targets" });
-  text(s, "Swap the model with one config value", 9.05, 4.72, 3.5, 0.35, { size: 12, bold: true, color: C.text2 });
-  text(s, "Target deployments, designed to plug into: Bedrock in AU's AWS account · AU's enterprise LLM hub (e.g. Purple Fabric) · a self-hosted open-weight model. Adapters exist as disabled stubs; only Gemini is enabled today.", 9.05, 5.08, 3.5, 1.45, { size: 10, color: C.text1 });
-  text(s, "Why AWS: AU already runs Bedrock (AI-native LOS); RBI data localisation. The PoC moves into AU's own account; we have no AWS access today.", 0.6, 6.45, 8.0, 0.45, { size: 10.5, italic: true, color: C.text2 });
-  s.addNotes("Left column is what runs today; right column is the target deployment, not the current one. The prototype is Next.js on Vercel and FastAPI on Render with public data only. The target is AWS Mumbai because AU already runs Bedrock for loan origination and because of RBI data localisation. The model gateway is the key control: only Public documents may leave; the internal policy and exposure data are handled by deterministic extraction only; every value must be found verbatim on its cited page. Bedrock, AU's enterprise LLM hub and a self-hosted model are targets the gateway is designed to plug into; we have not integrated them. Hard question, 'does data leave the bank?': in the PoC, Bedrock runs inside AU's account over a VPC endpoint; in the prototype only public documents reach an external model.");
+  s.addText("Architecture: how a PDF becomes a cited draft, and why", { placeholder: "title" });
+  {
+    const NAVY = HEX.dk2, SOFT = "EEF1F7", LINE_C = "8A93A8", BLUE = HEX.accent6 || "2F6FD1", GREEN = HEX.accent3, RED = "C0392B";
+    const box = (x, y, w, h, title, sub, o = {}) => s.addText([
+        { text: title, options: { bold: true, fontSize: o.ts || 10.5, color: o.dark ? "FFFFFF" : HEX.dk2, breakLine: !!sub } },
+        ...(sub ? [{ text: sub, options: { fontSize: o.ss || 8, color: o.dark ? "DDE3F0" : "4A5468" } }] : [])],
+      { x, y, w, h, shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06, fill: { color: o.fill || (o.dark ? NAVY : SOFT) },
+        line: { color: o.line || (o.dark ? NAVY : "C9CFDC"), width: o.lw || 1 }, align: "center", valign: "middle", margin: 0.04, isTextBox: false });
+    const arrow = (x, y, w, h, o = {}) => s.addShape(pres.shapes.LINE, { x, y, w, h, flipH: !!o.flipH, flipV: !!o.flipV,
+      line: { color: o.color || LINE_C, width: o.width || 1.5, endArrowType: "triangle", dashType: o.dash || "solid" } });
+    const lbl = (t, x, y, w, o = {}) => text(s, t, x, y, w, 0.22, { size: o.size || 8, color: o.color || MUTED, italic: !!o.italic, bold: !!o.bold, align: o.align || "left" });
+
+    // row A: people → edge → app → API
+    const A = 1.35, AH = 0.68;
+    box(0.5, A, 1.75, AH, "People", "Analyst · Reviewer · Approver · Auditor");
+    box(2.55, A, 1.95, AH, "Sign-in & edge", "AU SSO + MFA · CloudFront + WAF");
+    box(4.8, A, 1.85, AH, "Reviewer app", "Next.js · 10 screens · keyboard-first");
+    box(6.95, A, 2.1, AH, "API", "4 roles · maker ≠ checker · FastAPI on Fargate", { dark: true });
+    [[2.25, 2.55], [4.5, 4.8], [6.65, 6.95]].forEach(([x1, x2]) => arrow(x1, A + AH / 2, x2 - x1, 0));
+
+    // trust boundary: AU's AWS account
+    const TB = 2.3;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.4, y: TB, w: 8.75, h: 3.75, rectRadius: 0.08, fill: { color: "FFFFFF", transparency: 100 },
+      line: { color: NAVY, width: 1.25, dashType: "dash" } });
+    lbl("AU's own AWS account · ap-south-1 (Mumbai) · private subnets · KMS customer keys   (target; today: Vercel + Render, public data only)", 0.55, TB + 0.04, 8.4, { color: HEX.dk2, bold: true });
+    const seg = (x, y, w, h) => s.addShape(pres.shapes.LINE, { x, y, w, h, line: { color: LINE_C, width: 1.5 } });
+    const xQ = 0.55 + 1.06 / 2, yR = 2.78;
+    seg(7.45, A + AH, 0, yR - (A + AH)); seg(xQ, yR, 7.45 - xQ, 0); arrow(xQ, yR, 0, 2.98 - yR);
+    lbl("start a run", 5.6, yR - 0.22, 1.8, { align: "right" });
+    arrow(8.75, A + AH, 0, 0.92, { flipV: true, color: GREEN });
+    text(s, "draft + exceptions\nback to people", 7.52, 2.0, 1.18, 0.32, { size: 8, color: GREEN, align: "right" });
+
+    // row B: the 7-stage pipeline
+    const B = 2.98, BH = 0.86, BW = 1.06, GAP = 0.18;
+    const ST = [["Quarantine", "SHA-256 · JS / embeds blocked"], ["Parse · OCR", "Textract (today Tesseract)", "nn"], ["Extract", "rules first; model fills gaps", "nn"],
+      ["Verify quote", "verbatim on the cited page", "guard"], ["Compute", "Decimal engine · lineage"], ["Policy", "10 clause rules · BLOCK if unsure"], ["Draft", "Working · IC note · audit"]];
+    ST.forEach(([t, sub, k], i) => {
+      const x = 0.55 + i * (BW + GAP);
+      box(x, B, BW, BH, t, sub, { line: k === "nn" ? BLUE : k === "guard" ? GREEN : "C9CFDC", lw: k ? 2 : 1, ts: 10 });
+      if (i) arrow(x - GAP, B + BH / 2, GAP, 0, { width: 1.25 });
+    });
+    lbl("Step Functions · page batches on SQS workers · each stage retries alone · parse cached by file hash", 0.55, B + BH + 0.03, 8.5, { italic: true });
+
+    // row C: model gateway + Bedrock (left), data stores (right)
+    const Cy = 4.38, CH = 0.8, xExtract = 0.55 + 2 * (BW + GAP) + BW / 2;
+    box(2.45, Cy, 2.35, CH, "Model gateway", "egress guard · logs model + prompt · falls back to rules on error", { dark: true });
+    arrow(xExtract, B + BH + 0.25, 0, Cy - (B + BH + 0.25), { color: BLUE });
+    box(0.55, Cy, 1.6, CH, "Amazon Bedrock", "VPC endpoint · Guardrails (today Gemini)", { line: BLUE, lw: 2 });
+    arrow(2.15, Cy + CH / 2, 0.3, 0, { flipH: true, color: RED, dash: "dash" });
+    lbl("Public docs only", 0.55, Cy + CH + 0.03, 2.4, { color: RED, bold: true });
+    const DS = [["S3 Object Lock", "originals, write-once"], ["PostgreSQL", "facts · reviews · versions"], ["Audit chain", "SHA-256 linked events"]];
+    DS.forEach(([t, sub], i) => box(5.2 + i * 1.3, Cy, 1.2, CH, t, sub, { ts: 10 }));
+    arrow(6.6, B + BH + 0.25, 0, Cy - (B + BH + 0.25));
+
+    // row D: operations
+    const D = 5.48;
+    box(0.55, D, 4.25, 0.45, "Monitoring: CloudTrail · GuardDuty · Security Hub · CloudWatch", "", { ts: 9 });
+    box(5.2, D, 3.8, 0.45, "Scale: stateless API autoscaling · tenant per entity", "", { ts: 9 });
+
+    // legend
+    const L0 = 6.22;
+    s.addShape(pres.shapes.RECTANGLE, { x: 0.55, y: L0 + 0.05, w: 0.25, h: 0.14, fill: { color: SOFT }, line: { color: BLUE, width: 2 } });
+    lbl("neural model involved", 0.88, L0, 1.6);
+    s.addShape(pres.shapes.RECTANGLE, { x: 2.45, y: L0 + 0.05, w: 0.25, h: 0.14, fill: { color: SOFT }, line: { color: GREEN, width: 2 } });
+    lbl("guardrail", 2.78, L0, 0.9);
+    s.addShape(pres.shapes.RECTANGLE, { x: 3.65, y: L0 + 0.05, w: 0.25, h: 0.14, fill: { color: SOFT }, line: { color: "C9CFDC", width: 1 } });
+    lbl("deterministic code", 3.98, L0, 1.4);
+    lbl("We have no AWS access today; the PoC moves into AU's account.", 5.2, L0, 3.9, { italic: true });
+
+    // why this design
+    card(pres, s, 9.35, 1.35, 3.45, 5.15, { fill: C.text2, name: "why" });
+    text(s, "Why it is built this way", 9.5, 1.42, 3.2, 0.4, { size: 13, bold: true, color: C.background1 });
+    const WHY = [["Deterministic core, AI at the edges", "Models only read text. Arithmetic, policy and decisions are code, so every result can be reproduced and explained to an inspector."],
+      ["Verify before trust", "A value survives only if its quote is on the cited page: a hallucination is rejected, not left for a reviewer to catch."],
+      ["One egress gateway", "Only Public documents leave. Gemini → Bedrock or AU's LLM hub is a config change, not a rewrite."],
+      ["Append-only, hash-chained", "Each edit is a new version with a reason; any tampering breaks the chain."],
+      ["Queue per page batch", "A 554-page RHP parses in parallel; a failed stage retries alone; nothing is parsed twice."],
+      ["AU's account in Mumbai", "RBI data localisation, and AU already runs Bedrock for loan origination."]];
+    s.addText(WHY.flatMap(([h, b], i) => [
+        { text: h, options: { bold: true, color: "F0B35A", fontSize: 11.5, breakLine: true } },
+        { text: b, options: { color: "E6EAF3", fontSize: 10, breakLine: i < WHY.length - 1, paraSpaceAfter: 7 } }]),
+      { x: 9.5, y: 1.85, w: 3.2, h: 4.6, valign: "top", margin: 0, isTextBox: true });
+  }
+  s.addNotes("Read it top to bottom. People sign in through AU's SSO with MFA, use the reviewer app, and every request goes through one API that enforces four roles and maker-checker. A run flows through seven stages: quarantine, parse and OCR, extract, verify the quote, compute, policy, draft; the draft and its exceptions go back to people. Blue boxes are the only places a neural model works: OCR and extraction gap fill. The green box is the guardrail: a value is kept only if its quote is found verbatim on its cited page. The model sits behind one gateway: only Public documents may cross it, it logs model and prompt version, and on error falls back to rules. Data: originals write-once in S3 Object Lock, facts and reviews in Postgres, and a SHA-256 hash-chained audit log. Today this runs as Next.js on Vercel and FastAPI on Render with an in-process pipeline, Tesseract and Gemini, on public data only; the dashed boundary, AU's own AWS account in Mumbai, is the target deployment, and we have no AWS access today. Why: a deterministic core so results are reproducible; verify-before-trust so hallucinations are rejected; one egress point so the model is swappable and data cannot leak; append-only audit for inspection; queues so long RHPs scale; Mumbai for RBI data localisation. Hard question, 'does data leave the bank?': in the PoC, Bedrock runs inside AU's account over a VPC endpoint; in the prototype only public documents reach an external model.");
 
   // ============================================================== 11 DEEP LEARNING + GUARDRAILS + SECURITY
   s = add("CONTENT", "Architecture & trust");
