@@ -132,6 +132,5 @@
    "field_id": "eps_diluted@FY2025",
    "label": "Diluted EPS for FY2025 (₹)"
   }
- ],
- "manual_excluded": "Test 1 was run with the answers already known, so it timed typing, not finding; not used"
+ ]
 }

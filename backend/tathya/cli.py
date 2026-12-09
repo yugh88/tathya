@@ -37,8 +37,11 @@ def main(argv: list[str]) -> int:
         from tathya.review.store import ROOT, ReviewStore
         from tathya.review.timing import summary
 
-        run = json.loads((ROOT / "var" / "runs" / "latest.json").read_text())
-        out = summary(ReviewStore().actions(run["run_id"]), run=run)
+        st = ReviewStore()
+        timed = [x.run_id for x in st.actions() if x.kind == "timing"]  # the run the team study was done on
+        rp = ROOT / "var" / "runs" / (f"{timed[-1]}.json" if timed else "latest.json")
+        run = json.loads((rp if rp.exists() else ROOT / "var" / "runs" / "latest.json").read_text())
+        out = summary(st.actions(run["run_id"]), run=run)
         if "--exclude-manual" in argv and out.get("manual"):  # e.g. answers were known before the stopwatch ran
             i = argv.index("--exclude-manual") + 1
             out["manual_excluded"] = argv[i] if i < len(argv) else "excluded"
