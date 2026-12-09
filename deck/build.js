@@ -67,7 +67,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   const add = (master, section) => pres.addSlide({ masterName: master, sectionTitle: section });
   // Links shown on the title and closing slides. The video link is passed at build time (TATHYA_VIDEO_URL).
   const LINKS = [["Live demo", "https://tathya-red.vercel.app"], ["Code", "https://github.com/yugh88/tathya"]]
-    .concat([["Demo video", process.env.TATHYA_VIDEO_URL || "https://youtu.be/OAwWxjUWhG4"]]);
+    .concat([["Demo video", process.env.TATHYA_VIDEO_URL || "https://youtu.be/M-j5u20_Upk"]]);
   const links = (sl, x, y, w, color, align = "left", size = 12) => sl.addText(LINKS.flatMap(([l, u], i) => [
       { text: (i ? "   ·   " : "") + l + ": ", options: { bold: true, color } },
       { text: u.replace(/^https?:\/\//, ""), options: { color, hyperlink: { url: u, tooltip: l } } }]),
