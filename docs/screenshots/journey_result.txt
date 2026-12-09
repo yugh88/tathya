@@ -13,7 +13,7 @@ PASS /deal/ingest renders
 PASS /deal/productivity renders
 PASS metric expands to formula, inputs and unrounded value
 PASS login as reviewer
-PASS reviewer marks section reviewed
+PASS IC note: overview table, period grid, reviewer marks section reviewed
 PASS login as approver
 PASS independent approver approves draft (still BLOCKED for decision)
 PASS regenerate produces the four outputs

@@ -90,9 +90,14 @@ with sync_playwright() as p:
 
     def review_section():
         p2.goto(WEB + "/deal/note")
+        expect(p2.get_by_role("heading", name="Sections")).to_be_visible()  # overview first: one table of all sections
+        p2.get_by_role("navigation", name="Note sections").get_by_role("button", name="Financial analysis").click()
+        grid = p2.locator(".tbl", has=p2.get_by_role("heading", name="By period"))
+        expect(grid.get_by_role("columnheader", name="FY2024")).to_be_visible()  # periods laid out as columns
+        expect(grid.get_by_role("cell", name="Revenue", exact=True)).to_be_visible()
         p2.get_by_role("button", name="Mark reviewed").first.click()
         expect(p2.locator(".toast")).to_contain_text("reviewed")
-    step("reviewer marks section reviewed", review_section)
+    step("IC note: overview table, period grid, reviewer marks section reviewed", review_section)
 
     # approver: approve and regenerate
     ctx3 = b.new_context(viewport={"width": 1440, "height": 900})

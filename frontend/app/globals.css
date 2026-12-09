@@ -202,6 +202,7 @@ button.primary kbd { background: transparent; color: var(--cream); border-color:
 
 /* reduced motion: no 3D, no lift, plain fades only */
 @media (prefers-reduced-motion: reduce) {
+  .rail { scroll-behavior: auto; }
   .tile:hover { transform: none; }
   .modal, .sheet { animation: fade var(--t-scrim) ease both; }
   .page, .toast { animation: fade var(--t-page) ease both; }
@@ -212,3 +213,42 @@ button.primary kbd { background: transparent; color: var(--cream); border-color:
 /* a button that reads as text (row toggles): real button for keyboard + screen readers */
 button.linkish { border: 0; background: none; padding: 0; font: inherit; font-weight: 500; color: var(--text); text-align: left; border-radius: 4px; }
 button.linkish:hover:not(:disabled) { background: none; color: var(--brand-hover); text-decoration: underline; }
+
+/* IC note: section rail + one section at a time; summary first, then tables */
+.note { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 16px; align-items: start; }
+.rail { position: sticky; scroll-behavior: smooth; top: 140px; padding: 8px; display: flex; flex-direction: column; gap: 2px; max-height: calc(100vh - 160px); overflow: auto; }
+.rail button { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 8px; text-align: left; border: 0; background: transparent; box-shadow: none; padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 500; color: var(--text-2); }
+.rail button:hover:not(:disabled) { background: rgba(238, 234, 247, .5); color: var(--text); border: 0; }
+.rail button[aria-current="true"] { background: var(--manual-bg); color: var(--text); font-weight: 600; }
+.rail .n { font-size: 11.5px; color: var(--text-2); text-align: center; }
+.rail .nm { line-height: 1.3; }
+.rail .meta { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--text-2); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); display: inline-block; }
+.dot.pass { background: var(--pass); } .dot.fail { background: var(--fail); } .dot.human { background: transparent; border: 1.5px solid var(--fail); }
+.sec-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.sec-nav { display: flex; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+.summary { background: rgba(238, 234, 247, .42); border-radius: 14px; padding: 14px 16px; line-height: 1.6; }
+.summary p { margin: 6px 0 0; } .summary ul { margin: 6px 0 0; padding-left: 20px; } .summary li { margin: 3px 0; }
+.sum-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.tt { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-2); font-weight: 600; margin: 0 0 2px; }
+.tbl { min-width: 0; overflow-x: auto; }
+.basis { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 2px; }
+.basis a, a.quiet { color: var(--text-2); text-decoration: none; } .basis a:hover, a.quiet:hover { color: var(--brand-hover); text-decoration: underline; }
+.nf { color: var(--fail); font-weight: 700; font-size: 12px; letter-spacing: .02em; }
+.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+button.linkish.more { display: block; margin-top: 4px; font-size: 12px; color: var(--brand); }
+button.linkish.dl { color: var(--brand); font-size: 13px; overflow-wrap: anywhere; }
+tr.total td { border-top: 1px solid var(--line-strong); background: rgba(238, 234, 247, .3); }
+td.nowrap { white-space: nowrap; }
+@media (max-width: 1000px) {
+  .note { grid-template-columns: minmax(0, 1fr); }
+  .rail { position: static; flex-direction: row; overflow-x: auto; max-height: none; scrollbar-width: thin; }
+  .rail button { grid-template-columns: auto auto auto; white-space: nowrap; flex: none; }
+  .rail .nm { overflow: visible; }
+}
+@media (max-width: 760px) {
+  .note .card table { min-width: 0; } .note .tbl { margin: 0 -4px; }
+  .note .hide-sm { display: none; }
+  .note .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .note .stats .card { padding: 14px; } .note .stats b { font-size: 24px; }
+  .note th, .note td { padding: 8px 6px; }
+}
