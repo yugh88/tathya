@@ -105,6 +105,12 @@ def table_row(page: Page, label_rx: str, ncols: int, max_label_lines: int = 2, o
         j = i + label_lines
         while j < len(lines) and len(nums) < ncols:
             pn = try_num(lines[j])
+            parts = lines[j].split()
+            if pn is None and len(parts) > 1 and all(try_num(x) is not None for x in parts):
+                nums.extend(try_num(x) for x in parts)  # two columns merged on one text line
+                used.append(lines[j])
+                j += 1
+                continue
             if pn is None:
                 if nums or skipped >= max_label_lines:
                     break
@@ -114,41 +120,46 @@ def table_row(page: Page, label_rx: str, ncols: int, max_label_lines: int = 2, o
                 nums.append(pn)
                 used.append(lines[j])
             j += 1
-        if len(nums) == ncols:
+        if len(nums) >= ncols:
+            nums = nums[:ncols]
             return nums, "\n".join(used), " ".join(x.strip() for x in lines[i: i + label_lines])
     return None
 
 
-def statement_periods(text: str) -> list[str]:
-    """Period ids in column order from a statement header.
+_MONTH_RX = "|".join(m for m in MONTHS)
+_DATE_RX = re.compile(rf"\b({_MONTH_RX}) (\d{{1,2}}),? (\d{{4}})((?:\s+\d{{4}}\b)*)", re.I)
+_STUB_WORDS = {"three": 3, "six": 6, "nine": 9, "3": 3, "6": 6, "9": 9}
 
-    Handles the compact header ('For the period ended June 30, 2026 | For the year ended March 31, 2026 2025 2024')
-    and one-heading-per-column ('For the three months ended June 30, 2026 For the year ended March 31, 2026 For the
-    year ended March 31, 2025 ...'):  -> ['3M-2026-06-30', 'FY2026', 'FY2025', 'FY2024']
-    Balance sheets: 'As at June 30, 2026 | As at March 31, 2026 ...' -> ['AT-2026-06-30', 'AT-2026-03-31', ...]
+
+def statement_periods(text: str) -> list[str]:
+    """Period ids in column order from a statement header, whatever its layout:
+
+    'For the period ended June 30, 2026 | For the year ended March 31, 2026 2025 2024'   (compact years)
+    'For the three months ended June 30, 2026 For the year ended March 31, 2026 For the year ended ...'
+    'For the six month period ended For the Financial Year ended September 30, 2026 September 30, 2025
+     March 31, 2026 March 31, 2025 March 31, 2024'                                      (dates apart from 'ended')
+      -> P&L: ['6M-2026-09-30', '6M-2025-09-30', 'FY2026', 'FY2025', 'FY2024']
+    'As at June 30, 2026 | As at March 31, 2026 ...' -> balance sheet: ['AT-2026-06-30', 'AT-2026-03-31', ...]
     Only the header window (from the first period phrase, ~500 chars) is read, so notes below a table don't add columns.
     """
     t = normalise(text)
-    out: list[str] = []
-    first = re.search(r"(?:period|months|year) ended \w+ \d|As at \w+ \d", t, re.I)
+    first = re.search(r"(?:period|months?|year) ended|As (?:at|of)\b", t, re.I)
     if not first:
-        return out
+        return []
     win = t[first.start(): first.start() + 500]
-    for m in re.finditer(r"(?:period|months) ended (\w+) (\d{1,2}),? (\d{4})|year ended March 31,?((?:\s+\d{4}){1,5})",
-                         win, re.I):
-        if m.group(4):
-            out += [f"FY{y}" for y in m.group(4).split()]
-        elif m.group(1).lower() in MONTHS and m.group(1).lower() != "march":
-            mon = MONTHS[m.group(1).lower()]
-            months = (mon - 3) % 12 or 12
-            out.append(f"{months}M-{m.group(3)}-{mon:02d}-{int(m.group(2)):02d}")
-    if out:
-        return list(dict.fromkeys(out))
-    for m in re.finditer(r"As at (\w+) (\d{1,2}),?((?:\s+\d{4}){1,5})", win):
-        if m.group(1).lower() not in MONTHS:
-            continue
+    balance = bool(re.match(r"As (?:at|of)\b", win, re.I))
+    sw = re.search(r"\b(three|six|nine|3|6|9)[- ]months?\b", win, re.I)
+    out: list[str] = []
+    for m in _DATE_RX.finditer(win):
         mon, day = MONTHS[m.group(1).lower()], int(m.group(2))
-        out += [f"AT-{y}-{mon:02d}-{day:02d}" for y in m.group(3).split()]
+        for y in [m.group(3)] + m.group(4).split():
+            if balance:
+                out.append(f"AT-{y}-{mon:02d}-{day:02d}")
+            elif mon == 3 and day == 31:
+                out.append(f"FY{y}")
+            else:
+                months = _STUB_WORDS[sw.group(1).lower()] if sw else ((mon - 3) % 12 or 12)
+                out.append(f"{months}M-{y}-{mon:02d}-{day:02d}")
     return list(dict.fromkeys(out))
 
 

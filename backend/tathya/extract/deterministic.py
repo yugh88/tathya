@@ -22,7 +22,8 @@ PL_ROWS = [
     ("finance_costs", "Finance costs", r"^Finance Costs?\b", True),
     ("dep_amort", "Depreciation and amortisation", r"^Depreciation and Amorti[sz]ation", True),
     ("total_expenses", "Total expenses", r"^Total expenses\b", False),
-    ("pbt", "Restated profit before tax", r"^(Restated )?Profit before tax\b", True),
+    # the final PBT row only: not "Profit before tax & share of associates ..." nor "... before tax and exceptional items"
+    ("pbt", "Restated profit before tax", r"^(Restated )?Profit before tax\b(?!\s*(?:&|and\b|,|before\b))(?!.*\bexceptional\b)", True),
     ("pat", "Restated profit after tax", r"^(Restated )?Profit (/ \(Loss\) )?for the (year|period)", True),
     ("eps_basic", "Basic EPS", r"^(?:-\s*)?Basic(?: earnings per share| EPS| \(in ₹\)| \(₹\))", True),
     ("eps_diluted", "Diluted EPS", r"^(?:-\s*)?Diluted(?: earnings per share| EPS| \(in ₹\)| \(₹\))", True),
@@ -119,7 +120,7 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
         pages=[1], section="Cover page")
     add("cin", "Corporate Identity Number", G, r"CORPORATE IDENTITY NUMBER:\s*([LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6})",
         pages=[1], section="Cover page")
-    add("promoters", "Promoters", G, r"(?:OUR PROMOTERS?|PROMOTERS? OF OUR COMPANY):\s*(.+?)\s+DETAILS OF (?:THE )?OFFER",
+    add("promoters", "Promoters", G, r"(?:OUR PROMOTERS?|(?:THE )?PROMOTERS? OF OUR COMPANY)(?::| IS| ARE)\s*(.+?)\s+DETAILS OF (?:THE )?OFFER",
         pages=[1], section="Cover page")
     add("issue_type", "Issue type", "issue", r"(100% Book Built Offer)", pages=[1], section="Cover page")
     add("face_value", "Face value per share", "issue", r"face value of ₹\s?(\d+(?:\.\d+)?) each", conv=_num,
@@ -127,20 +128,20 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
     add("ofs_shares", "Offer for sale (shares)", "issue",
         r"Offer for Sale of (?:up to )?([\d,]+) Equity Shares", conv=_num, unit="shares", section="Capital Structure")
     add("pre_offer_shares", "Paid-up equity shares before the offer", "capital",
-        r"PAID-UP SHARE CAPITAL BEFORE THE OFFER\s*1\.\s*([\d,]+) Equity Shares", conv=_num, unit="shares",
+        r"PAID-UP SHARE CAPITAL BEFORE THE OFFER[*$#^]*\s*(?:1\.\s*)?([\d,]+) Equity Shares", conv=_num, unit="shares",
         section="Capital Structure")
     if not any(r.field_id == "pre_offer_shares" for r in out):
         add("pre_offer_shares", "Paid-up equity shares before the offer", "capital",
             r"Equity Shares outstanding prior to the Offer(?: \([^)]{0,80}\))? ([\d,]+) Equity Shares", conv=_num,
             unit="shares", section="The Offer")
     add("post_offer_shares", "Paid-up equity shares after the offer", "capital",
-        r"PAID-UP SHARE CAPITAL AFTER THE OFFER\*?\s*1\.\s*([\d,]+) Equity Shares", conv=_num, unit="shares",
+        r"PAID-UP SHARE CAPITAL AFTER THE OFFER[*$#^]*\s*(?:1\.\s*)?([\d,]+) Equity Shares", conv=_num, unit="shares",
         section="Capital Structure")
     add("employee_reservation_shares", "Employee reservation (shares)", "issue",
         r"Employee Reservation Portion of up to ([\d,]+) Equity Shares", conv=_num, unit="shares", critical=False,
         section="Capital Structure")
     # Fresh issue: explicit 'Not applicable' on the cover table is itself the fact (OFS-only)
-    hit = first_match(doc, r"TYPE FRESH ISSUE SIZE OFFER FOR SALE SIZE TOTAL OFFER SIZE .{0,80}?Offer for Sale Not applicable",
+    hit = first_match(doc, r"TYPE FRESH ISSUE SIZE.{0,200}?Offer for Sale Not applicable",
                       [1])
     if hit:
         n, m = hit
@@ -199,14 +200,14 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
     # Offer structure (allocation %)
     for fid, name, rx in [
         ("qib_portion_pct", "QIB portion of net offer", r"Not more than (\d{1,2})% of the Net Offer shall be (?:available for )?allocat\w* (?:on a proportionate basis )?to QIBs"),
-        ("nii_portion_pct", "NII portion of net offer", r"Not less than (\d{1,2})% of the Net Offer shall be available for allocation to Non-Institutional"),
-        ("rii_portion_pct", "Retail portion of net offer", r"Not less than (\d{1,2})% of the Net Offer shall be available for allocation to Retail"),
+        ("nii_portion_pct", "NII portion of net offer", r"Not less than (\d{1,2})% of the Net Offer shall be available for allocation to (?:Non-Institutional|NIBs|NIIs)"),
+        ("rii_portion_pct", "Retail portion of net offer", r"Not less than (\d{1,2})% of the Net Offer shall be available for allocation to (?:Retail|RIBs|RIIs)"),
     ]:
         add(fid, name, "issue", rx, conv=_num, unit="%", critical=fid == "qib_portion_pct", section="Offer structure")
     add("anchor_pct_of_qib", "Anchor share of QIB portion (max)", "issue",
         r"allocate up to (\d{1,2})% of the QIB Portion to Anchor Investors", conv=_num, unit="%", critical=False)
     add("listing_exchanges", "Proposed listing", "issue",
-        r"proposed to be listed on (?:the Stock Exchanges, being )?(BSE Limited .{0,20}?and National Stock Exchange of India Limited|BSE and NSE|NSE and BSE)",
+        r"proposed to be listed on (?:the Stock Exchanges,? being )?(BSE Limited .{0,20}?and National Stock Exchange of India Limited|BSE and NSE|NSE and BSE)",
         critical=False, pages=range(1, 6))
     hit = first_match(doc, r"BOOK RUNNING LEAD MANAGERS NAMES? AND LOGOS?.+?REGISTRAR TO THE OFFER", range(1, 6))
     if hit:
@@ -218,11 +219,11 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
             out.append(rec("brlms", "Book running lead managers", "issue", "; ".join(names), raw=m.group(0)[:300],
                            source=doc.cite(n, names[0], section="Cover page – BRLMs"), critical=True, confidence=0.9))
     add("registrar", "Registrar to the offer", "issue",
-        r"NAME OF (?:THE )?REGISTRAR CONTACT PERSON TELEPHONE AND E-MAIL ([A-Z][A-Za-z&. ]+? Limited)", critical=False,
+        r"(?:NAME AND LOGO OF THE |NAME OF (?:THE )?)REGISTRAR CONTACT PERSON TELEPHONE AND E-MAIL ([A-Z][A-Za-z&. ]+? Limited)", critical=False,
         pages=range(1, 6), section="Cover page – Registrar")
     # Dates
     add("anchor_bid_date", "Anchor investor bidding date", "issue",
-        r"ANCHOR INVESTOR BIDDING DATE\*?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=False, pages=range(1, 6))
+        r"ANCHOR INVESTOR (?:BIDDING DATE|BID/ ?OFFER (?:OPENS AND CLOSES ON|PERIOD))\*?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=False, pages=range(1, 6))
     add("bid_open_date", "Bid/offer opening date", "issue",
         r"BID/ ?OFFER OPEN(?:S|ING DATE)? ON\*?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=True)
     add("bid_close_date", "Bid/offer closing date", "issue",
@@ -242,14 +243,16 @@ def basis_for_offer_price(doc: Doc) -> list[ExtractedFieldRecord]:
                        raw=m.group(3), source=src, critical=True, confidence=0.92))
         out.append(rec("peer_pe_low", "Industry peer P/E (lowest)", "valuation", _num(m.group(2)), unit="x",
                        raw=m.group(2), source=src, confidence=0.92))
-    hit = first_match(doc, r"Return on Net Worth .{0,1200}?March 31, 2026 (\(?[\d.]+\)?) 3 March 31, 2025 (\(?[\d.]+\)?) 2 "
-                           r"March 31, 2024 (\(?[\d.]+\)?) 1", rng)
-    if hit:
-        n, m = hit
-        for i, fy in enumerate(["FY2026", "FY2025", "FY2024"], start=1):
-            out.append(rec(f"ronw_reported@{fy}", "RoNW (as reported, certified)", FIN, _num(m.group(i)), unit="%",
-                           period=fy, raw=m.group(i), confidence=0.9,
-                           source=doc.cite(n, f"March 31, {fy[2:]} {m.group(i)}", section="Basis for Offer Price – RoNW",
+    # RoNW: the weighted table rows "<period> <RoNW> <weight 3/2/1>", period printed as "March 31, 2026",
+    # "Fiscal 2026" or "FY2026"; years are read from the table, never assumed
+    blk = first_match(doc, r"Return on Net Worth .{0,1500}?Weighted", rng)
+    if blk:
+        n, b = blk
+        for rm in re.finditer(r"((?:March 31, |Fiscal |FY ?)(\d{4})\*? (\(?[\d.]+\)?)%? ([123]))(?=\s)", b.group(0)):
+            fy = "FY" + rm.group(2)
+            out.append(rec(f"ronw_reported@{fy}", "RoNW (as reported, certified)", FIN, _num(rm.group(3)), unit="%",
+                           period=fy, raw=rm.group(3), confidence=0.9,
+                           source=doc.cite(n, rm.group(1), section="Basis for Offer Price – RoNW",
                                            bbox_needle="Return on Net Worth")))
     hit = first_match(doc, r"Net Asset Value .{0,400}?(As (?:on|at) March 31, (\d{4})) ([\d.,]+)", rng)
     if hit:
