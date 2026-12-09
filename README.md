@@ -14,7 +14,7 @@ A prototype for AU Small Finance Bank's AUreka 2026 problem statement UC2, AI-po
 4. **Compute.** A `Decimal` engine computes on unrounded inputs and records formula, inputs and lineage. Division by zero, negative denominators and non-comparable periods are flagged, never computed.
 5. **Test policy.** A YAML rule engine references each clause. Statuses are PASS / FAIL / CONDITIONAL / MANUAL_REVIEW, and the whole conclusion is **BLOCKED** when inputs or the policy version are uncertain.
 6. **Draft.** The IPO Working uses live Excel formulas, each checked against the engine. The IC Note labels every line as Extracted / Calculated / Narrative, and its recommendation fields are human-only.
-7. **Review.** The reviewer app has 10 screens and keyboard-first review. Corrections need a reason, maker ≠ checker, outputs can be regenerated, and the audit is hash-chained.
+7. **Review.** The reviewer app has 10 screens in 5 stages (Intake, Evidence, Analysis, Output, Govern). Every tab is a real route, review is keyboard-first, and contrast meets WCAG AA (measured on every screen at 1440 and 390 px). Before/after screenshots are in `docs/ui/`. Corrections need a reason, maker ≠ checker, outputs can be regenerated, and the audit is hash-chained.
 
 An optional model path does a second read and **fills gaps**, through a swappable model gateway. It only ever receives Public documents; Internal, Confidential and Restricted documents (policy extract, CME summary) use deterministic extraction only. Model values must pass the same verbatim check, anything only the model found is queued for review, and each one is logged in the audit trail with provider, model and prompt version.
 

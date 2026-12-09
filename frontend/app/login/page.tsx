@@ -25,25 +25,25 @@ export default function Login() {
   };
   const submit = (e: React.FormEvent) => { e.preventDefault(); signIn(u, p); };
   return (
-    <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#1e2a5a", padding: 20 }}>
-      <form onSubmit={submit} className="card stack" style={{ width: DEMO_MODE ? "min(560px, 100%)" : "min(420px, 100%)" }} aria-labelledby="t">
+    <main className="login" id="main">
+      <form onSubmit={submit} className="card stack" style={{ width: DEMO_MODE ? "min(580px, 100%)" : "min(440px, 100%)", padding: 28 }} aria-labelledby="t">
         <div>
-          <div className="brand" style={{ color: "#1e2a5a" }} id="t">TATHYA</div>
-          <p className="muted small">Every number has a page. Every decision has a human.</p>
+          <h1 className="wordmark" id="t" style={{ fontSize: 24 }}>TATHYA<small lang="hi">तथ्य</small></h1>
+          <p className="muted" style={{ marginTop: 4 }}>Every number has a page. Every decision has a human.</p>
         </div>
         {DEMO_MODE && (
           <>
-            <div role="note" style={{ background: "#eef2fb", borderRadius: 8, padding: "10px 12px" }}>
+            <div role="note" style={{ background: "var(--manual-bg)", color: "var(--text)", borderRadius: 14, padding: "12px 14px" }}>
               <strong>Demo environment: just pick a role and click.</strong>
               <p className="small" style={{ margin: "4px 0 0" }}>
                 These are fictional demo accounts with a public demo password, so you share nothing personal. The data is the
                 public Tonbo Imaging IPO filings plus SYNTHETIC bank limits. No real or confidential data is on this server.
               </p>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+            <div className="grid g2" style={{ gap: 10 }}>
               {DEMO.map(([id, name, role, what]) => (
                 <button key={id} type="button" className={id === "asha" ? "primary" : ""} disabled={!!busy}
-                  onClick={() => signIn(id, DEMO_PASSWORD)} style={{ textAlign: "left", padding: "10px 12px" }}
+                  onClick={() => signIn(id, DEMO_PASSWORD)} style={{ textAlign: "left", padding: "12px 14px", display: "block", fontWeight: 500 }}
                   aria-label={`Sign in as ${name}, ${role} (demo account)`}>
                   <strong>{busy === id ? "Signing in…" : `${role}: ${name}`}</strong>
                   <span className="small" style={{ display: "block", opacity: 0.85 }}>{what}</span>
@@ -64,7 +64,7 @@ export default function Login() {
             <button className="primary" disabled={!!busy}>{busy ? "Signing in…" : "Sign in"}</button>
           </>
         )}
-        {err && <p role="alert" style={{ color: "var(--fail)" }}>{err}</p>}
+        {err && <p role="alert" className="chip fail" style={{ whiteSpace: "normal", borderRadius: 12, padding: "8px 12px" }}>{err}</p>}
         <p className="small muted">Prototype – not an official AU Bank product. Production sign-in: AU SSO with mandatory MFA, role-based access, 15-minute idle timeout.</p>
       </form>
     </main>

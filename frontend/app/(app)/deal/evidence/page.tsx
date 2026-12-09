@@ -1,6 +1,9 @@
 "use client";
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRun } from "@/components/RunContext";
+import { Modal } from "@/components/Modal";
+import { excTarget } from "@/components/nav";
+import { useDraft, useRun } from "@/components/RunContext";
 import { ErrorState, Loading } from "@/components/Shell";
 import { api, blobUrl } from "@/lib/api";
 import { fmtFact, periodLabel, STATUS_TONE } from "@/lib/format";
@@ -9,14 +12,14 @@ const GROUP_ORDER = ["issuer", "issue", "capital", "allocation", "dates", "finan
 
 export default function Evidence() {
   const { run, loading, error, refresh, unit, toast, user } = useRun();
-  const [q, setQ] = useState("");
-  const [filter, setFilter] = useState("all");
-  const [sel, setSel] = useState<string | null>(null);
+  const [q, setQ] = useDraft("evidence.q", "");
+  const [filter, setFilter] = useDraft("evidence.filter", "all");
+  const [sel, setSel] = useDraft<string | null>("evidence.sel", null);
   const [img, setImg] = useState<string | null>(null);
   const [dims, setDims] = useState<{ width: number; height: number } | null>(null);
-  const [modal, setModal] = useState<null | "correct" | "na">(null);
-  const [val, setVal] = useState("");
-  const [reason, setReason] = useState("");
+  const [modal, setModal] = useDraft<null | "correct" | "na">("evidence.modal", null);
+  const [val, setVal] = useDraft("evidence.val", "");
+  const [reason, setReason] = useDraft("evidence.reason", "");
   const listRef = useRef<HTMLDivElement>(null);
 
   const facts = useMemo(() => {
@@ -28,13 +31,26 @@ export default function Evidence() {
       .sort((a, b) => (GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group)) || a.field_id.localeCompare(b.field_id));
   }, [run, q, filter]);
   const cur = facts.find((f) => f.field_id === sel) || facts[0];
+  const reveal = (id: string, center = false) => setTimeout(() => {
+    const list = listRef.current, el = document.getElementById("f-" + id);
+    if (!list || !el) return;
+    const top = el.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop, bottom = top + el.offsetHeight;
+    if (center) list.scrollTop = top - list.clientHeight / 2;
+    else if (top < list.scrollTop + 40) list.scrollTop = top - 40;
+    else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+  }, 60);
 
+  // a deep link (?f=field) always wins over the remembered selection
   useEffect(() => {
-    if (sel || !facts[0]) return;
+    if (!run) return;
     const want = new URLSearchParams(window.location.search).get("f");
-    setSel(want && facts.some((f) => f.field_id === want) ? want : facts[0].field_id);
-    if (want) setTimeout(() => document.getElementById("f-" + want)?.scrollIntoView({ block: "center" }), 50);
-  }, [facts, sel]);
+    if (want && run.facts[want]) {
+      if (!facts.some((f) => f.field_id === want)) { setFilter("all"); setQ(""); }
+      setSel(want);
+      reveal(want, true);
+    } else if (!sel && facts[0]) setSel(facts[0].field_id);
+    else if (sel) reveal(sel, true);
+  }, [run]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     let url: string | null = null;
     setImg(null); setDims(null);
@@ -48,7 +64,7 @@ export default function Evidence() {
   const move = useCallback((d: number) => {
     const i = facts.findIndex((f) => f.field_id === cur?.field_id);
     const n = facts[Math.max(0, Math.min(facts.length - 1, i + d))];
-    if (n) { setSel(n.field_id); document.getElementById("f-" + n.field_id)?.scrollIntoView({ block: "nearest" }); }
+    if (n) { setSel(n.field_id); reveal(n.field_id); }
   }, [facts, cur]);
   const accept = useCallback(async () => {
     if (!cur) return;
@@ -78,23 +94,24 @@ export default function Evidence() {
       if (modal === "correct") await api(`/api/facts/${cur.field_id}/correct`, { method: "POST", json: { value: val, reason } });
       else await api(`/api/facts/${cur.field_id}/na`, { method: "POST", json: { reason } });
       toast(modal === "correct" ? "Correction saved as a new version; original kept" : "Marked N.A. with reason");
-      setModal(null); await refresh();
+      setModal(null); setVal(""); setReason(""); await refresh();
     } catch (e: any) { toast(e.message); }
   };
 
   const s = cur?.source;
   const bb = s?.bbox && dims ? s.bbox : null;
+  const openExc = cur ? run.exceptions.filter((e: any) => e.subject === cur.field_id && e.status === "open") : [];
   let lastGroup = "";
   return (
     <div className="ev">
       <section className="card list" ref={listRef} aria-label="Extracted fields">
-        <div className="row wrap" style={{ marginBottom: 6 }}>
+        <div className="row wrap" style={{ marginBottom: 8 }}>
           <input placeholder="Search fields…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search fields" className="grow" />
           <select value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Filter">
             <option value="all">All ({Object.keys(run.facts).length})</option><option value="critical">Critical</option><option value="attention">Needs attention</option>
           </select>
         </div>
-        <p className="small muted"><kbd>J</kbd>/<kbd>K</kbd> move · <kbd>A</kbd> accept · <kbd>C</kbd> correct · <kbd>N</kbd> N.A.</p>
+        <p className="small muted" style={{ marginBottom: 4 }}><kbd>J</kbd>/<kbd>K</kbd> move · <kbd>A</kbd> accept · <kbd>C</kbd> correct · <kbd>N</kbd> N.A.</p>
         <div role="listbox" aria-label="Fields" aria-activedescendant={cur ? "f-" + cur.field_id : undefined} tabIndex={0}>
           {facts.map((f) => {
             const head = f.group !== lastGroup ? (lastGroup = f.group) : null;
@@ -125,7 +142,8 @@ export default function Evidence() {
               <h2 style={{ margin: 0 }}>{cur.field_name}</h2>
               <span className={`chip ${STATUS_TONE[cur.validation_status] || "muted"}`}>{cur.validation_status}</span>
               {cur.extractor?.startsWith("llm") && <span className="chip ai">AI-extracted</span>}
-              <div className="right row">
+              {openExc.map((e: any) => <Link key={e.exc_id} href={excTarget(e, run) === `/deal/evidence?f=${encodeURIComponent(cur.field_id)}` ? `/deal/exceptions#${e.exc_id}` : excTarget(e, run)} className="chip cond">{e.exc_id} · {e.type.replace(/_/g, " ")}</Link>)}
+              <div className="right row wrap">
                 <button className="primary" onClick={accept} disabled={readOnly}>Accept <kbd>A</kbd></button>
                 <button onClick={() => { setVal(String(cur.value ?? "")); setReason(""); setModal("correct"); }} disabled={readOnly}>Correct <kbd>C</kbd></button>
                 <button onClick={() => { setReason(""); setModal("na"); }} disabled={readOnly}>N.A. <kbd>N</kbd></button>
@@ -133,7 +151,7 @@ export default function Evidence() {
             </div>
             <div className="grid g3">
               <div><div className="small muted">Value</div><b className="tabular">{fmtFact(cur.value, cur.unit, unit)}</b>{cur.review?.kind === "correct" && <div className="small muted">original {fmtFact(cur.original_value, cur.unit, unit)}</div>}</div>
-              <div><div className="small muted">Source</div>{s ? <span>{s.file} · PDF p.{s.page}{s.printed_page ? ` (printed ${s.printed_page})` : ""}</span> : <span style={{ color: "var(--fail)" }}>NOT FOUND – not estimated</span>}</div>
+              <div><div className="small muted">Source</div>{s ? <span>{s.file} · PDF p.{s.page}{s.printed_page ? ` (printed ${s.printed_page})` : ""}</span> : <span className="chip fail">NOT FOUND, not estimated</span>}</div>
               <div><div className="small muted">Confidence · extractor · agreement</div>{cur.confidence?.toFixed(2)} · {cur.extractor} · {cur.agreement}</div>
             </div>
             {s?.snippet && <div className="quote" aria-label="Verbatim quote">{s.snippet}</div>}
@@ -151,16 +169,16 @@ export default function Evidence() {
           </div>
         )}
       </section>
-      {modal && (
-        <div className="modal-back" role="dialog" aria-modal="true" aria-labelledby="mt" onKeyDown={(e) => e.key === "Escape" && setModal(null)}>
-          <div className="card modal stack">
+      {modal && cur && (
+        <Modal onClose={() => setModal(null)} labelledBy="mt">
+          <div className="stack">
             <h2 id="mt">{modal === "correct" ? "Correct value" : "Mark not applicable"} – {cur.field_name}</h2>
             <p className="small muted">The original extracted value stays in the record; your change is saved as a new version in the audit chain.</p>
-            {modal === "correct" && <label>New value {cur.unit && <span className="muted small">(unit {cur.unit}; enter the full number in base units)</span>}<br /><input autoFocus value={val} onChange={(e) => setVal(e.target.value)} style={{ width: "100%" }} /></label>}
-            <label>Reason (required)<br /><textarea autoFocus={modal === "na"} value={reason} onChange={(e) => setReason(e.target.value)} /></label>
+            {modal === "correct" && <label>New value {cur.unit && <span className="muted small">(unit {cur.unit}; enter the full number in base units)</span>}<br /><input data-autofocus value={val} onChange={(e) => setVal(e.target.value)} style={{ width: "100%" }} /></label>}
+            <label>Reason (required)<br /><textarea data-autofocus={modal === "na" ? "" : undefined} value={reason} onChange={(e) => setReason(e.target.value)} /></label>
             <div className="row"><button className="primary" onClick={submit} disabled={reason.trim().length < 5}>Save</button><button onClick={() => setModal(null)}>Cancel</button></div>
           </div>
-        </div>
+        </Modal>
       )}
     </div>
   );

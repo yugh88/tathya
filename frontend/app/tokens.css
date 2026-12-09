@@ -1,0 +1,61 @@
+/* TATHYA design tokens: Direction C "Frosted Ledger". The only colour, type, radius and motion values the UI uses.
+   Light mode only. Contrast (WCAG AA, measured on glass over each blob): --text 12.1:1, --text-2 5.15:1, --brand 5.66:1.
+   --text-3 (3.8:1) and --text-4 (3.2:1) are below AA for body text: use them for borders, rules and decoration only. */
+:root {
+  color-scheme: light;
+
+  /* surfaces */
+  --cream: #F7F2EA;                          /* page background; never pure white */
+  --glass: rgba(255, 252, 247, 0.64);        /* panels */
+  --glass-strong: rgba(255, 252, 247, 0.92); /* document viewer: crisp page text */
+  --glass-solid: #FBF8F2;                    /* fallback when backdrop-filter is unsupported */
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-blur: 13px;
+  --shadow: 0 6px 20px rgba(70, 60, 110, 0.06);
+  --shadow-lift: 0 14px 34px rgba(70, 60, 110, 0.12);
+  --backdrop: rgba(247, 242, 234, 0.45);     /* modal / sheet scrim */
+
+  /* ambient blobs (decorative, aria-hidden) */
+  --blob-lavender: #D9D4EC;  /* used at opacity .55: the darkest blob; higher would drop --text-2 on cream below AA */
+  --blob-peach: #F0DDBF;
+  --blob-sage: #D3E3D8;
+
+  /* text */
+  --text: #2E2C3A;
+  --text-2: #6A6274;   /* secondary + muted text (AA) */
+  --text-3: #7E7689;   /* decoration only */
+  --text-4: #8C8396;   /* decoration only */
+  --line: #E9E2EE;     /* hairlines inside panels */
+  --line-strong: #DCD5E8; /* secondary button border, inputs */
+
+  /* brand */
+  --brand: #5C5A8A;
+  --brand-hover: #43416B;
+  --brand-ink: #4B4878; /* wordmark */
+  --focus: #5C5A8A;
+
+  /* status pills: background / text. Never colour alone: always with a label. */
+  --pass-bg: #E3EEE6;    --pass: #3B6248;
+  --manual-bg: #EEEAF7;  --manual: #4B4878;
+  --await-bg: #F4EBDA;   --await: #7A5A2A;
+  --monitor-bg: #E8EEF2; --monitor: #3E5A6B;
+  --fail-bg: #F7E4D6;    --fail: #7A4630;
+
+  /* type */
+  --font: var(--font-jakarta), "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* radii */
+  --r-panel: 22px;
+  --r-tile: 20px;
+  --r-btn: 12px;
+  --r-input: 11px;
+  --r-pill: 999px;
+
+  /* motion */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --t-page: 200ms;
+  --t-ui: 300ms;
+  --t-modal: 500ms;
+  --t-scrim: 250ms;
+}

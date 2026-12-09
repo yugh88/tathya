@@ -38,7 +38,7 @@ with sync_playwright() as p:
 
     step("login as analyst", lambda: login(page, "asha"))
     step("inbox shows deal and BLOCKED", lambda: (expect(page.get_by_text("TONBO IMAGING INDIA LIMITED").first).to_be_visible(),
-                                                 expect(page.get_by_role("alert").first).to_contain_text("CONCLUSION BLOCKED")))
+                                                 expect(page.get_by_role("alert").first).to_contain_text("Conclusion blocked")))
     page.wait_for_timeout(600)
     page.screenshot(path=str(OUT / "01_inbox.png"))
 
@@ -121,13 +121,101 @@ with sync_playwright() as p:
     p3.wait_for_timeout(400)
     p3.screenshot(path=str(OUT / "09_audit.png"))
 
-    def dark():
+    # ---- navigation and tab connectivity
+    def stages_and_history():
+        page.goto(WEB + "/deal/evidence")
+        page.get_by_role("navigation", name="Evidence tabs").get_by_role("link", name="Conflicts").click()
+        page.wait_for_url("**/deal/conflicts")
+        page.get_by_role("navigation", name="Stages").get_by_role("link", name="Analysis").click()
+        page.wait_for_url("**/deal/calculations")
+        page.go_back(); page.wait_for_url("**/deal/conflicts")
+        page.go_back(); page.wait_for_url("**/deal/evidence")
+        page.go_forward(); page.wait_for_url("**/deal/conflicts")
+        # the Evidence pill returns to the sub-tab last visited in that stage
+        page.get_by_role("navigation", name="Stages").get_by_role("link", name="Govern").click(); page.wait_for_url("**/deal/audit")
+        page.get_by_role("navigation", name="Stages").get_by_role("link", name="Evidence").click(); page.wait_for_url("**/deal/conflicts")
+    step("stage pills + sub-tabs are real routes (back/forward work, last sub-tab remembered)", stages_and_history)
+
+    def alt_shortcuts():
+        page.locator("body").click(position={"x": 5, "y": 5})
+        page.keyboard.press("Alt+Digit7"); page.wait_for_url("**/deal/policy")
+        page.keyboard.press("Alt+Digit1"); page.wait_for_url(WEB + "/")
+    step("Alt+1..0 shortcuts switch tabs", alt_shortcuts)
+
+    def drafts_survive():
+        page.goto(WEB + "/deal/exceptions")
+        page.get_by_label("Comment on EXC-001").fill("draft kept across tabs")
+        page.get_by_role("navigation", name="Stages").get_by_role("link", name="Analysis").click(); page.wait_for_url("**/deal/calculations")
+        page.get_by_role("navigation", name="Stages").get_by_role("link", name="Evidence").click(); page.wait_for_url("**/deal/exceptions")
+        expect(page.get_by_label("Comment on EXC-001")).to_have_value("draft kept across tabs")
+        page.get_by_label("Comment on EXC-001").fill("")
+    step("unsaved form input survives switching tabs", drafts_survive)
+
+    def context_strip_persists():
         page.goto(WEB + "/deal/policy")
-        page.get_by_role("button", name="Toggle dark mode").click()
-        page.wait_for_timeout(300)
-    step("dark mode toggles", dark)
-    page.screenshot(path=str(OUT / "12_policy_dark.png"))
-    page.get_by_role("button", name="Toggle dark mode").click()
+        strip = page.get_by_label("Deal context")
+        page.get_by_role("button", name="₹ million").click()
+        run_id = strip.inner_text()
+        page.get_by_role("navigation", name="Stages").get_by_role("link", name="Output").click(); page.wait_for_url("**/deal/note")
+        expect(page.get_by_role("button", name="₹ million")).to_have_attribute("aria-pressed", "true")
+        assert strip.inner_text() == run_id
+        page.get_by_role("button", name="₹ crore").click()
+    step("deal context strip (units, as-of, run) persists across tabs", context_strip_persists)
+
+    def cross_links():
+        page.goto(WEB + "/deal/policy")
+        page.get_by_role("link", name="free float post pct →").click()
+        page.wait_for_url("**/deal/calculations?m=free_float_post_pct")
+        expect(page.get_by_text("Unrounded result", exact=True)).to_be_visible()
+        page.locator("tr.sel + tr").get_by_role("link").first.click()
+        page.wait_for_url("**/deal/evidence?f=**")
+        expect(page.locator(".pagebox img")).to_be_visible(timeout=15000)
+    step("policy card → its calculation → its source page", cross_links)
+
+    def modal_a11y():
+        page.goto(WEB + "/deal/evidence?f=revenue_ops@FY2026")
+        expect(page.locator(".quote")).to_be_visible()
+        btn = page.get_by_role("button", name="Correct C")
+        btn.click()
+        dlg = page.get_by_role("dialog")
+        expect(dlg).to_be_visible()
+        for _ in range(6):
+            page.keyboard.press("Tab")
+        assert page.evaluate("document.activeElement.closest('[role=dialog]') !== null"), "focus escaped the dialog"
+        page.keyboard.press("Escape")
+        expect(dlg).to_be_hidden()
+        assert page.evaluate("document.activeElement.textContent.startsWith('Correct')"), "focus not returned to opener"
+        btn.click(); expect(dlg).to_be_visible()
+        page.mouse.click(5, 450)  # outside click on the scrim
+        expect(dlg).to_be_hidden()
+    step("modal: focus trapped, Esc and outside click close, focus returned", modal_a11y)
+
+    def reduced_motion():
+        ctx4 = b.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+        p4 = ctx4.new_page(); login(p4, "asha")
+        p4.goto(WEB + "/deal/evidence?f=lot_size"); expect(p4.locator(".quote")).to_be_visible()
+        p4.get_by_role("button", name="N.A. N").click()
+        anim = p4.evaluate("getComputedStyle(document.querySelector('.modal')).animationName")
+        assert anim == "fade", anim
+        ctx4.close()
+    step("prefers-reduced-motion: plain fade, no 3D", reduced_motion)
+
+    def no_dark_mode():
+        assert page.get_by_role("button", name="Toggle dark mode").count() == 0
+        assert page.evaluate("getComputedStyle(document.documentElement).colorScheme") == "light"
+    step("light mode only", no_dark_mode)
+
+    def phone():
+        ctx5 = b.new_context(viewport={"width": 390, "height": 844})
+        p5 = ctx5.new_page(); login(p5, "asha")
+        for path in ("/", "/deal/ingest", "/deal/evidence", "/deal/exceptions", "/deal/policy", "/deal/note"):
+            p5.goto(WEB + path); p5.wait_for_timeout(800)
+            ov = p5.evaluate("document.documentElement.scrollWidth - innerWidth")
+            assert ov <= 0, f"{path} overflows by {ov}px at 390"
+        p5.goto(WEB + "/deal/policy"); p5.wait_for_timeout(600)
+        p5.screenshot(path=str(OUT / "12_policy_phone.png"))
+        ctx5.close()
+    step("390px phone: no horizontal overflow", phone)
 
     step("no uncaught page errors", lambda: (_ for _ in ()).throw(AssertionError(errors)) if errors else None)
     b.close()

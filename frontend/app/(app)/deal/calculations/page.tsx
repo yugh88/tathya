@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
-import { Fragment, useState } from "react";
-import { useRun } from "@/components/RunContext";
-import { ErrorState, Loading } from "@/components/Shell";
+import { Fragment, useEffect } from "react";
+import { useDraft, useRun } from "@/components/RunContext";
+import { ErrorState, Loading, PageHead } from "@/components/Shell";
 import { periodLabel } from "@/lib/format";
 
 const SECTIONS: [string, RegExp][] = [["Financial analysis", /@|cagr|stub/], ["Valuation", /^(mcap|issue_size|pe_|ps_|ev|pb_|peer|lot|offer_shares|ofs|fresh)/],
@@ -10,29 +10,32 @@ const SECTIONS: [string, RegExp][] = [["Financial analysis", /@|cagr|stub/], ["V
 
 export default function Calculations() {
   const { run, loading, error } = useRun();
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useDraft<string | null>("calc.open", null);
+  useEffect(() => { // ?m=metric opens that metric (from a policy card or an exception)
+    const m = run && new URLSearchParams(window.location.search).get("m");
+    if (m) { setOpen(m); setTimeout(() => document.getElementById("m-" + m)?.scrollIntoView({ block: "center" }), 60); }
+  }, [run]); // eslint-disable-line react-hooks/exhaustive-deps
   if (error) return <ErrorState msg={error} />;
   if (loading || !run) return <Loading />;
   const used = new Set<string>();
   return (
     <div className="stack">
-      <h1>Calculations</h1>
-      <p className="muted">Every metric is computed by the Decimal engine from cited inputs (no LLM arithmetic). Click a row for its formula, inputs and the unrounded result.</p>
+      <PageHead eyebrow="Analysis" title="Calculations" lede="Every metric is computed by the Decimal engine from cited inputs (no LLM arithmetic). Open a row for its formula, inputs and the unrounded result; each input links to its source page." />
       {SECTIONS.map(([title, rx]) => {
         const ms = run.metrics.filter((m: any) => !used.has(m.metric_id) && rx.test(m.metric_id));
         ms.forEach((m: any) => used.add(m.metric_id));
         if (!ms.length) return null;
         return (
-          <div className="card" key={title} style={{ padding: 0 }}>
-            <h2 style={{ padding: "14px 16px 0" }}>{title}</h2>
+          <div className="card flush" key={title}>
+            <h2>{title}</h2>
             <table>
               <thead><tr><th>Metric</th><th>Period</th><th className="num">Displayed</th><th>Status</th></tr></thead>
               <tbody>
                 {ms.map((m: any) => (
                   <Fragment key={m.metric_id}>
-                    <tr className={"clickable" + (open === m.metric_id ? " sel" : "")} onClick={() => setOpen(open === m.metric_id ? null : m.metric_id)} aria-expanded={open === m.metric_id}>
-                      <td>{m.metric}</td><td className="small">{periodLabel(m.period)}</td><td className="num"><b>{m.display}</b></td>
-                      <td><span className={`chip ${m.exception_status === "ok" ? "pass" : "cond"}`}>{m.exception_status}</span></td>
+                    <tr id={"m-" + m.metric_id} style={{ scrollMarginTop: 200 }} className={"clickable" + (open === m.metric_id ? " sel" : "")} onClick={() => setOpen(open === m.metric_id ? null : m.metric_id)}>
+                      <td><button className="linkish" aria-expanded={open === m.metric_id} onClick={(e) => { e.stopPropagation(); setOpen(open === m.metric_id ? null : m.metric_id); }}>{m.metric}</button></td><td className="small">{periodLabel(m.period)}</td><td className="num"><b>{m.display}</b></td>
+                      <td><span className={`chip ${m.exception_status === "ok" ? "pass" : "cond"}`}>{m.exception_status === "ok" ? "Pass" : m.exception_status.replace(/_/g, " ")}</span></td>
                     </tr>
                     {open === m.metric_id && (
                       <tr><td colSpan={4}>

@@ -12,6 +12,7 @@ const csp = [
 ].join("; ");
 export default {
   reactStrictMode: true,
+  devIndicators: false,
   poweredByHeader: false,
   async headers() {
     return [{ source: "/(.*)", headers: [

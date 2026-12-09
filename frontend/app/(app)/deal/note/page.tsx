@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRun } from "@/components/RunContext";
-import { ErrorState, Loading } from "@/components/Shell";
+import { ErrorState, Loading, PageHead } from "@/components/Shell";
 import { api, blobUrl } from "@/lib/api";
 
 export default function Note() {
@@ -34,14 +34,13 @@ export default function Note() {
   const c = data.completeness;
   return (
     <div className="stack">
-      <div className="row wrap">
-        <h1>IC note builder</h1>
+      <PageHead eyebrow="Output" title="IC note builder">
         <span className="chip pass">{c.sections_populated}/{c.sections_system} sections · {c.item_populated_pct}% items</span>
-        <div className="right row">
+        <div className="right row wrap">
           <button onClick={regen} disabled={busy || user?.role === "auditor"}>{busy ? "Regenerating…" : "Regenerate outputs"}</button>
           <button className="primary" onClick={approve} disabled={user?.role !== "approver"} title="Approver only; maker ≠ checker">Approve draft for IC</button>
         </div>
-      </div>
+      </PageHead>
       <div className="card row wrap small">
         <span><span className="lab fact">Extracted fact</span>verbatim-verified, cited</span>
         <span><span className="lab calc">System calculation</span>Decimal engine</span>
@@ -55,9 +54,9 @@ export default function Note() {
         <section key={s.name} className="card stack" aria-labelledby={"s" + i}>
           <div className="row wrap">
             <h2 id={"s" + i} style={{ margin: 0 }}>{i + 1}. {s.name}</h2>
-            <span className={`chip ${s.status === "reviewed" ? "pass" : s.status === "returned" ? "fail" : "muted"}`}>{s.status}</span>
+            <span className={`chip ${s.status === "reviewed" ? "pass" : s.status === "returned" ? "fail" : ""}`}>{s.status}</span>
             {!s.human_only && (
-              <div className="right row">
+              <div className="right row wrap">
                 <button onClick={() => setStatus(s.name, "reviewed")} disabled={user?.role !== "reviewer"}>Mark reviewed</button>
                 <button onClick={() => setStatus(s.name, "returned")} disabled={user?.role !== "reviewer"}>Return</button>
               </div>
@@ -75,7 +74,7 @@ export default function Note() {
                 <table><thead><tr><th>Item</th><th>Value</th><th>Source</th></tr></thead><tbody>
                   {s.facts.map((f: any) => (
                     <tr key={f.label}><td><span className="lab fact">Fact</span>{f.label}</td>
-                      <td className="tabular" style={{ color: f.value == null ? "var(--fail)" : undefined }}>{f.value == null ? "NOT FOUND" : String(f.value).slice(0, 220)}</td><td className="small">{f.source}</td></tr>))}
+                      <td className="tabular" style={{ color: f.value == null ? "var(--fail)" : undefined, fontWeight: f.value == null ? 600 : undefined }}>{f.value == null ? "NOT FOUND" : String(f.value).slice(0, 220)}</td><td className="small">{f.source}</td></tr>))}
                 </tbody></table>
               )}
               {(s.calcs.length > 0 || s.policy) && (
