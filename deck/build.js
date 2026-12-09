@@ -104,7 +104,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   s = add("CONTENT", "Problem & solution");
   s.addText("Every IPO appraisal is rebuilt by hand from 500+ pages", { placeholder: "title" });
   const probStats = [["554", "pages in the Tonbo RHP alone"], ["8", "source types: RHP, anchor letter, NSE pages, ads, rating, policy, CME, samples"],
-    ["10", "policy tests per IPO: 7 mandatory checks + issuer, annual and CME limits"], ["~16 h", "assumed manual first draft (to validate with AU DCM)"]];
+    ["10", "policy tests per IPO: 7 mandatory checks + issuer, annual and CME limits"], [`~${Math.round(P.manual)} h`, T_MAN ? "manual first draft: field search timed by us, other stages assumed" : "assumed manual first draft (to validate with AU DCM)"]];
   probStats.forEach(([b, l], i) => {
     const x = 0.6 + (i % 2) * 3.05, y = 1.4 + Math.floor(i / 2) * 1.9;
     card(pres, s, x, y, 2.85, 1.75, { name: "stat-card" });
@@ -132,7 +132,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     text(s, d, x + 0.8, 5.72, 3.0, 0.72, { size: 10.5, color: C.text1 });
   });
   text(s, "Sources: AU Q2 FY27 results (Oct-2026); AU–Intellect Purple Fabric release (May-2026); Dailoqa + AWS (May-2026); Grant Thornton Bharat FY26 IPO review (Aug-2026).", 0.6, 6.6, 12.1, 0.3, { size: 9, color: MUTED });
-  s.addNotes("The problem in AU's words: DCM reads a 500-plus-page RHP, gathers anchor and market data, applies the Investment Policy and drafts an IC note. For Tonbo that is 554 pages, eight source types and ten policy tests. We assume about 16 hours for a first draft and label it as an assumption to validate with DCM. The risks are transcription errors, silent conflict resolution and no trail from a number to its page. Why now: AU is growing fast, is openly AI-first on AWS Bedrock, and the IPO market now rewards selective appraisal.");
+  s.addNotes("The problem in AU's words: DCM reads a 500-plus-page RHP, gathers anchor and market data, applies the Investment Policy and drafts an IC note. For Tonbo that is 554 pages, eight source types and ten policy tests. A manual first draft takes about " + Math.round(P.manual) + " hours: " + (T_MAN ? "we timed the field search ourselves and assume the other stages" : "an assumption") + ", to validate with DCM. The risks are transcription errors, silent conflict resolution and no trail from a number to its page. Why now: AU is growing fast, is openly AI-first on AWS Bedrock, and the IPO market now rewards selective appraisal.");
 
   // ============================================================== 3 SOLUTION
   s = add("CONTENT", "Problem & solution");
