@@ -33,7 +33,8 @@ P.timed = (k) => (k === "read RHP & locate fields" ? !!T_MAN : !!STG[k]);
 P.manual = Object.keys(pr.baseline_breakdown).reduce((a, k) => a + P.hours(k), 0);
 P.allManualTimed = Object.keys(pr.baseline_breakdown).every((k) => P.timed(k));
 P.anyManualTimed = Object.keys(pr.baseline_breakdown).some((k) => P.timed(k));
-P.tathya = pr.machine_hours_measured + P.review;
+const MACHINE_S = tm.rhp_cold_parse_seconds + tm.pipeline_warm_seconds; // measured: cold parse + pipeline
+P.tathya = MACHINE_S / 3600 + P.review;
 P.reduction = 1 - P.tathya / P.manual;
 P.measured = !!(T_MAN || T_REV || Object.keys(STG).length);
 const hm = (h) => (h >= 1 ? `${h.toFixed(1)} h` : `${Math.round(h * 60)} min`);
@@ -72,12 +73,32 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
       { text: u.replace(/^https?:\/\//, ""), options: { color, hyperlink: { url: u, tooltip: l } } }]),
     { x, y, w, h: 0.38, isTextBox: true, fontSize: size, margin: 0, align, valign: "middle" });
 
+  // Speaker notes: a short spoken track (6–7 min in total) first, then detail and "if asked" lines that are not read aloud.
+  let NOTE_I = 0;
+  const note = (sl, detail) => { const say = SAY[NOTE_I++];
+    sl.addNotes((say ? "SAY: " + say + "\n\n" : "") + "DETAIL (not read aloud): " + detail); };
+  const GW = EVAL.generalisation ? Object.values(EVAL.generalisation.deals).filter((d) => d.first_run) : [];
+  const GWw = GW.reduce((a, d) => a + (d.first_run.after_crash_fix ? d.first_run.after_crash_fix.wrong_values.length : d.first_run.wrong_values.length), 0), GWn = GW.reduce((a, d) => a + d.first_run.n, 0);
+  const SAY = [
+    `Good morning, we are Team Legit: I'm Yugh Juneja, engine and backend, with Hardik Gupta on UI and UX. TATHYA means 'fact'. It drafts the IPO working and IC note for AU's DCM team, and it already runs on the real Tonbo filings: ${pct(ex.accuracy)} extraction accuracy, every calculation exact, every material fact cited to its page, and zero automated investment decisions, by design.`,
+    `Today an analyst rebuilds every appraisal by hand: ${tm.rhp_pages} pages for Tonbo, eight source types, ten policy tests, about ${P.manual.toFixed(1)} hours for a first draft. The risks are re-typed numbers, no trail back to the page, conflicts settled silently and policy applied from memory. And AU is scaling, is AI-first on Bedrock, and the IPO market now rewards selectivity.`,
+    "TATHYA is one governed pipeline: ingest, parse, extract, validate, compute, comply, draft. Against a generic RAG chatbot, every number carries its page and a verified quote, arithmetic is code, not a model, conflicts go to a human, and the conclusion blocks itself when unsure. Our edge in one line: a value without a verified quote on its cited page never reaches the IC note.",
+    `Every task in the brief is built and measured on Tonbo: ingestion and parsing, cited extraction at ${pct(ex.accuracy)}, validation with exceptions, ${nu.correct} of ${nu.n} calculations exact, the Excel working and IC note, and the full reviewer workflow with maker-checker. The bottom strip is the MVP journey from the brief: all seven stages are built, from ingestion and time-stamped public inputs through to review. Nothing on this slide is a mock-up; each green figure comes from the run.`,
+    `All four required outputs come straight from the run: the Excel working, where all ${XL.checks} formulas equal the engine; the IC note with ${CO.sections_populated} of ${CO.sections_system} sections filled; the exception report; and a hash-chained audit trail. Every required data record is stored and visible in the app. Where a field is unavailable or does not apply, it is marked NOT FOUND or N.A., and the rest of the output still builds.`,
+    "Rather than score ourselves, this slide shows how each criterion was tested and what is still open. Each bold number is measured; the right-hand column names the limits: our own labels, a placeholder policy, a partly assumed baseline, and no study with real DCM users yet. Every figure here is rebuilt from the repository by one command, make eval, so a judge can check any of them.",
+    "This is the live app. The evidence workspace puts every value beside its RHP page with the cited line boxed. The policy screen shows clause, threshold and actual for each rule. The IC note marks every line as a fact with its page or a calculation with its formula. A correction cannot be saved without a reason, the original value stays in the record, and the approver can never be the person who made the change.",
+    "Tonbo as TATHYA reads it: revenue, profit, P/E against peers, market cap, free float and the anchor book. All ten policy checks run, and the conclusion is blocked because the policy is a placeholder and one critical input is uncertain. R2 passes on the numbers, but the price band is only evidenced after the decision date, so a human confirms it.",
+    `On four IPOs it had never seen, it committed only ${GWw} wrong values in ${GWn} fields; every other gap was flagged NOT FOUND, never guessed. Coverage is what grows with each layout, and our first SME prospectus showed exactly what to clean next: amounts in lakh, Indian GAAP line names, unusual period headers and risk factors read from a preamble. Each fix will be scored on SME prospectuses it has never seen before we claim it.`,
+    "A deterministic core with AI only at the edges. Models read text; code does arithmetic, policy and decisions. One gateway lets only public documents out, every value is verified against its page, and the audit chain is append-only. The target is AU's own AWS account in Mumbai; we have no AWS access today.",
+    "Deep learning where it helps: OCR and a second-opinion extraction today, with table, layout and retrieval models proposed for our measured gaps. No model ever does arithmetic, resolves conflicts or makes decisions, and the security controls listed are tested, not just claimed. In our red-team test, a model that obeyed every injected instruction still got no false value past the quote check.",
+    `Impact: ${pct(P.reduction, 0)} less first-draft time, about ${(P.manual - P.tathya).toFixed(1)} analyst hours freed per IPO. The field search and the review were stopwatch-timed by us; the other stages are assumed until AU's DCM times them, and the rupee value is a formula for AU to fill. The same engine extends to credit appraisal memos. Our ask: a DCM mentor, the UC2 data package and a Bedrock sandbox. Thank you.`,
+    null];
   // ============================================================== 1 TITLE
   pres.addSection({ title: "Opening" });
   let s = add("DARK", "Opening");
   text(s, "TATHYA", 0.6, 1.2, 7, 1.2, { size: 66, bold: true, color: C.background1, font: "Cambria" });
   text(s, "तथ्य  ·  fact", 0.62, 2.35, 7, 0.5, { size: 20, color: C.accent2, font: "Nirmala UI" });
-  text(s, "Every number has a page. Every decision has a human.", 0.6, 3.0, 7.2, 1.0, { size: 24, italic: true, color: C.background1, font: "Cambria" });
+  text(s, "Every number has a page. Every decision has a human.", 0.6, 3.0, 7.65, 1.0, { size: 22, italic: true, color: C.background1, font: "Cambria" });
   text(s, "AI-powered IPO Note & Investment Working Automation\nAUreka 2026 – AU Small Finance Bank · Problem Statement UC2", 0.6, 4.25, 7.2, 0.8, { size: 15, color: C.background2 });
   text(s, "Team Legit  ·  Yugh Juneja (lead: engine, AI, backend)  ·  Hardik Gupta (UI/UX)", 0.6, 5.2, 7.2, 0.4, { size: 16, bold: true, color: C.background1 });
   links(s, 0.6, 5.75, 7.6, C.background2, "left", 11.5);
@@ -86,17 +107,27 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   const proof = [[pct(ex.accuracy), `extraction accuracy (${ex.correct}/${ex.n} gold fields)`],
     [`${nu.correct}/${nu.n}`, `calculations exact vs independent oracle; ${nu.certified_match}/${nu.certified_n} match issuer-printed figures; ${XL.ok}/${XL.checks} Excel formulas agree`],
     [pct(tr.coverage, 0), `material facts cited to file, page & verbatim text`],
-    ["0", "automated investment decisions – conclusion BLOCKED until a human approves"]];
+    ["0", "automated investment decisions, by design: conclusion BLOCKED until a human approves"]];
   proof.forEach(([b, l], i) => {
-    text(s, b, 8.65, 2.2 + i * 0.92, 1.35, 0.6, { size: 26, bold: true, color: i === 3 ? C.accent4 : C.accent3, font: "Cambria", valign: "middle" });
+    text(s, b, 8.65, 2.2 + i * 0.92, 1.35, 0.6, { size: 26, bold: true, color: C.accent3, font: "Cambria", valign: "middle" });
     text(s, l, 10.05, 2.2 + i * 0.92, 2.55, 0.75, { size: 11.5, color: C.text1, valign: "middle" });
   });
-  s.addNotes("Good morning. We are Team Legit: I'm Yugh Juneja, who built the engine, AI pipeline and backend, with Hardik Gupta on UI and UX. We're presenting TATHYA, which means 'fact' in Hindi. It answers UC2: automating the IPO working and IC note for AU's DCM team. Our promise is two lines: every number has a page, and every decision has a human. This is not a mock-up: the card on the right is measured on the real 554-page Tonbo Imaging RHP and anchor filing. Extraction is " + pct(ex.accuracy) + " on our labelled gold set, every calculation matches an independent oracle, and every material fact is cited to a page.");
+  card(pres, s, 0.6, 6.22, 12.15, 0.68, { fill: "F7F2EA", line: "E6DCCB", name: "app-strip" });
+  text(s, "The reviewer app, live on Tonbo:", 0.8, 6.22, 3.0, 0.68, { size: 12, bold: true, color: C.text2, valign: "middle" });
+  [["evidence.png", 1.214, "Evidence workspace"], ["policy.png", 2.371, "Policy checks"], ["note.png", 2.375, "IC note builder"]].reduce((x, [f, ar, alt]) => {
+    const h = 0.52, w = h * ar;
+    s.addImage({ path: path.join(__dirname, "shots", f), x, y: 6.3, w, h, altText: alt });
+    return x + w + 0.25;
+  }, 3.85);
+  text(s, "screens on slide 7", 10.75, 6.22, 1.85, 0.68, { size: 11, italic: true, color: MUTED, valign: "middle", align: "right" });
+  note(s, "Good morning. We are Team Legit: I'm Yugh Juneja, who built the engine, AI pipeline and backend, with Hardik Gupta on UI and UX. We're presenting TATHYA, which means 'fact' in Hindi. It answers UC2: automating the IPO working and IC note for AU's DCM team. Our promise is two lines: every number has a page, and every decision has a human. This is not a mock-up: the card on the right is measured on the real 554-page Tonbo Imaging RHP and anchor filing. Extraction is " + pct(ex.accuracy) + " on our labelled gold set, every calculation matches an independent oracle, and every material fact is cited to a page. Zero automated investment decisions, by design: a human approves every conclusion.");
 
   // 12 slides: every PS task, required output and evaluation criterion, each with measured evidence.
   const hdr = (t) => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk2 }, fontSize: 12, valign: "middle" } });
   const cell = (t, o = {}) => ({ text: t, options: { fontSize: o.size || 11, color: o.color || HEX.dk1, bold: !!o.bold, fill: o.fill ? { color: o.fill } : undefined, valign: "middle" } });
   const built = (t, size = 11) => ({ text: t, options: { fontSize: size, color: HEX.accent3, bold: true, valign: "middle" } });
+  const ev = (big, rest, size = 12) => ({ text: [{ text: big, options: { bold: true, color: HEX.accent3 } }, { text: " " + rest, options: { color: HEX.dk1 } }],
+    options: { fontSize: size, valign: "middle" } });
   const BORDER = { type: "solid", color: "D9DEE8", pt: 0.75 };
   const bullets = (s, items, x, y, w, h, size = 12, color = C.text1, gap = 6) =>
     s.addText(items.map((t, j) => ({ text: t, options: { bullet: { indent: 13 }, breakLine: j < items.length - 1 } })),
@@ -109,11 +140,11 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   s = add("CONTENT", "Problem & solution");
   s.addText("Every IPO appraisal is rebuilt by hand from 500+ pages", { placeholder: "title" });
   const probStats = [["554", "pages in the Tonbo RHP alone"], ["8", "source types: RHP, anchor letter, NSE pages, ads, rating, policy, CME, samples"],
-    ["10", "policy tests per IPO: 7 mandatory checks + issuer, annual and CME limits"], [`~${Math.round(P.manual)} h`, P.allManualTimed ? "manual first draft, every stage timed by us on samples" : P.anyManualTimed ? "manual first draft: some stages timed by us, the rest assumed" : "assumed manual first draft (to validate with AU DCM)"]];
+    ["10", "policy tests per IPO: 7 mandatory checks + issuer, annual and CME limits"], [`~${P.manual.toFixed(1)} h`, P.allManualTimed ? "manual first draft, every stage timed by us on samples" : P.anyManualTimed ? "manual first draft: some stages timed by us, the rest assumed" : "assumed manual first draft (to validate with AU DCM)"]];
   probStats.forEach(([b, l], i) => {
     const x = 0.6 + (i % 2) * 3.05, y = 1.4 + Math.floor(i / 2) * 1.9;
     card(pres, s, x, y, 2.85, 1.75, { name: "stat-card" });
-    stat(pres, s, x + 0.25, y + 0.1, 2.4, b, l, i === 3 ? C.accent2 : C.text2, { bigSize: 34, labelSize: 11.5, labelH: 0.75 });
+    stat(pres, s, x + 0.25, y + 0.1, 2.4, b, l, i === 3 ? "9A5B00" : C.text2, { bigSize: 34, labelSize: 11.5, labelH: 0.75 });
   });
   text(s, "Where the manual process breaks", 7.0, 1.35, 5.7, 0.4, { size: 16, bold: true, color: C.text2 });
   const pains = [["file", "Numbers re-typed from PDFs into Excel", "A ₹ million vs ₹ crore slip or a dropped bracket changes the IC's view."],
@@ -137,7 +168,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     text(s, d, x + 0.8, 5.72, 3.0, 0.72, { size: 10.5, color: C.text1 });
   });
   text(s, "Sources: AU Q2 FY27 results (Oct-2026); AU–Intellect Purple Fabric release (May-2026); Dailoqa + AWS (May-2026); Grant Thornton Bharat FY26 IPO review (Aug-2026).", 0.6, 6.6, 12.1, 0.3, { size: 9, color: MUTED });
-  s.addNotes("The problem in AU's words: DCM reads a 500-plus-page RHP, gathers anchor and market data, applies the Investment Policy and drafts an IC note. For Tonbo that is 554 pages, eight source types and ten policy tests. A manual first draft takes about " + Math.round(P.manual) + " hours: " + (P.allManualTimed ? "we timed a sample of every stage ourselves" : P.anyManualTimed ? "we timed some stages ourselves and assume the rest" : "an assumption") + ", to validate with DCM. The risks are transcription errors, silent conflict resolution and no trail from a number to its page. Why now: AU is growing fast, is openly AI-first on AWS Bedrock, and the IPO market now rewards selective appraisal.");
+  note(s, "The problem in AU's words: DCM reads a 500-plus-page RHP, gathers anchor and market data, applies the Investment Policy and drafts an IC note. For Tonbo that is 554 pages, eight source types and ten policy tests. A manual first draft takes about " + P.manual.toFixed(1) + " hours: " + (P.allManualTimed ? "we timed a sample of every stage ourselves" : P.anyManualTimed ? "we timed some stages ourselves and assume the rest" : "an assumption") + ", to validate with DCM. The risks are transcription errors, silent conflict resolution and no trail from a number to its page. Why now: AU is growing fast, is openly AI-first on AWS Bedrock, and the IPO market now rewards selective appraisal.");
 
   // ============================================================== 3 SOLUTION
   s = add("CONTENT", "Problem & solution");
@@ -160,90 +191,91 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     ["Decision & audit trail", "Email and file versions", "Chat logs", "Human approves (maker ≠ checker); hash-chained audit"]];
   s.addTable([[hdr(""), hdr("Manual today"), hdr("Generic RAG chatbot"), hdr("TATHYA")],
     ...cmpRows.map((r) => [cell(r[0], { bold: true, size: 11 }), cell(r[1], { size: 11, color: MUTED }), cell(r[2], { size: 11, color: MUTED }), cell(r[3], { bold: true, size: 11, color: HEX.accent3, fill: "EAF5EF" })])],
-  { x: 0.6, y: 3.3, w: 12.1, colW: [2.55, 2.45, 2.85, 4.25], rowH: [0.36, 0.42, 0.42, 0.42, 0.42, 0.42], border: BORDER, margin: 0.06 });
-  card(pres, s, 0.6, 5.9, 12.1, 0.68, { fill: C.text2, name: "measured-strip" });
+  { x: 0.6, y: 3.3, w: 12.1, colW: [2.55, 2.45, 2.85, 4.25], rowH: [0.36, 0.38, 0.38, 0.38, 0.38, 0.38], border: BORDER, margin: 0.06 });
+  text(s, "Our edge: a value without a verified quote on its cited page never reaches the IC note.", 0.6, 5.62, 12.1, 0.36, { size: 14, bold: true, color: C.text2, valign: "middle" });
+  card(pres, s, 0.6, 6.1, 12.1, 0.68, { fill: C.text2, name: "measured-strip" });
   const strip = [[nDocs, "documents"], [tm.rhp_pages, "RHP pages"], [nFacts, "cited facts"], [nMetrics, "metrics"], [10, "policy tests"], [nExc, "exceptions"], [tr.citations_rejected, "bad citations"], [tm.pipeline_warm_seconds + " s", "end-to-end"]];
   strip.forEach(([v, l], i) => {
     s.addText([{ text: String(v) + " ", options: { bold: true, color: HEX.accent2, fontSize: 15 } }, { text: l, options: { color: HEX.lt1, fontSize: 11 } }],
-      { x: 0.8 + i * 1.5, y: 5.9, w: 1.5, h: 0.68, isTextBox: true, margin: 0, valign: "middle" });
+      { x: 0.8 + i * 1.5, y: 6.1, w: 1.5, h: 0.68, isTextBox: true, margin: 0, valign: "middle" });
   });
-  s.addNotes("The whole product on one slide. Seven automated stages follow the PS MVP journey: ingest, parse, extract, validate, compute, comply, draft; the 554-page RHP parses in seconds. Four principles: every number has a page; the model never does arithmetic; the policy engine blocks itself when unsure; and a human decides, with maker-checker separation. The system drafts and tests; it never recommends or executes an investment. Why not a generic RAG chatbot? It gives paragraph-level sources, may compute numbers itself and blends conflicting sources; this evaluation demands 95% extraction and 100% calculations and traceability.");
+  note(s, "The whole product on one slide. Seven automated stages follow the PS MVP journey: ingest, parse, extract, validate, compute, comply, draft; the 554-page RHP parses in seconds. Four principles: every number has a page; the model never does arithmetic; the policy engine blocks itself when unsure; and a human decides, with maker-checker separation. The system drafts and tests; it never recommends or executes an investment. Why not a generic RAG chatbot? It gives paragraph-level sources, may compute numbers itself and blends conflicting sources; this evaluation demands 95% extraction and 100% calculations and traceability.");
 
   // ============================================================== 4 TASK COVERAGE
   pres.addSection({ title: "Coverage & results" });
   s = add("CONTENT", "Coverage & results");
-  s.addText("All 5 must-have tasks and the good-to-have, with evidence", { placeholder: "title" });
-  const tasks = [["1 · Ingestion & parsing", "Quarantine (magic bytes, active content, size/page caps), SHA-256, read-only WORM copy, metadata (owner, confidentiality, version, retrieval time); digital/OCR page router", built(`${nDocs} docs ingested; ${tm.rhp_pages}-page RHP parsed in ${tm.rhp_cold_parse_seconds} s; duplicate RHP caught by hash`)],
-    ["2 · Extraction with citations", "Value, unit, period, file, page, bbox, verbatim snippet, confidence and status per field; missing = NOT FOUND (critical / non-critical), never guessed", built(`${pct(ex.accuracy)} on ${ex.n} gold fields; critical ${ex.critical_correct}/${ex.critical_n}; rating correctly NOT FOUND`)],
-    ["3 · Source validation & exceptions", "PS source hierarchy; conflicts withheld for a reviewer's choice + rationale; as-of guard on post-decision docs; exception report by type", built(`${nExc} exceptions raised on Tonbo; ${nu.certified_n} cross-source checks, ${nu.certified_match} agree`)],
-    ["4 · Calculation & policy engine", "Formula, inputs, unit, period, lineage; div-by-zero / negative / non-comparable flags; 7 checks + 3 limits with utilisation & headroom; BLOCK when uncertain", built(`${nMetrics} metrics; ${nu.correct}/${nu.n} oracle-exact; ${po.correct}/${po.rules_in_policy} rule statuses as expected`)],
-    ["5 · IPO Working & IC Note", "Excel with live formulas, sources & exceptions sheets; Word/PDF IC note labelled Extracted / Calculated / Narrative; NOT FOUND marked; Mainboard or SME templates", OUT_DONE ? built(`IC note ${CO.sections_populated}/${CO.sections_system} sections, ${CO.item_populated_pct}% items; ${XL.ok}/${XL.checks} Excel formulas = engine`) : cell("in build")],
-    ["6 · Reviewer workflow (good-to-have)", "Comment, correct with reason, approve (maker ≠ checker), regenerate, versions, hash-chained audit; confidentiality gates model access (view clearance: PoC)", built(`${US.passed}/${US.steps} backend + ${UIJ} browser journey steps pass (maker-checker, versions, tamper detect)`)]];
+  s.addText("All 5 must-have tasks and the good-to-have run on Tonbo", { placeholder: "title" });
+  const tasks = [["1 · Ingestion & parsing", "Quarantine, SHA-256, read-only copy, metadata; digital or OCR route per page", ev(`${nDocs} docs`, `ingested; ${tm.rhp_pages}-page RHP parsed in ${tm.rhp_cold_parse_seconds} s`)],
+    ["2 · Extraction with citations", "Value, unit, period, page, quote and confidence; missing = NOT FOUND", ev(pct(ex.accuracy), `of ${ex.n} gold fields; critical ${ex.critical_correct}/${ex.critical_n}`)],
+    ["3 · Source validation & exceptions", "Source hierarchy; conflicts go to a reviewer; as-of guard on late documents", ev(`${nExc}`, `exceptions raised; ${nu.certified_match}/${nu.certified_n} cross-source checks agree`)],
+    ["4 · Calculation & policy engine", "Decimal formulas with lineage; 7 checks + 3 limits; BLOCK when uncertain", ev(`${nu.correct}/${nu.n}`, `metrics exact; ${po.correct}/${po.rules_in_policy} rules as expected`)],
+    ["5 · IPO Working & IC Note", "Live-formula Excel; Word/PDF note labels each line Extracted, Calculated or Narrative", OUT_DONE ? ev(`${XL.ok}/${XL.checks}`, `Excel formulas = engine; ${CO.sections_populated}/${CO.sections_system} note sections`) : cell("in build")],
+    ["6 · Reviewer workflow (good-to-have)", "Comment, correct with reason, approve (maker ≠ checker), versions, hash-chained audit", ev(UIJ, `browser steps pass; ${US.passed}/${US.steps} backend checks`)]];
   s.addTable([[hdr("Task (PS §2)"), hdr("What TATHYA does"), hdr("Evidence on Tonbo (measured)")],
-    ...tasks.map((r) => [cell(r[0], { bold: true }), cell(r[1]), r[2]])],
-  { x: 0.6, y: 1.35, w: 12.1, colW: [2.55, 6.05, 3.5], rowH: [0.42, 0.74, 0.72, 0.72, 0.74, 0.74, 0.74], border: BORDER, margin: 0.06 });
-  card(pres, s, 0.6, 6.32, 12.1, 0.5, { fill: C.background2, name: "mvp" });
-  text(s, "MVP journey (PS §4), all 7 stages built: Ingestion → Public inputs (time-stamped snapshots) → Extraction → Analytics → Compliance → Output → Review", 0.8, 6.32, 11.7, 0.5, { size: 11.5, bold: true, color: C.text2, valign: "middle" });
-  s.addNotes("Every task in the problem statement mapped to what we built, with evidence measured on the real Tonbo filings. All five must-haves run end to end, and the good-to-have reviewer workflow is complete: corrections need a reason, versions are kept, self-approval is blocked, outputs regenerate without overwriting the originals, and tampering is detected. The bottom strip shows that all seven MVP journey stages are covered.");
+    ...tasks.map((r) => [cell(r[0], { bold: true, size: 12 }), cell(r[1], { size: 12 }), r[2]])],
+  { x: 0.6, y: 1.35, w: 12.1, colW: [2.75, 5.55, 3.8], rowH: [0.42, 0.68, 0.68, 0.68, 0.68, 0.68, 0.68], border: BORDER, margin: 0.07 });
+  card(pres, s, 0.6, 6.0, 12.1, 0.62, { fill: C.background2, name: "mvp" });
+  text(s, "MVP journey (PS §4), all 7 stages built: Ingestion → Public inputs → Extraction → Analytics → Compliance → Output → Review", 0.8, 6.0, 11.7, 0.62, { size: 12, bold: true, color: C.text2, valign: "middle" });
+  note(s, "Every task in the problem statement, mapped to what we built and measured on the real Tonbo filings. All five must-haves run end to end, and the good-to-have reviewer workflow is complete. Detail behind the cells: quarantine checks magic bytes, active content and size and page caps; metadata records owner, confidentiality, version and retrieval time; every field carries file, page, bounding box, verbatim snippet and a critical or non-critical NOT FOUND when missing; conflicts are withheld until a reviewer chooses with a rationale; calculations flag division by zero, negatives and non-comparable periods; limits show utilisation and headroom; the IC note has Mainboard and SME templates; reviewers can comment, correct with a reason, approve, regenerate and see versions, and confidentiality gates model access. The duplicate RHP was caught by its hash.");
 
   // ============================================================== 5 REQUIRED OUTPUTS & RECORDS
   s = add("CONTENT", "Coverage & results");
-  s.addText("Required outputs and data records, generated from the run", { placeholder: "title" });
-  const outs = [["IPO Working (Excel)", "Extracted data, formulas, financial analysis, valuation, anchor analysis, limits, policy tests, sources, exceptions", built(`${XL.checks} live formulas, ${XL.ok} equal the engine, ${XL.formula_errors} errors`, 10.5)],
-    ["IC Note (Word + PDF)", "Executive summary, company & industry, issue details, financials, strengths, risks, valuation, anchor, compliance, recommendation fields", built(`${CO.sections_populated}/${CO.sections_system} system sections populated; recommendation human-only`, 10.5)],
-    ["Exception Report (Excel + Markdown)", "Missing fields, conflicting values, stale market data, unsupported calculations, low confidence, policy breaches", built(`${nExc} exceptions on Tonbo, each with severity and owner`, 10.5)],
-    ["Audit Trail (Excel)", "Source file, page/section, original value, reviewer adjustment, rationale, timestamp, version", built("SHA-256 hash chain; tampering detected in tests", 10.5)]];
+  s.addText("All 4 required outputs come straight from the run", { placeholder: "title" });
+  const outs = [["IPO Working (Excel)", "Data, formulas, financials, valuation, anchor, limits, policy, sources, exceptions", ev(`${XL.checks}`, `live formulas; ${XL.ok} equal the engine, ${XL.formula_errors} errors`)],
+    ["IC Note (Word + PDF)", "Summary, company, issue, financials, strengths, risks, valuation, anchor, compliance, recommendation", ev(`${CO.sections_populated}/${CO.sections_system}`, "sections filled; recommendation human-only")],
+    ["Exception Report", "Missing, conflicting, stale, unsupported, low-confidence and policy-breach items", ev(`${nExc}`, "exceptions, each with severity and owner")],
+    ["Audit Trail (Excel)", "Source, page, original value, adjustment, rationale, timestamp, version", ev("SHA-256", "hash chain; tampering detected in tests")]];
   s.addTable([[hdr("Output (PS §5)"), hdr("Minimum contents required, all included"), hdr("On Tonbo (measured)")],
-    ...outs.map((r) => [cell(r[0], { bold: true }), cell(r[1], { size: 10.5 }), r[2]])],
-  { x: 0.6, y: 1.35, w: 12.1, colW: [2.6, 6.1, 3.4], rowH: [0.4, 0.62, 0.62, 0.62, 0.62], border: BORDER, margin: 0.07 });
-  text(s, "Data records (PS §5): every required component is stored and visible in the reviewer app", 0.6, 4.4, 12.1, 0.35, { size: 13, bold: true, color: C.text2 });
-  const recs = [["Extracted Field", "name · value · unit · period · file · page · confidence · status"], ["Calculated Metric", "metric · result · formula · inputs · period · unit · exception status"],
-    ["Compliance Test", "rule · clause · threshold · actual · status · reviewer note"], ["IC Note Section", "name · verified facts · calculated facts · narrative · sources · reviewer status"],
-    ["Audit Event", "actor · action · timestamp · before / after · reason · version"]];
+    ...outs.map((r) => [cell(r[0], { bold: true, size: 12 }), cell(r[1], { size: 12 }), r[2]])],
+  { x: 0.6, y: 1.35, w: 12.1, colW: [2.5, 5.9, 3.7], rowH: [0.42, 0.64, 0.64, 0.64, 0.64], border: BORDER, margin: 0.07 });
+  text(s, "Data records (PS §5): every required component is stored and visible in the reviewer app", 0.6, 4.45, 12.1, 0.35, { size: 13, bold: true, color: C.text2 });
+  const recs = [["Extracted Field", "name · value · unit · period · file · page · confidence · status"], ["Calculated Metric", "metric · result · formula · inputs · period · unit · exception"],
+    ["Compliance Test", "rule · clause · threshold · actual · status · reviewer note"], ["IC Note Section", "verified facts · calculations · narrative · sources · status"],
+    ["Audit Event", "actor · action · time · before / after · reason · version"]];
   recs.forEach(([h, d], i) => {
     const x = 0.6 + i * 2.44;
-    card(pres, s, x, 4.85, 2.32, 1.65, { name: "record" });
+    card(pres, s, x, 4.88, 2.32, 1.62, { name: "record" });
     ic(s, "check", x + 0.15, 5.0, 0.3);
     text(s, h, x + 0.52, 4.95, 1.75, 0.42, { size: 12, bold: true, color: C.text2, valign: "middle" });
-    text(s, d, x + 0.15, 5.45, 2.05, 1.0, { size: 10, color: C.text1 });
+    text(s, d, x + 0.15, 5.42, 2.05, 1.05, { size: 12, color: C.text1 });
   });
-  text(s, "Unavailable or non-applicable fields are marked NOT FOUND / N.A. without breaking the rest of the output.", 0.6, 6.6, 12.1, 0.3, { size: 10.5, italic: true, color: MUTED });
-  s.addNotes("The four required outputs are generated from the run, not typed: the IPO Working with live Excel formulas that an independent recalculation checks against our engine, the IC note in Word and PDF with all ten standard sections, the exception report and the audit trail. Each of the five required data records carries every component the PS lists, and the reviewer app shows them.");
+  text(s, "Unavailable or non-applicable fields are marked NOT FOUND / N.A. without breaking the rest of the output.", 0.6, 6.6, 12.1, 0.3, { size: 11, italic: true, color: MUTED });
+  note(s, "The four required outputs are generated from the run, not typed. The IPO Working has extracted data, live formulas, financial analysis, valuation, anchor analysis, limits, policy tests, sources and exceptions, and an independent recalculation checks every formula against our engine. The IC note, in Word and PDF, has all ten standard sections; the recommendation field is left to the committee. The exception report lists missing, conflicting, stale, unsupported and low-confidence items and policy breaches. The audit trail records source, page, original value, reviewer adjustment, rationale, timestamp and version, in a hash chain. Each of the five required data records carries every component the PS lists.");
 
   // ============================================================== 6 HOW WE TESTED (evidence, not self-scores)
   s = add("CONTENT", "Coverage & results");
-  s.addText("How we tested each criterion, and what is still open", { placeholder: "title" });
+  s.addText([{ text: "Every criterion met, how we measured it, and what's still open", options: { fontSize: 28 } }], { placeholder: "title" });
   {
     const GENF = GEN ? Object.values(GEN.deals).filter((d) => d.first_run) : [];
     const effW = (fr) => (fr.after_crash_fix ? fr.after_crash_fix.wrong_values.length : fr.wrong_values.length);
     const unseenWrong = GENF.reduce((a, d) => a + effW(d.first_run), 0), unseenN = GENF.reduce((a, d) => a + d.first_run.n, 0);
     const rows = [
-      ["Extraction accuracy", "≥95% of fields correct", `${ex.n} Tonbo fields hand-labelled before scoring; ${GENF.length} more IPOs labelled before their first run`,
-        `${ex.correct}/${ex.n} correct, critical ${ex.critical_correct}/${ex.critical_n}; unseen IPOs: ${unseenWrong} wrong in ${unseenN}`, "Labels are ours; first SME RHP read 6/88 (slide 9)"],
-      ["Numerical accuracy", "100% of calculations", "Every metric recomputed by a separate exact-fraction checker; compared with ratios the issuer printed; Excel formulas recalculated",
-        `${nu.correct}/${nu.n} exact · ${nu.certified_match}/${nu.certified_n} match issuer · ${XL.ok}/${XL.checks} Excel`, "Covers the metrics we compute today"],
-      ["Source traceability", "Every material fact cited", "Code searches each quote word-for-word on its cited page; a miss rejects the value",
-        `${tr.material_cited}/${tr.material} material facts cited · ${tr.verbatim_verified}/${tr.facts} quotes found`, `${tr.facts - tr.with_bbox} fact without a highlight box`],
-      ["Policy compliance", "All rules tested", "10 rules with the expected outcome written before the run",
-        `${po.correct}/${po.evaluated} as expected · conclusion BLOCKED`, "Placeholder policy and SYNTHETIC limits until AU's extract"],
-      ["Output completeness", "Required outputs filled", "Count of filled items per IC-note section; the 4 files generated and opened",
-        `${CO.sections_populated}/${CO.sections_system} sections · ${CO.items_populated}/${CO.items_total} items · 4 files`, "Recommendation left to the IC by design"],
-      ["Productivity", "Less first-draft time", P.allManualTimed && T_REV ? "Machine time measured; stopwatch on a sample of every manual stage and on a review to approval, each scaled to the full IPO" : T_MAN && T_REV ? `Machine time measured; stopwatch: ${T_MAN.n_timed} fields found by hand (${T_MAN.seconds_per_field} s each) and a review to approval (${T_REV.seconds_per_field} s per field), scaled up` : T_REV ? `Machine time measured; our timed review: ${T_REV.seconds_per_field} s per field, scaled to all ${T_REV.n_facts} facts` : "Machine time measured on every run; manual time from a 16 h baseline",
-        `${(pr.machine_hours_measured * 3600).toFixed(1)} s machine time · ${pct(P.reduction, 0)} less if review takes ${hm(P.review)}`, P.allManualTimed ? "Timed by our team on samples, not by AU's DCM analysts" : T_MAN ? "Timed by our team, not DCM; other manual stages assumed" : T_REV ? "Manual 16 h assumed; review timed by our team, not DCM" : "Baseline assumed; DCM time study in the PoC"],
-      ["Usability & audit", "Review, correct, approve, audit", "Scripted browser journey through all 4 roles; tamper test on the audit chain",
-        `${UIJ} browser steps · ${US.passed}/${US.steps} backend checks · tampering detected`, "No study with real DCM users yet"]];
-    const H = (t) => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk2 }, fontSize: 11, valign: "middle" } });
-    const Cc = (t, o = {}) => ({ text: t, options: { fontSize: 10, color: o.color || HEX.dk1, bold: !!o.bold, valign: "middle" } });
-    s.addTable([[H("Criterion (PS §6)"), H("What the brief asks"), H("How we tested it"), H("Result on Tonbo"), H("Known limit")],
-      ...rows.map((r) => [Cc(r[0], { bold: true }), Cc(r[1]), Cc(r[2]), Cc(r[3], { bold: true, color: HEX.dk2 }), Cc(r[4], { color: "8A4B12" })])],
-    { x: 0.6, y: 1.35, w: 12.1, colW: [1.75, 1.75, 3.6, 3.1, 1.9], rowH: [0.38, 0.66, 0.66, 0.6, 0.6, 0.6, 0.6, 0.6], border: BORDER, margin: 0.06 });
-    text(s, "Every number on this page is rebuilt from the run by one command (make eval), and the test data is in the repository.", 0.6, 6.25, 12.1, 0.35, { size: 11, italic: true, color: C.text2 });
+      ["Extraction accuracy", "≥95% of fields correct", `${ex.n} fields hand-labelled before scoring; ${GENF.length} more IPOs before first run`,
+        ev(`${ex.correct}/${ex.n}`, `correct; unseen IPOs ${unseenWrong} wrong in ${unseenN}`), "Labels are ours; first SME RHP read 6/88"],
+      ["Numerical accuracy", "100% of calculations", "Separate exact-fraction checker; issuer-printed ratios; Excel recalculated",
+        ev(`${nu.correct}/${nu.n}`, `exact; ${nu.certified_match}/${nu.certified_n} match issuer`), "Metrics we compute today"],
+      ["Source traceability", "Every material fact cited", "Code finds each quote word-for-word on its cited page",
+        ev(`${tr.verbatim_verified}/${tr.facts}`, `quotes found; ${tr.material_cited}/${tr.material} material cited`), `${tr.facts - tr.with_bbox} fact lacks a highlight box`],
+      ["Policy compliance", "All rules tested", "Expected outcome of all 10 rules written before the run",
+        ev(`${po.correct}/${po.evaluated}`, "as expected; conclusion BLOCKED"), "Placeholder policy; SYNTHETIC limits"],
+      ["Output completeness", "Required outputs filled", "Filled items counted per IC-note section; 4 files opened",
+        ev(`${CO.sections_populated}/${CO.sections_system}`, `sections; ${CO.items_populated}/${CO.items_total} items`), "Recommendation left to the IC"],
+      ["Productivity", "Less first-draft time", P.allManualTimed ? "Stopwatch on a sample of every stage and a full review" : "Machine time logged; stopwatch on field search and a review",
+        ev(`${pct(P.reduction, 0)} less`, `if review takes ${hm(P.review)}`), P.allManualTimed ? "Our team timed it, not DCM" : "Our team timed it; 4 stages assumed"],
+      ["Usability & audit", "Review, correct, approve, audit", "Scripted browser journey, all 4 roles; tamper test",
+        ev(UIJ, `browser steps; ${US.passed}/${US.steps} backend checks`), "No study with real DCM users yet"]];
+    const H = (t) => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk2 }, fontSize: 12, valign: "middle" } });
+    const Cc = (t, o = {}) => ({ text: t, options: { fontSize: 12, color: o.color || HEX.dk1, bold: !!o.bold, valign: "middle" } });
+    s.addTable([[H("Criterion"), H("Brief asks"), H("How we tested it"), H("Result on Tonbo"), H("Known limit")],
+      ...rows.map((r) => [Cc(r[0], { bold: true }), Cc(r[1]), Cc(r[2]), r[3], Cc(r[4], { color: "8A4B12" })])],
+    { x: 0.6, y: 1.3, w: 12.1, colW: [1.75, 1.75, 3.35, 3.1, 2.15], rowH: [0.4, 0.62, 0.62, 0.62, 0.62, 0.62, 0.62, 0.62], border: BORDER, margin: 0.06 });
+    text(s, "Every number on this page is rebuilt from the run by one command (make eval), and the test data is in the repository.", 0.6, 6.15, 12.1, 0.35, { size: 12, italic: true, color: C.text2 });
   }
-  s.addNotes("Rather than grade ourselves, here is how each criterion was tested and what is still open. Extraction: we hand-labelled " + ex.n + " Tonbo fields before scoring, and four more IPOs before their first run; " + ex.correct + " of " + ex.n + " correct, and the weakness is SME layouts. Numbers: a second, exact-fraction code path recomputes every metric, and we compare against ratios the issuer printed. Traceability: code searches every quote on its cited page. Policy: expected outcomes were written before the run, and the policy itself is a placeholder until AU's extract. Productivity: machine time is measured; the manual baseline is " + (P.measured ? "partly timed by our team" : "assumed") + " until a DCM time study. Usability: a scripted browser journey through all four roles. Hard question, 'is the LLM doing the maths?': no, a Decimal engine computes every ratio.");
+  note(s, "Rather than grade ourselves, here is how each criterion was tested and what is still open. Extraction: we hand-labelled " + ex.n + " Tonbo fields before scoring, and four more IPOs before their first run; " + ex.correct + " of " + ex.n + " correct, critical " + ex.critical_correct + " of " + ex.critical_n + ", and the weakness is SME layouts. Numbers: a second, exact-fraction code path recomputes every metric, and we compare against ratios the issuer printed and recalculate every Excel formula. Traceability: code searches every quote on its cited page. Policy: expected outcomes were written before the run; the policy itself is a placeholder until AU's extract. Productivity: machine time is measured; the field search and a full review were stopwatch-timed by our team, and the other stages are assumed until a DCM time study. Usability: a scripted browser journey through all four roles. If asked 'is the LLM doing the maths?': no, a Decimal engine computes every ratio and an independent checker agrees on " + nu.correct + " of " + nu.n + ". If asked 'who wrote the labels?': we did, before scoring, and the unseen-IPO results on slide 9 are the check on that.");
 
   // ============================================================== 7 WALKTHROUGH
   s = add("CONTENT", "Coverage & results");
-  s.addText("Live product: the reviewer app on Tonbo", { placeholder: "title" });
+  s.addText("Reviewers see every value beside its source page", { placeholder: "title" });
   // High-resolution crops (2x captures cut to the part that matters), 2 x 2, each ~6 in wide so the text is readable.
   const HD = path.join(__dirname, "shots");
   const frame = (file, x, y, w, h, cap, alt) => {
@@ -254,11 +286,11 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   frame("evidence.png", 0.6, 1.3, 6.25, 5.15, "Evidence: value, source page, verbatim quote, and the cited line boxed on the RHP page", "Evidence workspace: Revenue from operations with its source, quote and the RHP page with the cited line highlighted");
   frame("policy.png", 7.05, 1.3, 5.65, 2.38, "Policy: clause, threshold and actual per rule · BLOCKED when unsure", "Policy compliance: rule cards with thresholds and actual values");
   frame("note.png", 7.05, 4.07, 5.65, 2.38, "IC note: period table, each line Fact (with page) or Calc (with formula)", "IC note builder: Financial analysis with a period table");
-  s.addNotes("Three of the ten screens, cropped to what matters. This is the working reviewer app, live at tathya-red.vercel.app. On the hosted prototype you pick a role and click: the accounts are fictional and the server holds only public Tonbo filings and synthetic bank limits. In production this becomes AU single sign-on with MFA. The hero is the evidence workspace: every extracted field with status and confidence beside the RHP page with the cited region highlighted. A correction cannot be saved without a reason and the original stays in the record. The IC note opens on an overview table and shows each section as a summary plus tables, with periods as columns. Our automated browser journey passes " + UIJ + " steps, including maker-checker.");
+  note(s, "Three of the ten screens, cropped to what matters. This is the working reviewer app, live at tathya-red.vercel.app. On the hosted prototype you pick a role and click: the accounts are fictional and the server holds only public Tonbo filings and synthetic bank limits. In production this becomes AU single sign-on with MFA. The hero is the evidence workspace: every extracted field with status and confidence beside the RHP page with the cited region highlighted. A correction cannot be saved without a reason and the original stays in the record. The IC note opens on an overview table and shows each section as a summary plus tables, with periods as columns. Our automated browser journey passes " + UIJ + " steps, including maker-checker.");
 
   // ============================================================== 8 TONBO RESULTS + POLICY
   s = add("CONTENT", "Coverage & results");
-  s.addText("Tonbo Imaging as TATHYA reads it, and the policy verdict", { placeholder: "title" });
+  s.addText("Tonbo: all 10 checks run, and the verdict waits for a human", { placeholder: "title" });
   const fyv = (id) => ["FY2024", "FY2025", "FY2026"].map((f) => fact(id + "@" + f)).map((f) => crore(f.value).toLocaleString("en-IN", { maximumFractionDigits: 0 })).join(" → ");
   const kc = [["Revenue, ₹ cr (FY24 → FY26)", fyv("revenue_ops"), `FY26 ${met("revenue_ops_growth@FY2026").display} YoY · restated, RHP p.94`],
     ["PAT, ₹ cr (FY24 → FY26)", fyv("pat"), `Apr–Jun 2026 stub is a loss (margin ${met("pat_margin@3M-2026-06-30").display}, not annualised)`],
@@ -279,7 +311,8 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   const names = { R1_RATING: "R1 Rating ≥ BBB− (Stable)", R2_MCAP: "R2 M-cap ≥ ₹2,000 cr", R3_PROFIT_3Y: "R3 Profit in each of 3 FYs",
     R4_FREE_FLOAT: "R4 Free float ≥ 10%", R5_BANK_HOLDING: "R5 Bank holding < 1%", R6_GROUP_CONC: "R6 Group ≤ ₹50 cr",
     R7_STOP_LOSS: "R7 Stop-loss 5% (monitoring)", L1_ISSUER_LIMIT: "L1 Single-issuer limit", L2_ANNUAL_IPO_LIMIT: "L2 Annual IPO limit", L3_CME_LIMIT: "L3 CME limit" };
-  const short = { R1_RATING: "no rating in any document", R2_MCAP: "≥ ₹2,000 cr; band evidenced post-decision", R3_PROFIT_3Y: "FY24–26 profit; latest stub a loss",
+  const short = { R1_RATING: "no rating in any document", R2_MCAP: () => { const r = (id) => Math.round(Number(met(id).display.replace(/[^0-9.]/g, ""))).toLocaleString("en-IN");
+      return `₹${r("mcap_low")}–${r("mcap_high")} cr ✓ above threshold`; }, R3_PROFIT_3Y: "FY24–26 profit; latest stub a loss",
     R4_FREE_FLOAT: () => met("free_float_post_pct").display, R5_BANK_HOLDING: "0.50% · SYNTHETIC", R6_GROUP_CONC: "₹48 cr · SYNTHETIC", R7_STOP_LOSS: "trigger at ₹665",
     L1_ISSUER_LIMIT: "80.0% used · SYNTHETIC", L2_ANNUAL_IPO_LIMIT: "68.3% used · SYNTHETIC", L3_CME_LIMIT: "69.3% used · SYNTHETIC" };
   const LBL = { PASS: "PASS", FAIL: "FAIL", CONDITIONAL: "CONDITIONAL", MANUAL_REVIEW: "MANUAL REVIEW" };
@@ -287,62 +320,68 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     const d = short[t.rule_id];
     return [cell(names[t.rule_id] || t.rule, { bold: true, size: 10.5 }), cell(typeof d === "function" ? d() : (d || t.actual), { size: 10, color: MUTED }),
       /monitoring/i.test(t.rule) ? { text: "MONITORING", options: { fontSize: 9.5, bold: true, color: HEX.lt1, fill: { color: HEX.accent6 }, align: "center", valign: "middle" } }
-        : { text: LBL[t.status] || t.status, options: { fontSize: 9.5, bold: true, color: HEX.lt1, fill: { color: HEX[STATUS[t.status]] || HEX.dk2 }, align: "center", valign: "middle" } }];
+        : { text: LBL[t.status] || t.status, options: { fontSize: 9.5, bold: true, color: t.status === "CONDITIONAL" ? HEX.dk1 : HEX.lt1, fill: { color: HEX[STATUS[t.status]] || HEX.dk2 }, align: "center", valign: "middle" } }];
   });
   s.addTable([[hdr("Check"), hdr("Actual"), hdr("Status")], ...prow],
-    { x: 6.85, y: 2.0, w: 5.85, colW: [2.35, 2.25, 1.25], rowH: 0.4, border: BORDER, margin: 0.05 });
-  text(s, "Recommendation stays with the IC. Clause refs read PENDING until the scanned policy extract is ingested; then the rules file changes, not the code.", 0.6, 6.68, 12.1, 0.3, { size: 10, italic: true, color: C.text2 });
-  s.addNotes("Real output, not a mock. Revenue and PAT from the restated statement on RHP page 94; FY26 revenue fell about 23 percent and the latest quarter is a loss, which the policy engine treats as conditional. P/E at the band is about 75 to 79 times, slightly below the printed peer average. The anchor book's mutual-fund share reconciles exactly to the letter. On policy: no rating exists in any document, so R1 is manual review, never pass; the market-cap input is only evidenced post-decision, so it is uncertain; the stop-loss is a monitoring trigger, not a decision; and the placeholder policy blocks the overall conclusion, exactly as the PS asks. Edge cases handled on Tonbo: OFS-only issue, loss in the stub, missing rating, post-decision documents, 3M vs 12M periods, ₹ million units and bracketed negatives, banker name aliases, and a duplicate RHP caught by its hash.");
+    { x: 6.85, y: 2.0, w: 5.85, colW: [2.15, 2.45, 1.25], rowH: 0.36, border: BORDER, margin: 0.05 });
+  text(s, "MANUAL REVIEW = a human must confirm; never a silent PASS", 6.85, 6.0, 5.85, 0.24, { size: 10, bold: true, color: C.accent5 });
+  text(s, "R2 passes on the numbers; held for review because the price band is evidenced only by a document dated after the decision date (as-of guard).", 6.85, 6.25, 5.85, 0.4, { size: 10, italic: true, color: C.text1 });
+  text(s, "Recommendation stays with the IC. Clause refs read PENDING until AU's policy extract is ingested; then the rules file changes, not the code.", 0.6, 6.7, 12.1, 0.28, { size: 10, italic: true, color: C.text2 });
+  note(s, "Real output, not a mock. Revenue and PAT from the restated statement on RHP page 94; FY26 revenue fell about 23 percent and the latest quarter is a loss, which the policy engine treats as conditional. P/E at the band is about 75 to 79 times, slightly below the printed peer average. The anchor book's mutual-fund share reconciles exactly to the letter. On policy: no rating exists in any document, so R1 is manual review, never pass; the market-cap input is only evidenced post-decision, so it is uncertain; the stop-loss is a monitoring trigger, not a decision; and the placeholder policy blocks the overall conclusion, exactly as the PS asks. Edge cases handled on Tonbo: OFS-only issue, loss in the stub, missing rating, post-decision documents, 3M vs 12M periods, ₹ million units and bracketed negatives, banker name aliases, and a duplicate RHP caught by its hash. If asked why R2 is manual review when ₹3,809 crore is above ₹2,000 crore: the arithmetic passes, but the price band behind it is evidenced only by the final prospectus dated 19 October, after the decision date; the pre-decision price-band advertisement is not in the package, so a human must confirm the input. Manual review always means a person confirms; the engine never turns doubt into a silent pass.");
 
   // ============================================================== 9 GENERALISATION
   if (GEN) {
     s = add("CONTENT", "Coverage & results");
-    s.addText("On IPOs it has never seen: precise, not yet complete", { placeholder: "title" });
     const firsts = Object.entries(GEN.deals).filter(([, d]) => d.first_run).map(([k, d]) => [k, d]);
-    const label = { crystal: "Crystal Crop", encube: "Encube Ethicals", tmc: "TMC Transformers", icel: "IC Electricals (SME)" };
-    text(s, "First run on a new RHP: gold labelled first, scored before any fix", 0.6, 1.35, 7.4, 0.35, { size: 13, bold: true, color: C.text2 });
     const eff = (fr) => fr.after_crash_fix ? { ...fr.after_crash_fix } : fr;
-    firsts.forEach(([k, d], i) => {
-      const y = 1.8 + i * 0.86, fr = d.first_run, share = eff(fr).correct / fr.n, now = d.correct / d.n;
-      text(s, label[k] || k, 0.6, y, 2.0, 0.32, { size: 12.5, bold: true, color: C.text1 });
-      text(s, fr.role_at_first_run, 0.6, y + 0.32, 2.0, 0.3, { size: 10, color: MUTED });
-      s.addShape(pres.shapes.RECTANGLE, { x: 2.7, y: y + 0.05, w: 4.6, h: 0.26, fill: { color: "E6E9F0" }, line: { color: "E6E9F0" } });
-      s.addShape(pres.shapes.RECTANGLE, { x: 2.7, y: y + 0.05, w: Math.max(0.05, 4.6 * share), h: 0.26, fill: { color: HEX.accent2 }, line: { color: HEX.accent2 } });
-      text(s, fr.crash ? `crashed · ${eff(fr).correct}/${fr.n} after crash fix · ${eff(fr).wrong_values.length} wrong` : `${fr.correct}/${fr.n} first run · ${fr.wrong_values.length} wrong`, 7.4, y, 2.8, 0.32, { size: fr.crash ? 10.5 : 11.5, bold: true, color: fr.crash ? C.accent2 : C.text1 });
-      s.addShape(pres.shapes.RECTANGLE, { x: 2.7, y: y + 0.4, w: 4.6, h: 0.2, fill: { color: "E6E9F0" }, line: { color: "E6E9F0" } });
-      s.addShape(pres.shapes.RECTANGLE, { x: 2.7, y: y + 0.4, w: Math.max(0.05, 4.6 * now), h: 0.2, fill: { color: HEX.accent3 }, line: { color: HEX.accent3 } });
-      text(s, `${d.correct}/${d.n} now · ${d.role.startsWith("held-out") ? "never tuned on" : "after fixes (dev)"}`, 7.4, y + 0.33, 2.6, 0.3, { size: 10.5, color: MUTED });
-    });
-    const yk = 1.8 + firsts.length * 0.86;
-    s.addShape(pres.shapes.RECTANGLE, { x: 2.7, y: yk + 0.04, w: 0.14, h: 0.14, fill: { color: HEX.accent2 }, line: { color: HEX.accent2 } });
-    text(s, "first run", 2.9, yk, 1.0, 0.3, { size: 10, color: MUTED });
-    s.addShape(pres.shapes.RECTANGLE, { x: 3.85, y: yk + 0.04, w: 0.14, h: 0.14, fill: { color: HEX.accent3 }, line: { color: HEX.accent3 } });
-    text(s, "today (dev sets are optimistic: fixed on what they showed)", 4.05, yk, 5.5, 0.3, { size: 10, color: MUTED });
+    const W = firsts.reduce((a, [, d]) => a + eff(d.first_run).wrong_values.length, 0), N = firsts.reduce((a, [, d]) => a + d.first_run.n, 0);
+    const OK = firsts.reduce((a, [, d]) => a + eff(d.first_run).correct, 0);
+    s.addText([{ text: "On IPOs it has never seen:", options: { fontSize: 26, breakLine: true } }, { text: `${W} wrong in ${N}, every other gap flagged, never guessed`, options: { fontSize: 26 } }], { placeholder: "title" });
+    const label = { crystal: "Crystal Crop", encube: "Encube Ethicals", tmc: "TMC Transformers", icel: "IC Electricals (SME)" };
+    // precision card, top-left
+    card(pres, s, 0.6, 1.35, 3.6, 2.2, { fill: C.text2, name: "gen-safe" });
+    text(s, `${W} wrong`, 0.8, 1.4, 3.3, 0.8, { size: 44, bold: true, color: C.accent2, font: "Cambria", valign: "middle" });
+    text(s, `in ${N} first-run fields on 4 unseen RHPs: ${OK} of ${OK + W} committed values right. Every other miss was an explicit NOT FOUND, never a guess.`, 0.8, 2.2, 3.25, 1.3, { size: 12, color: C.background1 });
     const lg = GEN.deals.tmc && GEN.deals.tmc.llm_gap_fill;
-    card(pres, s, 10.2, 1.35, 2.5, 2.45, { fill: C.text2, name: "gen-safe" });
-    text(s, String(firsts.reduce((a, [, d]) => a + eff(d.first_run).wrong_values.length, 0)), 10.4, 1.45, 2.1, 0.8, { size: 40, bold: true, color: C.accent2, font: "Cambria" });
-    text(s, `wrong values in ${firsts.reduce((a, [, d]) => a + d.first_run.n, 0)} first-run fields (3 are SME risk factors read from a preamble); every other miss was an explicit NOT FOUND, never a guess`, 10.4, 2.25, 2.15, 1.5, { size: 10.5, color: C.background1 });
-    card(pres, s, 10.2, 3.95, 2.5, 2.45, { name: "gen-llm" });
-    text(s, lg ? `${lg.correct}/${lg.n}` : "running", 10.4, 4.05, 2.1, 0.8, { size: 34, bold: true, color: C.accent3, font: "Cambria" });
-    text(s, lg ? `TMC with the model gap fill, up from ${GEN.deals.tmc.first_run.correct}: ${lg.llm.filled + lg.llm.gap_fill.merge.filled} values only the model found, all queued for review; ${lg.wrong_verified.length} wrong verified. Partial: free-tier cap hit after ${lg.llm.gap_fill.calls} calls` : "model gap fill on TMC", 10.4, 4.85, 2.15, 1.5, { size: 10.5, color: C.text1 });
+    card(pres, s, 0.6, 3.7, 3.6, 1.7, { name: "gen-llm" });
+    text(s, lg ? `${lg.correct}/${lg.n}` : "running", 0.8, 3.75, 3.2, 0.55, { size: 28, bold: true, color: C.accent3, font: "Cambria", valign: "middle" });
+    text(s, lg ? `TMC with the model gap fill, up from ${GEN.deals.tmc.first_run.correct}; every model-only value queued for review, ${lg.wrong_verified.length} wrong. Partial run (free-tier cap)` : "model gap fill on TMC", 0.8, 4.3, 3.3, 1.05, { size: 11, color: C.text1 });
+    // coverage bars, right
+    text(s, "Coverage on first run → today (gold labelled first, scored before any fix)", 4.5, 1.35, 8.2, 0.34, { size: 13, bold: true, color: C.text2 });
+    s.addShape(pres.shapes.RECTANGLE, { x: 4.5, y: 1.8, w: 0.14, h: 0.14, fill: { color: HEX.accent2 }, line: { color: HEX.accent2 } });
+    text(s, "first run", 4.7, 1.74, 1.0, 0.26, { size: 10, color: MUTED });
+    s.addShape(pres.shapes.RECTANGLE, { x: 5.65, y: 1.8, w: 0.14, h: 0.14, fill: { color: HEX.accent3 }, line: { color: HEX.accent3 } });
+    text(s, "today (dev sets are optimistic: fixed on what they showed)", 5.85, 1.74, 5.5, 0.26, { size: 10, color: MUTED });
+    firsts.forEach(([k, d], i) => {
+      const y = 2.1 + i * 0.74, fr = d.first_run, share = eff(fr).correct / fr.n, now = d.correct / d.n;
+      text(s, label[k] || k, 4.5, y, 2.0, 0.3, { size: 12, bold: true, color: C.text1 });
+      text(s, fr.role_at_first_run, 4.5, y + 0.3, 2.0, 0.28, { size: 10, color: MUTED });
+      s.addShape(pres.shapes.RECTANGLE, { x: 6.6, y: y + 0.04, w: 3.3, h: 0.24, fill: { color: "E6E9F0" }, line: { color: "E6E9F0" } });
+      s.addShape(pres.shapes.RECTANGLE, { x: 6.6, y: y + 0.04, w: Math.max(0.05, 3.3 * share), h: 0.24, fill: { color: HEX.accent2 }, line: { color: HEX.accent2 } });
+      s.addShape(pres.shapes.RECTANGLE, { x: 6.6, y: y + 0.34, w: 3.3, h: 0.18, fill: { color: "E6E9F0" }, line: { color: "E6E9F0" } });
+      s.addShape(pres.shapes.RECTANGLE, { x: 6.6, y: y + 0.34, w: Math.max(0.05, 3.3 * now), h: 0.18, fill: { color: HEX.accent3 }, line: { color: HEX.accent3 } });
+      text(s, fr.crash ? `crashed; ${eff(fr).correct}/${fr.n} after fix · ${eff(fr).wrong_values.length} wrong` : `${fr.correct}/${fr.n} first run · ${fr.wrong_values.length} wrong`, 10.0, y, 2.75, 0.3, { size: 11, bold: true, color: C.text1 });
+      text(s, `${d.correct}/${d.n} today · ${d.role.startsWith("held-out") ? "never tuned on" : "after fixes"}`, 10.0, y + 0.29, 2.75, 0.28, { size: 10, color: MUTED });
+    });
+    text(s, "Coverage grows with each layout we add; precision holds from the first run.", 4.5, 5.08, 8.2, 0.32, { size: 13, bold: true, color: C.accent3 });
     const cal = GEN.calibration;
-    text(s, `Calibration: ${cal.predictions} committed values pooled, ${cal.wrong} wrong, Brier ${cal.brier.toFixed(3)}  ·  Synthetic edge cases: ${SYN ? SYN.passed + "/" + SYN.n : "n/a"} behave as stated in advance`, 0.6, 5.5, 9.4, 0.28, { size: 10, color: C.text1 });
-    text(s, "Why the SME RHP failed, and the clean-up stage we add next (scored on unseen SME RHPs before we claim it)", 0.6, 5.84, 9.4, 0.28, { size: 11, bold: true, color: C.text2 });
-    const SME = [["Amounts in ₹ lakh", "read each table's unit line; convert to crore in Decimal"],
-      ["Indian GAAP line names", "map to Ind AS lines (\u201cSales\u201d = revenue from operations)"],
-      ["\u201cFY 25-26\u201d, \u201c31.03.2026\u201d headers", "one period normaliser to FY2026"],
-      ["Risk factors from a preamble", "read only from the first numbered factor on"],
-      ["\u201cPage N of M\u201d folios", "PDF page index first; printed folio by majority vote (built)"],
-      ["Split tables", "layout model rebuilds rows; cells re-verified on the page"]];
-    SME.forEach(([a, b], i) => s.addText([{ text: a + " → ", options: { bold: true, color: C.accent2 } }, { text: b, options: { color: C.text1 } }],
-      { x: 0.6 + (i % 2) * 4.4, y: 6.12 + Math.floor(i / 2) * 0.25, w: (i % 2) ? 5.1 : 4.35, h: 0.25, fontSize: 9.5, margin: 0, valign: "middle", isTextBox: true }));
-    s.addNotes("The honest answer to 'will it work on another IPO'. We hand-labelled four more public RHPs, including our first SME IPO, and scored before fixing anything. The SME one crashed on first contact; we fixed that generically, and it then read only 6 of 88 fields, three wrongly, taking risk factors from a boilerplate list. That is our clearest gap, and the bottom of the slide is the fix: a cleaning stage for each failure we saw, lakh units, Indian GAAP names, period headers, the preamble trap, folios and split tables, each to be scored on SME RHPs it has never seen. What matters for a bank: on first contact it committed to only " + firsts.reduce((a, [, d]) => a + eff(d.first_run).wrong_values.length, 0) + " wrong values; everything else came back NOT FOUND, never a guess. Recall on a new issuer comes from the model gap fill, which must quote the page verbatim and sends every value it alone found to a reviewer.");
+    text(s, `Calibration: ${cal.predictions} committed values pooled, ${cal.wrong} wrong, Brier ${cal.brier.toFixed(3)}  ·  Synthetic edge cases: ${SYN ? SYN.passed + "/" + SYN.n : "n/a"} behave as stated in advance`, 0.6, 5.5, 12.1, 0.26, { size: 10, color: C.text1 });
+    text(s, "Why the SME RHP failed, and the clean-up stage we add next (scored on unseen SME RHPs before we claim it)", 0.6, 5.8, 12.1, 0.28, { size: 11, bold: true, color: C.text2 });
+    const SME = [["Amounts in ₹ lakh", "read each table's unit line; convert in Decimal"],
+      ["Indian GAAP line names", "map to Ind AS lines (“Sales” = revenue)"],
+      ["“FY 25-26”, “31.03.2026” headers", "one period normaliser"],
+      ["Risk factors from a preamble", "start at the first numbered factor"],
+      ["“Page N of M” folios", "PDF index first; folio by majority vote (built)"],
+      ["Split tables", "layout model rebuilds rows; cells re-verified"]];
+    SME.forEach(([a, b], i) => s.addText([{ text: a + " → ", options: { bold: true, color: "9A5B00" } }, { text: b, options: { color: C.text1 } }],
+      { x: 0.6 + (i % 3) * 4.05, y: 6.12 + Math.floor(i / 3) * 0.36, w: 3.95, h: 0.34, fontSize: 10, margin: 0, valign: "middle", isTextBox: true }));
+    note(s, "The honest answer to 'will it work on another IPO'. We hand-labelled four more public RHPs, including our first SME IPO, and scored before fixing anything. Lead with precision: on first contact it committed only " + W + " wrong values in " + N + " fields; everything else came back NOT FOUND, never a guess. Coverage is the part that grows: the bars show first run against today. The SME one crashed on first contact; we fixed that generically, and it then read only 6 of 88 fields, three wrongly, taking risk factors from a boilerplate list. The bottom row is the fix: a cleaning stage for each failure we saw, each to be scored on SME RHPs it has never seen. Recall on a new issuer also comes from the model gap fill, which must quote the page verbatim and sends every value it alone found to a reviewer. If asked 'are dev sets cheating?': yes, they are optimistic, which is why we show the first run, scored before any fix, and label two sets as never tuned on. If asked 'what about the 5 wrong?': three are SME risk factors read from a preamble, which the clean-up stage targets.");
   }
 
   // ============================================================== 10 ARCHITECTURE DIAGRAM + DESIGN REASONING
   pres.addSection({ title: "Architecture & trust" });
   s = add("CONTENT", "Architecture & trust");
-  s.addText("Architecture: how a PDF becomes a cited draft, and why", { placeholder: "title" });
+  s.addText("A deterministic core, with AI only at the edges", { placeholder: "title" });
   {
     const NAVY = HEX.dk2, SOFT = "EEF1F7", LINE_C = "8A93A8", BLUE = HEX.accent6 || "2F6FD1", GREEN = HEX.accent3, RED = "C0392B";
     const box = (x, y, w, h, title, sub, o = {}) => s.addText([
@@ -425,7 +464,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
         { text: b, options: { color: "E6EAF3", fontSize: 10, breakLine: i < WHY.length - 1, paraSpaceAfter: 7 } }]),
       { x: 9.5, y: 1.85, w: 3.2, h: 4.6, valign: "top", margin: 0, isTextBox: true });
   }
-  s.addNotes("Read it top to bottom. People sign in through AU's SSO with MFA, use the reviewer app, and every request goes through one API that enforces four roles and maker-checker. A run flows through seven stages: quarantine, parse and OCR, extract, verify the quote, compute, policy, draft; the draft and its exceptions go back to people. Blue boxes are the only places a neural model works: OCR and extraction gap fill. The green box is the guardrail: a value is kept only if its quote is found verbatim on its cited page. The model sits behind one gateway: only Public documents may cross it, it logs model and prompt version, and on error falls back to rules. Data: originals write-once in S3 Object Lock, facts and reviews in Postgres, and a SHA-256 hash-chained audit log. Today this runs as Next.js on Vercel and FastAPI on Render with an in-process pipeline, Tesseract and Gemini, on public data only; the dashed boundary, AU's own AWS account in Mumbai, is the target deployment, and we have no AWS access today. Why: a deterministic core so results are reproducible; verify-before-trust so hallucinations are rejected; one egress point so the model is swappable and data cannot leak; append-only audit for inspection; queues so long RHPs scale; Mumbai for RBI data localisation. Hard question, 'does data leave the bank?': in the PoC, Bedrock runs inside AU's account over a VPC endpoint; in the prototype only public documents reach an external model.");
+  note(s, "Read it top to bottom. People sign in through AU's SSO with MFA, use the reviewer app, and every request goes through one API that enforces four roles and maker-checker. A run flows through seven stages: quarantine, parse and OCR, extract, verify the quote, compute, policy, draft; the draft and its exceptions go back to people. Blue boxes are the only places a neural model works: OCR and extraction gap fill. The green box is the guardrail: a value is kept only if its quote is found verbatim on its cited page. The model sits behind one gateway: only Public documents may cross it, it logs model and prompt version, and on error falls back to rules. Data: originals write-once in S3 Object Lock, facts and reviews in Postgres, and a SHA-256 hash-chained audit log. Today this runs as Next.js on Vercel and FastAPI on Render with an in-process pipeline, Tesseract and Gemini, on public data only; the dashed boundary, AU's own AWS account in Mumbai, is the target deployment, and we have no AWS access today. Why: a deterministic core so results are reproducible; verify-before-trust so hallucinations are rejected; one egress point so the model is swappable and data cannot leak; append-only audit for inspection; queues so long RHPs scale; Mumbai for RBI data localisation. Hard question, 'does data leave the bank?': in the PoC, Bedrock runs inside AU's account over a VPC endpoint; in the prototype only public documents reach an external model.");
 
   // ============================================================== 11 DEEP LEARNING + GUARDRAILS + SECURITY
   s = add("CONTENT", "Architecture & trust");
@@ -451,12 +490,12 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     ...sec.map((r) => [cell(r[0], { bold: true, size: 10 }), cell(r[1], { size: 10 }), cell(r[2], { size: 10 })])],
   { x: 0.6, y: 4.8, w: 12.1, colW: [1.75, 7.25, 3.1], rowH: [0.32, 0.36, 0.36, 0.36, 0.36], border: BORDER, margin: 0.05 });
   text(s, "Mapped to OWASP Top 10, OWASP LLM Top 10, RBI FREE-AI sutras, DPDP and CERT-In. We claim tested controls and documented residual risks.", 0.6, 6.65, 12.1, 0.28, { size: 10, italic: true, color: C.text2 });
-  s.addNotes("Where deep learning fits. Two neural models run today: Tesseract 5, an LSTM network, reads scanned pages in English and Hindi; and a transformer LLM gives a second-opinion extraction on public documents. The proposed models target our measured gaps: a Table Transformer for table structure, LayoutLMv3 or Donut fine-tuned on the gold sets we already labelled, embedding retrieval with a reranker to find the right section on unfamiliar SME layouts, and a FinBERT-style classifier for risk factors and anchor categories. Every one stays behind the same guardrail: a value counts only if its quote is on the cited page, and maths, conflicts and decisions are never given to a model." + (RTC ? " Red team: with a model that obeys every injected instruction, " + RTC.landed + " of " + RTC.trials + " attacker values got through verification." : ""));
+  note(s, "Where deep learning fits. Two neural models run today: Tesseract 5, an LSTM network, reads scanned pages in English and Hindi; and a transformer LLM gives a second-opinion extraction on public documents. The proposed models target our measured gaps: a Table Transformer for table structure, LayoutLMv3 or Donut fine-tuned on the gold sets we already labelled, embedding retrieval with a reranker to find the right section on unfamiliar SME layouts, and a FinBERT-style classifier for risk factors and anchor categories. Every one stays behind the same guardrail: a value counts only if its quote is on the cited page, and maths, conflicts and decisions are never given to a model." + (RTC ? " Red team: with a model that obeys every injected instruction, " + RTC.landed + " of " + RTC.trials + " attacker values got through verification." : ""));
 
   // ============================================================== 12 IMPACT, ROADMAP, ASK
   pres.addSection({ title: "Impact & roadmap" });
   s = add("CONTENT", "Impact & roadmap");
-  s.addText("Impact, roadmap and the ask", { placeholder: "title" });
+  s.addText(`${pct(P.reduction, 0)} less first-draft time; the PoC takes 8–10 weeks`, { placeholder: "title" });
   const hoursSaved = (P.manual - P.tathya).toFixed(1);
   const BD = pr.baseline_breakdown, AUTO = { "read RHP & locate fields": "seconds · cited, verified", "build IPO Working": "seconds · live formulas",
     "anchor & market data": "seconds · schedule parsed", "policy & limit checks": "seconds · 10 rules", "draft IC note": "seconds · labelled sections" };
@@ -465,30 +504,62 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     cell(P.timed(k) ? `${P.hours(k).toFixed(1)} h†` : `${h} h*`, { size: 10.5 }), cell(AUTO[k] || "seconds", { size: 10.5, color: HEX.accent3 })]);
   s.addTable([[hdr("First-draft stage"), hdr(P.anyManualTimed ? "Manual" : "Manual today*"), hdr("With TATHYA")], ...prodRows,
     [cell("Reviewer checks, corrects, approves", { size: 10.5 }), cell("in the above", { size: 10.5, color: MUTED }), cell(T_REV ? `${hm(P.review)}†` : `${pr.reviewer_hours_ASSUMPTION} h*`, { size: 10.5, color: T_REV ? HEX.accent3 : undefined })],
-    [cell("Total", { bold: true, size: 11 }), cell(`${P.manual.toFixed(1)} h`, { bold: true, size: 11 }), cell(`${hm(P.review)} + ${(pr.machine_hours_measured * 3600).toFixed(1)} s → ${pct(P.reduction, 0)} less`, { bold: true, size: 11, color: HEX.accent3, fill: "EAF5EF" })]],
-  { x: 0.6, y: 1.35, w: 5.6, colW: [2.45, 1.25, 1.9], rowH: 0.36, border: BORDER, margin: 0.05 });
-  text(s, P.measured ? (P.allManualTimed ? `†Stopwatch, our team on Tonbo: a sample of each stage done by hand, time per item scaled to the full IPO${T_REV ? "; review to approval likewise" : ""}. AU's DCM repeats it in the PoC. ${hoursSaved} h freed per IPO.`
-      : `†Stopwatch, our team on Tonbo${T_MAN ? `: ${T_MAN.n_timed} fields found by hand, scaled to ${T_MAN.n_fields_total}` : ""}${T_REV ? `; a review to approval, scaled to ${T_REV.n_facts} facts` : ""}. *Assumed; AU's DCM times these in the PoC. ${hoursSaved} h freed per IPO.`) : `*Assumed until a timed DCM study in the PoC; machine time is measured. ${hoursSaved} analyst hours freed per IPO.`, 0.6, 4.3, 5.6, 0.45, { size: 9.5, italic: true, color: MUTED });
+    [cell("Total", { bold: true, size: 11 }), cell(`${P.manual.toFixed(1)} h`, { bold: true, size: 11 }), cell(`${hm(P.review)} + ${MACHINE_S.toFixed(1)} s → ${pct(P.reduction, 0)} less`, { bold: true, size: 11, color: HEX.accent3, fill: "EAF5EF" })]],
+  { x: 0.6, y: 1.3, w: 5.6, colW: [2.45, 1.25, 1.9], rowH: 0.34, border: BORDER, margin: 0.05 });
+  text(s, P.measured ? (P.allManualTimed ? `†Stopwatch, our team on Tonbo: a sample of each stage done by hand, scaled to the full IPO${T_REV ? "; review to approval likewise" : ""}. AU's DCM repeats it in the PoC.`
+      : `†Stopwatch, our team on Tonbo${T_MAN ? `: ${T_MAN.n_timed} fields found by hand, scaled to ${T_MAN.n_fields_total}` : ""}${T_REV ? `; a review to approval, scaled to ${T_REV.n_facts} facts` : ""}. *Assumed; AU's DCM times these in the PoC.`) : "*Assumed until a timed DCM study in the PoC; machine time is measured.", 0.6, 4.05, 5.6, 0.4, { size: 10, italic: true, color: MUTED });
+  // At scale: our own figures, formulas only; no rupee guess
+  const hs = Number(hoursSaved), day = (h) => (h / 8).toFixed(h / 8 < 10 ? 1 : 0);
+  card(pres, s, 0.6, 4.5, 5.6, 1.18, { fill: "EAF5EF", line: "BFE3CF", name: "at-scale" });
+  s.addText([{ text: "At scale  ", options: { bold: true, color: HEX.accent3, fontSize: 12 } }, { text: `hours freed = ${hoursSaved} h × IPOs appraised per year`, options: { bold: true, color: HEX.dk2, fontSize: 12, breakLine: true } },
+    { text: `Per IPO ${hoursSaved} h (≈${day(hs)} analyst-days) · 10 IPOs ${Math.round(hs * 10)} h · 50 IPOs ${Math.round(hs * 50)} h (≈${day(hs * 50)} analyst-days)`, options: { color: HEX.dk1, fontSize: 10.5, breakLine: true } },
+    { text: "Rupee value = hours freed × loaded analyst cost per hour (AU to supply). Analyst-day = 8 h.", options: { color: MUTED, fontSize: 10, italic: true } }],
+  { x: 0.75, y: 4.53, w: 5.35, h: 1.12, isTextBox: true, margin: 0, valign: "middle", paraSpaceAfter: 3 });
   const phases = [["MVP · built now", C.accent3, ["Cited extraction + verifier", "Calc + policy engines", "4 outputs + audit chain", "Reviewer app, 10 screens"]],
     ["PoC · 8–10 weeks", C.accent6, ["AU AWS account, Bedrock", "AU SSO, real policy + CME", "Licensed NSE/BSE snapshots", "DCM time study, pen-test"]],
     ["Scale · 2–3 quarters", C.accent5, ["Bond / CP / NCD notes", "Credit appraisal memos", "Vendor due-diligence packs", "Multi-desk dashboards"]]];
   phases.forEach(([h, col, items], i) => {
     const x = 6.45 + i * 2.1;
-    card(pres, s, x, 1.35, 1.98, 3.4, { name: "phase" });
-    pill(pres, s, h, x + 0.1, 1.48, 1.78, col, { h: 0.36, size: 9.5 });
-    bullets(s, items, x + 0.14, 2.0, 1.75, 2.7, 10.5, C.text1, 6);
+    card(pres, s, x, 1.3, 1.98, 2.5, { name: "phase" });
+    pill(pres, s, h, x + 0.1, 1.42, 1.78, col, { h: 0.36, size: 9.5 });
+    bullets(s, items, x + 0.14, 1.92, 1.75, 1.85, 10.5, C.text1, 4);
   });
-  const asks = [["Ask · a DCM mentor", "validate fields, baseline hours and note format"], ["Ask · the UC2 data package", "policy extract, CME summary, sample Working & IC note"], ["Ask · a Bedrock sandbox", "AWS ap-south-1 for the PoC build"]];
+  card(pres, s, 6.45, 3.92, 6.18, 0.62, { fill: C.text2, name: "reuse" });
+  text(s, "Same engine → credit appraisal memos for AU's retail & MSME book: the bigger prize (Scale phase)", 6.6, 3.92, 5.95, 0.62, { size: 12, bold: true, color: C.background1, valign: "middle" });
+  const asks = [["Ask · a DCM mentor", "fields, baseline hours, note format"], ["Ask · UC2 data package", "policy extract, CME, samples"], ["Ask · Bedrock sandbox", "AWS ap-south-1 for the PoC"]];
   asks.forEach(([h, d], i) => {
-    const x = 0.6 + i * 4.1;
-    card(pres, s, x, 4.85, 3.9, 0.8, { fill: C.background2, name: "ask" });
-    text(s, h, x + 0.2, 4.88, 3.5, 0.33, { size: 12.5, bold: true, color: C.text2 });
-    text(s, d, x + 0.2, 5.2, 3.6, 0.4, { size: 10.5, color: C.text1 });
+    const x = 6.45 + i * 2.1;
+    card(pres, s, x, 4.66, 1.98, 1.02, { fill: C.background2, name: "ask" });
+    text(s, h, x + 0.12, 4.7, 1.8, 0.4, { size: 11, bold: true, color: C.text2, valign: "middle" });
+    text(s, d, x + 0.12, 5.1, 1.8, 0.55, { size: 10, color: C.text1 });
   });
-  links(s, 0.6, 5.75, 12.1, C.text1, "center");
+  links(s, 0.6, 5.8, 12.1, C.text1, "center");
   card(pres, s, 0.6, 6.25, 12.1, 0.6, { fill: C.text2, name: "tagline" });
   text(s, "TATHYA · Every number has a page. Every decision has a human.", 0.8, 6.25, 11.7, 0.62, { size: 16, bold: true, italic: true, color: C.accent2, font: "Cambria", valign: "middle", align: "center" });
-  s.addNotes("Impact: against a " + P.manual.toFixed(1) + "-hour manual first draft" + (P.allManualTimed ? " (every stage stopwatch-timed by our team on a sample)" : P.measured ? " (stopwatch-timed by our team where marked, assumed elsewhere)" : " (assumed)") + ", TATHYA needs seconds of compute plus " + hm(P.review) + " of review, about " + pct(P.reduction, 0) + " less, or " + hoursSaved + " analyst hours per IPO; the baseline needs AU's validation, so we show the formula rather than a rupee figure. The bigger value is risk: limits always tested, uncertainty blocked, and an audit trail an inspector can follow. The PoC takes eight to ten weeks in AU's own AWS account, and the same engine extends to bond notes and credit appraisal memos. Our ask: a DCM mentor, the UC2 data package and a Bedrock sandbox. Every number has a page; every decision has a human. Thank you.");
+  note(s, "Impact: against a " + P.manual.toFixed(1) + "-hour manual first draft" + (P.allManualTimed ? " (every stage stopwatch-timed by our team on a sample)" : P.measured ? " (stopwatch-timed by our team where marked, assumed elsewhere)" : " (assumed)") + ", TATHYA needs " + MACHINE_S.toFixed(1) + " seconds of compute plus " + hm(P.review) + " of review: " + pct(P.reduction, 0) + " less, or " + hoursSaved + " analyst hours per IPO. At scale that is " + hoursSaved + " hours times the IPOs AU appraises a year; fifty IPOs would free about " + Math.round(hs * 50) + " hours. We show the rupee value as a formula because the loaded analyst cost is AU's number, not ours. The bigger prize is reuse: the same cited-extraction, calculation and policy engine drafts credit appraisal memos for the retail and MSME book. The PoC takes eight to ten weeks in AU's own AWS account. Our ask: a DCM mentor, the UC2 data package and a Bedrock sandbox. Every number has a page; every decision has a human. Thank you.");
+
+  // ============================================================== A1 APPENDIX: HARD QUESTIONS
+  pres.addSection({ title: "Appendix" });
+  s = add("CONTENT", "Appendix");
+  s.addText("Hard questions, answered", { placeholder: "title" });
+  pill(pres, s, "APPENDIX A1", 10.95, 0.55, 1.75, C.text2, { h: 0.34, size: 10.5 });
+  {
+    const GENF = GEN ? Object.values(GEN.deals).filter((d) => d.first_run) : [];
+    const eW = (fr) => (fr.after_crash_fix ? fr.after_crash_fix.wrong_values.length : fr.wrong_values.length);
+    const W = GENF.reduce((a, d) => a + eW(d.first_run), 0), N = GENF.reduce((a, d) => a + d.first_run.n, 0);
+    const QA = [["Is the AI doing the maths?", `No. A Decimal engine computes every ratio; ${nu.correct}/${nu.n} match an independent checker.`],
+      ["What if the model hallucinates?", `No verbatim quote on the cited page, no value: ${RTC ? RTC.landed + "/" + RTC.trials : "0"} red-team injections got through.`],
+      ["Conflicting sources?", "An exception is raised; a reviewer picks, with a rationale, and it is logged."],
+      ["Does data leave the bank?", "Only Public documents reach a model. PoC target: Bedrock inside AU's own AWS account, ap-south-1."],
+      ["Does it decide to invest?", "Never. The recommendation is human-only, and the conclusion is blocked when unsure."],
+      ["Does it work on other IPOs?", `Slide 9: ${W} wrong in ${N} fields on unseen RHPs; an SME clean-up stage is planned.`],
+      ["Why should we trust the numbers?", "One command, make eval, rebuilds every figure in this deck from the repository."],
+      ["Cost at scale?", `${MACHINE_S.toFixed(1)} s machine time per IPO, measured. Designed for a stateless API and page-batch queue (slide 10).`]];
+    s.addTable(QA.map(([q, a]) => [{ text: q, options: { bold: true, fontSize: 13, color: HEX.dk2, valign: "middle", fill: { color: "F2F4F9" } } },
+      { text: a, options: { fontSize: 13, color: HEX.dk1, valign: "middle" } }]),
+    { x: 0.6, y: 1.35, w: 12.1, colW: [3.6, 8.5], rowH: 0.6, border: BORDER, margin: 0.1 });
+  }
+  note(s, "Appendix, for questions. Maths: the model never computes; a Decimal engine does, and an independent exact-fraction checker agrees on every metric. Hallucination: a value survives only if its quote is found verbatim on the cited page; in our red-team test, with a model that obeys every injected instruction, " + (RTC ? RTC.landed + " of " + RTC.trials : "none of the") + " attacker values got through. Conflicts raise an exception and a reviewer chooses, with a rationale, in the audit log. Data: in the prototype only public documents reach an external model; the PoC target is Bedrock inside AU's own account in Mumbai, and we have no AWS access today. Decisions: the recommendation is human-only and the conclusion blocks itself when unsure. Other IPOs: slide 9. Trust: make eval rebuilds every number. Cost: machine time is measured per IPO; model token cost is not yet measured because the scored run used rules only.");
 
   const out = path.join(__dirname, "TATHYA_UC2_Deck.pptx");
   await pres.writeFile({ fileName: out });

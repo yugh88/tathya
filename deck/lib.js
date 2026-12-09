@@ -15,7 +15,7 @@ const THEME = {
   bodyFontFace: "Calibri",
   colors: {
     dk1: "1B2335", lt1: "FFFFFF", dk2: "1E2A5A", lt2: "F2F4F9",
-    accent1: "1E2A5A", accent2: "E8A33D", accent3: "1F8A5B", accent4: "C2362B", accent5: "6B46C1", accent6: "2563C9",
+    accent1: "1E2A5A", accent2: "E8A33D", accent3: "187A4F", accent4: "C2362B", accent5: "6B46C1", accent6: "2563C9",
     hlink: "2563C9", folHlink: "6B46C1",
   },
 };
