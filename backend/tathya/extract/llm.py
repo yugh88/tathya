@@ -191,3 +191,194 @@ def scan_injection(doc: Doc) -> list[tuple[int, str]]:
         if m:
             hits.append((p.number, t[max(0, m.start() - 60): m.end() + 60]))
     return hits
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# Gap fill: the deterministic anchors are precise but tied to drafting styles. For mandatory fields they did not
+# find, the model reads the page where SEBI ICDR puts that information and returns values *as printed* with a
+# verbatim quote. The same verifier decides; merge_llm marks every model-only value NEEDS_REVIEW (never VERIFIED).
+# Pages are located by generic section terms ("Offer" or "Issue"), never by issuer-specific text.
+
+STATEMENT_ROWS = {
+    "pl": {"revenue_ops": "Revenue from operations", "other_income": "Other income", "total_income": "Total income",
+           "finance_costs": "Finance costs", "dep_amort": "Depreciation and amortisation expense",
+           "total_expenses": "Total expenses", "pbt": "Profit before tax (the final pre-tax line, after exceptional items)",
+           "pat": "Profit / (loss) for the period or year (total, after tax)",
+           "eps_basic": "Basic earnings per share (₹)", "eps_diluted": "Diluted earnings per share (₹)"},
+    "bs": {"total_equity": "Total equity", "cash": "Cash and cash equivalents", "total_assets": "Total assets",
+           "inventories": "Inventories", "trade_receivables": "Trade receivables",
+           "lt_borrowings": "Borrowings under Non-current liabilities", "st_borrowings": "Borrowings under Current liabilities"},
+}
+GAP_FIELDS: dict[str, tuple[str, str, str, str | None, bool]] = {
+    # field_id: (locator, description, kind, unit, critical)
+    "company_name": ("cover", "issuer company name", "text", None, True),
+    "cin": ("cover", "Corporate Identity Number", "text", None, True),
+    "promoters": ("cover", "names of the promoters", "text", None, True),
+    "issue_type": ("cover", "issue type, e.g. '100% Book Built Offer/Issue'", "text", None, True),
+    "face_value": ("cover", "face value per equity share in ₹ (number only)", "number", "INR/share", True),
+    "ofs_shares": ("cover", "number of equity shares in the offer for sale (number; '0' only if the document says "
+                            "the offer for sale is 'Not applicable'; null if shown as [●])", "number", "shares", True),
+    "fresh_issue_shares": ("cover", "number of equity shares in the fresh issue (number; '0' only if stated 'Not "
+                                    "applicable'; null if shown as [●])", "number", "shares", True),
+    "listing_exchanges": ("cover", "stock exchanges where the shares are proposed to be listed", "text", None, False),
+    "brlms": ("cover", "names of all book running lead managers, separated by '; '", "text", None, True),
+    "registrar": ("cover", "name of the registrar to the offer/issue", "text", None, False),
+    "anchor_bid_date": ("cover", "anchor investor bidding date as printed", "text", None, False),
+    "bid_open_date": ("cover", "bid/offer (issue) opening date as printed", "text", None, True),
+    "bid_close_date": ("cover", "bid/offer (issue) closing date as printed", "text", None, True),
+    "qib_portion_pct": ("cover", "percentage of the net offer/issue for QIBs (number only)", "number", "%", True),
+    "nii_portion_pct": ("cover", "percentage of the net offer/issue for non-institutional investors (number only)",
+                        "number", "%", False),
+    "rii_portion_pct": ("cover", "percentage of the net offer/issue for retail individual investors (number only)",
+                        "number", "%", False),
+    "pre_offer_shares": ("capital", "number of equity shares outstanding / paid-up BEFORE the offer/issue", "number",
+                         "shares", True),
+    "promoter_group_pre_shares": ("holding", "total equity shares held by promoters and promoter group before the "
+                                             "offer/issue", "number", "shares", True),
+    "peer_pe_avg": ("basis", "industry peer group P/E: average", "number", "x", True),
+    "peer_pe_low": ("basis", "industry peer group P/E: lowest", "number", "x", False),
+    "objects_of_offer": ("objects", "the objects of the offer/issue, copied as one verbatim passage", "text", None, True),
+    "industry_summary": ("industry", "one sentence, copied verbatim, giving the size and/or CAGR of the issuer's main "
+                                     "Indian market", "text", None, False),
+}
+
+
+def _locate(doc: Doc, locator: str) -> list[int]:
+    n = len(doc.pages)
+    f = lambda rx, a=1, b=n, k=1: doc.find_pages(rx, start=a, end=min(b, n))[:k]  # noqa: E731
+    if locator == "cover":
+        return [p for p in (1, 2, 3) if p <= n]
+    if locator == "pl":
+        return [p for p in f(r"statement of profit and loss.{0,400}revenue from operations", 30, 200)] or []
+    if locator == "bs":
+        return [p for p in f(r"statement of assets and liabilities.{0,1500}total equity", 30, 200)] or []
+    if locator == "capital":
+        return f(r"paid-up (?:equity )?share capital before the (?:offer|issue)|outstanding prior to the (?:offer|issue)",
+                 30, 200)
+    if locator == "holding":
+        return f(r"promoters? (?:and|&) promoter group.{0,300}\d", 90, 220)
+    if locator == "basis":
+        return f(r"peer group p/ ?e", 90, 260)
+    if locator == "objects":
+        return f(r"OBJECTS OF THE (?:OFFER|ISSUE)\b(?! \.)", 90, 260)
+    if locator == "industry":
+        return f(r"\bmarket\b[^.]{0,200}\bCAGR\b", 100, 400)
+    return []
+
+
+def _gap_prompt(doc: Doc, pages: list[int], spec: str) -> str:
+    body = "\n".join(f"<document_page number=\"{p}\">\n{doc.page(p).norm()[:MAX_PAGE_CHARS]}\n</document_page>"
+                     for p in pages)
+    return (f"Document: {doc.record.filename} (type {doc.record.doc_type}).\n{spec}\n"
+            "Each quote must be an exact contiguous substring of ONE page and must contain the value; also give that "
+            'page number as "page". Return null for anything not printed (including values shown as [●]).\n' + body)
+
+
+def llm_gap_fill(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], have: set[str], gateway: ModelGateway,
+                 max_calls: int = 12, log=print) -> tuple[list[tuple[Doc, list[ExtractedFieldRecord]]], dict[str, Any]]:
+    """Ask the model only for what the deterministic pass did not find. Public RHPs only (gateway enforces it)."""
+    from tathya.extract.common import fy_of
+    from tathya.numbers import SCALES, detect_scale
+
+    stats: dict[str, Any] = {"calls": 0, "requested": 0, "returned": 0, "rejected": 0}
+    out: list[tuple[Doc, list[ExtractedFieldRecord]]] = []
+    for doc, _ in per_doc:
+        if doc.record.doc_type != "rhp" or doc.record.confidentiality != Confidentiality.PUBLIC:
+            continue
+        recs: list[ExtractedFieldRecord] = []
+        jobs: list[tuple[list[int], str, Any]] = []
+        groups: dict[str, list[str]] = defaultdict(list)
+        for fid, (loc, *_r) in GAP_FIELDS.items():
+            if fid not in have:
+                groups[loc].append(fid)
+        for loc, fids in groups.items():
+            pages = _locate(doc, loc)
+            if pages:
+                items = "\n".join(f'  "{k}": {GAP_FIELDS[k][1]} ({GAP_FIELDS[k][2]})' for k in fids)
+                spec = ("Return a JSON object with exactly these keys; each value is null or "
+                        '{"value": "<as printed>", "quote": "<verbatim>", "page": <n>}:\n' + items)
+                jobs.append((pages, spec, ("fields", fids)))
+        for kind, rows in STATEMENT_ROWS.items():
+            if all(any(h.startswith(k + "@") for h in have) for k in rows) and sum(
+                    h.split("@")[0] in rows for h in have) >= 3 * len(rows):
+                continue  # statement already read deterministically
+            pages = _locate(doc, kind)
+            if not pages:
+                continue
+            pages = [p for p in (pages[0], pages[0] + 1) if p <= len(doc.pages)]
+            per_rule = ("FY<yyyy> for a year ended March 31, <yyyy>; <n>M-<yyyy>-<mm>-<dd> for an n-month stub period"
+                        if kind == "pl" else "AT-<yyyy>-<mm>-<dd> for the balance-sheet date of each column")
+            items = "\n".join(f'  "{k}": {v}' for k, v in rows.items())
+            spec = ("This is the restated summary " + ("statement of profit and loss" if kind == "pl" else
+                                                        "statement of assets and liabilities")
+                    + ". For each row key return a list with one entry per column: "
+                    '{"period": "<id>", "value": "<number as printed, keep brackets>", "quote": "<the row label and its '
+                    'numbers, verbatim>", "page": <n>}. Period ids: ' + per_rule + ". Keys:\n" + items)
+            jobs.append((pages, spec, ("rows", kind)))
+        for pages, spec, (mode, arg) in jobs[:max_calls]:
+            try:
+                data = gateway.extract_json([doc.record], _gap_prompt(doc, pages, spec))
+            except EgressBlocked as e:
+                stats.setdefault("egress_blocked", []).append(str(e))
+                break
+            except GatewayError as e:
+                stats["fallback"] = f"gateway error: {e}"
+                log(f"  LLM gap-fill unavailable ({e}); continuing deterministic-only")
+                break
+            stats["calls"] += 1
+            if not isinstance(data, dict):
+                continue
+            if mode == "fields":
+                for fid in arg:
+                    item = data.get(fid)
+                    stats["requested"] += 1
+                    if not isinstance(item, dict) or not item.get("value") or not item.get("quote"):
+                        continue
+                    loc, desc, typ, unit, crit = GAP_FIELDS[fid]
+                    raw, quote = str(item["value"]), str(item["quote"])
+                    page = item.get("page") if item.get("page") in pages else pages[0]
+                    if typ == "number":
+                        v = _as_number(raw)
+                        if v is None:
+                            continue
+                    else:
+                        v = raw
+                    r = rec(fid, desc, "gap_fill", v, unit=unit, raw=raw if len(raw) < 40 else None, critical=crit,
+                            confidence=0.7, source=doc.cite(page, quote, section=f"LLM gap fill ({loc})",
+                                                             bbox_needle=quote[:60]))
+                    r.extractor = f"llm:{gateway.provider}"
+                    recs.append(verify_citation(r, doc))
+                    stats["returned"] += 1
+            else:
+                sc = detect_scale(" ".join(doc.page(p).norm() for p in pages))
+                factor = SCALES[sc[0]] if sc else SCALES["million"]
+                for key, entries in data.items():
+                    if key not in STATEMENT_ROWS[arg] or not isinstance(entries, list):
+                        continue
+                    for e in entries:
+                        if not isinstance(e, dict) or not e.get("value") or not e.get("quote") or not e.get("period"):
+                            continue
+                        per = str(e["period"]).strip()
+                        if arg == "bs":
+                            if not per.startswith("AT-"):
+                                continue
+                            per = fy_of(per)
+                        elif not re.fullmatch(r"FY\d{4}|\d{1,2}M-\d{4}-\d{2}-\d{2}", per):
+                            continue
+                        n_ = _as_number(str(e["value"]))
+                        if n_ is None:
+                            continue
+                        is_eps = key.startswith("eps")
+                        page = e.get("page") if e.get("page") in pages else pages[0]
+                        r = rec(f"{key}@{per}", STATEMENT_ROWS[arg][key], "financials", n_ if is_eps else n_ * factor,
+                                unit="INR/share" if is_eps else "INR", period=per, raw=str(e["value"]),
+                                critical=key in ("revenue_ops", "pat", "pbt", "total_equity"), confidence=0.7,
+                                source=doc.cite(page, str(e["quote"]), section="LLM gap fill (statement)",
+                                                bbox_needle=str(e["quote"])[:40]),
+                                note="" if is_eps else f"scale: ₹ {sc[0] if sc else 'million (assumed)'}")
+                        r.extractor = f"llm:{gateway.provider}"
+                        recs.append(verify_citation(r, doc))
+                        stats["returned"] += 1
+        stats["rejected"] += sum(r.validation_status == ValidationStatus.REJECTED for r in recs)
+        out.append((doc, recs))
+    return out, stats

@@ -143,7 +143,10 @@ def statement_periods(text: str) -> list[str]:
     Only the header window (from the first period phrase, ~500 chars) is read, so notes below a table don't add columns.
     """
     t = normalise(text)
-    first = re.search(r"(?:period|months?|year) ended|As (?:at|of)\b", t, re.I)
+    part = re.search(r"\bParticulars\b", t)  # column headers follow "Particulars"; intro text above it is ignored
+    first = re.search(r"(?:period|months?|year) ended|As (?:at|of)\b", t[part.end():] if part else t, re.I)
+    if first and part:
+        t = t[part.end():]
     if not first:
         return []
     win = t[first.start(): first.start() + 500]

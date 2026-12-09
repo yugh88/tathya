@@ -281,6 +281,14 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
         from tathya.extract.llm import merge_llm
 
         merge_llm(facts, [(d, [r for r in rs if r.extractor.startswith("llm")]) for d, rs in per_doc], book, llm_stats)
+        if llm_stats.get("enabled") and not llm_stats.get("fallback"):
+            from tathya.extract.llm import llm_gap_fill
+            from tathya.llm.gateway import ModelGateway
+
+            have = {fid for fid, f in facts.items() if f.value is not None}
+            gap, gstats = llm_gap_fill(per_doc, have, ModelGateway(), log=log)
+            gstats["merge"] = merge_llm(facts, gap, book)
+            llm_stats["gap_fill"] = gstats
         audit.append(actor="system:llm_gateway", action="llm_pass", subject=run_id,
                      after={k: v for k, v in llm_stats.items() if k not in ("errors",)},
                      reason="public documents only; deterministic fallback on error", version=1)

@@ -277,6 +277,12 @@ def main() -> None:
     from tathya.eval.redteam import main as redteam
 
     rt = redteam()
+    from tathya.eval.generalisation import main as generalisation
+
+    gen = generalisation()
+    from tathya.eval.synthetic import main as synthetic
+
+    syn = synthetic()
     manual = sum(BASELINE_MANUAL_HOURS.values())
     machine_h = (tm.get("rhp_cold_parse_seconds", 0) + tm.get("pipeline_warm_seconds", 0)) / 3600
     tathya_h = machine_h + ASSUMED_REVIEW_HOURS
@@ -290,7 +296,7 @@ def main() -> None:
            "numeric": {k: v for k, v in nu.items() if k != "rows"}, "numeric_rows": nu["rows"],
            "traceability": tr, "policy": po, "completeness": co, "timing": tm, "productivity": prod,
            "exceptions_by_type": exc_by_type, "llm": run.get("llm", {}), "usability": us,
-           "redteam": rt}
+           "redteam": rt, "generalisation": gen, "synthetic": syn}
     (ROOT / "eval").mkdir(exist_ok=True)
     (ROOT / "eval" / "metrics.json").write_text(json.dumps(out, indent=1, default=str))
     (ROOT / "eval" / "report.md").write_text(render(out, ex))
@@ -369,13 +375,25 @@ def render(o: dict, ex: dict) -> str:
         L += ["", "Held-out recall is low: phrase patterns do not generalise to new wordings. That is why values are "
               "protected by verification and human review rather than by detection. Next step: a classifier for "
               "instruction-like text (Bedrock Guardrails prompt-attack filter in the AWS build) scored on this held-out set."]
+    if o.get("synthetic"):
+        sy = o["synthetic"]
+        L += ["", "## Synthetic edge cases (SYNTHETIC data, expected behaviour stated before running)", "",
+              f"**{sy['passed']}/{sy['n']}** behave as expected.", "", "| case | expected behaviour | ok |", "|---|---|---|"]
+        L += [f"| {r['case']} | {r['expectation']} | {'✅' if r['ok'] else '❌ got ' + r['got']} |" for r in sy["rows"]]
+        L += ["", "Found by this set and fixed: an intro sentence naming a fiscal year above a statement header shifted "
+                  "the period columns (values fell to NOT FOUND, never wrong). Column headers are now read after "
+                  "'Particulars'."]
+    if o.get("generalisation"):
+        from tathya.eval.generalisation import render as gen_render
+
+        L += gen_render(o["generalisation"])
     L += ["", "## Limitations (honest)", "",
           "- Gold set labelled by the team from the same public documents; organiser answer key not yet available.",
           "- The deterministic extractor's anchors were developed on this RHP, so reference-case accuracy is optimistic; "
-          "the second-RHP generalisation test is the honest measure.",
+          "the first-run scores on other RHPs (Generalisation section) are the honest measure.",
           "- Productivity baseline hours are assumptions to validate with AU DCM; machine time is measured.",
           "- Price band and lot evidenced by the final Prospectus (post-decision) because the price-band ad is missing.",
-          "- Single reference case; generalisation set (second RHP) pending.", ""]
+          "- Generalisation: 3 further public mainboard RHPs labelled by the team; no SME RHP yet (exchange-hosted).", ""]
     return "\n".join(L)
 
 

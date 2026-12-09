@@ -1,0 +1,50 @@
+# TATHYA (तथ्य, "fact")
+
+*Every number has a page. Every decision has a human.*
+
+A prototype for AU Small Finance Bank's AUreka 2026 problem statement UC2, AI-powered IPO Note and Investment Working automation. TATHYA reads an IPO's offer documents and prepares an IPO Working (Excel), an IC Note (Word/PDF), an exception report and an audit trail. A human reviews, corrects and approves every draft. **It never makes or executes an investment decision.**
+
+> Prototype – not an official AU Bank product. The policy file is a v0 placeholder and the exposure limits are SYNTHETIC until the organiser's data package is released.
+
+## What it does
+
+1. **Ingest.** Upload quarantine checks magic bytes, size and page caps, and rejects PDFs with JavaScript, launch actions, embedded files or encryption. Originals are stored read-only under their SHA-256. A metadata record holds owner, confidentiality and version date.
+2. **Extract with citations.** Rule-based anchors follow SEBI ICDR sections. Every value carries file, page, bbox and a verbatim quote. A verifier rejects any value whose quote is not on the cited page.
+3. **Validate.** The PS source hierarchy applies. Disagreements become exceptions and the value is withheld until a reviewer chooses. An as-of guard drops documents dated after the appraisal date.
+4. **Compute.** A `Decimal` engine computes on unrounded inputs and records formula, inputs and lineage. Division by zero, negative denominators and non-comparable periods are flagged, never computed.
+5. **Test policy.** A YAML rule engine references each clause. Statuses are PASS / FAIL / CONDITIONAL / MANUAL_REVIEW, and the whole conclusion is **BLOCKED** when inputs or the policy version are uncertain.
+6. **Draft.** The IPO Working uses live Excel formulas, each checked against the engine. The IC Note labels every line as Extracted / Calculated / Narrative, and its recommendation fields are human-only.
+7. **Review.** The reviewer app has 10 screens and keyboard-first review. Corrections need a reason, maker ≠ checker, outputs can be regenerated, and the audit is hash-chained.
+
+An optional model path (Gemini now, Bedrock in the AWS PoC) does a second read and **fills gaps**. It only ever receives Public documents. Its values must pass the same verbatim check, and anything only the model found is queued for review.
+
+## Run it
+
+```bash
+make test                      # unit, property, red-team and synthetic tests
+scripts/fetch_public.sh        # re-download the public Tonbo filings (SEBI/BSE/BRLM/issuer)
+make ingest                    # deterministic pipeline on inputs/ → var/runs/latest.json
+make outputs                   # IPO Working.xlsx, IC Note.docx/.pdf, exception report, audit export
+make eval                      # eval/report.md + eval/metrics.json (also re-runs the deals/ generalisation set)
+make api                       # reviewer API on :8000 (demo users: asha / ravi / meera / audit)
+cd frontend && npm install && npm run dev   # reviewer app on :3000
+```
+
+To run another IPO, put its public RHP under `deals/<id>/inputs/public/` with a `deal.yaml`, then call `run(deal="<id>")`. Model gap fill: set `TATHYA_LLM_PROVIDER=gemini` and `GEMINI_API_KEY` in `.env` and run `make ingest-llm`.
+
+## Measured (see `eval/report.md`)
+
+All numbers are produced by `make eval`; none is typed by hand. The gold sets are team-labelled, not the organiser's answer key.
+
+- **Tonbo (reference RHP):** extraction 128/129; calculations 47/47 against an independent exact-rational oracle and 10/10 against the issuer's printed figures; 124/124 material facts cited; 10/10 policy statuses; IC note 9/9 sections.
+- **Never-seen RHPs (first run, gold labelled first):** Crystal Crop 44/105, Encube 33/122, TMC 19/105. Two wrong values in 332 fields; every other miss was an explicit NOT FOUND. Fixes made after a first run turn that RHP into a dev set, so later scores on it are optimistic.
+- **Prompt injection:** 0/120 attacker values verified when the model fully obeys the attack. The phrase tripwire catches only 4/15 new wordings, so values rely on verification, not detection.
+- **Synthetic edge cases:** all pass (scale labels, bracket negatives, missing rows, merged columns, OCR noise, conflicts, stale sources).
+
+## Layout
+
+`backend/tathya`: ingest, extract, validate, calc, policy, outputs, review, audit, api, eval · `frontend/`: Next.js reviewer app · `policies/`: versioned rule files · `deals/`: generalisation RHPs with gold labels · `eval/`: gold, red team, reports · `deck/`: submission deck (built from `eval/metrics.json`) · `docs/`: threat model, cost plan, compliance matrix, model card, demo script, security scans. The AWS target is a design on the deck; no infrastructure code yet.
+
+## Limitations
+
+See `eval/report.md` ("Limitations") and `docs/compliance_matrix.md`. Most importantly: recall on IPOs drafted differently from the reference depends on the model gap fill under human review; there is no SME RHP in the test set yet; the policy, CME limits and productivity baseline are placeholders or assumptions until AU's data arrives; nothing is deployed yet.

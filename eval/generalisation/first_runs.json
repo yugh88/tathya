@@ -1,0 +1,14 @@
+{
+ "_note": "Immutable record of each RHP's FIRST engine run, before any extractor change was made in response to it. These are the honest generalisation numbers. Gold files were labelled before these runs (see commit order). Later scores on the same RHP are dev scores.",
+ "runs": [
+  {"deal": "crystal", "role_at_first_run": "unseen (first new RHP)", "extractor_commit": "f8d0660", "run_id": "RUN-20261209T052139Z",
+   "correct": 44, "n": 105, "wrong_values": ["company_receives_proceeds"],
+   "note": "Gold labelled before the run but not committed before it; extractor then fixed on this RHP (dev)."},
+  {"deal": "encube", "role_at_first_run": "held-out round 1", "extractor_commit": "f64de1a", "gold_commit": "f64de1a", "run_id": "RUN-20261209T052918Z",
+   "correct": 33, "n": 122, "wrong_values": [],
+   "note": "Then used to fix the extractor (commit 9562612), so later Encube scores are dev scores."},
+  {"deal": "tmc", "role_at_first_run": "held-out round 2", "extractor_commit": "9562612", "gold_commit": "a437a72", "run_id": "RUN-20261209T053432Z",
+   "correct": 19, "n": 105, "wrong_values": ["objects_of_offer"],
+   "note": "Deterministic path only. Extractor not changed from this result.", "still_heldout": true}
+ ]
+}

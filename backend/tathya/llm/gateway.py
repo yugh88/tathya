@@ -55,7 +55,7 @@ def assert_public(docs: list[DocumentRecord]) -> None:
 
 class ModelGateway:
     def __init__(self, provider: str | None = None, model: str | None = None, min_interval: float = 6.5,
-                 timeout: float = 45.0):
+                 timeout: float = 180.0):
         self.provider = (provider or os.environ.get("TATHYA_LLM_PROVIDER", "none")).lower()
         self.model = model or os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
         self.min_interval = min_interval
@@ -96,7 +96,8 @@ class ModelGateway:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
         body = {"systemInstruction": {"parts": [{"text": SYSTEM}]},
                 "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
+                "generationConfig": {"temperature": 0, "responseMimeType": "application/json",
+                                     "thinkingConfig": {"thinkingBudget": 0}}}  # copy, don't reason
         req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                      headers={"Content-Type": "application/json", "x-goog-api-key": key})
         t0 = time.monotonic()
