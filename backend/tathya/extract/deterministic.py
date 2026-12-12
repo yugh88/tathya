@@ -14,7 +14,7 @@ from tathya.extract.common import Doc, first_match, fy_of, has_note_column, rec,
 from tathya.ingest.parse import Page, normalise
 from tathya.models import ExtractedFieldRecord, ValidationStatus
 from tathya.numbers import SCALES, detect_scale, parse_number
-from tathya.units import governing, line_of
+from tathya.units import governing, line_of, unit_word
 
 FIN = "financials"
 EPS_PFX = r"^(?:-\s*|\(?\d\)\s*|\(?[a-h]\)\s*|\(?[ivx]{1,4}\)\s*)?"
@@ -68,12 +68,49 @@ BS_ROWS = [
     ("st_borrowings", "Short-term borrowings", PFX + r"Borrowings\b", False, 1, r"^Current liabilities\b"),
     ("cash", "Cash and bank balances", PFX + r"Cash and (Bank Balances|Cash Equivalents)", True, 1),
     ("total_assets", "Total assets", r"^Total Assets\b", False, 1),
+    ("total_equity_liabilities", "Total equity and liabilities", r"^Total Equity (?:and|&) Liabilit", False, 1),
     ("inventories", "Inventories", PFX + r"Inventories\b", False, 1),
     ("trade_receivables", "Trade receivables", PFX + r"Trade Receivables", False, 1),
 ]
 
 
 _GENERIC_NAME_WORDS = {"india", "limited", "private", "pvt", "ltd", "the", "of", "and", "&", "company"}
+
+
+_CELL = re.compile(r"(?:Up to )?([\d,]+|\[[●•]\]) Equity Shares of (?:face value|Face Value)(?: of)? ₹ ?\d+(?:\.\d+)?(?:/-)? each"
+                   r"(?: \w+){0,4}? aggregating (?:up )?to ₹ ?([\d,]+(?:\.\d+)?|\[[●•]\]) ?(million|lakhs?|crores?)"
+                   r"|\b(NIL|Not applicable)\b", re.I)
+
+
+def _offer_table(doc: Doc) -> list[ExtractedFieldRecord]:
+    """The cover's "Details of the Offer" table: Fresh Issue size | Offer for Sale size | Total Offer size cells, each
+    "Up to N Equity Shares ... aggregating up to ₹ X million" (either may be [●]) or NIL / Not applicable. Only printed
+    numbers are kept: the total offer shares and any printed amounts (they feed the consistency checks)."""
+    out: list[ExtractedFieldRecord] = []
+    hit = first_match(doc, r"TYPE\W{0,3}(?:OF (?:THE )?(?:OFFER|ISSUE) )?\*?FRESH ISSUE.{0,160}?TOTAL (?:OFFER|ISSUE)(?: SIZE)?"
+                           r"(?:\(\d\))?", [1])
+    if not hit:
+        return out
+    n, m = hit
+    t = doc.page(n).norm()
+    cells = list(_CELL.finditer(t, m.end()))[:3]
+    if len(cells) < 3:
+        return out
+    for (fid, name), c in zip([("fresh_issue_amount", "Fresh issue amount"), ("ofs_amount", "Offer for sale amount"),
+                               ("total_offer_amount", "Total offer amount")], cells, strict=True):
+        if c.group(2) and c.group(2)[0].isdigit():
+            word = unit_word(c.group(3))
+            if word is None:
+                continue
+            out.append(rec(fid, name, "issue", _num(c.group(2)) * SCALES[word], unit="INR", raw=c.group(2),
+                           source=doc.cite(n, c.group(0), section="Cover page – Details of the Offer"), critical=False,
+                           confidence=0.9, note=f"scale: ₹ {word} (printed in the cell)"))
+    tot = cells[2]
+    if tot.group(1) and tot.group(1)[0].isdigit():
+        out.append(rec("total_offer_shares", "Total offer (shares)", "issue", _num(tot.group(1)), unit="shares",
+                       raw=tot.group(1), source=doc.cite(n, tot.group(0), section="Cover page – Details of the Offer"),
+                       critical=False, confidence=0.9))
+    return out
 
 
 def _distinctive(name: str) -> bool:
@@ -277,6 +314,7 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
     else:
         add("fresh_issue_shares", "Fresh issue (shares)", "issue",
             r"Fresh Issue of (?:up to )?([\d,]+) Equity Shares", conv=_num, unit="shares")
+    out += _offer_table(doc)
     # Selling shareholders: promoter / promoter-group OFS shares (needed for post-issue free float)
     p1 = doc.page(1).norm()
     k = 0

@@ -101,7 +101,7 @@ def parse_pdf(path: str | pathlib.Path, cache_dir: str | pathlib.Path | None = N
               ocr: bool = True, keep_words: bool = True) -> list[Page]:
     path = pathlib.Path(path)
     from tathya.eval.splits import assert_unlocked
-    assert_unlocked(path, "parsing")
+    assert_unlocked(path, "parsing", sha256)
     cache = None
     if cache_dir and sha256:
         cache = pathlib.Path(cache_dir) / f"{sha256}.pages.json"

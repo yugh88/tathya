@@ -1,0 +1,13 @@
+[
+  {
+    "file": "shreyas_fabtech_sme_RHP.pdf",
+    "url": null,
+    "kind": "rhp",
+    "source_owner": "NSE Emerge (issuer filing), PDF supplied by the user",
+    "content_type": "application/pdf",
+    "bytes": 15188206,
+    "sha256": "141d334747adaf63b92d3c4386f2502a2b566ba52486a579db4904cbd68a2c05",
+    "retrieved_at": "2026-12-12T14:15:53+00:00",
+    "note": "added to data/corpus/dev by the user 2026-12-12"
+  }
+]

@@ -196,9 +196,15 @@ def statement_periods(text: str) -> list[str]:
     balance = bool(re.match(r"As (?:at|of)\b", win, re.I))
     sw = re.search(r"\b(three|six|nine|3|6|9)[- ]months?\b", win, re.I)
     out: list[str] = []
+    # "For the three months period ended on | Fiscals | June 30, 2026 | 2026 2025 2024": the bare years after the stub
+    # date are the fiscal-year columns, not more stubs (the header names "Fiscals" and prints no March date)
+    fiscal_cols = bool(re.search(r"\bFiscals?\b", win, re.I)) and not re.search(r"\bMarch 31\b", win, re.I)
     for m in _DATE_RX.finditer(win):
         mon, day = MONTHS[m.group(1).lower()], int(m.group(2))
-        for y in [m.group(3)] + m.group(4).split():
+        for k, y in enumerate([m.group(3)] + m.group(4).split()):
+            if k > 0 and fiscal_cols and not balance and not (mon == 3 and day == 31):
+                out.append(f"FY{y}")
+                continue
             if balance:
                 out.append(f"AT-{y}-{mon:02d}-{day:02d}")
             elif mon == 3 and day == 31:

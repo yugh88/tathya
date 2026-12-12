@@ -1,0 +1,6 @@
+# Corpus deal (see data/splits.json for its split). Overrides the `deal` block of config/tathya.yaml.
+deal:
+  id: SFABTECH-2026
+  issuer: Shreyas Fabtech Limited
+  board: sme
+  as_of: "2026-12-04"   # anchor investor bid/offer period as printed on the RHP cover (Friday, December 4, 2026), before bid open (07-Dec-2026)

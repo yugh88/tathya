@@ -40,6 +40,24 @@ def _num(facts: dict[str, Any], fid: str) -> Decimal | None:
         return None
 
 
+def _ulp(facts: dict[str, Any], fid: str) -> Decimal:
+    """One unit in the last printed digit, in base units: '9,974.85' (₹ lakh) -> 0.01 lakh = ₹1,000. Statements are
+    printed rounded, so an identity between printed figures holds only to within the rounding of each figure."""
+    f = facts.get(fid)
+    if f is None:
+        return Decimal(0)
+    raw = f.get("raw_text") if isinstance(f, dict) else getattr(f, "raw_text", None)
+    v = _num(facts, fid)
+    m = re.fullmatch(r"\(?-?[\d,]+(?:\.(\d+))?\)?", (raw or "").strip())
+    if not m or v is None:
+        return Decimal(0)
+    printed = Decimal(raw.strip().strip("()").replace(",", ""))
+    if printed == 0:
+        return Decimal(0)
+    scale = abs(v / printed)
+    return scale * Decimal(1).scaleb(-len(m.group(1) or ""))
+
+
 def _date(facts: dict[str, Any], fid: str) -> dt.date | None:
     f = facts.get(fid)
     v = (f.get("value") if isinstance(f, dict) else getattr(f, "value", None)) if f is not None else None
@@ -127,7 +145,8 @@ def run_checks(facts: dict[str, Any]) -> list[Check]:
             ti, rev, oi = n(f"total_income@{per}"), n(f"revenue_ops@{per}"), n(f"other_income@{per}")
             if None in (ti, rev, oi):
                 return NA, ""
-            return (PASS, "") if rev + oi == ti else (FAIL, f"{rev} + {oi} ≠ {ti}")
+            tol = sum(_ulp(facts, f"{f}@{per}") for f in ("total_income", "revenue_ops", "other_income"))
+            return (PASS, "") if abs(rev + oi - ti) <= tol else (FAIL, f"{rev} + {oi} ≠ {ti}")
         add(f"C8@{per}", f"revenue + other income = total income ({per})",
             [f"revenue_ops@{per}", f"other_income@{per}", f"total_income@{per}"], income)
 
@@ -146,7 +165,123 @@ def run_checks(facts: dict[str, Any]) -> list[Check]:
             return (PASS, "") if abs(d) <= abs(b) else (FAIL, f"|diluted {d}| > |basic {b}|")
         add(f"C10@{per}", f"|diluted EPS| ≤ |basic EPS| ({per})", [f"eps_basic@{per}", f"eps_diluted@{per}"], diluted)
 
+    # ---- offer size (cover "Details of the Offer" table) ----
+    def offer_shares() -> tuple[str, str]:
+        tot, fresh, ofs = n("total_offer_shares"), n("fresh_issue_shares"), n("ofs_shares")
+        if None in (tot, fresh, ofs):
+            return NA, ""
+        return (PASS, "") if fresh + ofs == tot else (FAIL, f"fresh {fresh} + OFS {ofs} ≠ total offer {tot}")
+    add("C11", "fresh-issue shares + OFS shares = total offer shares",
+        ["fresh_issue_shares", "ofs_shares", "total_offer_shares"], offer_shares)
+
+    def offer_amount() -> tuple[str, str]:
+        tot, fresh, ofs = n("total_offer_amount"), n("fresh_issue_amount"), n("ofs_amount")
+        if None in (tot, fresh, ofs):
+            return NA, ""
+        # each amount is printed rounded (to 0.01 of its unit): allow 0.1%
+        return (PASS, "") if abs(fresh + ofs - tot) <= tot * Decimal("0.001") else (
+            FAIL, f"fresh ₹{fresh} + OFS ₹{ofs} ≠ total ₹{tot}")
+    add("C12", "fresh-issue amount + OFS amount = issue size (printed amounts)",
+        ["fresh_issue_amount", "ofs_amount", "total_offer_amount"], offer_amount)
+
+    def band_size() -> tuple[str, str]:
+        hi, sh, amt = n("price_band_high"), n("total_offer_shares"), n("total_offer_amount")
+        if None in (hi, sh, amt) or amt == 0:
+            return NA, ""
+        implied = hi * sh
+        return (PASS, "") if abs(implied - amt) <= amt * Decimal("0.005") else (
+            FAIL, f"cap ₹{hi} × {sh} shares = ₹{implied}, issue size printed ₹{amt}")
+    add("C13", "price-band cap × total offer shares ≈ issue size (±0.5%)",
+        ["price_band_high", "total_offer_shares", "total_offer_amount"], band_size)
+
+    # ---- balance sheet ties, per period ----
+    for per in _periods(facts, "total_assets"):
+        def tie(per: str = per) -> tuple[str, str]:
+            ta, tel = n(f"total_assets@{per}"), n(f"total_equity_liabilities@{per}")
+            if None in (ta, tel):
+                return NA, ""
+            return (PASS, "") if ta == tel else (FAIL, f"total assets {ta} ≠ total equity and liabilities {tel}")
+        add(f"C14@{per}", f"total assets = total equity and liabilities ({per})",
+            [f"total_assets@{per}", f"total_equity_liabilities@{per}"], tie)
+
+        def parts(per: str = per) -> tuple[str, str]:
+            ta = n(f"total_assets@{per}")
+            if ta is None:
+                return NA, ""
+            got = {f: n(f"{f}@{per}") for f in BS_PARTS}
+            got = {f: v for f, v in got.items() if v is not None}
+            if not got:
+                return NA, ""
+            # asset-side items sit inside total assets; borrowings sit inside total liabilities (= assets − equity),
+            # which can exceed total assets when equity is negative
+            over = [f"{f} {got[f]}" for f in ASSET_PARTS + ("total_equity",) if f in got and got[f] > ta]
+            cur = sum((got.get(f, Decimal(0)) for f in ASSET_PARTS), Decimal(0))
+            if cur > ta:
+                over.append(f"cash + inventories + receivables {cur}")
+            te = got.get("total_equity")
+            debt = sum((got.get(f, Decimal(0)) for f in ("lt_borrowings", "st_borrowings")), Decimal(0))
+            if te is not None and debt > ta - te:
+                over.append(f"borrowings {debt} > total liabilities {ta - te}")
+            return (PASS, "") if not over else (FAIL, f"{'; '.join(over)} (total assets {ta})")
+        add(f"C15@{per}", f"assets-side items ≤ total assets; borrowings ≤ total liabilities ({per})",
+            [f"total_assets@{per}"] + [f"{f}@{per}" for f in BS_PARTS if f"{f}@{per}" in facts], parts)
+
+    # ---- restated periods in order ----
+    stmt = [k for k in facts if k.split("@")[0] in STATEMENT_FAMS and "@" in k and _num(facts, k) is not None]
+
+    def years() -> tuple[str, str]:
+        fys = sorted({int(k.split("@FY")[1]) for k in stmt if "@FY" in k})
+        stubs = sorted({k.split("@", 1)[1] for k in stmt if re.search(r"@(?:\d{1,2}M|AT)-\d{4}-\d{2}-\d{2}$", k)})
+        if not fys:
+            return NA, ""
+        if fys != list(range(fys[0], fys[-1] + 1)) or len(fys) > 5:
+            return FAIL, f"restated fiscal years {fys} are not consecutive"
+        latest_fy_end = dt.date(fys[-1], 3, 31)
+        for sp in stubs:
+            y, mth, d = (int(x) for x in sp.split("-", 1)[1].split("-"))
+            end = dt.date(y, mth, d)
+            if sp.startswith("AT-") and end == latest_fy_end:
+                continue
+            # a stub ends after the latest full year (current stub) or a year earlier (its comparative)
+            if not (latest_fy_end - dt.timedelta(days=366) < end <= latest_fy_end + dt.timedelta(days=366)):
+                return FAIL, f"stub period {sp} does not follow FY{fys[-1]}"
+        return PASS, ""
+    add("C16", "restated periods are consecutive fiscal years with stubs after the latest year", stmt, years)
+
+    # ---- per-share figures against totals (latest fiscal year only: share counts move with issues and bonuses,
+    # and restated EPS of earlier years uses older weighted counts). The band catches scale slips (×10, ×100). ----
+    fys = sorted(k.split("@")[1] for k in facts if k.startswith("pat@FY"))
+    if fys:
+        fy = fys[-1]
+
+        def eps_vs_pat(fy: str = fy) -> tuple[str, str]:
+            pat, eps, pre = n(f"pat@{fy}"), n(f"eps_basic@{fy}"), n("pre_offer_shares")
+            if None in (pat, eps, pre) or eps == 0 or pre == 0 or pat == 0:
+                return NA, ""
+            r = pat / eps / pre
+            return (PASS, "") if Decimal("0.5") <= r <= Decimal("1.2") else (
+                FAIL, f"PAT / basic EPS = {pat / eps:.0f} shares, {r:.2f}× the pre-offer {pre}")
+        add(f"C17@{fy}", f"PAT / basic EPS within 0.5–1.2× pre-offer shares ({fy})",
+            [f"pat@{fy}", f"eps_basic@{fy}", "pre_offer_shares"], eps_vs_pat)
+
+        def nav(fy: str = fy) -> tuple[str, str]:
+            te, nv, pre = n(f"total_equity@{fy}"), n(f"nav_per_share@{fy}"), n("pre_offer_shares")
+            if None in (te, nv, pre) or nv <= 0 or pre == 0:
+                return NA, ""
+            r = te / nv / pre
+            return (PASS, "") if Decimal("0.4") <= r <= Decimal("1.25") else (
+                FAIL, f"total equity / NAV per share = {te / nv:.0f} shares, {r:.2f}× the pre-offer {pre}")
+        add(f"C18@{fy}", f"total equity / NAV per share within 0.4–1.25× pre-offer shares ({fy})",
+            [f"total_equity@{fy}", f"nav_per_share@{fy}", "pre_offer_shares"], nav)
+
     return out
+
+
+BS_PARTS = ("total_equity", "cash", "inventories", "trade_receivables", "lt_borrowings", "st_borrowings")
+ASSET_PARTS = ("cash", "inventories", "trade_receivables")
+STATEMENT_FAMS = {"revenue_ops", "other_income", "total_income", "total_expenses", "finance_costs", "dep_amort", "pbt",
+                  "pat", "eps_basic", "eps_diluted", "total_equity", "cash", "total_assets", "inventories",
+                  "trade_receivables", "lt_borrowings", "st_borrowings", "total_equity_liabilities"}
 
 
 def apply_checks(facts: dict[str, Any], checks: list[Check]) -> dict[str, list[str]]:

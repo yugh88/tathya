@@ -1,0 +1,13 @@
+[
+  {
+    "file": "aj_packaging_sme_RHP.pdf",
+    "url": null,
+    "kind": "rhp",
+    "source_owner": "NSE Emerge (issuer filing), PDF supplied by the user",
+    "content_type": "application/pdf",
+    "bytes": 5025306,
+    "sha256": "a456066c598eec89259f1c5e8123da9205fa37a9e327c30cdce28e9c9052c232",
+    "retrieved_at": "2026-12-12T14:15:53+00:00",
+    "note": "added to data/corpus/dev by the user 2026-12-12"
+  }
+]

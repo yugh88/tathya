@@ -338,7 +338,9 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
     from tathya.validate.consistency import FAIL, apply_checks, run_checks
 
     consistency = run_checks(facts)
-    for fid, ids in apply_checks(facts, consistency).items():  # an identity failed: review, never pick a winner
+    # TATHYA_GATE=off records the checks but does not act on them: only for measuring the gate (eval ablation)
+    gate = os.environ.get("TATHYA_GATE", "on") != "off"
+    for fid, ids in (apply_checks(facts, consistency) if gate else {}).items():  # failed: review, never pick a winner
         f = facts[fid]
         if f.validation_status == ValidationStatus.VERIFIED:
             f.validation_status = ValidationStatus.NEEDS_REVIEW

@@ -43,7 +43,9 @@
   "icel": "sme",
   "shyamdhani": "sme",
   "travelstack_scan": "mainboard",
-  "icel_scan": "sme"
+  "icel_scan": "sme",
+  "aj_packaging_sme": "sme",
+  "shreyas_fabtech_sme": "sme"
  },
  "heldout": [],
  "dev": [
@@ -66,7 +68,9 @@
   "shyamdhani",
   "swara",
   "tmc",
-  "icel_scan"
+  "icel_scan",
+  "aj_packaging_sme",
+  "shreyas_fabtech_sme"
  ],
  "pending": "3+ more SME RHPs to be added by the user (NSE blocks automated download); they go to dev unless stated.",
  "addenda": [
@@ -90,7 +94,52 @@
  ],
  "heldout_v2": {
   "folder": "data/corpus/heldout_v2",
-  "status": "LOCKED: PDFs added by the user from recent listings; not opened, parsed or listed until this round's code is frozen (enforced by tathya.eval.splits.assert_unlocked). Then gold is labelled from the pages only, the deals are registered here, and they are scored once (eval/heldout_v2_log.json).",
-  "deals": []
+  "status": "LOCKED. Gold is labelled from the pages only (TATHYA_HELDOUT_V2=label), after this round's code is frozen; the user verifies the labels. No tuning on it and no extractor output looked at until the one final scoring (TATHYA_HELDOUT_V2=final, eval/heldout_v2_log.json).",
+  "deals": {
+   "milestone_gears": {
+    "pdf": "milestone_gears_RHP.pdf",
+    "board": "mainboard",
+    "sha256": "ba640db1dd8af8f2dc368fb75d9963a16fc300aca2109e19df62a75ef4796285"
+   },
+   "paptech_sme": {
+    "pdf": "paptech_sme_RHP.pdf",
+    "board": "SME",
+    "sha256": "2da62c80b885d8abb7f357a23fb9ee682e19f3557f22e1fd9bae302ce8c16abd"
+   },
+   "dasra_healthcare_sme": {
+    "pdf": "dasra_healthcare_sme_RHP.pdf",
+    "board": "SME",
+    "sha256": "a2e736327acd2199c4b60cb6fd9aa04c9706e5a0e2f985bee511e64b40dff757"
+   }
+  },
+  "synthetic_scan": "one SYNTHETIC scanned copy of one v2 RHP is made at labelling time (scripts/make_scan.py), labelled SYNTHETIC, scored with the same gold",
+  "excluded": {
+   "veritas_finance": {
+    "reason": "byte-identical to dev RHP 'veritas' (sha256 621fb7a1…): already tuned on, so not unseen",
+    "sha256": "621fb7a183d60673649ae79480f5d5c11232b4156366eeace015290a138525ac"
+   },
+   "social_worth": {
+    "reason": "byte-identical to dev RHP 'socialworth' (sha256 5948bb3a…): already tuned on, so not unseen",
+    "sha256": "5948bb3a8bcc99a980f40fb7165b1d4cedc40886659e5e31c76679a49b5046fb"
+   }
+  },
+  "checked_on": "2026-12-12, by sha256 only (content not opened)"
+ },
+ "dev_incoming": {
+  "note": "SME RHPs added by the user for dev (2026-12-12); deals and gold to be created",
+  "aj_packaging_sme": {
+   "pdf": "data/corpus/dev/aj_packaging_sme_RHP.pdf",
+   "sha256": "a456066c598eec89259f1c5e8123da9205fa37a9e327c30cdce28e9c9052c232",
+   "status": "deal created (deals/aj_packaging_sme)"
+  },
+  "shreyas_fabtech_sme": {
+   "pdf": "data/corpus/dev/shreyas_fabtech_sme_RHP.pdf",
+   "sha256": "141d334747adaf63b92d3c4386f2502a2b566ba52486a579db4904cbd68a2c05",
+   "status": "deal created (deals/shreyas_fabtech_sme)"
+  },
+  "cloud_interiors_sme": {
+   "pdf": null,
+   "status": "not in the files received"
+  }
  }
 }

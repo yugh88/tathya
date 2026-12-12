@@ -42,8 +42,20 @@ def board(deal: str) -> str:
     return splits()["board"].get(deal, "mainboard")
 
 
+def heldout_v2() -> dict[str, Any]:
+    v2 = splits().get("heldout_v2") or {}
+    return v2.get("deals") if isinstance(v2.get("deals"), dict) else {}
+
+
+def heldout_v2_shas() -> set[str]:
+    return {d["sha256"] for d in heldout_v2().values() if d.get("sha256")}
+
+
 def assert_dev(deal: str, purpose: str) -> None:
-    """Call before using a deal to tune, train or debug. Held-out deals are refused."""
+    """Call before using a deal to tune, train or debug. Held-out deals (v1 list and v2) are refused."""
+    if deal in heldout_v2():
+        raise HeldOutError(f"'{deal}' is in the LOCKED held-out v2 set (data/splits.json); refusing to use it for "
+                           f"{purpose}. It is scored once, at the end of the round.")
     if deal in heldout():
         raise HeldOutError(f"'{deal}' is in the LOCKED held-out set (data/splits.json); refusing to use it for "
                            f"{purpose}. Held-out deals are scored once, by eval/run_eval.py --final-heldout.")
@@ -52,12 +64,16 @@ def assert_dev(deal: str, purpose: str) -> None:
 LOCKED_V2 = ROOT / "data" / "corpus" / "heldout_v2"
 
 
-def assert_unlocked(path: str | pathlib.Path, purpose: str = "reading") -> None:
+def assert_unlocked(path: str | pathlib.Path, purpose: str = "reading", sha: str | None = None) -> None:
     """Held-out v2 PDFs (data/corpus/heldout_v2) are not opened or parsed until the round's code is frozen:
     TATHYA_HELDOUT_V2=label unlocks them for gold labelling (pages only), =final for the one scoring run."""
+    path = pathlib.Path(path)
     try:
-        pathlib.Path(path).resolve().relative_to(LOCKED_V2.resolve())
-    except ValueError:
+        path.resolve().relative_to(LOCKED_V2.resolve())
+        locked = True
+    except ValueError:  # a copy elsewhere (renamed, re-uploaded) is still the held-out document
+        locked = sha is not None and sha in heldout_v2_shas()
+    if not locked:
         return
     if os.environ.get("TATHYA_HELDOUT_V2") not in ("label", "final"):
         raise HeldOutError(f"{path} is in the LOCKED held-out v2 folder; refusing {purpose}. Set TATHYA_HELDOUT_V2="

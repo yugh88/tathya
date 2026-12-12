@@ -81,3 +81,23 @@ def test_retriever_download_is_checksum_verified(monkeypatch, tmp_path):
     monkeypatch.setattr(E.urllib.request, "urlopen", lambda url, timeout=0: io.BytesIO(good))
     assert E.ensure_model(tmp_path) is True and (tmp_path / "model.onnx").read_bytes() == good
     assert E.STATUS["retriever"] == "fine-tuned"
+
+
+def test_heldout_v2_locked_by_hash_and_name(tmp_path, monkeypatch):
+    """A held-out v2 RHP copied out of its folder (renamed) is still refused, and so is its deal name."""
+    import pytest
+
+    from tathya.eval import splits
+    from tathya.ingest.registry import quarantine_check
+    f = tmp_path / "renamed.pdf"
+    f.write_bytes(b"%PDF-1.4 heldout bytes")
+    import hashlib
+    sha = hashlib.sha256(f.read_bytes()).hexdigest()
+    monkeypatch.delenv("TATHYA_HELDOUT_V2", raising=False)
+    monkeypatch.setattr(splits, "heldout_v2", lambda: {"some_v2_deal": {"sha256": sha}})
+    with pytest.raises(splits.HeldOutError):
+        quarantine_check(f)
+    with pytest.raises(splits.HeldOutError):
+        splits.assert_dev("some_v2_deal", "ranker training")
+    monkeypatch.setattr(splits, "heldout_v2", lambda: {})
+    splits.assert_dev("some_v2_deal", "ranker training")  # control: not locked once it is not listed

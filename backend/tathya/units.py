@@ -39,6 +39,11 @@ class UnitDecl:
         return SCALES[self.word]
 
 
+def unit_word(word: str | None) -> str | None:
+    """Canonical unit of a bare unit word as printed next to an amount ("million", "Lakhs", "cr")."""
+    return _CANON.get((word or "").strip().lower().rstrip("."))
+
+
 def parse_unit(text: str | None) -> str | None:
     """Canonical unit word of a declaration ("₹ in Lakhs" -> "lakh"), or None if it is not one."""
     if not text:

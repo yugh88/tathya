@@ -16,7 +16,7 @@ def test_consistent_offer_passes_and_missing_inputs_are_na():
              "bid_open_date": F("December 15, 2026"), "bid_close_date": F("December 17, 2026"),
              "anchor_bid_date": F("December 12, 2026"),
              "revenue_ops@FY2026": F("100"), "other_income@FY2026": F("5"), "total_income@FY2026": F("105"),
-             "pat@FY2026": F("10"), "eps_basic@FY2026": F("2.5"), "eps_diluted@FY2026": F("2.4")}
+             "pat@FY2026": F("2500"), "eps_basic@FY2026": F("2.5"), "eps_diluted@FY2026": F("2.4")}  # 1000 shares
     c = by_id(run_checks(facts))
     assert all(c[k].status == PASS for k in ("C1", "C2", "C3", "C5", "C6", "C7", "C8@FY2026", "C9@FY2026",
                                              "C10@FY2026"))
