@@ -73,6 +73,13 @@ class Usage:
     tokens_by_model: dict[str, list[int]] = field(default_factory=dict)  # model -> [input, output] tokens
 
 
+def _thinking(model: str) -> dict[str, Any]:
+    """Least reasoning each Gemini generation accepts: 2.x takes a token budget (0 = off); 3.x and later reject
+    thinkingBudget with HTTP 400 and take a level instead."""
+    m = re.match(r"gemini-(\d+)", model)
+    return {"thinkingBudget": 0} if m and int(m.group(1)) < 3 else {"thinkingLevel": "low"}
+
+
 def _price(kind: str) -> float | None:
     v = os.environ.get(f"TATHYA_PRICE_{kind}_PER_M")
     return float(v) if v else None
@@ -246,7 +253,7 @@ class ModelGateway:
         body = {"systemInstruction": {"parts": [{"text": SYSTEM}]},
                 "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                 "generationConfig": {"temperature": 0, "responseMimeType": "application/json",
-                                     "thinkingConfig": {"thinkingBudget": 0}}}  # copy, don't reason
+                                     "thinkingConfig": _thinking(self.model)}}  # copy, don't reason
         req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST",
                                      headers={"Content-Type": "application/json", "x-goog-api-key": key})
         t0 = time.monotonic()
@@ -267,7 +274,9 @@ class ModelGateway:
             self._last = time.monotonic()
             self.usage.seconds += self._last - t0
         um = data.get("usageMetadata") or {}
-        tin, tout = int(um.get("promptTokenCount") or 0), int(um.get("candidatesTokenCount") or 0)
+        # thinking tokens are billed as output (ai.google.dev pricing: "output price, including thinking tokens")
+        tin = int(um.get("promptTokenCount") or 0)
+        tout = int(um.get("candidatesTokenCount") or 0) + int(um.get("thoughtsTokenCount") or 0)
         self.usage.input_tokens += tin
         self.usage.output_tokens += tout
         tm = self.usage.tokens_by_model.setdefault(self.model, [0, 0])

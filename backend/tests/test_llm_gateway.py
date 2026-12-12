@@ -225,3 +225,10 @@ def test_gemini_model_list_moves_on_when_a_model_quota_is_spent(monkeypatch):
     assert gw.usage.models_used == {"m-two": 1} and gw.usage.model == "m-two"
     assert gw.usage.tokens_by_model == {"m-two": [0, 0]}
     assert gw.extract_json([], "p") == {"a": 1} and asked[-1] == "m-two"  # the spent model is not asked again
+
+
+def test_gemini_thinking_setting_matches_the_model_generation():
+    from tathya.llm.gateway import _thinking
+    assert _thinking("gemini-2.5-flash-lite") == {"thinkingBudget": 0}
+    assert _thinking("gemini-3.5-flash-lite") == {"thinkingLevel": "low"}  # 3.x answers HTTP 400 to thinkingBudget
+    assert _thinking("gemini-flash-latest") == {"thinkingLevel": "low"}
