@@ -1,0 +1,14 @@
+{
+ "base": "BAAI/bge-small-en-v1.5",
+ "fine_tuned_on": "12 DEV RHPs (scripts/train_retriever.py)",
+ "format": "ONNX, dynamic int8 weights (per channel)",
+ "pooling": "cls + L2 normalise",
+ "max_len": 384,
+ "query_prefix": "Represent this sentence for searching relevant passages: ",
+ "sha256": "fbe47f57e254796b13c84bb181daa05d39695f2bfb0d6e3554833a5fe073e3af",
+ "bytes": 34115879,
+ "parity_vs_pytorch_on_60_dev_pages": {
+  "min_cosine": 0.9926,
+  "mean_cosine": 0.9962
+ }
+}

@@ -3,7 +3,9 @@
 Writes eval/retrieval.json. Held-out deals are refused (tathya.eval.splits.assert_dev): retrieval is tuned here.
     python -m tathya.eval.retrieval_eval                # BM25 only
     python -m tathya.eval.retrieval_eval --embedder BAAI/bge-small-en-v1.5   # hybrid (RRF)
-    python -m tathya.eval.retrieval_eval --embedder models/bge-small-tathya   # a fine-tuned ONNX export
+    python -m tathya.eval.retrieval_eval --embedder ../models/bge-small-tathya   # the fine-tuned int8 ONNX export
+    (that model was trained on these same dev RHPs: its recall here is IN-SAMPLE; the honest figure is the 3-fold
+    cross-validation in eval/retrieval_finetune.json)
 """
 from __future__ import annotations
 
@@ -75,9 +77,12 @@ def main() -> None:
     ap.add_argument("--embedder", default=None)
     ap.add_argument("--deals", nargs="*", default=None)
     a = ap.parse_args()
-    deals = a.deals or [d for d in splits.dev() if gold_file(d).exists()]
+    deals = a.deals or [d for d in splits.dev() if gold_file(d).exists() and not d.endswith("_scan")]  # text layer
     emb = None
-    if a.embedder:
+    if a.embedder and (pathlib.Path(a.embedder) / "card.json").exists():  # our int8 ONNX export (CPU, no torch)
+        from tathya.locate.embed import OnnxEmbedder
+        emb = OnnxEmbedder(a.embedder)
+    elif a.embedder:
         from fastembed import TextEmbedding
         emb = TextEmbedding(a.embedder) if not pathlib.Path(a.embedder).exists() else TextEmbedding(
             model_name=a.embedder, specific_model_path=a.embedder)

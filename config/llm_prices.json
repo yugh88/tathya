@@ -1,0 +1,15 @@
+{
+ "_note": "List prices, USD per 1M tokens (paid tier, text). Used only to state what the run WOULD cost at list price; the prototype ran on the free tier (billed USD 0). A model not listed here is priced as unknown, never guessed.",
+ "source": "https://ai.google.dev/gemini-api/docs/pricing",
+ "checked": "2026-12-12",
+ "per_million": {
+  "gemini-3.5-flash-lite": {
+   "input": 0.3,
+   "output": 2.5
+  },
+  "gemini-3.1-flash-lite": {
+   "input": 0.25,
+   "output": 1.5
+  }
+ }
+}

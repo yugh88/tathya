@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import copy
 import datetime as dt
 import json
 import pathlib
@@ -102,18 +103,28 @@ def score(run: dict, gold: dict) -> dict[str, Any]:
                     "f1": (2 * p * r / (p + r)) if p and r else 0.0,
                     "auto_precision": k["correct_auto"] / k["auto"] if k["auto"] else None,
                     "auto_recall": k["correct_auto"] / k["gold_with_value"] if k["gold_with_value"] else None}
-    return {"metrics": out, "not_found": misses, "wrong": wrong}
+    # every value the reviewer is shown must carry its page and verbatim quote (all facts, not only gold fields)
+    unsourced = sorted(fid for fid, f in facts.items() if f.get("value") is not None
+                       and f.get("validation_status") not in BAD
+                       and not ((f.get("source") or {}).get("page") and (f.get("source") or {}).get("snippet")))
+    return {"metrics": out, "not_found": misses, "wrong": wrong, "unsourced_shown": unsourced}
 
 
-def run_mode(deal: str, mode: str) -> dict[str, Any]:
+def run_mode(deal: str, mode: str, reuse: dict[str, Any] | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Score one configuration. "ranker" re-scores the +LLM run of the same deal when there is one (``reuse``):
+    the ranker only re-decides statuses, so running the model again would spend quota for nothing."""
     from tathya.pipeline import run as run_pipeline
     t0 = time.process_time()
     w0 = time.perf_counter()
-    if deal == "tonbo":
-        run_pipeline(use_llm=(mode != "rules"), log=lambda *a: None)
+    if mode == "ranker" and reuse is not None:
+        run = copy.deepcopy(reuse)
     else:
-        run_pipeline(deal=deal, use_llm=(mode != "rules"), log=lambda *a: None)
-    run = json.loads(run_path(deal).read_text())
+        if deal == "tonbo":
+            run_pipeline(use_llm=(mode != "rules"), log=lambda *a: None)
+        else:
+            run_pipeline(deal=deal, use_llm=(mode != "rules"), log=lambda *a: None)
+        run = json.loads(run_path(deal).read_text())
+    raw = copy.deepcopy(run)
     if mode == "ranker":
         from tathya.rank.ranker import apply_ranker
         apply_ranker(run)
@@ -123,10 +134,13 @@ def run_mode(deal: str, mode: str) -> dict[str, Any]:
     s["usage"] = {"calls": (llm.get("calls") or 0) + (gap.get("calls") or 0),
                   "provider": gap.get("provider") or llm.get("provider"), "model": gap.get("model") or llm.get("model"),
                   "input_tokens": gap.get("input_tokens"), "output_tokens": gap.get("output_tokens"),
-                  "usd": gap.get("usd"), "fallback": llm.get("fallback") or gap.get("fallback")}
+                  "usd": gap.get("usd"), "fallback": llm.get("fallback") or gap.get("fallback"),
+                  "models_used": gap.get("models_used"), "errors": gap.get("errors"),
+                  "tokens_by_model": gap.get("tokens_by_model"),
+                  "reused_llm_run": mode == "ranker" and reuse is not None}
     s["cpu_seconds"] = round(time.process_time() - t0, 1)
     s["wall_seconds"] = round(time.perf_counter() - w0, 1)
-    return s
+    return s, raw
 
 
 def pooled(per: dict[str, dict]) -> dict[str, Any]:
@@ -179,10 +193,13 @@ def main() -> None:
         sys.exit("held-out already scored; see eval/heldout_log.json (pass --rerun-reason to record a re-run)")
     deals = [d for d in deals if gold_path(d).exists()]
     results: dict[str, Any] = {}
+    llm_runs: dict[str, dict[str, Any]] = {}
     for mode in a.modes:
         per = {}
         for d in deals:
-            per[d] = run_mode(d, mode)
+            per[d], raw = run_mode(d, mode, reuse=llm_runs.get(d))
+            if mode == "llm":
+                llm_runs[d] = raw
             m = per[d]["metrics"]["all"]
             print(f"{mode:7} {d:12} P {fmt(m['precision'])}  R {fmt(m['recall'])}  shown {m['shown']}/{m['gold_with_value']}",
                   flush=True)

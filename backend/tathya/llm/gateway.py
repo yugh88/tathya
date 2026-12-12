@@ -69,6 +69,8 @@ class Usage:
     output_tokens: int = 0
     usd: float | None = None  # None = price not configured (TATHYA_PRICE_IN_PER_M / _OUT_PER_M); never guessed
     errors: list[str] = field(default_factory=list)
+    models_used: dict[str, int] = field(default_factory=dict)  # model -> answered calls (a list may fall through)
+    tokens_by_model: dict[str, list[int]] = field(default_factory=dict)  # model -> [input, output] tokens
 
 
 def _price(kind: str) -> float | None:
@@ -105,6 +107,10 @@ class ModelGateway:
         self.chain = [p.strip() for p in chain.split(",") if p.strip()]
         self.provider = self.chain[0] if self.chain else "none"
         self.model = model or os.environ.get("TATHYA_LLM_MODEL") or self._default_model(self.provider)
+        # GEMINI_MODEL may list several models ("gemini-flash-latest,gemini-flash-lite-latest"): when one answers
+        # HTTP 429 (its quota is spent) the next is tried; every answering model is recorded in usage.models_used
+        self.models = [m.strip() for m in self.model.split(",") if m.strip()] or [self.model]
+        self.model = self.models[0]
         self.min_interval = min_interval
         self.timeout = timeout
         self.usage = Usage(provider=self.provider, model=self.model)
@@ -144,14 +150,31 @@ class ModelGateway:
             raise GatewayError(f"LLM provider '{prov}' disabled")
         if prov != self.provider:  # falling back: record which provider actually answered
             self.provider, self.model = prov, self._default_model(prov)
+            self.models = [m.strip() for m in self.model.split(",") if m.strip()] or [self.model]
+            self.model = self.models[0]
             self.usage.provider, self.usage.model = prov, self.model
+        if prov == "gemini" and len(self.models) > 1:
+            last: GatewayError | None = None
+            for m in self.models[self.models.index(self.model):]:
+                self.model = self.usage.model = m
+                try:
+                    return self._retrying(prov, prompt, schema, tries_429=2)
+                except GatewayError as e:
+                    last = e
+                    if str(e) != "HTTP 429":
+                        raise
+            raise last or GatewayError("HTTP 429")
+        return self._retrying(prov, prompt, schema)
+
+    def _retrying(self, prov: str, prompt: str, schema: dict[str, Any] | None, tries_429: int = 3) -> dict[str, Any]:
         for attempt in range(3):  # transient overload / rate limit: back off, then give up → next provider
             try:
-                if prov == "gemini":
-                    return self._gemini(prompt)
-                return self._openai_compatible(prov, prompt, schema)
+                out = self._gemini(prompt) if prov == "gemini" else self._openai_compatible(prov, prompt, schema)
+                self.usage.models_used[self.model] = self.usage.models_used.get(self.model, 0) + 1
+                return out
             except GatewayError as e:
-                if attempt == 2 or str(e) not in ("HTTP 429", "HTTP 503", "HTTP 500", "TimeoutError"):
+                if attempt == 2 or str(e) not in ("HTTP 429", "HTTP 503", "HTTP 500", "TimeoutError") or \
+                        (str(e) == "HTTP 429" and attempt + 1 >= tries_429):
                     raise
                 time.sleep(10 * (attempt + 1))
         raise GatewayError("unreachable")
@@ -244,8 +267,12 @@ class ModelGateway:
             self._last = time.monotonic()
             self.usage.seconds += self._last - t0
         um = data.get("usageMetadata") or {}
-        self.usage.input_tokens += int(um.get("promptTokenCount") or 0)
-        self.usage.output_tokens += int(um.get("candidatesTokenCount") or 0)
+        tin, tout = int(um.get("promptTokenCount") or 0), int(um.get("candidatesTokenCount") or 0)
+        self.usage.input_tokens += tin
+        self.usage.output_tokens += tout
+        tm = self.usage.tokens_by_model.setdefault(self.model, [0, 0])
+        tm[0] += tin
+        tm[1] += tout
         try:
             text = data["candidates"][0]["content"]["parts"][0]["text"]
             return json.loads(text)

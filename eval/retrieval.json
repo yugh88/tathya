@@ -1,121 +1,6 @@
 [
  {
   "date": "2026-12-12",
-  "retriever": "bm25",
-  "deals": [
-   "tonbo",
-   "crystal",
-   "encube",
-   "veritas",
-   "svatantra",
-   "socialworth",
-   "travelstack",
-   "foodlink",
-   "gvf",
-   "monomark",
-   "mahanadi",
-   "sillverton"
-  ],
-  "n": 847,
-  "recall@1": 0.74,
-  "recall@3": 0.939,
-  "recall@5": 0.955,
-  "per_deal": {
-   "tonbo": {
-    "n": 109,
-    "recall@3": 0.917
-   },
-   "crystal": {
-    "n": 100,
-    "recall@3": 0.98
-   },
-   "encube": {
-    "n": 116,
-    "recall@3": 0.974
-   },
-   "veritas": {
-    "n": 62,
-    "recall@3": 0.952
-   },
-   "svatantra": {
-    "n": 62,
-    "recall@3": 0.952
-   },
-   "socialworth": {
-    "n": 62,
-    "recall@3": 0.919
-   },
-   "travelstack": {
-    "n": 54,
-    "recall@3": 0.907
-   },
-   "foodlink": {
-    "n": 54,
-    "recall@3": 0.87
-   },
-   "gvf": {
-    "n": 52,
-    "recall@3": 0.923
-   },
-   "monomark": {
-    "n": 55,
-    "recall@3": 0.964
-   },
-   "mahanadi": {
-    "n": 66,
-    "recall@3": 0.939
-   },
-   "sillverton": {
-    "n": 55,
-    "recall@3": 0.909
-   }
-  },
-  "top_misses@3": [
-   [
-    "company_receives_proceeds",
-    10
-   ],
-   [
-    "risk_03",
-    10
-   ],
-   [
-    "risk_02",
-    9
-   ],
-   [
-    "promoter_group_pre_shares",
-    6
-   ],
-   [
-    "pre_offer_shares",
-    4
-   ],
-   [
-    "finance_costs",
-    4
-   ],
-   [
-    "objects_of_offer",
-    3
-   ],
-   [
-    "ofs_shares",
-    1
-   ],
-   [
-    "promoter_group_pre_pct",
-    1
-   ],
-   [
-    "public_pre_pct",
-    1
-   ]
-  ],
-  "cpu_seconds": 10.1
- },
- {
-  "date": "2026-12-12",
   "retriever": "bm25+BAAI/bge-small-en-v1.5 (RRF)",
   "deals": [
    "tonbo",
@@ -228,5 +113,231 @@
    ]
   ],
   "cpu_seconds": 1592.1
+ },
+ {
+  "date": "2026-12-12",
+  "retriever": "bm25",
+  "deals": [
+   "crystal",
+   "encube",
+   "foodlink",
+   "gvf",
+   "mahanadi",
+   "monomark",
+   "sillverton",
+   "socialworth",
+   "svatantra",
+   "tonbo",
+   "travelstack",
+   "veritas"
+  ],
+  "n": 847,
+  "recall@1": 0.74,
+  "recall@3": 0.939,
+  "recall@5": 0.955,
+  "per_deal": {
+   "crystal": {
+    "n": 100,
+    "recall@3": 0.98
+   },
+   "encube": {
+    "n": 116,
+    "recall@3": 0.974
+   },
+   "foodlink": {
+    "n": 54,
+    "recall@3": 0.87
+   },
+   "gvf": {
+    "n": 52,
+    "recall@3": 0.923
+   },
+   "mahanadi": {
+    "n": 66,
+    "recall@3": 0.939
+   },
+   "monomark": {
+    "n": 55,
+    "recall@3": 0.964
+   },
+   "sillverton": {
+    "n": 55,
+    "recall@3": 0.909
+   },
+   "socialworth": {
+    "n": 62,
+    "recall@3": 0.919
+   },
+   "svatantra": {
+    "n": 62,
+    "recall@3": 0.952
+   },
+   "tonbo": {
+    "n": 109,
+    "recall@3": 0.917
+   },
+   "travelstack": {
+    "n": 54,
+    "recall@3": 0.907
+   },
+   "veritas": {
+    "n": 62,
+    "recall@3": 0.952
+   }
+  },
+  "top_misses@3": [
+   [
+    "risk_03",
+    10
+   ],
+   [
+    "company_receives_proceeds",
+    10
+   ],
+   [
+    "risk_02",
+    9
+   ],
+   [
+    "promoter_group_pre_shares",
+    6
+   ],
+   [
+    "pre_offer_shares",
+    4
+   ],
+   [
+    "finance_costs",
+    4
+   ],
+   [
+    "objects_of_offer",
+    3
+   ],
+   [
+    "ofs_shares",
+    1
+   ],
+   [
+    "promoter_group_pre_pct",
+    1
+   ],
+   [
+    "public_pre_pct",
+    1
+   ]
+  ],
+  "cpu_seconds": 11.4
+ },
+ {
+  "date": "2026-12-12",
+  "retriever": "bm25+../models/bge-small-tathya (RRF)",
+  "deals": [
+   "crystal",
+   "encube",
+   "foodlink",
+   "gvf",
+   "mahanadi",
+   "monomark",
+   "sillverton",
+   "socialworth",
+   "svatantra",
+   "tonbo",
+   "travelstack",
+   "veritas"
+  ],
+  "n": 847,
+  "recall@1": 0.845,
+  "recall@3": 0.966,
+  "recall@5": 0.979,
+  "per_deal": {
+   "crystal": {
+    "n": 100,
+    "recall@3": 0.98
+   },
+   "encube": {
+    "n": 116,
+    "recall@3": 0.991
+   },
+   "foodlink": {
+    "n": 54,
+    "recall@3": 0.963
+   },
+   "gvf": {
+    "n": 52,
+    "recall@3": 0.942
+   },
+   "mahanadi": {
+    "n": 66,
+    "recall@3": 0.955
+   },
+   "monomark": {
+    "n": 55,
+    "recall@3": 0.964
+   },
+   "sillverton": {
+    "n": 55,
+    "recall@3": 0.945
+   },
+   "socialworth": {
+    "n": 62,
+    "recall@3": 0.968
+   },
+   "svatantra": {
+    "n": 62,
+    "recall@3": 0.984
+   },
+   "tonbo": {
+    "n": 109,
+    "recall@3": 0.954
+   },
+   "travelstack": {
+    "n": 54,
+    "recall@3": 0.963
+   },
+   "veritas": {
+    "n": 62,
+    "recall@3": 0.952
+   }
+  },
+  "top_misses@3": [
+   [
+    "company_receives_proceeds",
+    10
+   ],
+   [
+    "risk_03",
+    7
+   ],
+   [
+    "pre_offer_shares",
+    4
+   ],
+   [
+    "risk_02",
+    3
+   ],
+   [
+    "promoter_group_pre_shares",
+    1
+   ],
+   [
+    "ofs_shares",
+    1
+   ],
+   [
+    "promoter_group_pre_pct",
+    1
+   ],
+   [
+    "employee_trust_shares",
+    1
+   ],
+   [
+    "qib_portion_pct",
+    1
+   ]
+  ],
+  "cpu_seconds": 317.4
  }
 ]

@@ -5,9 +5,9 @@
   "kind": "rhp",
   "source_owner": "SYNTHETIC scan made by the team from SEBI (issuer filing)",
   "content_type": "application/pdf",
-  "bytes": 72022133,
-  "sha256": "ee8736c17194c122b6a97e5b2d45ac7415745fbf6b1cb63b84bc8ec26ca90c34",
-  "retrieved_at": "2026-12-12T11:32:19+00:00",
-  "note": "SYNTHETIC SCAN: travelstack_RHP.pdf rasterised at 150 dpi greyscale, text layer removed (scripts/make_scan.py); tests the OCR path only"
+  "bytes": 25937679,
+  "sha256": "3bcbe25299c7e3009a5878a8679bbd2956a0dbbdb957ea157182bca496056bfb",
+  "retrieved_at": "2026-12-12T12:18:34+00:00",
+  "note": "SYNTHETIC SCAN: travelstack_RHP.pdf rasterised at 200 dpi black-and-white (threshold 160), text layer removed (scripts/make_scan.py); tests the OCR path only"
  }
 ]

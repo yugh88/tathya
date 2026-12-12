@@ -1,0 +1,40 @@
+"""Precision guards found on the SYNTHETIC scanned dev RHP (travelstack_scan): OCR can wrap a column header so a
+period is lost, or read a heading number "1." as "d.". In both cases the engine must say NOT FOUND, not guess."""
+from tathya.extract.common import Doc, table_row
+from tathya.ingest.parse import Page
+
+
+def test_row_with_more_figures_than_periods_is_not_read():
+    page = Page(number=1, text="Particulars March 31, 2026 March 31, 2025 March 31, 2024\n"
+                               "Profit/(Loss) before tax\n29.70 56.14 (62.71) (1,140.74)\n", route="ocr")
+    assert table_row(page, r"Profit/\(Loss\) before tax", 3) is None  # 4 figures, 3 periods: ambiguous
+    assert table_row(page, r"Profit/\(Loss\) before tax", 4)[0][0].raw == "29.70"
+
+
+def _risk_doc(first_heading: str):
+    from tathya.models import Confidentiality, DocumentRecord
+    pages = [Page(number=1, text="RISK FACTORS\nInternal Risks\n" + first_heading + " We have incurred net losses in "
+                                 "Fiscals 2025 and 2024 and cannot assure profitability.", route="ocr"),
+             Page(number=2, text="continued discussion of losses and clients", route="ocr"),
+             Page(number=3, text="see Capital Structure 1. Equity share capital history of our Company on page 88.",
+                  route="ocr")]
+    pages += [Page(number=n, text="", route="ocr") for n in range(4, 201)]  # other extractors read fixed pages
+    rec = DocumentRecord(doc_id="d", filename="x.pdf", doc_type="rhp", source_owner="t",
+                         confidentiality=Confidentiality.PUBLIC, sha256="0" * 64)
+    doc = Doc(rec, pages, "/nonexistent.pdf")
+    doc.bbox = lambda *a, **k: None
+    return doc
+
+
+def test_risk_one_must_sit_under_internal_risks(monkeypatch):
+    from tathya.extract import deterministic as D
+    for heading, want in (("d.", []), ("1.", ["risk_01"])):  # OCR lost the number / control: number intact
+        doc = _risk_doc(heading)
+        monkeypatch.setattr(type(doc.sections), "pages", lambda self, name: [1] if name == "risk_factors" else [])
+        got = [r.field_id for r in D.objects_and_profile(doc) if r.field_id.startswith("risk_")]
+        assert got == want, (heading, got)
+
+
+def test_no_model_file_means_bm25_only(tmp_path):
+    from tathya.locate.embed import OnnxEmbedder
+    assert OnnxEmbedder.available(tmp_path) is False

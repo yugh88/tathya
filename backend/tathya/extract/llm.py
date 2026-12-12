@@ -258,9 +258,13 @@ def _locate(doc: Doc, locator: str) -> list[int]:
             if p:
                 return [p]
         elif locator in _LOCATOR_FIELD:
+            from tathya.locate.embed import configured
             from tathya.locate.retrieve import Retriever
-            top = [p for p, s in Retriever(doc.pages, doc.sections).top_pages(_LOCATOR_FIELD[locator], k=2, widen=False)
-                   if s > 0]
+            r = getattr(doc, "_retriever", None)
+            if r is None:  # one retriever per document, so page embeddings are computed once
+                r = Retriever(doc.pages, doc.sections, configured())
+                doc._retriever = r
+            top = [p for p, s in r.top_pages(_LOCATOR_FIELD[locator], k=2, widen=False) if s > 0]
             if top:
                 return top
     except Exception as e:  # noqa: BLE001 - locating is best effort; the regex fallback below still runs

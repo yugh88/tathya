@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-12",
+ "device": "mps",
+ "epochs": 2,
+ "max_len": 384,
+ "batch": 8,
+ "cv": "3-fold by RHP on dev",
+ "folds": [
+  {
+   "test_deals": [
+    "svatantra",
+    "crystal",
+    "monomark",
+    "travelstack"
+   ],
+   "n_train_fields": 576,
+   "bm25": 0.956,
+   "bm25+bge (base)": 0.934,
+   "bm25+bge (tuned)": 0.963,
+   "bm25>ce (base)": 0.919,
+   "bm25>ce (tuned)": 0.952
+  },
+  {
+   "test_deals": [
+    "socialworth",
+    "gvf",
+    "foodlink",
+    "veritas"
+   ],
+   "n_train_fields": 617,
+   "bm25": 0.917,
+   "bm25+bge (base)": 0.922,
+   "bm25+bge (tuned)": 0.939,
+   "bm25>ce (base)": 0.93,
+   "bm25>ce (tuned)": 0.943
+  },
+  {
+   "test_deals": [
+    "tonbo",
+    "sillverton",
+    "encube",
+    "mahanadi"
+   ],
+   "n_train_fields": 501,
+   "bm25": 0.939,
+   "bm25+bge (base)": 0.899,
+   "bm25+bge (tuned)": 0.96,
+   "bm25>ce (base)": 0.945,
+   "bm25>ce (tuned)": 0.942
+  }
+ ],
+ "conditions": {
+  "bm25": {
+   "n": 847,
+   "recall@1": 0.74,
+   "recall@3": 0.939,
+   "recall@5": 0.956
+  },
+  "bm25+bge (base)": {
+   "n": 847,
+   "recall@1": 0.738,
+   "recall@3": 0.916,
+   "recall@5": 0.962
+  },
+  "bm25+bge (tuned)": {
+   "n": 847,
+   "recall@1": 0.824,
+   "recall@3": 0.955,
+   "recall@5": 0.968
+  },
+  "bm25>ce (base)": {
+   "n": 847,
+   "recall@1": 0.726,
+   "recall@3": 0.933,
+   "recall@5": 0.961
+  },
+  "bm25>ce (tuned)": {
+   "n": 847,
+   "recall@1": 0.777,
+   "recall@3": 0.946,
+   "recall@5": 0.96
+  }
+ },
+ "seconds": 1690,
+ "best": "bm25+bge (tuned)",
+ "kept": true
+}

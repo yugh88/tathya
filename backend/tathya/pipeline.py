@@ -299,7 +299,9 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
             gw = ModelGateway()
             gap, gstats = llm_gap_fill(per_doc, have, gw, max_calls=int(cfg["llm"].get("gap_fill_calls", 8)), log=log)
             gstats.update({"input_tokens": gw.usage.input_tokens, "output_tokens": gw.usage.output_tokens,
-                           "usd": gw.usage.usd, "provider": gw.provider, "model": gw.model})
+                           "usd": gw.usage.usd, "provider": gw.provider, "model": gw.model,
+                           "models_used": dict(gw.usage.models_used), "errors": list(gw.usage.errors),
+                           "tokens_by_model": {k: list(v) for k, v in gw.usage.tokens_by_model.items()}})
             gstats["merge"] = merge_llm(facts, gap, book)
             llm_stats["gap_fill"] = gstats
         for fid, f in facts.items():  # one audit entry per value that came from a model: provider, model, prompt version

@@ -1,0 +1,33 @@
+{
+ "n_candidates": 918,
+ "n_wrong": 31,
+ "deals": [
+  "crystal",
+  "encube",
+  "foodlink",
+  "gvf",
+  "mahanadi",
+  "monomark",
+  "sillverton",
+  "socialworth",
+  "svatantra",
+  "tonbo",
+  "travelstack",
+  "veritas"
+ ],
+ "protocol": "leave-one-deal-out on DEV; threshold = lowest score with pooled OOF precision >= 99%",
+ "logistic": {
+  "auc": 0.5697,
+  "precision_at_threshold": 0.9933,
+  "share_auto_accepted": 0.3246,
+  "threshold": 0.979357815551995
+ },
+ "lightgbm": {
+  "auc": 0.5509,
+  "precision_at_threshold": 0.9902,
+  "share_auto_accepted": 0.2233,
+  "threshold": 0.9993665998801867
+ },
+ "kept": "logistic",
+ "rule": "LightGBM replaces logistic only if it auto-accepts >5 points more at the same 99% precision"
+}

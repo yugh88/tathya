@@ -5,6 +5,8 @@ Three numbers are kept apart because they mean different things:
     with gold labelled beforehand. This is the honest "will it work on another IPO?" answer.
   * current dev scores: the same RHPs after fixes, re-run now (optimistic; shows the gap closed, not generality).
   * LLM gap fill (var/deals/<id>/llm_score.json): the model path on a deal whose rules it was never tuned on.
+  * held-out (eval/run_eval_heldout.json): scored ONCE by `eval/run_eval.py --set heldout --final`. This module never
+    runs or scores a held-out RHP itself; it only renders that recorded run.
 Calibration pools every prediction the deterministic engine made across all labelled RHPs and asks whether a
 stated confidence of c means "right about c of the time" (reliability table + Brier score).
 """
@@ -14,6 +16,7 @@ import json
 import pathlib
 from typing import Any
 
+from tathya.eval import splits
 from tathya.eval.harness import extraction_accuracy
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
@@ -69,7 +72,8 @@ def main(rerun: bool = True) -> dict[str, Any]:
     t = _classify(tonbo_run, json.loads((ROOT / "eval" / "gold" / "tonbo.json").read_text()))
     preds += _predictions(tonbo_run, t.pop("rows"))
     deals["tonbo"] = {**t, "role": "reference (anchors developed here)"}
-    for d in sorted(p for p in (ROOT / "deals").iterdir() if (p / "gold.json").exists()):
+    dev = set(splits.dev())
+    for d in sorted(p for p in (ROOT / "deals").iterdir() if (p / "gold.json").exists() and p.name in dev):
         if rerun:
             run_pipeline(deal=d.name, use_llm=False, log=lambda *a: None)
         run = json.loads((ROOT / "var" / "deals" / d.name / "runs" / "latest.json").read_text())
@@ -83,7 +87,43 @@ def main(rerun: bool = True) -> dict[str, Any]:
         if ls.exists():
             entry["llm_gap_fill"] = json.loads(ls.read_text())
         deals[d.name] = entry
-    return {"deals": deals, "calibration": calibration(preds)}
+    return {"deals": deals, "calibration": calibration(preds), "first_run_snapshots": first_run_snapshots(),
+            "heldout": heldout_final()}
+
+
+def _run_eval():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("run_eval", ROOT / "eval" / "run_eval.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)  # type: ignore[union-attr]
+    return mod
+
+
+def first_run_snapshots() -> dict[str, Any]:
+    """Score the frozen first-run JSONs (eval/generalisation/first_runs/, engine before any fix for those RHPs)
+    against today's gold with the same scorer as eval/run_eval.py."""
+    snap = ROOT / "eval" / "generalisation" / "first_runs"
+    if not snap.exists():
+        return {}
+    score = _run_eval().score
+    per, tot = {}, {"shown": 0, "correct_shown": 0, "gold_with_value": 0}
+    for f in sorted(snap.glob("*.json")):
+        gp = ROOT / "deals" / f.stem / "gold.json"
+        if not gp.exists():
+            continue
+        m = score(json.loads(f.read_text()), json.loads(gp.read_text()))["metrics"]["all"]
+        per[f.stem] = {k: m[k] for k in tot} | {"precision": m["precision"], "recall": m["recall"]}
+        for k in tot:
+            tot[k] += m[k]
+    readme = (snap / "README.txt").read_text().splitlines()[0] if (snap / "README.txt").exists() else ""
+    return {"per_deal": per, "pooled": {**tot, "precision": tot["correct_shown"] / tot["shown"] if tot["shown"] else None,
+                                        "recall": tot["correct_shown"] / tot["gold_with_value"] if tot["gold_with_value"] else None},
+            "engine": readme}
+
+
+def heldout_final() -> dict[str, Any] | None:
+    p = ROOT / "eval" / "run_eval_heldout.json"
+    return json.loads(p.read_text()) if p.exists() else None
 
 
 def render(g: dict[str, Any]) -> list[str]:
@@ -117,6 +157,8 @@ def render(g: dict[str, Any]) -> list[str]:
                           "free-tier API allows 20 requests per model per day). It returned "
                           f"{gf.get('returned')} values, all verbatim-verified; the remaining missing fields were never "
                           "asked. This is a lower bound on what the model path recovers, not its ceiling."]
+    L += render_first_runs(g.get("first_run_snapshots") or {}, g["deals"])
+    L += render_heldout(g.get("heldout"))
     c = g["calibration"]
     L += ["", "Reading: the rule-based extractor is precise (almost every value it commits to is right) but its recall on "
               "RHPs drafted differently is low; misses surface as NOT FOUND, never as guesses. Recall on new issuers "
@@ -127,6 +169,104 @@ def render(g: dict[str, Any]) -> list[str]:
           "| confidence bin | n | mean confidence | observed accuracy |", "|---|---|---|---|"]
     L += [f"| {b['bin']} | {b['n']} | {b['mean_conf']:.3f} | {b['accuracy']:.1%} |" for b in c["table"]]
     L += ["", c["note"]]
+    return L
+
+
+def _pct(x: float | None) -> str:
+    return "—" if x is None else f"{x * 100:.1f}%"
+
+
+def render_first_runs(fr: dict[str, Any], now: dict[str, Any]) -> list[str]:
+    if not fr.get("per_deal"):
+        return []
+    L = ["", "### Dev RHPs: first run vs now", "",
+         f"First run = the engine's frozen output on each RHP before any fix for it ({fr.get('engine', '')}; files in "
+         "`eval/generalisation/first_runs/`), scored against today's gold. Now = the deterministic engine today, after "
+         "fixes made on these same RHPs (dev: optimistic by construction).", "",
+         "| RHP | first run P | first run R | now (deterministic) |", "|---|---|---|---|"]
+    for d, m in fr["per_deal"].items():
+        n = now.get(d)
+        L.append(f"| {d} | {_pct(m['precision'])} | {_pct(m['recall'])} ({m['correct_shown']}/{m['gold_with_value']}) | "
+                 + (f"{n['correct']}/{n['n']} ({n['accuracy']:.0%})" if n else "n/a") + " |")
+    p = fr["pooled"]
+    L.append(f"| **pooled** | **{_pct(p['precision'])}** | **{_pct(p['recall'])}** ({p['correct_shown']}/{p['gold_with_value']}) | |")
+    return L
+
+
+def render_heldout(h: dict[str, Any] | None) -> list[str]:
+    L = ["", "## Held-out RHPs (scored once)", ""]
+    if not h:
+        return L + ["Not yet scored. `eval/run_eval.py --set heldout --final` runs it once and records it in "
+                    "`eval/heldout_log.json`."]
+    res = h["results"]
+    L += [f"Scored {h['date']} by `eval/run_eval.py --set heldout --final` on {', '.join(h['deals'])}. Rules frozen "
+          "before any held-out page was reviewed; no change made in response to this run.", "",
+          "| config | P (shown) | R | auto-verified P | auto-verified R | shown/gold | model calls | tokens in/out | "
+          "USD at list price |", "|---|---|---|---|---|---|---|---|---|"]
+    prices = json.loads((ROOT / "config" / "llm_prices.json").read_text())
+    label = {"rules": "rules", "llm": "+ LLM gap fill", "ranker": "+ ranker"}
+    for mode, r in res.items():
+        m = r["pooled"]["all"]
+        calls = sum((s.get("usage") or {}).get("calls") or 0 for s in r["per_deal"].values())
+        tin = sum((s.get("usage") or {}).get("input_tokens") or 0 for s in r["per_deal"].values())
+        tout = sum((s.get("usage") or {}).get("output_tokens") or 0 for s in r["per_deal"].values())
+        reused = mode == "ranker" and any((s.get("usage") or {}).get("reused_llm_run") for s in r["per_deal"].values())
+        usd, unpriced = 0.0, set()
+        for s in r["per_deal"].values():
+            for model, (i, o) in ((s.get("usage") or {}).get("tokens_by_model") or {}).items():
+                rate = prices["per_million"].get(model)
+                if rate:
+                    usd += (i * rate["input"] + o * rate["output"]) / 1e6
+                else:
+                    unpriced.add(model)
+        cost = "—" if not tin else f"${usd:.4f}" + (f" + unpriced {sorted(unpriced)}" if unpriced else "")
+        L.append(f"| {label.get(mode, mode)} | {_pct(m['precision'])} | {_pct(m['recall'])} | {_pct(m['auto_precision'])} | "
+                 f"{_pct(m['auto_recall'])} | {m['shown']}/{m['gold_with_value']} | "
+                 + ("same run as + LLM" if reused else str(calls)) + f" | {tin:,}/{tout:,} | "
+                 + ("same run" if reused else cost) + " |")
+    L += ["", "| RHP | board | " + " | ".join(f"{label.get(m, m)} R" for m in res) + " | CPU s (rules) |",
+          "|---|---|" + "---|" * len(res) + "---|"]
+    first = next(iter(res.values()))["per_deal"]
+    for d in first:
+        L.append(f"| {d} | {splits.board(d)} | " + " | ".join(
+            f"{_pct(res[m]['per_deal'][d]['metrics']['all']['recall'])} "
+            f"({res[m]['per_deal'][d]['metrics']['all']['correct_shown']}/{res[m]['per_deal'][d]['metrics']['all']['gold_with_value']})"
+            for m in res) + f" | {first[d].get('cpu_seconds', '')} |")
+    fr = {f["deal"]: f for f in json.loads((ROOT / "eval" / "generalisation" / "first_runs.json").read_text())["runs"]}
+    before = [d for d in first if d in fr]
+    if before:
+        L += ["", "Before/after on held-out RHPs that had an earlier recorded first run (an older engine, scored then on "
+                  "the mandatory fields; `eval/generalisation/first_runs.json`):", "",
+              "| RHP | first run (recorded) | " + " | ".join(f"final {label.get(m, m)}" for m in res) + " |",
+              "|---|---|" + "---|" * len(res)]
+        for d in before:
+            f = fr[d].get("after_crash_fix") or fr[d]
+            L.append(f"| {d} | {f['correct']}/{f['n']}" + (" (after a crash fix)" if fr[d].get("crash") else "") + " | "
+                     + " | ".join(f"{res[m]['per_deal'][d]['metrics']['all']['correct_shown']}/"
+                                  f"{res[m]['per_deal'][d]['metrics']['all']['gold_with_value']}" for m in res) + " |")
+    for mode, r in res.items():
+        partial = {d: (s["usage"].get("errors") or []) + ([s["usage"]["fallback"]] if s["usage"].get("fallback") else [])
+                   for d, s in r["per_deal"].items()
+                   if (s.get("usage") or {}).get("fallback") or "HTTP 429" in ((s.get("usage") or {}).get("errors") or [])}
+        if mode == "llm" and partial:
+            L += ["", f"**Partial:** the model path did not run fully on {', '.join(partial)} ("
+                      f"{'; '.join(sorted({e for v in partial.values() for e in v}))}). Fields it never asked stay NOT FOUND."]
+    L += ["", f"List prices: {prices['source']} (checked {prices['checked']}); the run itself used the free tier "
+              "(billed USD 0)."]
+    uns = {d: s.get("unsourced_shown") for m, r in res.items() for d, s in r["per_deal"].items() if s.get("unsourced_shown")}
+    L += ["", "Values shown without a page and verbatim quote: " + (str(uns) if uns else "**0**") + "."]
+    last = list(res)[-1]
+    nf: dict[str, int] = {}
+    for s in res[last]["per_deal"].values():
+        for f in s["not_found"]:
+            key = f.split("@")[0]
+            nf[key] = nf.get(key, 0) + 1
+    reasons_p = ROOT / "eval" / "notfound_reasons.json"
+    reasons = json.loads(reasons_p.read_text()) if reasons_p.exists() else {}
+    L += ["", f"Top 10 NOT FOUND fields ({label.get(last, last)}; count over held-out RHPs and periods; reasons from "
+              "reading the pages after the run, `eval/notfound_reasons.json`):", "", "| field | misses | reason |", "|---|---|---|"]
+    L += [f"| `{k}` | {v} | {reasons.get(k, 'not yet analysed')} |"
+          for k, v in sorted(nf.items(), key=lambda x: (-x[1], x[0]))[:10]] or ["| none | | |"]
     return L
 
 

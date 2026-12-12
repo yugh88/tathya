@@ -148,7 +148,7 @@ def test_openai_without_key_fails_closed_and_key_never_leaks(monkeypatch):
     with pytest.raises(GatewayError, match="OPENAI_API_KEY not set"):
         ModelGateway(provider="openai").extract_json([], "x")
 
-    secret = "sk-test-SECRET-123"
+    secret = "sk-test-SECRET-123"  # noqa: S105 - a fake key for the leak test
     monkeypatch.setenv("OPENAI_API_KEY", secret)
 
     def boom(req, timeout=0):
@@ -202,3 +202,26 @@ def test_parse_json_reply_tolerates_prose_but_not_garbage():
         parse_json_reply("no json here")
     with pytest.raises(ValueError):
         parse_json_reply("[1, 2]")
+
+
+def test_gemini_model_list_moves_on_when_a_model_quota_is_spent(monkeypatch):
+    import urllib.error
+
+    from tathya.llm import gateway as G
+    monkeypatch.setenv("GEMINI_API_KEY", "g-test")
+    monkeypatch.setattr(G.time, "sleep", lambda s: None)
+    asked = []
+
+    def route(req, timeout=0):
+        model = req.full_url.split("/models/")[1].split(":")[0]
+        asked.append(model)
+        if model == "m-one":
+            raise urllib.error.HTTPError(req.full_url, 429, "quota", {}, None)
+        return _Resp({"candidates": [{"content": {"parts": [{"text": '{"a": 1}'}]}}], "usageMetadata": {}})
+    monkeypatch.setattr("urllib.request.urlopen", route)
+    gw = G.ModelGateway(provider="gemini", model="m-one, m-two", min_interval=0)
+    assert gw.extract_json([], "p") == {"a": 1}
+    assert asked == ["m-one", "m-one", "m-two"]  # one retry on the spent model, then the next model
+    assert gw.usage.models_used == {"m-two": 1} and gw.usage.model == "m-two"
+    assert gw.usage.tokens_by_model == {"m-two": [0, 0]}
+    assert gw.extract_json([], "p") == {"a": 1} and asked[-1] == "m-two"  # the spent model is not asked again

@@ -10,7 +10,7 @@ auto-accepted precision is at least 99% (leave-one-deal-out). Everything else is
 Model: L2 logistic regression (scikit-learn), stored as plain JSON coefficients (models/ranker.json), CPU-only.
 Training data: every engine run stored for DEV deals (all engine versions), labelled with the dev gold; held-out
 deals are refused (tathya.eval.splits.assert_dev).
-    python -m tathya.rank.ranker train
+    python -m tathya.rank.ranker train      (python -m tathya.rank.ranker compare: logistic vs LightGBM)
 """
 from __future__ import annotations
 
@@ -112,7 +112,7 @@ def _correct(g: dict, f: dict) -> bool:
 def _run_files(deal: str) -> list[pathlib.Path]:
     d = ROOT / "var" / "runs" if deal == "tonbo" else ROOT / "var" / "deals" / deal / "runs"
     files = sorted(p for p in d.glob("RUN-*.json"))
-    first = ROOT / "var" / "first_runs" / f"{deal}.json"
+    first = ROOT / "eval" / "generalisation" / "first_runs" / f"{deal}.json"  # tracked copy of the frozen first run
     return files + ([first] if first.exists() else [])
 
 
@@ -195,6 +195,37 @@ def train(deals: list[str] | None = None, C: float = 1.0) -> dict[str, Any]:
     return model
 
 
+def compare(deals: list[str] | None = None) -> dict[str, Any]:
+    """Logistic regression vs LightGBM (CPU), same features, same leave-one-deal-out protocol: out-of-fold scores
+    for every candidate, then the share auto-accepted at >= 99% precision and the ROC AUC. Writes eval/ranker_compare.json."""
+    import lightgbm as lgb
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import roc_auc_score
+    deals = deals or list(splits.dev())
+    X, y, grp = dataset(deals)
+    makers = {"logistic": lambda: LogisticRegression(C=1.0, max_iter=2000, fit_intercept=False),
+              "lightgbm": lambda: lgb.LGBMClassifier(n_estimators=200, learning_rate=0.05, num_leaves=8,
+                                                     min_child_samples=10, device_type="cpu", verbose=-1)}
+    out: dict[str, Any] = {"n_candidates": len(y), "n_wrong": len(y) - sum(y), "deals": sorted(set(grp)),
+                           "protocol": "leave-one-deal-out on DEV; threshold = lowest score with pooled OOF precision >= 99%"}
+    for name, mk in makers.items():
+        oof = [0.0] * len(y)
+        for d in sorted(set(grp)):
+            tr = [i for i in range(len(y)) if grp[i] != d]
+            te = [i for i in range(len(y)) if grp[i] == d]
+            m = mk().fit([X[i] for i in tr], [y[i] for i in tr])
+            for i, pr in zip(te, m.predict_proba([X[i] for i in te])[:, 1], strict=True):
+                oof[i] = float(pr)
+        t, prec, share = choose_threshold(oof, y)
+        out[name] = {"auc": round(float(roc_auc_score(y, oof)), 4), "precision_at_threshold": round(prec, 4),
+                     "share_auto_accepted": round(share, 4), "threshold": t}
+    out["kept"] = "lightgbm" if out["lightgbm"]["share_auto_accepted"] > out["logistic"]["share_auto_accepted"] + 0.05 \
+        else "logistic"
+    out["rule"] = "LightGBM replaces logistic only if it auto-accepts >5 points more at the same 99% precision"
+    (ROOT / "eval" / "ranker_compare.json").write_text(json.dumps(out, indent=1))
+    return out
+
+
 def apply_ranker(run: dict, model: dict | None = None) -> dict[str, int]:
     """Set each shown value's status from the ranker: auto-accept (verified) or needs_review. Values unchanged."""
     model = model or json.loads(MODEL.read_text())
@@ -225,3 +256,5 @@ if __name__ == "__main__":
         m = train()
         print(json.dumps({k: v for k, v in m.items() if k != "coef"}, indent=1))
         print(dict(zip(m["features"], [round(c, 2) for c in m["coef"]], strict=True)))
+    elif sys.argv[1:] == ["compare"]:
+        print(json.dumps(compare(), indent=1))

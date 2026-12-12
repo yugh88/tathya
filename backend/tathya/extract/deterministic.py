@@ -502,13 +502,16 @@ def objects_and_profile(doc: Doc) -> list[ExtractedFieldRecord]:
         doc.find_pages(r"RISK FACTORS", flags=0, start=20, end=60)
     if rf:
         # sequential parser: accept headings numbered 1, 2, 3 ... in document order (robust to any first word)
-        expected, k = 1, 0
+        expected, k, ir_page = 1, 0, None
         for p in range(rf[0], min(rf[0] + 25, len(doc.pages) + 1)):
             txt_p = doc.page(p).norm()
+            if k == 0 and ir_page is not None and p > ir_page + 1:
+                break  # risk 1 starts right under "Internal Risks"; a later "1." is a cross-reference (OCR lost the number)
             if k == 0:  # numbered lists before the "Internal Risks" heading (definitions, notes) are not risks
                 ir = re.search(r"\bINTERNAL RISK(?:S| FACTORS)?\b", txt_p, re.I)
                 if ir:
                     txt_p = txt_p[ir.end():]
+                    ir_page = p if ir_page is None else ir_page
             # "2.We depend ..." (no space) and decimals inside the heading ("derive 41.31% of ...") are allowed
             for m in re.finditer(r"(?:^|\s)(\d{1,2})\.\s*([A-Z](?:[^.]|\.(?=\d)){30,600}?\.)", txt_p):
                 if int(m.group(1)) != expected:

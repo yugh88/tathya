@@ -128,6 +128,10 @@ def table_row(page: Page, label_rx: str, ncols: int, max_label_lines: int = 2, o
             pn = try_num(lines[j])
             parts = lines[j].split()
             if pn is None and len(parts) > 1 and all(try_num(x) is not None for x in parts):
+                if len(nums) + len(parts) > ncols:
+                    # one line holds more figures than the header has periods (an OCR-wrapped header lost a column):
+                    # which figure belongs to which period is ambiguous, so the row is not read (NOT FOUND, no guess)
+                    return None
                 nums.extend(try_num(x) for x in parts)  # two columns merged on one text line
                 used.append(lines[j])
                 j += 1
