@@ -45,6 +45,7 @@ Status words used throughout: PASS, FAIL, CONDITIONAL, MANUAL REVIEW, BLOCKED, N
 
 - Python **3.12**, Node **20** or later, `make`, and about 2 GB free disk.
 - macOS or Linux; on Windows, use WSL.
+- Optional: LibreOffice (`soffice` on the PATH) for the IC Note PDF; without it the Word file and everything else are still produced.
 - No API key is needed. The model path is off unless you turn it on (see the end of this section).
 
 ### 1. Get the code
