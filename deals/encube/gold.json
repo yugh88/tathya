@@ -410,8 +410,9 @@
    "page": 94,
    "period": "6M-2026-09-30",
    "printed": "82",
-   "quote": "income 10,919 8,849 19,118 13,690 10,982 Expenses Cost of materials consumed",
-   "quote_page": 94
+   "quote": "Finance costs 82 88 174 191 172",
+   "quote_page": 94,
+   "note": "quote corrected 2026-12-12: earlier quote matched the value inside another number"
   },
   {
    "field_id": "finance_costs@6M-2025-09-30",
@@ -938,8 +939,9 @@
    "page": 93,
    "period": "FY2024",
    "printed": "381",
-   "quote": "2,526 Financial assets (i) Investments 1,381 1,668 2,981 2,177 920 (ii)",
-   "quote_page": 93
+   "quote": "Cash and cash equivalents 404 586 541 465 381",
+   "quote_page": 93,
+   "note": "quote corrected 2026-12-12: earlier quote matched the value inside another number"
   },
   {
    "field_id": "total_assets@AT-2026-09-30",

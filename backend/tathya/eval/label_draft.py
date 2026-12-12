@@ -8,6 +8,8 @@ as "absent" unless the page states them.
 
 Usage (local model served by `mlx_lm.server --model mlx-community/Qwen2.5-7B-Instruct-4bit --port 8080`):
     TATHYA_LLM_PROVIDER=mlx python -m tathya.eval.label_draft veritas [more deals...]
+    TATHYA_LLM_PROVIDER=mlx python -m tathya.eval.label_draft --full atomberg [...]   # add the non-mandatory fields
+                                                                                     # to an existing draft (held-out)
 """
 from __future__ import annotations
 
@@ -42,7 +44,30 @@ GROUPS: list[tuple[str, list[str], str]] = [
     ("risks", ["risk_01", "risk_02", "risk_03"], "risk"),
 ]
 
+# --full: the remaining (non-mandatory) fields, so a held-out RHP is labelled on every field the engine reports
+EXTRA_GROUPS: list[tuple[str, list[str], str]] = [
+    ("cover2", ["registrar", "anchor_bid_date", "listing_exchanges"], "cover"),
+    ("structure", ["nii_portion_pct", "rii_portion_pct"], "retrieve"),
+    ("basis2", ["peer_pe_low"], "retrieve"),
+    ("narrative", ["business_summary", "industry_summary", "issuer_rating"], "retrieve"),
+]
+EXTRA_FIN = ((["other_income", "total_income", "total_expenses"], r"profit and loss"),
+             (["total_assets", "inventories", "trade_receivables", "lt_borrowings", "st_borrowings"],
+              r"assets and liabilities"))
+BASIS_PERIODIC = ["ronw_reported", "nav_per_share"]
+
 HINTS = {
+    "nii_portion_pct": "percentage of the offer for Non-Institutional Investors/Bidders (e.g. 15)",
+    "rii_portion_pct": "percentage of the offer for Retail Individual Investors/Bidders (e.g. 35)",
+    "peer_pe_low": "industry/peer P/E LOWEST stated in Basis for Offer Price",
+    "business_summary": "the first sentence of the business overview (\"We are ...\")",
+    "industry_summary": "the first sentence of the industry overview",
+    "issuer_rating": "the company's own credit rating and the agency, if stated (null if none)",
+    "listing_exchanges": "the stock exchanges where the shares are proposed to be listed",
+    "registrar": "the registrar to the offer (company name)",
+    "anchor_bid_date": "anchor investor bidding date as printed (null if [●])",
+    "ronw_reported": "Return on Net Worth (%) for that fiscal year, from Basis for Offer Price",
+    "nav_per_share": "Net Asset Value per equity share (₹) as at that date, from Basis for Offer Price",
     "issue_type": "LABEL: 'Book Built' or 'Fixed Price' (the issue method printed on the cover)",
     "promoter_ofs_row_01": "number of equity shares offered by the FIRST selling shareholder listed",
     "fresh_issue_shares": "number of equity shares in the fresh issue; 0 if there is no fresh issue; null if only a "
@@ -176,7 +201,7 @@ def _to_number(printed: str) -> Decimal | None:
     return -d if neg else d
 
 
-def draft(deal: str, gw: ModelGateway, log=print) -> dict[str, Any]:
+def draft(deal: str, gw: ModelGateway, log=print, full: bool = False) -> dict[str, Any]:
     path = _rhp(deal)
     sha = hashlib.sha256(path.read_bytes()).hexdigest()
     pages = parse_pdf(path, ROOT / "var" / "cache", sha, ocr=True)
@@ -184,6 +209,11 @@ def draft(deal: str, gw: ModelGateway, log=print) -> dict[str, Any]:
     ret = Retriever(pages, idx)
     out: dict[str, Any] = {}
     t0 = time.time()
+    prior = None
+    if full:  # add the remaining fields to the existing mandatory draft; drafted fields are kept as they are
+        prior = json.loads((ROOT / "deals" / deal / "gold_draft.json").read_text())
+        if prior.get("rhp_sha256") != sha:
+            raise SystemExit(f"{deal}: draft was made from a different RHP file")
 
     def ask(fields: list[str], nos: list[int], extra: str = "") -> None:
         nos = sorted(set(nos))[:4]
@@ -218,7 +248,7 @@ def draft(deal: str, gw: ModelGateway, log=print) -> dict[str, Any]:
                 out[f] = {"field_id": f, "printed": str(r["value"]), "page": r.get("page"), "quote": None,
                           "status": "not_located: value not found verbatim on any page shown", "pages_shown": nos}
 
-    for _name, fields, how in GROUPS:
+    for _name, fields, how in (EXTRA_GROUPS if full else GROUPS):
         if how == "cover":
             ask(fields, [1, 2, 3])
         elif how == "risk":
@@ -232,8 +262,11 @@ def draft(deal: str, gw: ModelGateway, log=print) -> dict[str, Any]:
             ask(fields, nos)
 
     # financials: one call per statement page, all periods at once
-    for fam_set, rx in ((["revenue_ops", "pat", "pbt", "finance_costs", "dep_amort", "eps_basic", "eps_diluted"],
-                         r"profit and loss"), (["total_equity", "cash"], r"assets and liabilities")):
+    fin_sets = EXTRA_FIN if full else (
+        (["revenue_ops", "pat", "pbt", "finance_costs", "dep_amort", "eps_basic", "eps_diluted"], r"profit and loss"),
+        (["total_equity", "cash"], r"assets and liabilities"))
+    fy_periods: list[str] = []
+    for fam_set, rx in fin_sets:
         cand = [p for p in idx.pages("summary_financials") if re.search(rx, pages[p - 1].text, re.I)]
         if not cand:
             cand = [p for p, _ in ret.top_pages(fam_set[0] + "@FY", k=2)]
@@ -244,6 +277,7 @@ def draft(deal: str, gw: ModelGateway, log=print) -> dict[str, Any]:
         scale = detect_scale(pages[pno - 1].text)
         periods = [fy_of(x) if x.startswith("AT-") else x for x in periods]  # gold: AT-YYYY-03-31 -> FYYYYY
         fids = [f"{fam}@{per}" for fam in fam_set for per in periods]
+        fy_periods = fy_periods or [x for x in periods if x.startswith("FY")]
         if not fids:
             continue
         extra = (f"The statement columns are, in order: {', '.join(periods)}. Field names are '<item>@<period>'. "
@@ -257,6 +291,22 @@ def draft(deal: str, gw: ModelGateway, log=print) -> dict[str, Any]:
                 r["scale"] = None if is_eps else (scale[0] if scale else None)
                 if n is not None:
                     r["expected"] = str(n if is_eps or not scale else n * SCALES[scale[0]])
+    if full:
+        if fy_periods:  # RoNW per fiscal year and NAV as at the latest one, from the Basis for Offer Price pages
+            fids = [f"ronw_reported@{x}" for x in fy_periods] + [f"nav_per_share@{fy_periods[0]}"]
+            nos = [p for p, _ in ret.top_pages("ronw_reported@" + fy_periods[0], k=2)] + \
+                  [p for p, _ in ret.top_pages("nav_per_share@" + fy_periods[0], k=1)]
+            ask(fids, nos, f"Field names are '<item>@<fiscal year>' for fiscal years {', '.join(fy_periods)}.")
+        merged = dict(prior["fields"])
+        for f, v in out.items():
+            merged.setdefault(f, v)
+        prior["fields"] = merged
+        prior["full_pass"] = {"drafted_on": dt.date.today().isoformat(), "fields_added": sorted(out),
+                              "calls": gw.usage.calls, "seconds": round(time.time() - t0, 1)}
+        (ROOT / "deals" / deal / "gold_draft.json").write_text(json.dumps(prior, indent=1, ensure_ascii=False))
+        n_ok = sum(1 for v in out.values() if v.get("status") == "located_on_page")
+        log(f"{deal} (full pass): {n_ok}/{len(out)} added values located verbatim, {gw.usage.calls} calls")
+        return prior
     # derived labels, decided from the cover text rather than by the model
     cover = [(n, ln) for n in (1, 2, 3) if n <= len(pages) for ln in pages[n - 1].text.splitlines()]
     for f, rx, val in (("issue_type", r"book[- ]buil", "Book Built"), ("issue_type", r"fixed price", "Fixed Price")):
@@ -283,5 +333,7 @@ def draft(deal: str, gw: ModelGateway, log=print) -> dict[str, Any]:
 
 if __name__ == "__main__":
     gw = ModelGateway(timeout=600)
-    for d in sys.argv[1:]:
-        draft(d, gw)
+    args = sys.argv[1:]
+    full = "--full" in args
+    for d in [a for a in args if a != "--full"]:
+        draft(d, gw, full=full)

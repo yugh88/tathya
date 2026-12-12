@@ -1,0 +1,47 @@
+deal: swara
+split: heldout
+board: mainboard
+labelled_by: "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages (the cover call returned nothing, so the cover was labelled by the reviewer from pages 1-3); every value located verbatim on its page by code"
+reviewed_by: "Claude Code: HELD-OUT, reviewed against the RHP pages only (the rules engine was not run on this RHP before the gold was frozen); every value read on its page, corrections below"
+reviewed_on: "2026-12-12"
+accept_located: true
+overrides:
+  company_name: {expected_contains: ["SWARA BABY PRODUCTS LIMITED"], page: 1, quote_find: "SWARA BABY PRODUCTS LIMITED"}
+  cin: {expected_contains: ["U36999MP2016PLC068986"], page: 1, quote_find: "U36999MP2016PLC068986"}
+  promoters: {expected_contains: ["ALOK BIRLA", "SANGITA BIRLA", "UDIT ALOK BIRLA", "BRAINBEES SOLUTIONS LIMITED"], page: 1, quote_find: "OUR PROMOTERS: ALOK BIRLA"}
+  face_value: {expected: "2", page: 1, quote_find: "The face value of the Equity Shares of our Company is ₹ 2 each"}
+  fresh_issue_shares: {absent: "[●] Equity Shares aggregating up to ₹5,000.00 million (amount only)."}
+  ofs_shares: {absent: "[●] Equity Shares aggregating up to ₹3,000.00 million (amount only)."}
+  brlms: {expected_contains: ["JM Financial Limited", "Avendus Capital Private Limited"], page: 2, quote_find: "JM Financial Limited"}
+  bid_open_date: {expected_contains: ["DECEMBER 2, 2026"], page: 2, quote_find: "DECEMBER 2,"}
+  bid_close_date: {expected_contains: ["DECEMBER 4, 2026"], page: 2, quote_find: "DECEMBER 4,"}
+  qib_portion_pct: {expected: "50", page: 3, quote_find: "not more than 50% of the Net Offer"}
+  promoter_ofs_row_01: {absent: "Brainbees Solutions Limited offers [●] Equity Shares aggregating up to ₹1,500.00 million (amount only)."}
+  pre_offer_shares: {expected: "244284747", page: 113, printed: "244,284,747", quote_find: "244,284,747 Equity Shares of face value of ₹2 each"}
+  post_offer_shares: {absent: "[●] (capital after the offer shown as [●])."}
+  promoter_group_pre_shares: {expected: "244284747", page: 131, printed: "244,284,747", quote_find: "244,284,747", why: "shareholding-pattern row (A) Promoters and Promoter Group: 100%"}
+  peer_pe_avg: {absent: "No listed peers: 'There are no listed companies in India or abroad whose business model is comparable' (p175)."}
+  objects_of_offer: {expected_contains: ["Part-financing the capital expenditure towards setting up of a new manufacturing facility"], page: 140, quote_find: "Part-financing the capital expenditure", why: "the draft quoted the offer description, not the objects"}
+  company_receives_proceeds: {expected_contains: ["Yes"], page: 1, quote_find: "5,000.00", why: "fresh issue aggregating up to ₹5,000.00 million"}
+  risk_01: {expected_contains: ["We manufacture our products at four Manufacturing Facilities"], page: 29, quote_find: "We manufacture our products at four"}
+  risk_02: {expected_contains: ["Revenue from our top 10 customers"], page: 29, quote_find: "Revenue from our top 10 customers"}
+  risk_03: {expected_contains: ["We propose to utilize a significant portion of the Net Proceeds"], page: 31, quote_find: "We propose to utilize a significant portion"}
+  price_band_low: {absent: "[●] in the RHP"}
+  price_band_high: {absent: "[●] in the RHP"}
+  lot_size: {absent: "[●] in the RHP"}
+  # --- full pass (non-mandatory fields), reviewed against pages 2, 3, 71, 93, 94, 175, 176, 213, 267 ---
+  anchor_bid_date: {expected_contains: ["DECEMBER 1, 2026"], page: 2, quote_find: "DECEMBER 1,"}
+  listing_exchanges: {expected_contains: ["BSE", "National Stock Exchange"], page: 2, quote_find: "proposed to be listed on the Stock Exchanges being BSE"}
+  registrar: {expected_contains: ["MUFG Intime India"], page: 2, quote_find: "MUFG Intime India Private"}
+  nii_portion_pct: {expected: "15", page: 3, quote_find: "not less than 15% of the Net Offer shall be available for allocation to NIIs"}
+  rii_portion_pct: {expected: "35", page: 3, quote_find: "not less than 35% of the Net Offer shall be available for allocation to RIIs"}
+  peer_pe_low: {absent: "No listed peers (p175)."}
+  issuer_rating: {expected_contains: ["Crisil A-/Stable"], page: 71, quote_find: "Crisil A-/Stable", why: "company's cash-credit rating by Crisil Ratings Limited"}
+  business_summary: {expected_contains: ["disposable consumer hygiene products"], page: 267, quote_find: "We are a specialized, independent manufacturer", why: "the draft took a risk-factor sentence"}
+  industry_summary: {expected_contains: ["hygiene products market"], page: 213, quote_find: "The hygiene products market in India"}
+  nav_per_share@FY2026: {expected: "22.65", page: 176, printed: "22.65", quote_find: "22.65", why: "as at March 31, 2026; the draft took June 30, 2026 (23.35)"}
+  inventories@FY2026: {expected: "235098000", page: 93, printed: "2,350.98", quote_find: "2,350.98", why: "March 31, 2026 column; the draft repeated the June column"}
+  trade_receivables@FY2026: {expected: "136692000", page: 93, printed: "1,366.92", quote_find: "1,366.92"}
+  total_assets@FY2026: {expected: "1368197000", page: 93, printed: "13,681.97", quote_find: "13,681.97"}
+  lt_borrowings@FY2026: {expected: "229010000", page: 93, printed: "2,290.10", quote_find: "2,290.10"}
+  st_borrowings@FY2026: {expected: "214051000", page: 93, printed: "2,140.51", quote_find: "2,140.51"}

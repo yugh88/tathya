@@ -2,7 +2,7 @@
 import pathlib
 
 from docx import Document
-from docx.shared import Pt, RGBColor, Cm
+from docx.shared import Cm, Pt, RGBColor
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 d = Document()

@@ -1,0 +1,1109 @@
+{
+ "case": "swara_RHP.pdf (mainboard)",
+ "labelled_by": "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages (the cover call returned nothing, so the cover was labelled by the reviewer from pages 1-3); every value located verbatim on its page by code",
+ "reviewed_by": "Claude Code: HELD-OUT, reviewed against the RHP pages only (the rules engine was not run on this RHP before the gold was frozen); every value read on its page, corrections below",
+ "labelled_on": "2026-12-12",
+ "status": "corpus gold: critical mandatory fields; team-reviewed, not an organiser answer key",
+ "split": "heldout",
+ "rhp_sha256": "d7d13c265d9ba30c660edd70a00cde588b7f714f09c97c5b4f02471c430f36d6",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending: random 10% hand check by the team",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 1,
+   "quote": "SWARA BABY PRODUCTS LIMITED",
+   "expected_contains": [
+    "SWARA BABY PRODUCTS LIMITED"
+   ]
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 1,
+   "quote": "CORPORATE IDENTITY NUMBER: U36999MP2016PLC068986",
+   "expected_contains": [
+    "U36999MP2016PLC068986"
+   ]
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 1,
+   "quote": "OUR PROMOTERS: ALOK BIRLA, SANGITA BIRLA, UDIT ALOK BIRLA, BRAINBEES SOLUTIONS LIMITED AND",
+   "expected_contains": [
+    "ALOK BIRLA",
+    "SANGITA BIRLA",
+    "UDIT ALOK BIRLA",
+    "BRAINBEES SOLUTIONS LIMITED"
+   ]
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Built Offer",
+   "expected_contains": [
+    "Book Built"
+   ]
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 1,
+   "quote": "The face value of the Equity Shares of our Company is ₹ 2 each. The Offer Price, Floor Price and the Cap Price, as determined by our",
+   "expected": "2",
+   "unit": "INR/share"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "absent",
+   "note": "[●] Equity Shares aggregating up to ₹5,000.00 million (amount only)."
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "absent",
+   "note": "[●] Equity Shares aggregating up to ₹3,000.00 million (amount only)."
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 2,
+   "quote": "JM Financial Limited",
+   "expected_contains": [
+    "JM Financial Limited",
+    "Avendus Capital Private Limited"
+   ]
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 2,
+   "quote": "DECEMBER 2,",
+   "expected_contains": [
+    "DECEMBER 2, 2026"
+   ]
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 2,
+   "quote": "DECEMBER 4,",
+   "expected_contains": [
+    "DECEMBER 4, 2026"
+   ]
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 3,
+   "quote": "Regulations wherein not more than 50% of the Net Offer shall be available for allocation on a proportionate basis to QIBs ( “QIB Portion”), provided that our Company in consultation with the BRLMs, may allocate up to 60% of the QIB Portion",
+   "expected": "50",
+   "unit": "%"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "absent",
+   "note": "Brainbees Solutions Limited offers [●] Equity Shares aggregating up to ₹1,500.00 million (amount only)."
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 113,
+   "quote": "244,284,747 Equity Shares of face value of ₹2 each",
+   "expected": "244284747",
+   "unit": "shares",
+   "printed": "244,284,747"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "absent",
+   "note": "[●] (capital after the offer shown as [●])."
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 131,
+   "quote": "244,284,747",
+   "expected": "244284747",
+   "unit": "shares",
+   "printed": "244,284,747",
+   "note": "shareholding-pattern row (A) Promoters and Promoter Group: 100%"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "absent",
+   "note": "No listed peers: 'There are no listed companies in India or abroad whose business model is comparable' (p175)."
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 140,
+   "quote": "1. Part-financing the capital expenditure towards setting up of a new manufacturing facility of our Company at",
+   "expected_contains": [
+    "Part-financing the capital expenditure towards setting up of a new manufacturing facility"
+   ],
+   "note": "the draft quoted the offer description, not the objects"
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 1,
+   "quote": "5,000.00",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "fresh issue aggregating up to ₹5,000.00 million"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 29,
+   "quote": "We manufacture our products at four Manufacturing Facilities, all of which are located in the state of",
+   "expected_contains": [
+    "We manufacture our products at four Manufacturing Facilities"
+   ]
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 29,
+   "quote": "Revenue from our top 10 customers comprises a significant portion of our revenue from operations",
+   "expected_contains": [
+    "Revenue from our top 10 customers"
+   ]
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 31,
+   "quote": "We propose to utilize a significant portion of the Net Proceeds towards funding our capital expenditure",
+   "expected_contains": [
+    "We propose to utilize a significant portion of the Net Proceeds"
+   ]
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "3,228.84",
+   "expected": "3228840000.00",
+   "unit": "INR",
+   "printed": "3,228.84",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "11,639.00",
+   "expected": "11639000000.00",
+   "unit": "INR",
+   "printed": "11,639.00",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "9,429.76",
+   "expected": "9429760000.00",
+   "unit": "INR",
+   "printed": "9,429.76",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "7,499.60",
+   "expected": "7499600000.00",
+   "unit": "INR",
+   "printed": "7,499.60",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "166.07",
+   "expected": "166070000.00",
+   "unit": "INR",
+   "printed": "166.07",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "955.89",
+   "expected": "955890000.00",
+   "unit": "INR",
+   "printed": "955.89",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "806.73",
+   "expected": "806730000.00",
+   "unit": "INR",
+   "printed": "806.73",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "939.71",
+   "expected": "939710000.00",
+   "unit": "INR",
+   "printed": "939.71",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "212.71",
+   "expected": "212710000.00",
+   "unit": "INR",
+   "printed": "212.71",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "1,220.20",
+   "expected": "1220200000.00",
+   "unit": "INR",
+   "printed": "1,220.20",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "1,020.49",
+   "expected": "1020490000.00",
+   "unit": "INR",
+   "printed": "1,020.49",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "1,186.73",
+   "expected": "1186730000.00",
+   "unit": "INR",
+   "printed": "1,186.73",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "55.73",
+   "expected": "55730000.00",
+   "unit": "INR",
+   "printed": "55.73",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "197.10",
+   "expected": "197100000.00",
+   "unit": "INR",
+   "printed": "197.10",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "230.57",
+   "expected": "230570000.00",
+   "unit": "INR",
+   "printed": "230.57",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "110.78",
+   "expected": "110780000.00",
+   "unit": "INR",
+   "printed": "110.78",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "156.57",
+   "expected": "156570000.00",
+   "unit": "INR",
+   "printed": "156.57",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "510.40",
+   "expected": "510400000.00",
+   "unit": "INR",
+   "printed": "510.40",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "376.13",
+   "expected": "376130000.00",
+   "unit": "INR",
+   "printed": "376.13",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "238.38",
+   "expected": "238380000.00",
+   "unit": "INR",
+   "printed": "238.38",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "0.68",
+   "expected": "0.68",
+   "unit": "INR/share",
+   "printed": "0.68",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "4.24",
+   "expected": "4.24",
+   "unit": "INR/share",
+   "printed": "4.24",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "3.69",
+   "expected": "3.69",
+   "unit": "INR/share",
+   "printed": "3.69",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "4.35",
+   "expected": "4.35",
+   "unit": "INR/share",
+   "printed": "4.35",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "0.67",
+   "expected": "0.67",
+   "unit": "INR/share",
+   "printed": "0.67",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "4.24",
+   "expected": "4.24",
+   "unit": "INR/share",
+   "printed": "4.24",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "3.69",
+   "expected": "3.69",
+   "unit": "INR/share",
+   "printed": "3.69",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "4.35",
+   "expected": "4.35",
+   "unit": "INR/share",
+   "printed": "4.35",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "5,704.74",
+   "expected": "5704740000.00",
+   "unit": "INR",
+   "printed": "5,704.74",
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "5,532.15",
+   "expected": "5532150000.00",
+   "unit": "INR",
+   "printed": "5,532.15",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "3,999.22",
+   "expected": "3999220000.00",
+   "unit": "INR",
+   "printed": "3,999.22",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "3,193.56",
+   "expected": "3193560000.00",
+   "unit": "INR",
+   "printed": "3,193.56",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "18.99",
+   "expected": "18990000.00",
+   "unit": "INR",
+   "printed": "18.99",
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "12.73",
+   "expected": "12730000.00",
+   "unit": "INR",
+   "printed": "12.73",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "0.10",
+   "expected": "100000.00",
+   "unit": "INR",
+   "printed": "0.10",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "0.47",
+   "expected": "470000.00",
+   "unit": "INR",
+   "printed": "0.47",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 2,
+   "quote": "MUFG Intime India Private",
+   "expected_contains": [
+    "MUFG Intime India"
+   ]
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 2,
+   "quote": "DECEMBER 1,",
+   "expected_contains": [
+    "DECEMBER 1, 2026"
+   ]
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 2,
+   "quote": "The Equity Shares that will be offered through this Red Herring Prospectus are proposed to be listed on the Stock Exchanges being BSE",
+   "expected_contains": [
+    "BSE",
+    "National Stock Exchange"
+   ]
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 3,
+   "quote": "to the remaining QIB Portion for proportionate allocation to QIBs. Further, not less than 15% of the Net Offer shall be available for allocation to NIIs (“Non-Institutional Portion”) of which one-third of the Non-Institutional Portion shall be",
+   "expected": "15",
+   "unit": null
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 3,
+   "quote": "received at or above the Offer Price. Further, not less than 35% of the Net Offer shall be available for allocation to RIIs (“Retail Category”), in accordance with the SEBI ICDR Regulations, subject to valid Bids being received from them at or",
+   "expected": "35",
+   "unit": null
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "absent",
+   "note": "No listed peers (p175)."
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 267,
+   "quote": "We are a specialized, independent manufacturer of disposable consumer hygiene products, across baby care, adult",
+   "expected_contains": [
+    "disposable consumer hygiene products"
+   ],
+   "note": "the draft took a risk-factor sentence"
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 213,
+   "quote": "The hygiene products market in India, comprising baby diapers, adult incontinence products, feminine hygiene",
+   "expected_contains": [
+    "hygiene products market"
+   ]
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "text",
+   "doc": "swara_RHP.pdf",
+   "page": 71,
+   "quote": "Crisil A-/Stable",
+   "expected_contains": [
+    "Crisil A-/Stable"
+   ],
+   "note": "company's cash-credit rating by Crisil Ratings Limited"
+  },
+  {
+   "field_id": "other_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "119.45",
+   "expected": "119450000.00",
+   "unit": "INR",
+   "printed": "119.45",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "485.42",
+   "expected": "485420000.00",
+   "unit": "INR",
+   "printed": "485.42",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "166.89",
+   "expected": "166890000.00",
+   "unit": "INR",
+   "printed": "166.89",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "166.46",
+   "expected": "166460000.00",
+   "unit": "INR",
+   "printed": "166.46",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "3,348.29",
+   "expected": "3348290000.00",
+   "unit": "INR",
+   "printed": "3,348.29",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "12,124.42",
+   "expected": "12124420000.00",
+   "unit": "INR",
+   "printed": "12,124.42",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "9,596.65",
+   "expected": "9596650000.00",
+   "unit": "INR",
+   "printed": "9,596.65",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "7,666.06",
+   "expected": "7666060000.00",
+   "unit": "INR",
+   "printed": "7,666.06",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "3,135.58",
+   "expected": "3135580000.00",
+   "unit": "INR",
+   "printed": "3,135.58",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "10,904.22",
+   "expected": "10904220000.00",
+   "unit": "INR",
+   "printed": "10,904.22",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "8,576.16",
+   "expected": "8576160000.00",
+   "unit": "INR",
+   "printed": "8,576.16",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 94,
+   "quote": "6,479.33",
+   "expected": "6479330000.00",
+   "unit": "INR",
+   "printed": "6,479.33",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_assets@AT-2026-06-30",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "14,371.54",
+   "expected": "14371540000.00",
+   "unit": "INR",
+   "printed": "14,371.54",
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "13,681.97",
+   "expected": "1368197000",
+   "unit": "INR",
+   "printed": "13,681.97",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "10,023.13",
+   "expected": "10023130000.00",
+   "unit": "INR",
+   "printed": "10,023.13",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "7,801.46",
+   "expected": "7801460000.00",
+   "unit": "INR",
+   "printed": "7,801.46",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "inventories@AT-2026-06-30",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "2,904.46",
+   "expected": "2904460000.00",
+   "unit": "INR",
+   "printed": "2,904.46",
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "2,350.98",
+   "expected": "235098000",
+   "unit": "INR",
+   "printed": "2,350.98",
+   "period": "FY2026",
+   "note": "March 31, 2026 column; the draft repeated the June column"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "2,234.74",
+   "expected": "2234740000.00",
+   "unit": "INR",
+   "printed": "2,234.74",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "1,795.85",
+   "expected": "1795850000.00",
+   "unit": "INR",
+   "printed": "1,795.85",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "1,190.82",
+   "expected": "1190820000.00",
+   "unit": "INR",
+   "printed": "1,190.82",
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "1,366.92",
+   "expected": "136692000",
+   "unit": "INR",
+   "printed": "1,366.92",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "1,049.10",
+   "expected": "1049100000.00",
+   "unit": "INR",
+   "printed": "1,049.10",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "557.14",
+   "expected": "557140000.00",
+   "unit": "INR",
+   "printed": "557.14",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "2,261.99",
+   "expected": "2261990000.00",
+   "unit": "INR",
+   "printed": "2,261.99",
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "2,290.10",
+   "expected": "229010000",
+   "unit": "INR",
+   "printed": "2,290.10",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "1,612.96",
+   "expected": "1612960000.00",
+   "unit": "INR",
+   "printed": "1,612.96",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "1,395.19",
+   "expected": "1395190000.00",
+   "unit": "INR",
+   "printed": "1,395.19",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "2,176.38",
+   "expected": "2176380000.00",
+   "unit": "INR",
+   "printed": "2,176.38",
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "2,140.51",
+   "expected": "214051000",
+   "unit": "INR",
+   "printed": "2,140.51",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "1,935.28",
+   "expected": "1935280000.00",
+   "unit": "INR",
+   "printed": "1,935.28",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 93,
+   "quote": "1,205.57",
+   "expected": "1205570000.00",
+   "unit": "INR",
+   "printed": "1,205.57",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 175,
+   "quote": "17.28",
+   "expected": "17.28",
+   "unit": "INR",
+   "printed": "17.28",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 175,
+   "quote": "20.17",
+   "expected": "20.17",
+   "unit": "INR",
+   "printed": "20.17",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 175,
+   "quote": "29.43",
+   "expected": "29.43",
+   "unit": "INR",
+   "printed": "29.43",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "type": "number",
+   "doc": "swara_RHP.pdf",
+   "page": 176,
+   "quote": "22.65",
+   "expected": "22.65",
+   "unit": "INR",
+   "printed": "22.65",
+   "period": "FY2026",
+   "note": "as at March 31, 2026; the draft took June 30, 2026 (23.35)"
+  }
+ ]
+}

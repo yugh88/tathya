@@ -1,0 +1,1148 @@
+{
+ "case": "matangi_RHP.pdf (mainboard)",
+ "labelled_by": "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages (no financial statement was drafted: the heading reads 'PROFIT & LOSS'; the reviewer labelled the statements from pages 72 and 74); every value located verbatim on its page by code",
+ "reviewed_by": "Claude Code: HELD-OUT, reviewed against the RHP pages only (the rules engine was not run on this RHP before the gold was frozen); every value read on its page, corrections below",
+ "labelled_on": "2026-12-12",
+ "status": "corpus gold: critical mandatory fields; team-reviewed, not an organiser answer key",
+ "split": "heldout",
+ "rhp_sha256": "78440b4c014047e2a150f040d26655be30bffe47a94688aedd1275028641f23f",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending: random 10% hand check by the team",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 1,
+   "quote": "MATANGI RUBBER LIMITED",
+   "expected_contains": [
+    "MATANGI RUBBER LIMITED"
+   ]
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 1,
+   "quote": "CORPORATE IDENTITY NUMBER: U74999DL2004PLC127108",
+   "expected_contains": [
+    "U74999DL2004PLC127108"
+   ]
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 1,
+   "quote": "OUR PROMOTERS: MOHIT GUPTA, MANJU GUPTA, RADHIKA GUPTA AND VANDANA RUBBER AND CHEMICALS PRIVATE",
+   "expected_contains": [
+    "MOHIT GUPTA",
+    "MANJU GUPTA",
+    "RADHIKA GUPTA",
+    "VANDANA RUBBER AND CHEMICALS"
+   ]
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Built Issue",
+   "expected_contains": [
+    "Book Built"
+   ]
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 1,
+   "quote": "Equity Shares of ₹10",
+   "expected": "10",
+   "unit": "INR/share",
+   "printed": "10"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 1,
+   "quote": "Upto 57,61,831",
+   "expected": "5761831",
+   "unit": "shares",
+   "printed": "5761831"
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 1,
+   "quote": "Upto 15,15,150",
+   "expected": "1515150",
+   "unit": "shares",
+   "printed": "1515150"
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 2,
+   "quote": "Sarthi Capital Advisors Private Limited",
+   "expected_contains": [
+    "Sarthi Capital Advisors Private Limited"
+   ]
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 2,
+   "quote": " bid/offer opens on tuesday, december 01, 2026 bid/offer closes on** thursday, december 03, 2026 *our company may in consultation with the brlm, consider participation by anchor investors in accordance with the sebi icdr regulations. the anchor investor bid/offer period shall be ",
+   "expected_contains": [
+    "Tuesday, December 01, 2026"
+   ]
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 2,
+   "quote": "d/offer closes on** thursday, december 03, 2026 *our company may in consultation with the brlm, consider participation by anchor investors in accordance with the sebi icdr regulations. the anchor investor bid/offer period shall be one working day prior to the bid/offer opening da",
+   "expected_contains": [
+    "Thursday, December 03, 2026"
+   ]
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 3,
+   "quote": "Building Process incompliance with Regulation 6(1) of the SEBI ICDR Regulations wherein not More than 50% of the Offer shall be available for allocation",
+   "expected": "50",
+   "unit": "%",
+   "printed": "50"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 1,
+   "quote": "13,63,000",
+   "expected_contains": [
+    "13,63,000"
+   ],
+   "note": "first promoter selling shareholder (Vandana Rubber and Chemicals Private Limited); the draft took the last row"
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 96,
+   "quote": "2,28,55,450 fully paid-up Equity Shares of Face Value of ₹10 each",
+   "expected": "22855450",
+   "unit": "shares",
+   "printed": "2,28,55,450",
+   "note": "share count; the draft took ₹ lakhs capital 2,285.55"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 96,
+   "quote": "Up to 2,86,17,281* Equity Shares of Face Value of ₹10 each",
+   "expected": "28617281",
+   "unit": "shares",
+   "printed": "2,86,17,281",
+   "note": "'Up to 2,86,17,281*' assuming full subscription (pre-offer + fresh issue)"
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 105,
+   "quote": "1,85,37,534",
+   "expected": "18537534",
+   "unit": "shares",
+   "printed": "1,85,37,534",
+   "note": "row (A) Promoter and Promoter Group, fully paid-up column; its total column prints 1,85,37,584 (typo: 1,85,37,534 + public 43,17,916 = 2,28,55,450), and Total (A+B) on p113 reads 1,85,37,534"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 134,
+   "quote": "23.53",
+   "expected": "23.53",
+   "unit": "x",
+   "printed": "23.53"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 117,
+   "quote": "1. Repayment/pre-payment, in full or in part, of certain outstanding loans availed by our Company;",
+   "expected_contains": [
+    "Repayment/pre-payment, in full or in part, of certain outstanding loans"
+   ]
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 1,
+   "quote": "Upto 57,61,831",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "fresh issue of up to 57,61,831 equity shares"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 26,
+   "quote": "1. We derive a significant portion of our revenue from operations from our key customers and our top 10",
+   "expected_contains": [
+    "We derive a significant portion of our revenue from operations from our key customers"
+   ]
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 28,
+   "quote": "2. There are certain outstanding legal proceedings involving our Company, Directors, Promoters and Subsidiary",
+   "expected_contains": [
+    "There are certain outstanding legal proceedings"
+   ]
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 29,
+   "quote": "3. We have experienced negative cash flows from investing and financing activities in the past and may continue",
+   "expected_contains": [
+    "We have experienced negative cash flows"
+   ]
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 2,
+   "quote": "Bigshare Services Private Limited",
+   "expected_contains": [
+    "Bigshare Services"
+   ]
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 2,
+   "quote": "Monday, November 30, 2026",
+   "expected_contains": [
+    "November 30, 2026"
+   ]
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 2,
+   "quote": "The Equity Shares offered through Red Herring Prospectus are proposed to be listed on the stock Exchanges being BSE Limited (“BSE”) and",
+   "expected_contains": [
+    "BSE",
+    "National Stock Exchange"
+   ]
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 3,
+   "quote": "will be added to the remaining QIB Portion for proportionate allocation to QIBs. Further, not less than 15% of the Offer shall be available for allocation to",
+   "expected": "15",
+   "unit": null
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 3,
+   "quote": "Offer Price. Further, not less than 35% of the Offer shall be available for allocation to Retail Individual Bidders (“RIB”) in accordance with the SEBI ICDR",
+   "expected": "35",
+   "unit": null
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 134,
+   "quote": "9.33",
+   "expected": "9.33",
+   "unit": null,
+   "printed": "9.33"
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 206,
+   "quote": "We are engaged in the business of manufacturing of tyres, tyre-flaps, tubes & rubber compound. Our tyre portfolio",
+   "expected_contains": [
+    "manufacturing of tyres"
+   ]
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 175,
+   "quote": "India’s automobile industry has recorded growth in production, domestic sales and exports, supported by a large",
+   "expected_contains": [
+    "automobile industry"
+   ]
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "absent",
+   "note": "No credit rating of the company is stated (CARE Ratings appears only as monitoring agency, p7)."
+  },
+  {
+   "field_id": "promoter_ofs_row_02",
+   "type": "text",
+   "doc": "matangi_RHP.pdf",
+   "page": 1,
+   "quote": "2,150",
+   "expected_contains": [
+    "2,150"
+   ],
+   "note": "second promoter selling shareholder (Radhika Gupta)"
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "4,773.88",
+   "expected": "477388000.00",
+   "unit": "INR",
+   "printed": "4,773.88",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "12,975.96",
+   "expected": "1297596000.00",
+   "unit": "INR",
+   "printed": "12,975.96",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "10,131.56",
+   "expected": "1013156000.00",
+   "unit": "INR",
+   "printed": "10,131.56",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "9,011.25",
+   "expected": "901125000.00",
+   "unit": "INR",
+   "printed": "9,011.25",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "244.41",
+   "expected": "24441000.00",
+   "unit": "INR",
+   "printed": "244.41",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "592.40",
+   "expected": "59240000.00",
+   "unit": "INR",
+   "printed": "592.40",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "458.78",
+   "expected": "45878000.00",
+   "unit": "INR",
+   "printed": "458.78",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "358.77",
+   "expected": "35877000.00",
+   "unit": "INR",
+   "printed": "358.77",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "22.89",
+   "expected": "2289000.00",
+   "unit": "INR",
+   "printed": "22.89",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "45.29",
+   "expected": "4529000.00",
+   "unit": "INR",
+   "printed": "45.29",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "308.76",
+   "expected": "30876000.00",
+   "unit": "INR",
+   "printed": "308.76",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "165.99",
+   "expected": "16599000.00",
+   "unit": "INR",
+   "printed": "165.99",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "822.72",
+   "expected": "82272000.00",
+   "unit": "INR",
+   "printed": "822.72",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "3,115.04",
+   "expected": "311504000.00",
+   "unit": "INR",
+   "printed": "3,115.04",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "2,819.84",
+   "expected": "281984000.00",
+   "unit": "INR",
+   "printed": "2,819.84",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "628.60",
+   "expected": "62860000.00",
+   "unit": "INR",
+   "printed": "628.60",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "641.66",
+   "expected": "64166000.00",
+   "unit": "INR",
+   "printed": "641.66",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "2,232.98",
+   "expected": "223298000.00",
+   "unit": "INR",
+   "printed": "2,232.98",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "2,002.76",
+   "expected": "200276000.00",
+   "unit": "INR",
+   "printed": "2,002.76",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "481.21",
+   "expected": "48121000.00",
+   "unit": "INR",
+   "printed": "481.21",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "2.75",
+   "expected": "2.75",
+   "unit": "INR/share",
+   "printed": "2.75",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "10.36",
+   "expected": "10.36",
+   "unit": "INR/share",
+   "printed": "10.36",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "10.79",
+   "expected": "10.79",
+   "unit": "INR/share",
+   "printed": "10.79",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "2.99",
+   "expected": "2.99",
+   "unit": "INR/share",
+   "printed": "2.99",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "2.75",
+   "expected": "2.75",
+   "unit": "INR/share",
+   "printed": "2.75",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "10.36",
+   "expected": "10.36",
+   "unit": "INR/share",
+   "printed": "10.36",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "10.79",
+   "expected": "10.79",
+   "unit": "INR/share",
+   "printed": "10.79",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "2.99",
+   "expected": "2.99",
+   "unit": "INR/share",
+   "printed": "2.99",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "13,412.24",
+   "expected": "1341224000.00",
+   "unit": "INR",
+   "printed": "13,412.24",
+   "period": "AT-2026-06-30",
+   "note": "Total Shareholder's Fund (Indian GAAP format; non-controlling interest shown separately)"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "12,774.55",
+   "expected": "1277455000.00",
+   "unit": "INR",
+   "printed": "12,774.55",
+   "period": "FY2026",
+   "note": "Total Shareholder's Fund (Indian GAAP format; non-controlling interest shown separately)"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "8,516.42",
+   "expected": "851642000.00",
+   "unit": "INR",
+   "printed": "8,516.42",
+   "period": "FY2025",
+   "note": "Total Shareholder's Fund (Indian GAAP format; non-controlling interest shown separately)"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "4,020.21",
+   "expected": "402021000.00",
+   "unit": "INR",
+   "printed": "4,020.21",
+   "period": "FY2024",
+   "note": "Total Shareholder's Fund (Indian GAAP format; non-controlling interest shown separately)"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "403.83",
+   "expected": "40383000.00",
+   "unit": "INR",
+   "printed": "403.83",
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "567.91",
+   "expected": "56791000.00",
+   "unit": "INR",
+   "printed": "567.91",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "475.78",
+   "expected": "47578000.00",
+   "unit": "INR",
+   "printed": "475.78",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "35.63",
+   "expected": "3563000.00",
+   "unit": "INR",
+   "printed": "35.63",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 134,
+   "quote": "20.98",
+   "expected": "20.98",
+   "unit": "INR",
+   "printed": "20.98",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 134,
+   "quote": "31.95",
+   "expected": "31.95",
+   "unit": "INR",
+   "printed": "31.95",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 134,
+   "quote": "14.33",
+   "expected": "14.33",
+   "unit": "INR",
+   "printed": "14.33",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 134,
+   "quote": "60.65",
+   "expected": "60.65",
+   "unit": "INR",
+   "printed": "60.65",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "other_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "19.18",
+   "expected": "1918000.00",
+   "unit": "INR",
+   "printed": "19.18",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "246.41",
+   "expected": "24641000.00",
+   "unit": "INR",
+   "printed": "246.41",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "498.70",
+   "expected": "49870000.00",
+   "unit": "INR",
+   "printed": "498.70",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "114.88",
+   "expected": "11488000.00",
+   "unit": "INR",
+   "printed": "114.88",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "4,793.06",
+   "expected": "479306000.00",
+   "unit": "INR",
+   "printed": "4,793.06",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "13,222.37",
+   "expected": "1322237000.00",
+   "unit": "INR",
+   "printed": "13,222.37",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "10,630.26",
+   "expected": "1063026000.00",
+   "unit": "INR",
+   "printed": "10,630.26",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "9,126.13",
+   "expected": "912613000.00",
+   "unit": "INR",
+   "printed": "9,126.13",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "3,970.34",
+   "expected": "397034000.00",
+   "unit": "INR",
+   "printed": "3,970.34",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "10,107.33",
+   "expected": "1010733000.00",
+   "unit": "INR",
+   "printed": "10,107.33",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "7,810.42",
+   "expected": "781042000.00",
+   "unit": "INR",
+   "printed": "7,810.42",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 74,
+   "quote": "8,497.53",
+   "expected": "849753000.00",
+   "unit": "INR",
+   "printed": "8,497.53",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_assets@AT-2026-06-30",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "28,923.34",
+   "expected": "2892334000.00",
+   "unit": "INR",
+   "printed": "28,923.34",
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "27,688.62",
+   "expected": "2768862000.00",
+   "unit": "INR",
+   "printed": "27,688.62",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "20,611.30",
+   "expected": "2061130000.00",
+   "unit": "INR",
+   "printed": "20,611.30",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "12,012.45",
+   "expected": "1201245000.00",
+   "unit": "INR",
+   "printed": "12,012.45",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "inventories@AT-2026-06-30",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "5,885.05",
+   "expected": "588505000.00",
+   "unit": "INR",
+   "printed": "5,885.05",
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "5,506.27",
+   "expected": "550627000.00",
+   "unit": "INR",
+   "printed": "5,506.27",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "3,472.60",
+   "expected": "347260000.00",
+   "unit": "INR",
+   "printed": "3,472.60",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "2,359.12",
+   "expected": "235912000.00",
+   "unit": "INR",
+   "printed": "2,359.12",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "2,966.29",
+   "expected": "296629000.00",
+   "unit": "INR",
+   "printed": "2,966.29",
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "2,783.54",
+   "expected": "278354000.00",
+   "unit": "INR",
+   "printed": "2,783.54",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "2,434.55",
+   "expected": "243455000.00",
+   "unit": "INR",
+   "printed": "2,434.55",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "1,307.66",
+   "expected": "130766000.00",
+   "unit": "INR",
+   "printed": "1,307.66",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "5,499.13",
+   "expected": "549913000.00",
+   "unit": "INR",
+   "printed": "5,499.13",
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "5,123.21",
+   "expected": "512321000.00",
+   "unit": "INR",
+   "printed": "5,123.21",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "5,750.29",
+   "expected": "575029000.00",
+   "unit": "INR",
+   "printed": "5,750.29",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "3,513.79",
+   "expected": "351379000.00",
+   "unit": "INR",
+   "printed": "3,513.79",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "5,198.91",
+   "expected": "519891000.00",
+   "unit": "INR",
+   "printed": "5,198.91",
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "5,767.80",
+   "expected": "576780000.00",
+   "unit": "INR",
+   "printed": "5,767.80",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "3,618.11",
+   "expected": "361811000.00",
+   "unit": "INR",
+   "printed": "3,618.11",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "matangi_RHP.pdf",
+   "page": 72,
+   "quote": "2,671.90",
+   "expected": "267190000.00",
+   "unit": "INR",
+   "printed": "2,671.90",
+   "period": "FY2024"
+  }
+ ]
+}

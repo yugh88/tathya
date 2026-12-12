@@ -51,7 +51,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     dest = OUT / a.name
     req = urllib.request.Request(a.url, headers={"User-Agent": UA, "Accept": "*/*"})
-    retrieved_at = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    retrieved_at = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
     for attempt in range(4):  # public sites drop large downloads now and then; retry with back-off
         try:
             with urllib.request.urlopen(req, timeout=120) as r:

@@ -1,0 +1,48 @@
+deal: atomberg
+split: heldout
+board: mainboard
+labelled_by: "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)"
+reviewed_by: "Claude Code: HELD-OUT, reviewed against the RHP pages only (the rules engine was not run on this RHP before the gold was frozen); every value read on its page, corrections below"
+reviewed_on: "2026-12-12"
+accept_located: true
+overrides:
+  promoters: {expected_contains: ["MANOJ KUMAR MEENA", "SIBABRATA DAS"], page: 1, quote_find: "THE PROMOTERS OF OUR COMPANY ARE MANOJ KUMAR MEENA"}
+  fresh_issue_shares: {absent: "Fresh issue of up to [●] Equity Shares aggregating up to ₹4,250.00 million (amount only)."}
+  ofs_shares: {expected: "71225656", page: 1, printed: "71,225,656", quote_find: "Up to 71,225,656 Equity", why: "the draft repeated the OFS as the fresh issue; this is the OFS"}
+  brlms: {expected_contains: ["ICICI Securities Limited", "Avendus Capital Private Limited", "IIFL Capital Services Limited"], page: 2, quote_find: "ICICI Securities Limited"}
+  bid_open_date: {expected_contains: ["DECEMBER 11, 2026"], page: 2, quote_find: "DECEMBER 11,"}
+  bid_close_date: {expected_contains: ["DECEMBER 15, 2026"], page: 2, quote_find: "15, 2026*"}
+  qib_portion_pct: {expected: "75", page: 3, quote_find: "not less than 75% of the Net Offer shall be available", why: "Regulation 6(2) offer"}
+  promoter_ofs_row_01: {absent: "No promoter sells: all seven selling shareholders are Investor Selling Shareholders (p1)."}
+  post_offer_shares: {absent: "[●] (capital after the offer shown as [●])."}
+  promoter_group_pre_shares: {expected: "142278354", page: 173, printed: "142,278,354", quote_find: "142,278,354", why: "promoters 142,248,154 (Total (A)) + promoter group 30,200 (Total (B)) = Total (A+B); equals the shareholding-pattern row (A) Promoter and Promoter Group on p165 (cells split there); the draft took promoters only"}
+  peer_pe_avg: {absent: "No listed peers: 'There are no listed companies globally and/or in India that engage in a business similar' (p200)."}
+  objects_of_offer: {expected_contains: ["Repayment / prepayment"], page: 186, quote_find: "(a) Repayment / prepayment"}
+  company_receives_proceeds: {expected_contains: ["Yes"], page: 1, quote_find: "₹4,250.00 million", why: "fresh issue aggregating up to ₹4,250.00 million; the draft's 'No' came from a cover regex miss"}
+  risk_03: {expected_contains: ["Our products rely on proprietary technology"], page: 34, quote_find: "Our products rely on proprietary technology", why: "third numbered heading; the draft took a sentence inside risk 2"}
+  total_equity@FY2026: {expected: "1861460000", page: 92, printed: "1,861.46", quote_find: "1,861.46", why: "March 31, 2026 column; the draft shifted the periods"}
+  total_equity@FY2025: {expected: "947090000", page: 92, printed: "947.09", quote_find: "947.09", why: "March 31, 2025 column"}
+  price_band_low: {absent: "[●] in the RHP"}
+  price_band_high: {absent: "[●] in the RHP"}
+  lot_size: {absent: "[●] in the RHP"}
+  # --- full pass (non-mandatory fields), reviewed against pages 2, 3, 92-94, 201, 221, 270 ---
+  nii_portion_pct: {expected: "15", page: 3, quote_find: "not more than 15% of the Net Offer shall be available", why: "the draft took the anchor 40% reservation"}
+  rii_portion_pct: {expected: "10", page: 3, quote_find: "not more than 10% of the Net Offer shall be available", why: "the draft took the anchor 60%"}
+  peer_pe_low: {absent: "No listed peers (p200)."}
+  issuer_rating: {absent: "No credit rating of the company is stated (CRISIL appears only as monitoring agency, p198)."}
+  business_summary: {expected_contains: ["consumer appliances"], page: 270, quote_find: "We are a deep-tech1, research and development", why: "first sentence of Overview – Who we are"}
+  industry_summary: {expected_contains: ["consumer appliances"], page: 221, quote_find: "Deep-tech engineering platforms are driving a structural shift"}
+  ronw_reported@FY2025: {expected: "-108.80", page: 201, printed: "(108.80%)", quote_find: "(108.80%)", why: "negative (in parentheses)"}
+  ronw_reported@FY2024: {expected: "-98.83", page: 201, printed: "(98.83%)", quote_find: "(98.83%)", why: "negative (in parentheses)"}
+  lt_borrowings@AT-2026-09-30: {expected: "143400000", page: 92, printed: "143.40", quote_find: "143.40", why: "non-current Borrowings row; the draft took lease liabilities"}
+  lt_borrowings@AT-2025-09-30: {expected: "239970000", page: 92, printed: "239.97", quote_find: "239.97"}
+  lt_borrowings@FY2026: {expected: "142250000", page: 92, printed: "142.25", quote_find: "142.25"}
+  lt_borrowings@FY2025: {expected: "87110000", page: 92, printed: "87.11", quote_find: "87.11"}
+  lt_borrowings@FY2024: {expected: "164420000", page: 92, printed: "164.42", quote_find: "164.42"}
+  total_assets@FY2026: {expected: "11946380000", page: 92, printed: "11,946.38", quote_find: "11,946.38", why: "Total assets row (p92)"}
+  total_assets@FY2025: {expected: "9511250000", page: 92, printed: "9,511.25", quote_find: "9,511.25"}
+  total_assets@FY2024: {expected: "8449720000", page: 92, printed: "8,449.72", quote_find: "8,449.72"}
+  total_expenses@6M-2025-09-30: {expected: "7284410000", page: 94, printed: "7284.41", quote_find: "7284.41"}
+  listing_exchanges: {expected_contains: ["BSE", "National Stock Exchange"], page: 2, quote_find: "proposed to be listed on the stock exchanges being, BSE"}
+  registrar: {expected_contains: ["MUFG Intime India"], page: 2, quote_find: "MUFG Intime India Private Limited"}
+  anchor_bid_date: {expected_contains: ["DECEMBER 10, 2026"], page: 2, quote_find: "DECEMBER 10, 2026"}

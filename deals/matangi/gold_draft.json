@@ -1,0 +1,543 @@
+{
+ "deal": "matangi",
+ "rhp": "matangi_RHP.pdf",
+ "rhp_sha256": "78440b4c014047e2a150f040d26655be30bffe47a94688aedd1275028641f23f",
+ "drafted_on": "2026-12-12",
+ "drafted_by": "model bootstrap: mlx/mlx-community/Qwen2.5-7B-Instruct-4bit",
+ "seconds": 123.2,
+ "calls": 89,
+ "sections": {
+  "definitions": [
+   6,
+   69
+  ],
+  "the_offer": [
+   70,
+   71
+  ],
+  "summary_financials": [
+   72,
+   86
+  ],
+  "general_information": [
+   87,
+   95
+  ],
+  "capital_structure": [
+   96,
+   116
+  ],
+  "objects": [
+   117,
+   132
+  ],
+  "basis_price": [
+   133,
+   140
+  ],
+  "tax_benefits": [
+   141,
+   143
+  ],
+  "industry": [
+   144,
+   205
+  ],
+  "business": [
+   206,
+   244
+  ],
+  "regulations": [
+   245,
+   256
+  ],
+  "history": [
+   257,
+   264
+  ],
+  "management": [
+   265,
+   279
+  ],
+  "promoters": [
+   280,
+   286
+  ],
+  "group_companies": [
+   287,
+   289
+  ],
+  "dividend": [
+   290,
+   290
+  ],
+  "restated_financials": [
+   291,
+   366
+  ],
+  "other_financial": [
+   367,
+   367
+  ],
+  "capitalisation": [
+   368,
+   395
+  ],
+  "indebtedness": [
+   396,
+   427
+  ],
+  "terms": [
+   428,
+   435
+  ],
+  "offer_structure": [
+   436,
+   439
+  ],
+  "offer_procedure": [
+   440,
+   465
+  ],
+  "aoa": [
+   466,
+   475
+  ],
+  "material_contracts": [
+   476,
+   478
+  ],
+  "declaration": [
+   479,
+   491
+  ]
+ },
+ "status": "DRAFT: not gold until each value is reviewed against its page",
+ "fields": {
+  "company_name": {
+   "field_id": "company_name",
+   "printed": "MATANGI RUBBER LIMITED",
+   "page": 1,
+   "quote": "MATANGI RUBBER LIMITED",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "cin": {
+   "field_id": "cin",
+   "printed": "U74999DL2004PLC127108",
+   "page": 1,
+   "quote": "CORPORATE IDENTITY NUMBER: U74999DL2004PLC127108",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "promoters": {
+   "field_id": "promoters",
+   "printed": "MOHIT GUPTA, MANJU GUPTA, RADHIKA GUPTA AND VANDANA RUBBER AND CHEMICALS PRIVATE LIMITED",
+   "page": 1,
+   "quote": ".com our promoters: mohit gupta, manju gupta, radhika gupta and vandana rubber and chemicals private limited details of the offer to the public type fresh issue offer for sale total issue size eligibility and share reservations among qibs, niis and riis fresh issue & offer for sa",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "issue_type": {
+   "field_id": "issue_type",
+   "printed": "Book Built",
+   "page": 1,
+   "quote": "100% Book Built Issue",
+   "status": "derived_from_cover"
+  },
+  "face_value": {
+   "field_id": "face_value",
+   "printed": "10",
+   "page": 1,
+   "quote": "Equity Shares of ₹10",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "fresh_issue_shares": {
+   "field_id": "fresh_issue_shares",
+   "printed": "5761831",
+   "page": 1,
+   "quote": "Upto 57,61,831",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "ofs_shares": {
+   "field_id": "ofs_shares",
+   "printed": "1515150",
+   "page": 1,
+   "quote": "Upto 15,15,150",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "brlms": {
+   "field_id": "brlms",
+   "printed": "Sarthi Capital Advisors Private Limited",
+   "page": 2,
+   "quote": "Sarthi Capital Advisors Private Limited",
+   "status": "located_on_page",
+   "model_page": 2,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "bid_open_date": {
+   "field_id": "bid_open_date",
+   "printed": "Tuesday, December 01, 2026",
+   "page": 2,
+   "quote": " bid/offer opens on tuesday, december 01, 2026 bid/offer closes on** thursday, december 03, 2026 *our company may in consultation with the brlm, consider participation by anchor investors in accordance with the sebi icdr regulations. the anchor investor bid/offer period shall be ",
+   "status": "located_on_page",
+   "model_page": 2,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "bid_close_date": {
+   "field_id": "bid_close_date",
+   "printed": "Thursday, December 03, 2026",
+   "page": 2,
+   "quote": "d/offer closes on** thursday, december 03, 2026 *our company may in consultation with the brlm, consider participation by anchor investors in accordance with the sebi icdr regulations. the anchor investor bid/offer period shall be one working day prior to the bid/offer opening da",
+   "status": "located_on_page",
+   "model_page": 2,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "qib_portion_pct": {
+   "field_id": "qib_portion_pct",
+   "printed": "50",
+   "page": 3,
+   "quote": "Building Process incompliance with Regulation 6(1) of the SEBI ICDR Regulations wherein not More than 50% of the Offer shall be available for allocation",
+   "status": "located_on_page",
+   "model_page": 3,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "promoter_ofs_row_01": {
+   "field_id": "promoter_ofs_row_01",
+   "printed": "2,150",
+   "page": 1,
+   "quote": "2,150",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "price_band_low": {
+   "field_id": "price_band_low",
+   "printed": "10",
+   "page": 3,
+   "quote": "Bid/ Offer Period not exceeding 10 Working Days. Any revision in the Price Band and the revised Bid/ Offer Period, if applicable, shall be widely disseminated",
+   "status": "located_on_page",
+   "model_page": 3,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "price_band_high": {
+   "field_id": "price_band_high",
+   "printed": "10",
+   "page": 3,
+   "quote": "Bid/ Offer Period not exceeding 10 Working Days. Any revision in the Price Band and the revised Bid/ Offer Period, if applicable, shall be widely disseminated",
+   "status": "located_on_page",
+   "model_page": 3,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "lot_size": {
+   "field_id": "lot_size",
+   "printed": "1",
+   "page": 3,
+   "quote": null,
+   "status": "not_located: value not found verbatim on any page shown",
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "pre_offer_shares": {
+   "field_id": "pre_offer_shares",
+   "printed": "2285.55",
+   "page": 96,
+   "quote": "2,285.55",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    107,
+    110,
+    113
+   ]
+  },
+  "post_offer_shares": {
+   "field_id": "post_offer_shares",
+   "printed": "2861.72",
+   "page": 96,
+   "quote": "2,861.72",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    107,
+    110,
+    113
+   ]
+  },
+  "promoter_group_pre_shares": {
+   "field_id": "promoter_group_pre_shares",
+   "printed": "1853.75",
+   "page": 113,
+   "quote": null,
+   "status": "not_located: value not found verbatim on any page shown",
+   "pages_shown": [
+    96,
+    107,
+    110,
+    113
+   ]
+  },
+  "peer_pe_avg": {
+   "field_id": "peer_pe_avg",
+   "printed": "23.53",
+   "page": 134,
+   "quote": "23.53",
+   "status": "located_on_page",
+   "model_page": 136,
+   "pages_shown": [
+    134,
+    140
+   ]
+  },
+  "objects_of_offer": {
+   "field_id": "objects_of_offer",
+   "printed": "The Net proceeds of the Fresh Offer i.e. gross proceeds of the Fresh Offer less the Offer expenses apportioned to our Company (“Net Proceeds”) are proposed to be utilized in the following manner: 1. Repayment/pre-payment, in full or in part, of certain outstanding loans availed by our Company; 2. Funding Capital Expenditure requirements for setting up green field manufacturing facility for Rubber Recycling Products (Bhind, Madhya Pradesh); 3. Funding Capital Expenditure requirements for setting up green field manufacturing facility for production of Solid Tyres (Bhind, Madhya Pradesh); 4. General Corporate Purposes. (Collectively referred as the “Objects”)",
+   "page": 117,
+   "quote": "The Net proceeds of the Fresh Offer i.e. gross proceeds of the Fresh Offer less the Offer expenses apportioned to",
+   "status": "located_on_page",
+   "model_page": 117,
+   "pages_shown": [
+    117,
+    119,
+    132
+   ]
+  },
+  "company_receives_proceeds": {
+   "field_id": "company_receives_proceeds",
+   "printed": "No",
+   "page": null,
+   "quote": null,
+   "status": "derived_from_cover: REVIEW",
+   "note": "no fresh issue found on the cover"
+  },
+  "risk_01": {
+   "field_id": "risk_01",
+   "printed": "General Risk",
+   "page": 1,
+   "quote": "GENERAL RISK",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "risk_02": {
+   "field_id": "risk_02",
+   "printed": "Risks in Relation to the First Offer",
+   "page": 1,
+   "quote": "RISKS IN RELATION TO THE FIRST OFFER",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "risk_03": {
+   "field_id": "risk_03",
+   "printed": "Market Risk",
+   "page": 1,
+   "quote": null,
+   "status": "not_located: value not found verbatim on any page shown",
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "anchor_shares": {
+   "field_id": "anchor_shares",
+   "status": "absent_expected",
+   "note": "anchor data is not in an RHP"
+  },
+  "anchor_price": {
+   "field_id": "anchor_price",
+   "status": "absent_expected",
+   "note": "anchor data is not in an RHP"
+  },
+  "registrar": {
+   "field_id": "registrar",
+   "printed": "Bigshare Services Private Limited",
+   "page": 2,
+   "quote": "Bigshare Services Private Limited",
+   "status": "located_on_page",
+   "model_page": 2,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "anchor_bid_date": {
+   "field_id": "anchor_bid_date",
+   "status": "model_null",
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "listing_exchanges": {
+   "field_id": "listing_exchanges",
+   "printed": "BSE Limited and National Stock Exchange of India Limited",
+   "page": 2,
+   "quote": "ock exchanges being bse limited (\"bse\") and national stock exchange of india limited (\"nse\", and together with bse, the \"stock exchange\"). for this offer, the designated stock exchange will be national stock exchange of india limited (\"nse\"). book running lead manager book runnin",
+   "status": "located_on_page",
+   "model_page": 2,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "nii_portion_pct": {
+   "field_id": "nii_portion_pct",
+   "status": "model_null",
+   "pages_shown": [
+    1,
+    3
+   ]
+  },
+  "rii_portion_pct": {
+   "field_id": "rii_portion_pct",
+   "status": "model_null",
+   "pages_shown": [
+    1,
+    3
+   ]
+  },
+  "peer_pe_low": {
+   "field_id": "peer_pe_low",
+   "printed": "9.33",
+   "page": 134,
+   "quote": null,
+   "status": "not_located: value not found verbatim on any page shown",
+   "pages_shown": [
+    134
+   ]
+  },
+  "business_summary": {
+   "field_id": "business_summary",
+   "printed": "We are engaged in the business of manufacturing of tyres, tyre-flaps, tubes & rubber compound. Our tyre portfolio primarily caters to the 2-wheeler and 3-wheeler segments, while the tyre flaps and tubes manufactured by us are mainly used in commercial vehicles such as trucks, buses, and heavy utility vehicles. Whereas, rubber compound is used in manufacturing of other rubber materials.",
+   "page": 206,
+   "quote": "31st october, 2024. we are engaged in the business of manufacturing of tyres, tyre-flaps, tubes & rubber compound. our tyre portfolio primarily caters to the 2-wheeler and 3-wheeler segments, while the tyre flaps and tubes manufactured by us are mainly used in commercial vehicles",
+   "status": "located_on_page",
+   "model_page": 202,
+   "pages_shown": [
+    144,
+    175,
+    206,
+    239
+   ]
+  },
+  "industry_summary": {
+   "field_id": "industry_summary",
+   "printed": "India’s automobile industry has recorded growth in production, domestic sales and exports, supported by a large domestic market and an established manufacturing ecosystem.",
+   "page": 175,
+   "quote": "e | 171 market size india's automobile industry has recorded growth in production, domestic sales and exports, supported by a large domestic market and an established manufacturing ecosystem. during calendar year 2025, india recorded total vehicle production of 3,31,91,967 units,",
+   "status": "located_on_page",
+   "model_page": 171,
+   "pages_shown": [
+    144,
+    175,
+    206,
+    239
+   ]
+  },
+  "issuer_rating": {
+   "field_id": "issuer_rating",
+   "status": "model_null",
+   "pages_shown": [
+    144,
+    175,
+    206,
+    239
+   ]
+  }
+ },
+ "full_pass": {
+  "drafted_on": "2026-12-12",
+  "fields_added": [
+   "anchor_bid_date",
+   "business_summary",
+   "industry_summary",
+   "issuer_rating",
+   "listing_exchanges",
+   "nii_portion_pct",
+   "peer_pe_low",
+   "registrar",
+   "rii_portion_pct"
+  ],
+  "calls": 18,
+  "seconds": 75.8
+ }
+}

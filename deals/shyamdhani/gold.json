@@ -1,0 +1,1164 @@
+{
+ "case": "shyamdhani_RHP.pdf (sme)",
+ "labelled_by": "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)",
+ "reviewed_by": "Claude Code: HELD-OUT, reviewed against the RHP pages only (the rules engine was not run on this RHP before the gold was frozen); every value read on its page, corrections below",
+ "labelled_on": "2026-12-12",
+ "status": "corpus gold: critical mandatory fields; team-reviewed, not an organiser answer key",
+ "split": "heldout",
+ "rhp_sha256": "b8dd1233bd735cc42d9edf9676ff1e5f23ed7c85a4c5516d3ae78e7c638e46b9",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending: random 10% hand check by the team",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 1,
+   "quote": "SHYAM DHANI INDUSTRIES LIMITED",
+   "expected_contains": [
+    "SHYAM DHANI INDUSTRIES LIMITED"
+   ]
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 1,
+   "quote": "Corporate Identity Number: U15499RJ2010PLC033117",
+   "expected_contains": [
+    "U15499RJ2010PLC033117"
+   ]
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 1,
+   "quote": "MR. RAMAWTAR AGARWAL, MRS. MAMTA DEVI AGARWAL, MR. VITHAL AGARWAL",
+   "expected_contains": [
+    "RAMAWTAR AGARWAL",
+    "MAMTA DEVI AGARWAL",
+    "VITHAL AGARWAL"
+   ]
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Built Issue",
+   "expected_contains": [
+    "Book Built"
+   ]
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 2,
+   "quote": "INITIAL PUBLIC OFFER OF UPTO 54,98,000* EQUITY SHARES OF FACE VALUE OF ₹ 10/- EACH (“EQUITY SHARES”) OF SHYAM DHANI INDUSTRIES LIMITED (“OUR COMPANY” OR “COMPANY” OR “ISSUER”) FOR",
+   "expected": "10",
+   "unit": "INR/share",
+   "printed": "10"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 1,
+   "quote": "Up to 54,98,000 Equity",
+   "expected": "5498000",
+   "unit": "shares",
+   "printed": "5498000"
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 1,
+   "quote": "COST OF ACQUISITION OF EQUITY SHARES – NOT APPLICABLE [AS THE ENTIRE ISSUE CONSTITUES FRESH ISSUE OF EQUITY SHARES]",
+   "expected": "0",
+   "unit": "shares",
+   "note": "Offer for sale NIL: the entire issue is a fresh issue"
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 1,
+   "quote": "Holani Consultants Private Limited",
+   "expected_contains": [
+    "Holani Consultants Private Limited"
+   ]
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 1,
+   "quote": "id/ issue opens on: monday, december 22, 2025 bid/ issue closes on: wednesday, december 24, 2025** *our company may, in consultation with the brlm, consider participation by anchor investors in accordance with the sebi icdr regulations. the anchor investor bidding date shall be o",
+   "expected_contains": [
+    "MONDAY, DECEMBER 22, 2025"
+   ]
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 1,
+   "quote": "d/ issue closes on: wednesday, december 24, 2025** *our company may, in consultation with the brlm, consider participation by anchor investors in accordance with the sebi icdr regulations. the anchor investor bidding date shall be one working day prior to the bid/ issue opening d",
+   "expected_contains": [
+    "WEDNESDAY, DECEMBER 24, 2025"
+   ]
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 72,
+   "quote": "basis to Individual Bidders and not more than 50% of the Net Issue shall be allotted on a proportionate basis to",
+   "expected": "50",
+   "unit": "%",
+   "note": "SME book-built issue: not more than 50% of the Net Issue to QIBs"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "absent",
+   "note": "No offer for sale (entire issue is a fresh issue)."
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP (minimum bid lot to be decided)"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 87,
+   "quote": "1,51,58,000 Equity Shares of face value of ₹ 10/- each",
+   "expected": "15158000",
+   "unit": "shares",
+   "printed": "1,51,58,000",
+   "note": "share count; the draft took ₹ lakhs capital 1,515.80"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "absent",
+   "note": "[●] (capital after the issue shown as [●])."
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 92,
+   "quote": "1,48,72,000",
+   "expected": "14872000",
+   "unit": "shares",
+   "printed": "1,48,72,000",
+   "note": "shareholding-pattern row A Promoter and Promoter Group (98.11%); + public 2,86,000 = 1,51,58,000"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 123,
+   "quote": "8.31",
+   "expected": "8.31",
+   "unit": "x",
+   "printed": "8.31",
+   "note": "Industry Composite P/E"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 103,
+   "quote": "Funding the incremental working capital requirements of our company.",
+   "expected_contains": [
+    "Funding the incremental working capital requirements"
+   ]
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 1,
+   "quote": "COST OF ACQUISITION OF EQUITY SHARES – NOT APPLICABLE [AS THE ENTIRE ISSUE CONSTITUES FRESH ISSUE OF EQUITY SHARES]",
+   "expected_contains": [
+    "Yes"
+   ]
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 35,
+   "quote": "We are dependent upon a limited number of suppliers 42.11%, 40.86%, 58.66% and 68.70% of our",
+   "expected_contains": [
+    "We are dependent upon a limited"
+   ]
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 36,
+   "quote": "We may face shortage of Raw Materials because of the seasonal nature of our purchase.",
+   "expected_contains": [
+    "We may face shortage of Raw"
+   ]
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 37,
+   "quote": "Our products are semi-perishable in nature and the shelf life of our products ranges from 4-18",
+   "expected_contains": [
+    "Our products are semi-perishable in nature"
+   ],
+   "note": "third numbered heading; the draft took a sentence inside risk 2"
+  },
+  {
+   "field_id": "revenue_ops@6M-2025-09-30",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "6,377.96",
+   "expected": "637796000.00",
+   "unit": "INR",
+   "printed": "6,377.96",
+   "period": "6M-2025-09-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "12,468.04",
+   "expected": "1246804000.00",
+   "unit": "INR",
+   "printed": "12,468.04",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "10,760.52",
+   "expected": "1076052000.00",
+   "unit": "INR",
+   "printed": "10,760.52",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "6,795.29",
+   "expected": "679529000.00",
+   "unit": "INR",
+   "printed": "6,795.29",
+   "period": "FY2023",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@6M-2025-09-30",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "420.03",
+   "expected": "42003000.00",
+   "unit": "INR",
+   "printed": "420.03",
+   "period": "6M-2025-09-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "804.16",
+   "expected": "80416000.00",
+   "unit": "INR",
+   "printed": "804.16",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "630.29",
+   "expected": "63029000.00",
+   "unit": "INR",
+   "printed": "630.29",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "292.40",
+   "expected": "29240000.00",
+   "unit": "INR",
+   "printed": "292.40",
+   "period": "FY2023",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@6M-2025-09-30",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "563.95",
+   "expected": "56395000.00",
+   "unit": "INR",
+   "printed": "563.95",
+   "period": "6M-2025-09-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "1,077.79",
+   "expected": "107779000.00",
+   "unit": "INR",
+   "printed": "1,077.79",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "842.00",
+   "expected": "84200000.00",
+   "unit": "INR",
+   "printed": "842.00",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "423.66",
+   "expected": "42366000.00",
+   "unit": "INR",
+   "printed": "423.66",
+   "period": "FY2023",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@6M-2025-09-30",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "205.26",
+   "expected": "20526000.00",
+   "unit": "INR",
+   "printed": "205.26",
+   "period": "6M-2025-09-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "268.38",
+   "expected": "26838000.00",
+   "unit": "INR",
+   "printed": "268.38",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "175.42",
+   "expected": "17542000.00",
+   "unit": "INR",
+   "printed": "175.42",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "123.86",
+   "expected": "12386000.00",
+   "unit": "INR",
+   "printed": "123.86",
+   "period": "FY2023",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@6M-2025-09-30",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "101.22",
+   "expected": "10122000.00",
+   "unit": "INR",
+   "printed": "101.22",
+   "period": "6M-2025-09-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "113.26",
+   "expected": "11326000.00",
+   "unit": "INR",
+   "printed": "113.26",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "74.14",
+   "expected": "7414000.00",
+   "unit": "INR",
+   "printed": "74.14",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "64.31",
+   "expected": "6431000.00",
+   "unit": "INR",
+   "printed": "64.31",
+   "period": "FY2023",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "eps_basic@6M-2025-09-30",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "2.82",
+   "expected": "2.82",
+   "unit": "INR/share",
+   "printed": "2.82",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "5.41",
+   "expected": "5.41",
+   "unit": "INR/share",
+   "printed": "5.41",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "4.24",
+   "expected": "4.24",
+   "unit": "INR/share",
+   "printed": "4.24",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_basic@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "1.97",
+   "expected": "1.97",
+   "unit": "INR/share",
+   "printed": "1.97",
+   "period": "FY2023"
+  },
+  {
+   "field_id": "eps_diluted@6M-2025-09-30",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "2.82",
+   "expected": "2.82",
+   "unit": "INR/share",
+   "printed": "2.82",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "5.41",
+   "expected": "5.41",
+   "unit": "INR/share",
+   "printed": "5.41",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "4.24",
+   "expected": "4.24",
+   "unit": "INR/share",
+   "printed": "4.24",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_diluted@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "1.97",
+   "expected": "1.97",
+   "unit": "INR/share",
+   "printed": "1.97",
+   "period": "FY2023"
+  },
+  {
+   "field_id": "total_equity@6M-2025-09-30",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "2,780.57",
+   "expected": "278057000.00",
+   "unit": "INR",
+   "printed": "2,780.57",
+   "period": "6M-2025-09-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "2,360.54",
+   "expected": "236054000.00",
+   "unit": "INR",
+   "printed": "2,360.54",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "1,556.38",
+   "expected": "155638000.00",
+   "unit": "INR",
+   "printed": "1,556.38",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_equity@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "926.09",
+   "expected": "92609000.00",
+   "unit": "INR",
+   "printed": "926.09",
+   "period": "FY2023",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@6M-2025-09-30",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "1.99",
+   "expected": "199000.00",
+   "unit": "INR",
+   "printed": "1.99",
+   "period": "6M-2025-09-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "34.84",
+   "expected": "3484000.00",
+   "unit": "INR",
+   "printed": "34.84",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "21.78",
+   "expected": "2178000.00",
+   "unit": "INR",
+   "printed": "21.78",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "7.13",
+   "expected": "713000.00",
+   "unit": "INR",
+   "printed": "7.13",
+   "period": "FY2023",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 1,
+   "quote": "Bigshare Services Private Limited",
+   "expected_contains": [
+    "Bigshare Services"
+   ]
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "text",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 1,
+   "quote": "DECEMBER 19, 2025 *",
+   "expected_contains": [
+    "DECEMBER 19, 2025"
+   ]
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 1,
+   "quote": "The Equity Shares offered through the Red Herring Prospectus are proposed to be listed on the EMERGE Platform of NSE (“NSE EMERGE”) in terms of",
+   "expected_contains": [
+    "EMERGE"
+   ],
+   "note": "SME platform: NSE EMERGE"
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 72,
+   "quote": "states that, not less than 15% of the Net Issue shall be available for allocation on a proportionate basis to Non",
+   "expected": "15",
+   "unit": null
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 72,
+   "quote": "Institutional Bidders and not less than 35% of the Net Issue shall be available for allocation on a proportionate",
+   "expected": "35",
+   "unit": null,
+   "note": "SME: Individual Bidders"
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 123,
+   "quote": "3.06",
+   "expected": "3.06",
+   "unit": null,
+   "printed": "3.06"
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 156,
+   "quote": "Our company is engaged in the manufacturing and processing of 164 type/varieties of spices such as",
+   "expected_contains": [
+    "spices"
+   ],
+   "note": "Our Business – Overview (the draft cited the summary page)"
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 26,
+   "quote": "Total revenue of FMCG market is expected to grow at a CAGR of 27.9% through 2021-27, reaching",
+   "expected_contains": [
+    "FMCG"
+   ],
+   "note": "Overview of industry in which our company operates (summary of the offer document)"
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "absent",
+   "note": "No credit rating of the company is stated."
+  },
+  {
+   "field_id": "other_income@6M-2025-09-30",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "4.58",
+   "expected": "458000.00",
+   "unit": "INR",
+   "printed": "4.58",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "7.37",
+   "expected": "737000.00",
+   "unit": "INR",
+   "printed": "7.37",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "3.11",
+   "expected": "311000.00",
+   "unit": "INR",
+   "printed": "3.11",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "other_income@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "14.98",
+   "expected": "1498000.00",
+   "unit": "INR",
+   "printed": "14.98",
+   "period": "FY2023"
+  },
+  {
+   "field_id": "total_income@6M-2025-09-30",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "6,382.54",
+   "expected": "638254000.00",
+   "unit": "INR",
+   "printed": "6,382.54",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "12,475.41",
+   "expected": "1247541000.00",
+   "unit": "INR",
+   "printed": "12,475.41",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "10,763.63",
+   "expected": "1076363000.00",
+   "unit": "INR",
+   "printed": "10,763.63",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_income@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "6,810.27",
+   "expected": "681027000.00",
+   "unit": "INR",
+   "printed": "6,810.27",
+   "period": "FY2023"
+  },
+  {
+   "field_id": "total_expenses@6M-2025-09-30",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "5,818.59",
+   "expected": "581859000.00",
+   "unit": "INR",
+   "printed": "5,818.59",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "11,397.62",
+   "expected": "1139762000.00",
+   "unit": "INR",
+   "printed": "11,397.62",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "9,921.63",
+   "expected": "992163000.00",
+   "unit": "INR",
+   "printed": "9,921.63",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_expenses@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 74,
+   "quote": "6,386.61",
+   "expected": "638661000.00",
+   "unit": "INR",
+   "printed": "6,386.61",
+   "period": "FY2023"
+  },
+  {
+   "field_id": "total_assets@6M-2025-09-30",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "8,878.79",
+   "expected": "887879000.00",
+   "unit": "INR",
+   "printed": "8,878.79",
+   "period": "6M-2025-09-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "8,247.30",
+   "expected": "824730000.00",
+   "unit": "INR",
+   "printed": "8,247.30",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "5,284.29",
+   "expected": "528429000.00",
+   "unit": "INR",
+   "printed": "5,284.29",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "2,751.37",
+   "expected": "275137000.00",
+   "unit": "INR",
+   "printed": "2,751.37",
+   "period": "FY2023",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@6M-2025-09-30",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "4,515.09",
+   "expected": "451509000.00",
+   "unit": "INR",
+   "printed": "4,515.09",
+   "period": "6M-2025-09-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "4,071.69",
+   "expected": "407169000.00",
+   "unit": "INR",
+   "printed": "4,071.69",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "2,981.80",
+   "expected": "298180000.00",
+   "unit": "INR",
+   "printed": "2,981.80",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "1,121.91",
+   "expected": "112191000.00",
+   "unit": "INR",
+   "printed": "1,121.91",
+   "period": "FY2023",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@6M-2025-09-30",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "1,028.08",
+   "expected": "102808000.00",
+   "unit": "INR",
+   "printed": "1,028.08",
+   "period": "6M-2025-09-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "859.02",
+   "expected": "85902000.00",
+   "unit": "INR",
+   "printed": "859.02",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "561.05",
+   "expected": "56105000.00",
+   "unit": "INR",
+   "printed": "561.05",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "382.07",
+   "expected": "38207000.00",
+   "unit": "INR",
+   "printed": "382.07",
+   "period": "FY2023",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@6M-2025-09-30",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "1,157.78",
+   "expected": "115778000.00",
+   "unit": "INR",
+   "printed": "1,157.78",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "1,091.30",
+   "expected": "109130000.00",
+   "unit": "INR",
+   "printed": "1,091.30",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "647.80",
+   "expected": "64780000.00",
+   "unit": "INR",
+   "printed": "647.80",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "lt_borrowings@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "453.32",
+   "expected": "45332000.00",
+   "unit": "INR",
+   "printed": "453.32",
+   "period": "FY2023"
+  },
+  {
+   "field_id": "st_borrowings@6M-2025-09-30",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "3,659.91",
+   "expected": "365991000.00",
+   "unit": "INR",
+   "printed": "3,659.91",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "3,632.22",
+   "expected": "363222000.00",
+   "unit": "INR",
+   "printed": "3,632.22",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "1,797.59",
+   "expected": "179759000.00",
+   "unit": "INR",
+   "printed": "1,797.59",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "st_borrowings@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 73,
+   "quote": "821.89",
+   "expected": "82189000.00",
+   "unit": "INR",
+   "printed": "821.89",
+   "period": "FY2023"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 124,
+   "quote": "34.07%",
+   "expected": "34.07",
+   "unit": "INR",
+   "printed": "34.07",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 123,
+   "quote": "40.50%",
+   "expected": "40.50",
+   "unit": "INR",
+   "printed": "40.50",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "ronw_reported@FY2023",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 123,
+   "quote": "31.57%",
+   "expected": "31.57",
+   "unit": "INR",
+   "printed": "31.57",
+   "period": "FY2023"
+  },
+  {
+   "field_id": "nav_per_share@FY2025",
+   "type": "number",
+   "doc": "shyamdhani_RHP.pdf",
+   "page": 123,
+   "quote": "15.87",
+   "expected": "15.87",
+   "unit": "INR",
+   "printed": "15.87",
+   "period": "FY2025"
+  }
+ ]
+}

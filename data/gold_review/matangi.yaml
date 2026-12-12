@@ -1,0 +1,105 @@
+deal: matangi
+split: heldout
+board: mainboard
+labelled_by: "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages (no financial statement was drafted: the heading reads 'PROFIT & LOSS'; the reviewer labelled the statements from pages 72 and 74); every value located verbatim on its page by code"
+reviewed_by: "Claude Code: HELD-OUT, reviewed against the RHP pages only (the rules engine was not run on this RHP before the gold was frozen); every value read on its page, corrections below"
+reviewed_on: "2026-12-12"
+accept_located: true
+overrides:
+  promoters: {expected_contains: ["MOHIT GUPTA", "MANJU GUPTA", "RADHIKA GUPTA", "VANDANA RUBBER AND CHEMICALS"], page: 1, quote_find: "OUR PROMOTERS: MOHIT GUPTA"}
+  qib_portion_pct: {expected: "50", page: 3, quote_find: "not More than 50% of the Offer"}
+  promoter_ofs_row_01: {expected_contains: ["13,63,000"], page: 1, quote_find: "13,63,000", why: "first promoter selling shareholder (Vandana Rubber and Chemicals Private Limited); the draft took the last row"}
+  promoter_ofs_row_02: {expected_contains: ["2,150"], page: 1, quote_find: "2,150", why: "second promoter selling shareholder (Radhika Gupta)"}
+  pre_offer_shares: {expected: "22855450", page: 96, printed: "2,28,55,450", quote_find: "2,28,55,450", why: "share count; the draft took ₹ lakhs capital 2,285.55"}
+  post_offer_shares: {expected: "28617281", page: 96, printed: "2,86,17,281", quote_find: "2,86,17,281", why: "'Up to 2,86,17,281*' assuming full subscription (pre-offer + fresh issue)"}
+  promoter_group_pre_shares: {expected: "18537534", page: 105, printed: "1,85,37,534", quote_find: "1,85,37,534", why: "row (A) Promoter and Promoter Group, fully paid-up column; its total column prints 1,85,37,584 (typo: 1,85,37,534 + public 43,17,916 = 2,28,55,450), and Total (A+B) on p113 reads 1,85,37,534"}
+  objects_of_offer: {expected_contains: ["Repayment/pre-payment, in full or in part, of certain outstanding loans"], page: 117, quote_find: "Repayment/pre-payment, in full or in part, of certain outstanding loans"}
+  company_receives_proceeds: {expected_contains: ["Yes"], page: 1, quote_find: "Upto 57,61,831", why: "fresh issue of up to 57,61,831 equity shares"}
+  risk_01: {expected_contains: ["We derive a significant portion of our revenue from operations from our key customers"], page: 26, quote_find: "We derive a significant portion of our revenue"}
+  risk_02: {expected_contains: ["There are certain outstanding legal proceedings"], page: 28, quote_find: "There are certain outstanding legal proceedings"}
+  risk_03: {expected_contains: ["We have experienced negative cash flows"], page: 29, quote_find: "We have experienced negative cash flows"}
+  price_band_low: {absent: "[●] in the RHP"}
+  price_band_high: {absent: "[●] in the RHP"}
+  lot_size: {absent: "[●] in the RHP"}
+  revenue_ops@3M-2026-06-30: {expected: "477388000.00", page: 74, printed: "4,773.88", quote_find: "4,773.88"}
+  revenue_ops@FY2026: {expected: "1297596000.00", page: 74, printed: "12,975.96", quote_find: "12,975.96"}
+  revenue_ops@FY2025: {expected: "1013156000.00", page: 74, printed: "10,131.56", quote_find: "10,131.56"}
+  revenue_ops@FY2024: {expected: "901125000.00", page: 74, printed: "9,011.25", quote_find: "9,011.25"}
+  finance_costs@3M-2026-06-30: {expected: "24441000.00", page: 74, printed: "244.41", quote_find: "244.41"}
+  finance_costs@FY2026: {expected: "59240000.00", page: 74, printed: "592.40", quote_find: "592.40"}
+  finance_costs@FY2025: {expected: "45878000.00", page: 74, printed: "458.78", quote_find: "458.78"}
+  finance_costs@FY2024: {expected: "35877000.00", page: 74, printed: "358.77", quote_find: "358.77"}
+  dep_amort@3M-2026-06-30: {expected: "2289000.00", page: 74, printed: "22.89", quote_find: "22.89"}
+  dep_amort@FY2026: {expected: "4529000.00", page: 74, printed: "45.29", quote_find: "45.29"}
+  dep_amort@FY2025: {expected: "30876000.00", page: 74, printed: "308.76", quote_find: "308.76"}
+  dep_amort@FY2024: {expected: "16599000.00", page: 74, printed: "165.99", quote_find: "165.99"}
+  pbt@3M-2026-06-30: {expected: "82272000.00", page: 74, printed: "822.72", quote_find: "822.72"}
+  pbt@FY2026: {expected: "311504000.00", page: 74, printed: "3,115.04", quote_find: "3,115.04"}
+  pbt@FY2025: {expected: "281984000.00", page: 74, printed: "2,819.84", quote_find: "2,819.84"}
+  pbt@FY2024: {expected: "62860000.00", page: 74, printed: "628.60", quote_find: "628.60"}
+  pat@3M-2026-06-30: {expected: "64166000.00", page: 74, printed: "641.66", quote_find: "641.66"}
+  pat@FY2026: {expected: "223298000.00", page: 74, printed: "2,232.98", quote_find: "2,232.98"}
+  pat@FY2025: {expected: "200276000.00", page: 74, printed: "2,002.76", quote_find: "2,002.76"}
+  pat@FY2024: {expected: "48121000.00", page: 74, printed: "481.21", quote_find: "481.21"}
+  eps_basic@3M-2026-06-30: {expected: "2.75", page: 74, printed: "2.75", quote_find: "2.75"}
+  eps_basic@FY2026: {expected: "10.36", page: 74, printed: "10.36", quote_find: "10.36"}
+  eps_basic@FY2025: {expected: "10.79", page: 74, printed: "10.79", quote_find: "10.79"}
+  eps_basic@FY2024: {expected: "2.99", page: 74, printed: "2.99", quote_find: "2.99"}
+  eps_diluted@3M-2026-06-30: {expected: "2.75", page: 74, printed: "2.75", quote_find: "2.75"}
+  eps_diluted@FY2026: {expected: "10.36", page: 74, printed: "10.36", quote_find: "10.36"}
+  eps_diluted@FY2025: {expected: "10.79", page: 74, printed: "10.79", quote_find: "10.79"}
+  eps_diluted@FY2024: {expected: "2.99", page: 74, printed: "2.99", quote_find: "2.99"}
+  total_equity@AT-2026-06-30: {expected: "1341224000.00", page: 72, printed: "13,412.24", quote_find: "13,412.24", why: "Total Shareholder's Fund (Indian GAAP format; non-controlling interest shown separately)"}
+  total_equity@FY2026: {expected: "1277455000.00", page: 72, printed: "12,774.55", quote_find: "12,774.55", why: "Total Shareholder's Fund (Indian GAAP format; non-controlling interest shown separately)"}
+  total_equity@FY2025: {expected: "851642000.00", page: 72, printed: "8,516.42", quote_find: "8,516.42", why: "Total Shareholder's Fund (Indian GAAP format; non-controlling interest shown separately)"}
+  total_equity@FY2024: {expected: "402021000.00", page: 72, printed: "4,020.21", quote_find: "4,020.21", why: "Total Shareholder's Fund (Indian GAAP format; non-controlling interest shown separately)"}
+  cash@AT-2026-06-30: {expected: "40383000.00", page: 72, printed: "403.83", quote_find: "403.83"}
+  cash@FY2026: {expected: "56791000.00", page: 72, printed: "567.91", quote_find: "567.91"}
+  cash@FY2025: {expected: "47578000.00", page: 72, printed: "475.78", quote_find: "475.78"}
+  cash@FY2024: {expected: "3563000.00", page: 72, printed: "35.63", quote_find: "35.63"}
+  # --- full pass (non-mandatory fields), reviewed against pages 2, 3, 72, 74, 134, 175, 206 ---
+  anchor_bid_date: {expected_contains: ["November 30, 2026"], page: 2, quote_find: "Monday, November 30, 2026"}
+  listing_exchanges: {expected_contains: ["BSE", "National Stock Exchange"], page: 2, quote_find: "proposed to be listed on the stock Exchanges being BSE"}
+  registrar: {expected_contains: ["Bigshare Services"], page: 2, quote_find: "Bigshare Services Private Limited"}
+  nii_portion_pct: {expected: "15", page: 3, quote_find: "not less than 15% of the Offer"}
+  rii_portion_pct: {expected: "35", page: 3, quote_find: "not less than 35% of the Offer shall be available for allocation to Retail"}
+  peer_pe_low: {expected: "9.33", page: 134, printed: "9.33", quote_find: "9.33"}
+  issuer_rating: {absent: "No credit rating of the company is stated (CARE Ratings appears only as monitoring agency, p7)."}
+  business_summary: {expected_contains: ["manufacturing of tyres"], page: 206, quote_find: "We are engaged in the business of manufacturing of tyres"}
+  industry_summary: {expected_contains: ["automobile industry"], page: 175, quote_find: "automobile industry has recorded growth"}
+  ronw_reported@FY2026: {expected: "20.98", page: 134, printed: "20.98", quote_find: "20.98"}
+  ronw_reported@FY2025: {expected: "31.95", page: 134, printed: "31.95", quote_find: "31.95"}
+  ronw_reported@FY2024: {expected: "14.33", page: 134, printed: "14.33", quote_find: "14.33"}
+  nav_per_share@FY2026: {expected: "60.65", page: 134, printed: "60.65", quote_find: "60.65"}
+  other_income@3M-2026-06-30: {expected: "1918000.00", page: 74, printed: "19.18", quote_find: "19.18"}
+  other_income@FY2026: {expected: "24641000.00", page: 74, printed: "246.41", quote_find: "246.41"}
+  other_income@FY2025: {expected: "49870000.00", page: 74, printed: "498.70", quote_find: "498.70"}
+  other_income@FY2024: {expected: "11488000.00", page: 74, printed: "114.88", quote_find: "114.88"}
+  total_income@3M-2026-06-30: {expected: "479306000.00", page: 74, printed: "4,793.06", quote_find: "4,793.06"}
+  total_income@FY2026: {expected: "1322237000.00", page: 74, printed: "13,222.37", quote_find: "13,222.37"}
+  total_income@FY2025: {expected: "1063026000.00", page: 74, printed: "10,630.26", quote_find: "10,630.26"}
+  total_income@FY2024: {expected: "912613000.00", page: 74, printed: "9,126.13", quote_find: "9,126.13"}
+  total_expenses@3M-2026-06-30: {expected: "397034000.00", page: 74, printed: "3,970.34", quote_find: "3,970.34"}
+  total_expenses@FY2026: {expected: "1010733000.00", page: 74, printed: "10,107.33", quote_find: "10,107.33"}
+  total_expenses@FY2025: {expected: "781042000.00", page: 74, printed: "7,810.42", quote_find: "7,810.42"}
+  total_expenses@FY2024: {expected: "849753000.00", page: 74, printed: "8,497.53", quote_find: "8,497.53"}
+  total_assets@AT-2026-06-30: {expected: "2892334000.00", page: 72, printed: "28,923.34", quote_find: "28,923.34"}
+  total_assets@FY2026: {expected: "2768862000.00", page: 72, printed: "27,688.62", quote_find: "27,688.62"}
+  total_assets@FY2025: {expected: "2061130000.00", page: 72, printed: "20,611.30", quote_find: "20,611.30"}
+  total_assets@FY2024: {expected: "1201245000.00", page: 72, printed: "12,012.45", quote_find: "12,012.45"}
+  inventories@AT-2026-06-30: {expected: "588505000.00", page: 72, printed: "5,885.05", quote_find: "5,885.05"}
+  inventories@FY2026: {expected: "550627000.00", page: 72, printed: "5,506.27", quote_find: "5,506.27"}
+  inventories@FY2025: {expected: "347260000.00", page: 72, printed: "3,472.60", quote_find: "3,472.60"}
+  inventories@FY2024: {expected: "235912000.00", page: 72, printed: "2,359.12", quote_find: "2,359.12"}
+  trade_receivables@AT-2026-06-30: {expected: "296629000.00", page: 72, printed: "2,966.29", quote_find: "2,966.29"}
+  trade_receivables@FY2026: {expected: "278354000.00", page: 72, printed: "2,783.54", quote_find: "2,783.54"}
+  trade_receivables@FY2025: {expected: "243455000.00", page: 72, printed: "2,434.55", quote_find: "2,434.55"}
+  trade_receivables@FY2024: {expected: "130766000.00", page: 72, printed: "1,307.66", quote_find: "1,307.66"}
+  lt_borrowings@AT-2026-06-30: {expected: "549913000.00", page: 72, printed: "5,499.13", quote_find: "5,499.13"}
+  lt_borrowings@FY2026: {expected: "512321000.00", page: 72, printed: "5,123.21", quote_find: "5,123.21"}
+  lt_borrowings@FY2025: {expected: "575029000.00", page: 72, printed: "5,750.29", quote_find: "5,750.29"}
+  lt_borrowings@FY2024: {expected: "351379000.00", page: 72, printed: "3,513.79", quote_find: "3,513.79"}
+  st_borrowings@AT-2026-06-30: {expected: "519891000.00", page: 72, printed: "5,198.91", quote_find: "5,198.91"}
+  st_borrowings@FY2026: {expected: "576780000.00", page: 72, printed: "5,767.80", quote_find: "5,767.80"}
+  st_borrowings@FY2025: {expected: "361811000.00", page: 72, printed: "3,618.11", quote_find: "3,618.11"}
+  st_borrowings@FY2024: {expected: "267190000.00", page: 72, printed: "2,671.90", quote_find: "2,671.90"}

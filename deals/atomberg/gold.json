@@ -1,0 +1,1305 @@
+{
+ "case": "atomberg_RHP.pdf (mainboard)",
+ "labelled_by": "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)",
+ "reviewed_by": "Claude Code: HELD-OUT, reviewed against the RHP pages only (the rules engine was not run on this RHP before the gold was frozen); every value read on its page, corrections below",
+ "labelled_on": "2026-12-12",
+ "status": "corpus gold: critical mandatory fields; team-reviewed, not an organiser answer key",
+ "split": "heldout",
+ "rhp_sha256": "44cac0e37ba89e0c748e8bb20d9a768542d670cb401a8301a891b630a5c6117f",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending: random 10% hand check by the team",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "doc": "atomberg_RHP.pdf",
+   "page": 1,
+   "quote": "ATOMBERG TECHNOLOGIES LIMITED",
+   "expected_contains": [
+    "ATOMBERG TECHNOLOGIES LIMITED"
+   ]
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "doc": "atomberg_RHP.pdf",
+   "page": 1,
+   "quote": "Corporate Identity Number: U72900MH2012PLC229788",
+   "expected_contains": [
+    "U72900MH2012PLC229788"
+   ]
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "doc": "atomberg_RHP.pdf",
+   "page": 1,
+   "quote": "THE PROMOTERS OF OUR COMPANY ARE MANOJ KUMAR MEENA AND SIBABRATA DAS",
+   "expected_contains": [
+    "MANOJ KUMAR MEENA",
+    "SIBABRATA DAS"
+   ]
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "doc": "atomberg_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Built Offer",
+   "expected_contains": [
+    "Book Built"
+   ]
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 3,
+   "quote": "INITIAL PUBLIC OFFER OF UP TO [●] EQUITY SHARES OF FACE VALUE OF ₹10 EACH (“EQUITY SHARES”) OF ATOMBERG TECHNOLOGIES LIMITED (“COMPANY” OR “ISSUER”) FOR CASH AT A PRICE",
+   "expected": "10",
+   "unit": "INR/share",
+   "printed": "10"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "absent",
+   "note": "Fresh issue of up to [●] Equity Shares aggregating up to ₹4,250.00 million (amount only)."
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 1,
+   "quote": "Up to 71,225,656 Equity",
+   "expected": "71225656",
+   "unit": "shares",
+   "printed": "71,225,656",
+   "note": "the draft repeated the OFS as the fresh issue; this is the OFS"
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "doc": "atomberg_RHP.pdf",
+   "page": 2,
+   "quote": "ICICI Securities Limited",
+   "expected_contains": [
+    "ICICI Securities Limited",
+    "Avendus Capital Private Limited",
+    "IIFL Capital Services Limited"
+   ]
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "doc": "atomberg_RHP.pdf",
+   "page": 2,
+   "quote": "DECEMBER 11,",
+   "expected_contains": [
+    "DECEMBER 11, 2026"
+   ]
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "doc": "atomberg_RHP.pdf",
+   "page": 2,
+   "quote": "15, 2026*",
+   "expected_contains": [
+    "DECEMBER 15, 2026"
+   ]
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 3,
+   "quote": "Regulations wherein in terms of Regulation 32(2) of the SEBI ICDR Regulations, not less than 75% of the Net Offer shall be available for allocation on a proportionate basis to Qualified Institutional Buyers (“QIBs”, and such portion, the “QIB",
+   "expected": "75",
+   "unit": "%",
+   "note": "Regulation 6(2) offer"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "absent",
+   "note": "No promoter sells: all seven selling shareholders are Investor Selling Shareholders (p1)."
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 114,
+   "quote": "515,251,381 Equity Shares of face value of ₹10 each",
+   "expected": "515251381",
+   "unit": "shares",
+   "printed": "515,251,381"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "absent",
+   "note": "[●] (capital after the offer shown as [●])."
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 173,
+   "quote": "142,278,354",
+   "expected": "142278354",
+   "unit": "shares",
+   "printed": "142,278,354",
+   "note": "promoters 142,248,154 (Total (A)) + promoter group 30,200 (Total (B)) = Total (A+B); equals the shareholding-pattern row (A) Promoter and Promoter Group on p165 (cells split there); the draft took promoters only"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "absent",
+   "note": "No listed peers: 'There are no listed companies globally and/or in India that engage in a business similar' (p200)."
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "doc": "atomberg_RHP.pdf",
+   "page": 186,
+   "quote": "(a) Repayment / prepayment, in full or in part, of certain borrowings availed by our Company;",
+   "expected_contains": [
+    "Repayment / prepayment"
+   ]
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "doc": "atomberg_RHP.pdf",
+   "page": 1,
+   "quote": "₹4,250.00 million",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "fresh issue aggregating up to ₹4,250.00 million; the draft's 'No' came from a cover regex miss"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "doc": "atomberg_RHP.pdf",
+   "page": 31,
+   "quote": "1. Our revenue is substantially dependent on sales of appliances in our Home Appliances segment, and any decline in",
+   "expected_contains": [
+    "Our revenue is substantially dependent on"
+   ]
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "doc": "atomberg_RHP.pdf",
+   "page": 32,
+   "quote": "2. We have never been profitable since our incorporation and have incurred losses during each of the past three Financial",
+   "expected_contains": [
+    "We have never been profitable since"
+   ]
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "doc": "atomberg_RHP.pdf",
+   "page": 34,
+   "quote": "3. Our products rely on proprietary technology and energy-efficient designs, and any failure to maintain technological",
+   "expected_contains": [
+    "Our products rely on proprietary technology"
+   ],
+   "note": "third numbered heading; the draft took a sentence inside risk 2"
+  },
+  {
+   "field_id": "revenue_ops@6M-2026-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "9,636.10",
+   "expected": "9636100000.00",
+   "unit": "INR",
+   "printed": "9,636.10",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "revenue_ops@6M-2025-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "6,518.55",
+   "expected": "6518550000.00",
+   "unit": "INR",
+   "printed": "6,518.55",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "12,937.67",
+   "expected": "12937670000.00",
+   "unit": "INR",
+   "printed": "12,937.67",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "9,595.12",
+   "expected": "9595120000.00",
+   "unit": "INR",
+   "printed": "9,595.12",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "7,969.76",
+   "expected": "7969760000.00",
+   "unit": "INR",
+   "printed": "7,969.76",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pat@6M-2026-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "158.96",
+   "expected": "158960000.00",
+   "unit": "INR",
+   "printed": "158.96",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "pat@6M-2025-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "(699.72)",
+   "expected": "-699720000.00",
+   "unit": "INR",
+   "printed": "-699.72",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "(1,488.81)",
+   "expected": "-1488810000.00",
+   "unit": "INR",
+   "printed": "-1,488.81",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "(1,174.05)",
+   "expected": "-1174050000.00",
+   "unit": "INR",
+   "printed": "-1,174.05",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "(1,990.80)",
+   "expected": "-1990800000.00",
+   "unit": "INR",
+   "printed": "-1,990.80",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pbt@6M-2026-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "158.96",
+   "expected": "158960000.00",
+   "unit": "INR",
+   "printed": "158.96",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "pbt@6M-2025-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "(699.72)",
+   "expected": "-699720000.00",
+   "unit": "INR",
+   "printed": "-699.72",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "(1,488.81)",
+   "expected": "-1488810000.00",
+   "unit": "INR",
+   "printed": "-1,488.81",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "(1,174.05)",
+   "expected": "-1174050000.00",
+   "unit": "INR",
+   "printed": "-1,174.05",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "(1,990.80)",
+   "expected": "-1990800000.00",
+   "unit": "INR",
+   "printed": "-1,990.80",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "finance_costs@6M-2026-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "299.78",
+   "expected": "299780000.00",
+   "unit": "INR",
+   "printed": "299.78",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "finance_costs@6M-2025-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "183.20",
+   "expected": "183200000.00",
+   "unit": "INR",
+   "printed": "183.20",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "449.07",
+   "expected": "449070000.00",
+   "unit": "INR",
+   "printed": "449.07",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "476.33",
+   "expected": "476330000.00",
+   "unit": "INR",
+   "printed": "476.33",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "276.16",
+   "expected": "276160000.00",
+   "unit": "INR",
+   "printed": "276.16",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "dep_amort@6M-2026-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "443.34",
+   "expected": "443340000.00",
+   "unit": "INR",
+   "printed": "443.34",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "dep_amort@6M-2025-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "326.18",
+   "expected": "326180000.00",
+   "unit": "INR",
+   "printed": "326.18",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "709.70",
+   "expected": "709700000.00",
+   "unit": "INR",
+   "printed": "709.70",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "489.78",
+   "expected": "489780000.00",
+   "unit": "INR",
+   "printed": "489.78",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "391.32",
+   "expected": "391320000.00",
+   "unit": "INR",
+   "printed": "391.32",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_basic@6M-2026-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 95,
+   "quote": "0.61",
+   "expected": "0.61",
+   "unit": "INR/share",
+   "printed": "0.61",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "eps_basic@6M-2025-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 95,
+   "quote": "(1.49)",
+   "expected": "-1.49",
+   "unit": "INR/share",
+   "printed": "-1.49",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 95,
+   "quote": "(3.09)",
+   "expected": "-3.09",
+   "unit": "INR/share",
+   "printed": "-3.09",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 95,
+   "quote": "(2.62)",
+   "expected": "-2.62",
+   "unit": "INR/share",
+   "printed": "-2.62",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 95,
+   "quote": "(5.07)",
+   "expected": "-5.07",
+   "unit": "INR/share",
+   "printed": "-5.07",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_diluted@6M-2026-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 95,
+   "quote": "0.49",
+   "expected": "0.49",
+   "unit": "INR/share",
+   "printed": "0.49",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "eps_diluted@6M-2025-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 95,
+   "quote": "(1.49)",
+   "expected": "-1.49",
+   "unit": "INR/share",
+   "printed": "-1.49",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 95,
+   "quote": "(3.09)",
+   "expected": "-3.09",
+   "unit": "INR/share",
+   "printed": "-3.09",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 95,
+   "quote": "(2.62)",
+   "expected": "-2.62",
+   "unit": "INR/share",
+   "printed": "-2.62",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 95,
+   "quote": "(5.07)",
+   "expected": "-5.07",
+   "unit": "INR/share",
+   "printed": "-5.07",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_equity@AT-2026-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "2,647.40",
+   "expected": "2647400000.00",
+   "unit": "INR",
+   "printed": "2,647.40",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "total_equity@AT-2025-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "304.76",
+   "expected": "304760000.00",
+   "unit": "INR",
+   "printed": "304.76",
+   "period": "AT-2025-09-30"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "1,861.46",
+   "expected": "1861460000",
+   "unit": "INR",
+   "printed": "1,861.46",
+   "period": "FY2026",
+   "note": "March 31, 2026 column; the draft shifted the periods"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "947.09",
+   "expected": "947090000",
+   "unit": "INR",
+   "printed": "947.09",
+   "period": "FY2025",
+   "note": "March 31, 2025 column"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "2,013.71",
+   "expected": "2013710000.00",
+   "unit": "INR",
+   "printed": "2,013.71",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "cash@AT-2026-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "220.33",
+   "expected": "220330000.00",
+   "unit": "INR",
+   "printed": "220.33",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "cash@AT-2025-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "227.66",
+   "expected": "227660000.00",
+   "unit": "INR",
+   "printed": "227.66",
+   "period": "AT-2025-09-30"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "407.53",
+   "expected": "407530000.00",
+   "unit": "INR",
+   "printed": "407.53",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "156.31",
+   "expected": "156310000.00",
+   "unit": "INR",
+   "printed": "156.31",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "1.24",
+   "expected": "1240000.00",
+   "unit": "INR",
+   "printed": "1.24",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "doc": "atomberg_RHP.pdf",
+   "page": 2,
+   "quote": "MUFG Intime India Private Limited",
+   "expected_contains": [
+    "MUFG Intime India"
+   ]
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "text",
+   "doc": "atomberg_RHP.pdf",
+   "page": 2,
+   "quote": "DECEMBER 10, 2026",
+   "expected_contains": [
+    "DECEMBER 10, 2026"
+   ]
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "doc": "atomberg_RHP.pdf",
+   "page": 2,
+   "quote": "The Equity Shares of face value of ₹10 each, that will be offered through this Red Herring Prospectus are proposed to be listed on the stock exchanges being, BSE",
+   "expected_contains": [
+    "BSE",
+    "National Stock Exchange"
+   ]
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 3,
+   "quote": "Portion, the balance Equity Shares available for allocation in the Mutual Fund Portion will be added to the remaining Net QIB Portion for proportionate allocation to QIBs. Further, not more than 15% of the Net Offer shall be available for",
+   "expected": "15",
+   "unit": null,
+   "printed": "40",
+   "note": "the draft took the anchor 40% reservation"
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 3,
+   "quote": "not more than 10% of the Net Offer shall be available for allocation to Retail Individual Bidders (“Retail Individual Bidders” or “RIBs”) in accordance with the SEBI ICDR Regulations (“Retail Portion”), subject to valid Bids being received",
+   "expected": "10",
+   "unit": null,
+   "printed": "60",
+   "note": "the draft took the anchor 60%"
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "absent",
+   "note": "No listed peers (p200)."
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "doc": "atomberg_RHP.pdf",
+   "page": 270,
+   "quote": "We are a deep-tech1, research and development (“R&D”)-led company that (i) builds next-generation2 consumer appliances for",
+   "expected_contains": [
+    "consumer appliances"
+   ],
+   "note": "first sentence of Overview – Who we are"
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "doc": "atomberg_RHP.pdf",
+   "page": 221,
+   "quote": "Deep-tech engineering platforms are driving a structural shift in India’s consumer appliances market. These companies are built",
+   "expected_contains": [
+    "consumer appliances"
+   ]
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "absent",
+   "note": "No credit rating of the company is stated (CRISIL appears only as monitoring agency, p198)."
+  },
+  {
+   "field_id": "other_income@6M-2026-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "155.49",
+   "expected": "155490000.00",
+   "unit": "INR",
+   "printed": "155.49",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "other_income@6M-2025-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "148.64",
+   "expected": "148640000.00",
+   "unit": "INR",
+   "printed": "148.64",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "302.67",
+   "expected": "302670000.00",
+   "unit": "INR",
+   "printed": "302.67",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "411.41",
+   "expected": "411410000.00",
+   "unit": "INR",
+   "printed": "411.41",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "289.49",
+   "expected": "289490000.00",
+   "unit": "INR",
+   "printed": "289.49",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_income@6M-2026-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "9,791.59",
+   "expected": "9791590000.00",
+   "unit": "INR",
+   "printed": "9,791.59",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "total_income@6M-2025-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "6,667.19",
+   "expected": "6667190000.00",
+   "unit": "INR",
+   "printed": "6,667.19",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "13,240.34",
+   "expected": "13240340000.00",
+   "unit": "INR",
+   "printed": "13,240.34",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "10,006.53",
+   "expected": "10006530000.00",
+   "unit": "INR",
+   "printed": "10,006.53",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "8,259.25",
+   "expected": "8259250000.00",
+   "unit": "INR",
+   "printed": "8,259.25",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_expenses@6M-2026-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "10,563.05",
+   "expected": "10563050000.00",
+   "unit": "INR",
+   "printed": "10,563.05",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "total_expenses@6M-2025-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "7284.41",
+   "expected": "7284410000",
+   "unit": "INR",
+   "printed": "7284.41",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "14,600.08",
+   "expected": "14600080000.00",
+   "unit": "INR",
+   "printed": "14,600.08",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "11,180.58",
+   "expected": "11180580000.00",
+   "unit": "INR",
+   "printed": "11,180.58",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 94,
+   "quote": "10,250.05",
+   "expected": "10250050000.00",
+   "unit": "INR",
+   "printed": "10,250.05",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_assets@AT-2026-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "13,205.27",
+   "expected": "13205270000.00",
+   "unit": "INR",
+   "printed": "13,205.27",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "total_assets@AT-2025-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "9,980.08",
+   "expected": "9980080000.00",
+   "unit": "INR",
+   "printed": "9,980.08",
+   "period": "AT-2025-09-30"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "11,946.38",
+   "expected": "11946380000",
+   "unit": "INR",
+   "printed": "11,946.38",
+   "period": "FY2026",
+   "note": "Total assets row (p92)"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "9,511.25",
+   "expected": "9511250000",
+   "unit": "INR",
+   "printed": "9,511.25",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "8,449.72",
+   "expected": "8449720000",
+   "unit": "INR",
+   "printed": "8,449.72",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "inventories@AT-2026-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "3,318.78",
+   "expected": "3318780000.00",
+   "unit": "INR",
+   "printed": "3,318.78",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "inventories@AT-2025-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "2,083.19",
+   "expected": "2083190000.00",
+   "unit": "INR",
+   "printed": "2,083.19",
+   "period": "AT-2025-09-30"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "2,849.62",
+   "expected": "2849620000.00",
+   "unit": "INR",
+   "printed": "2,849.62",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "1,410.84",
+   "expected": "1410840000.00",
+   "unit": "INR",
+   "printed": "1,410.84",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "1,212.78",
+   "expected": "1212780000.00",
+   "unit": "INR",
+   "printed": "1,212.78",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "2821.04",
+   "expected": "2821040000.00",
+   "unit": "INR",
+   "printed": "2821.04",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "trade_receivables@AT-2025-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "2,063.23",
+   "expected": "2063230000.00",
+   "unit": "INR",
+   "printed": "2,063.23",
+   "period": "AT-2025-09-30"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "2,389.05",
+   "expected": "2389050000.00",
+   "unit": "INR",
+   "printed": "2,389.05",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "1,755.71",
+   "expected": "1755710000.00",
+   "unit": "INR",
+   "printed": "1,755.71",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "1,677.15",
+   "expected": "1677150000.00",
+   "unit": "INR",
+   "printed": "1,677.15",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "143.40",
+   "expected": "143400000",
+   "unit": "INR",
+   "printed": "143.40",
+   "period": "AT-2026-09-30",
+   "note": "non-current Borrowings row; the draft took lease liabilities"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2025-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "239.97",
+   "expected": "239970000",
+   "unit": "INR",
+   "printed": "239.97",
+   "period": "AT-2025-09-30"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "142.25",
+   "expected": "142250000",
+   "unit": "INR",
+   "printed": "142.25",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "87.11",
+   "expected": "87110000",
+   "unit": "INR",
+   "printed": "87.11",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "164.42",
+   "expected": "164420000",
+   "unit": "INR",
+   "printed": "164.42",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "3,437.18",
+   "expected": "3437180000.00",
+   "unit": "INR",
+   "printed": "3,437.18",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "st_borrowings@AT-2025-09-30",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "2,337.86",
+   "expected": "2337860000.00",
+   "unit": "INR",
+   "printed": "2,337.86",
+   "period": "AT-2025-09-30"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "2433.03",
+   "expected": "2433030000.00",
+   "unit": "INR",
+   "printed": "2433.03",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "1676.02",
+   "expected": "1676020000.00",
+   "unit": "INR",
+   "printed": "1676.02",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 92,
+   "quote": "1,431.57",
+   "expected": "1431570000.00",
+   "unit": "INR",
+   "printed": "1,431.57",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 201,
+   "quote": "(67.05%)",
+   "expected": "-67.05",
+   "unit": "INR",
+   "printed": "-67.05",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 201,
+   "quote": "(108.80%)",
+   "expected": "-108.80",
+   "unit": "INR",
+   "printed": "(108.80%)",
+   "period": "FY2025",
+   "note": "negative (in parentheses)"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 201,
+   "quote": "(98.83%)",
+   "expected": "-98.83",
+   "unit": "INR",
+   "printed": "(98.83%)",
+   "period": "FY2024",
+   "note": "negative (in parentheses)"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "type": "number",
+   "doc": "atomberg_RHP.pdf",
+   "page": 201,
+   "quote": "5.21",
+   "expected": "5.21",
+   "unit": "INR",
+   "printed": "5.21",
+   "period": "FY2026"
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+deal: shyamdhani
+split: heldout
+board: sme
+labelled_by: "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)"
+reviewed_by: "Claude Code: HELD-OUT, reviewed against the RHP pages only (the rules engine was not run on this RHP before the gold was frozen); every value read on its page, corrections below"
+reviewed_on: "2026-12-12"
+accept_located: true
+overrides:
+  promoters: {expected_contains: ["RAMAWTAR AGARWAL", "MAMTA DEVI AGARWAL", "VITHAL AGARWAL"], page: 1, quote_find: "MR. RAMAWTAR AGARWAL, MRS. MAMTA DEVI AGARWAL"}
+  ofs_shares: {expected: "0", page: 1, quote_find: "NOT APPLICABLE [AS THE ENTIRE ISSUE", why: "Offer for sale NIL: the entire issue is a fresh issue"}
+  qib_portion_pct: {expected: "50", page: 72, quote_find: "not more than 50% of the Net Issue shall be allotted", why: "SME book-built issue: not more than 50% of the Net Issue to QIBs"}
+  promoter_ofs_row_01: {absent: "No offer for sale (entire issue is a fresh issue)."}
+  pre_offer_shares: {expected: "15158000", page: 87, printed: "1,51,58,000", quote_find: "1,51,58,000 Equity Shares", why: "share count; the draft took ₹ lakhs capital 1,515.80"}
+  post_offer_shares: {absent: "[●] (capital after the issue shown as [●])."}
+  promoter_group_pre_shares: {expected: "14872000", page: 92, printed: "1,48,72,000", quote_find: "1,48,72,000", why: "shareholding-pattern row A Promoter and Promoter Group (98.11%); + public 2,86,000 = 1,51,58,000"}
+  peer_pe_avg: {expected: "8.31", page: 123, printed: "8.31", quote_find: "8.31", why: "Industry Composite P/E"}
+  objects_of_offer: {expected_contains: ["Funding the incremental working capital requirements"], page: 103, quote_find: "Funding the incremental working capital requirements"}
+  risk_03: {expected_contains: ["Our products are semi-perishable in nature"], page: 37, quote_find: "Our products are semi-perishable", why: "third numbered heading; the draft took a sentence inside risk 2"}
+  price_band_low: {absent: "[●] in the RHP"}
+  price_band_high: {absent: "[●] in the RHP"}
+  lot_size: {absent: "[●] in the RHP (minimum bid lot to be decided)"}
+  revenue_ops@6M-2025-09-30: {expected: "637796000.00", page: 74, printed: "6,377.96", quote_find: "6,377.96", why: "(Amount in Lakhs): value × 10^5"}
+  revenue_ops@FY2025: {expected: "1246804000.00", page: 74, printed: "12,468.04", quote_find: "12,468.04", why: "(Amount in Lakhs): value × 10^5"}
+  revenue_ops@FY2024: {expected: "1076052000.00", page: 74, printed: "10,760.52", quote_find: "10,760.52", why: "(Amount in Lakhs): value × 10^5"}
+  revenue_ops@FY2023: {expected: "679529000.00", page: 74, printed: "6,795.29", quote_find: "6,795.29", why: "(Amount in Lakhs): value × 10^5"}
+  pat@6M-2025-09-30: {expected: "42003000.00", page: 74, printed: "420.03", quote_find: "420.03", why: "(Amount in Lakhs): value × 10^5"}
+  pat@FY2025: {expected: "80416000.00", page: 74, printed: "804.16", quote_find: "804.16", why: "(Amount in Lakhs): value × 10^5"}
+  pat@FY2024: {expected: "63029000.00", page: 74, printed: "630.29", quote_find: "630.29", why: "(Amount in Lakhs): value × 10^5"}
+  pat@FY2023: {expected: "29240000.00", page: 74, printed: "292.40", quote_find: "292.40", why: "(Amount in Lakhs): value × 10^5"}
+  pbt@6M-2025-09-30: {expected: "56395000.00", page: 74, printed: "563.95", quote_find: "563.95", why: "(Amount in Lakhs): value × 10^5"}
+  pbt@FY2025: {expected: "107779000.00", page: 74, printed: "1,077.79", quote_find: "1,077.79", why: "(Amount in Lakhs): value × 10^5"}
+  pbt@FY2024: {expected: "84200000.00", page: 74, printed: "842.00", quote_find: "842.00", why: "(Amount in Lakhs): value × 10^5"}
+  pbt@FY2023: {expected: "42366000.00", page: 74, printed: "423.66", quote_find: "423.66", why: "(Amount in Lakhs): value × 10^5"}
+  finance_costs@6M-2025-09-30: {expected: "20526000.00", page: 74, printed: "205.26", quote_find: "205.26", why: "(Amount in Lakhs): value × 10^5"}
+  finance_costs@FY2025: {expected: "26838000.00", page: 74, printed: "268.38", quote_find: "268.38", why: "(Amount in Lakhs): value × 10^5"}
+  finance_costs@FY2024: {expected: "17542000.00", page: 74, printed: "175.42", quote_find: "175.42", why: "(Amount in Lakhs): value × 10^5"}
+  finance_costs@FY2023: {expected: "12386000.00", page: 74, printed: "123.86", quote_find: "123.86", why: "(Amount in Lakhs): value × 10^5"}
+  dep_amort@6M-2025-09-30: {expected: "10122000.00", page: 74, printed: "101.22", quote_find: "101.22", why: "(Amount in Lakhs): value × 10^5"}
+  dep_amort@FY2025: {expected: "11326000.00", page: 74, printed: "113.26", quote_find: "113.26", why: "(Amount in Lakhs): value × 10^5"}
+  dep_amort@FY2024: {expected: "7414000.00", page: 74, printed: "74.14", quote_find: "74.14", why: "(Amount in Lakhs): value × 10^5"}
+  dep_amort@FY2023: {expected: "6431000.00", page: 74, printed: "64.31", quote_find: "64.31", why: "(Amount in Lakhs): value × 10^5"}
+  total_equity@6M-2025-09-30: {expected: "278057000.00", page: 73, printed: "2,780.57", quote_find: "2,780.57", why: "(Amount in Lakhs): value × 10^5"}
+  total_equity@FY2025: {expected: "236054000.00", page: 73, printed: "2,360.54", quote_find: "2,360.54", why: "(Amount in Lakhs): value × 10^5"}
+  total_equity@FY2024: {expected: "155638000.00", page: 73, printed: "1,556.38", quote_find: "1,556.38", why: "(Amount in Lakhs): value × 10^5"}
+  total_equity@FY2023: {expected: "92609000.00", page: 73, printed: "926.09", quote_find: "926.09", why: "(Amount in Lakhs): value × 10^5"}
+  cash@6M-2025-09-30: {expected: "199000.00", page: 73, printed: "1.99", quote_find: "1.99", why: "(Amount in Lakhs): value × 10^5"}
+  cash@FY2025: {expected: "3484000.00", page: 73, printed: "34.84", quote_find: "34.84", why: "(Amount in Lakhs): value × 10^5"}
+  cash@FY2024: {expected: "2178000.00", page: 73, printed: "21.78", quote_find: "21.78", why: "(Amount in Lakhs): value × 10^5"}
+  cash@FY2023: {expected: "713000.00", page: 73, printed: "7.13", quote_find: "7.13", why: "(Amount in Lakhs): value × 10^5"}
+  # --- full pass (non-mandatory fields), reviewed against pages 1, 26, 72-74, 123, 156 ---
+  anchor_bid_date: {expected_contains: ["DECEMBER 19, 2025"], page: 1, quote_find: "DECEMBER 19, 2025 *"}
+  listing_exchanges: {expected_contains: ["EMERGE"], page: 1, quote_find: "EMERGE Platform of NSE", why: "SME platform: NSE EMERGE"}
+  registrar: {expected_contains: ["Bigshare Services"], page: 1, quote_find: "Bigshare Services Private Limited"}
+  nii_portion_pct: {expected: "15", page: 72, quote_find: "not less than 15% of the Net Issue shall be available for allocation on a proportionate"}
+  rii_portion_pct: {expected: "35", page: 72, quote_find: "not less than 35% of the Net Issue shall be available for allocation on a proportionate", why: "SME: Individual Bidders"}
+  peer_pe_low: {expected: "3.06", page: 123, printed: "3.06", quote_find: "3.06"}
+  issuer_rating: {absent: "No credit rating of the company is stated."}
+  business_summary: {expected_contains: ["spices"], page: 156, quote_find: "Our company is engaged in the manufacturing and processing", why: "Our Business – Overview (the draft cited the summary page)"}
+  industry_summary: {expected_contains: ["FMCG"], page: 26, quote_find: "Total revenue of FMCG market", why: "Overview of industry in which our company operates (summary of the offer document)"}
+  nav_per_share@FY2025: {expected: "15.87", page: 123, printed: "15.87", quote_find: "15.87"}
+  other_income@6M-2025-09-30: {expected: "458000.00", page: 74, printed: "4.58", quote_find: "4.58"}
+  other_income@FY2025: {expected: "737000.00", page: 74, printed: "7.37", quote_find: "7.37"}
+  other_income@FY2024: {expected: "311000.00", page: 74, printed: "3.11", quote_find: "3.11"}
+  other_income@FY2023: {expected: "1498000.00", page: 74, printed: "14.98", quote_find: "14.98"}
+  total_income@6M-2025-09-30: {expected: "638254000.00", page: 74, printed: "6,382.54", quote_find: "6,382.54"}
+  total_income@FY2025: {expected: "1247541000.00", page: 74, printed: "12,475.41", quote_find: "12,475.41"}
+  total_income@FY2024: {expected: "1076363000.00", page: 74, printed: "10,763.63", quote_find: "10,763.63"}
+  total_income@FY2023: {expected: "681027000.00", page: 74, printed: "6,810.27", quote_find: "6,810.27"}
+  total_expenses@6M-2025-09-30: {expected: "581859000.00", page: 74, printed: "5,818.59", quote_find: "5,818.59"}
+  total_expenses@FY2025: {expected: "1139762000.00", page: 74, printed: "11,397.62", quote_find: "11,397.62"}
+  total_expenses@FY2024: {expected: "992163000.00", page: 74, printed: "9,921.63", quote_find: "9,921.63"}
+  total_expenses@FY2023: {expected: "638661000.00", page: 74, printed: "6,386.61", quote_find: "6,386.61"}
+  lt_borrowings@6M-2025-09-30: {expected: "115778000.00", page: 73, printed: "1,157.78", quote_find: "1,157.78"}
+  lt_borrowings@FY2025: {expected: "109130000.00", page: 73, printed: "1,091.30", quote_find: "1,091.30"}
+  lt_borrowings@FY2024: {expected: "64780000.00", page: 73, printed: "647.80", quote_find: "647.80"}
+  lt_borrowings@FY2023: {expected: "45332000.00", page: 73, printed: "453.32", quote_find: "453.32"}
+  st_borrowings@6M-2025-09-30: {expected: "365991000.00", page: 73, printed: "3,659.91", quote_find: "3,659.91"}
+  st_borrowings@FY2025: {expected: "363222000.00", page: 73, printed: "3,632.22", quote_find: "3,632.22"}
+  st_borrowings@FY2024: {expected: "179759000.00", page: 73, printed: "1,797.59", quote_find: "1,797.59"}
+  st_borrowings@FY2023: {expected: "82189000.00", page: 73, printed: "821.89", quote_find: "821.89"}
+  total_assets@6M-2025-09-30: {expected: "887879000.00", page: 73, printed: "8,878.79", quote_find: "8,878.79", why: "(Amount in Lakhs): value × 10^5"}
+  total_assets@FY2025: {expected: "824730000.00", page: 73, printed: "8,247.30", quote_find: "8,247.30", why: "(Amount in Lakhs): value × 10^5"}
+  total_assets@FY2024: {expected: "528429000.00", page: 73, printed: "5,284.29", quote_find: "5,284.29", why: "(Amount in Lakhs): value × 10^5"}
+  total_assets@FY2023: {expected: "275137000.00", page: 73, printed: "2,751.37", quote_find: "2,751.37", why: "(Amount in Lakhs): value × 10^5"}
+  inventories@6M-2025-09-30: {expected: "451509000.00", page: 73, printed: "4,515.09", quote_find: "4,515.09", why: "(Amount in Lakhs): value × 10^5"}
+  inventories@FY2025: {expected: "407169000.00", page: 73, printed: "4,071.69", quote_find: "4,071.69", why: "(Amount in Lakhs): value × 10^5"}
+  inventories@FY2024: {expected: "298180000.00", page: 73, printed: "2,981.80", quote_find: "2,981.80", why: "(Amount in Lakhs): value × 10^5"}
+  inventories@FY2023: {expected: "112191000.00", page: 73, printed: "1,121.91", quote_find: "1,121.91", why: "(Amount in Lakhs): value × 10^5"}
+  trade_receivables@6M-2025-09-30: {expected: "102808000.00", page: 73, printed: "1,028.08", quote_find: "1,028.08", why: "(Amount in Lakhs): value × 10^5"}
+  trade_receivables@FY2025: {expected: "85902000.00", page: 73, printed: "859.02", quote_find: "859.02", why: "(Amount in Lakhs): value × 10^5"}
+  trade_receivables@FY2024: {expected: "56105000.00", page: 73, printed: "561.05", quote_find: "561.05", why: "(Amount in Lakhs): value × 10^5"}
+  trade_receivables@FY2023: {expected: "38207000.00", page: 73, printed: "382.07", quote_find: "382.07", why: "(Amount in Lakhs): value × 10^5"}
