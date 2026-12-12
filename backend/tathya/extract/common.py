@@ -123,6 +123,7 @@ def table_row(page: Page, label_rx: str, ncols: int, max_label_lines: int = 2, o
         nums: list[ParsedNumber] = []
         used = lines[i: i + label_lines]
         skipped = 0
+        split = False
         j = i + label_lines
         while j < len(lines) and len(nums) < ncols:
             pn = try_num(lines[j])
@@ -139,12 +140,17 @@ def table_row(page: Page, label_rx: str, ncols: int, max_label_lines: int = 2, o
             if pn is None:
                 if nums or skipped >= max_label_lines:
                     break
+                if re.match(r"\s*(?:attributable to|owners of|non-controlling interest)", lines[j], re.I):
+                    split = True  # the figures below belong to the attribution split, not to this line item
+                    break
                 skipped += 1
                 used.append(lines[j])
             else:
                 nums.append(pn)
                 used.append(lines[j])
             j += 1
+        if split:
+            continue
         if len(nums) >= ncols:
             nums = nums[:ncols]
             return nums, "\n".join(used), " ".join(x.strip() for x in lines[i: i + label_lines])

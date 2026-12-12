@@ -560,7 +560,7 @@
    "period": "FY2023"
   },
   {
-   "field_id": "total_equity@6M-2025-09-30",
+   "field_id": "total_equity@AT-2025-09-30",
    "type": "number",
    "doc": "shyamdhani_RHP.pdf",
    "page": 73,
@@ -568,8 +568,8 @@
    "expected": "278057000.00",
    "unit": "INR",
    "printed": "2,780.57",
-   "period": "6M-2025-09-30",
-   "note": "(Amount in Lakhs): value × 10^5"
+   "period": "AT-2025-09-30",
+   "note": "(Amount in Lakhs): value × 10^5 | id renamed from total_equity@6M-2025-09-30 (2026-12-12): balance-sheet columns are 'as at' a date"
   },
   {
    "field_id": "total_equity@FY2025",
@@ -608,7 +608,7 @@
    "note": "(Amount in Lakhs): value × 10^5"
   },
   {
-   "field_id": "cash@6M-2025-09-30",
+   "field_id": "cash@AT-2025-09-30",
    "type": "number",
    "doc": "shyamdhani_RHP.pdf",
    "page": 73,
@@ -616,8 +616,8 @@
    "expected": "199000.00",
    "unit": "INR",
    "printed": "1.99",
-   "period": "6M-2025-09-30",
-   "note": "(Amount in Lakhs): value × 10^5"
+   "period": "AT-2025-09-30",
+   "note": "(Amount in Lakhs): value × 10^5 | id renamed from cash@6M-2025-09-30 (2026-12-12): balance-sheet columns are 'as at' a date"
   },
   {
    "field_id": "cash@FY2025",
@@ -885,7 +885,7 @@
    "period": "FY2023"
   },
   {
-   "field_id": "total_assets@6M-2025-09-30",
+   "field_id": "total_assets@AT-2025-09-30",
    "type": "number",
    "doc": "shyamdhani_RHP.pdf",
    "page": 73,
@@ -893,8 +893,8 @@
    "expected": "887879000.00",
    "unit": "INR",
    "printed": "8,878.79",
-   "period": "6M-2025-09-30",
-   "note": "(Amount in Lakhs): value × 10^5"
+   "period": "AT-2025-09-30",
+   "note": "(Amount in Lakhs): value × 10^5 | id renamed from total_assets@6M-2025-09-30 (2026-12-12): balance-sheet columns are 'as at' a date"
   },
   {
    "field_id": "total_assets@FY2025",
@@ -933,7 +933,7 @@
    "note": "(Amount in Lakhs): value × 10^5"
   },
   {
-   "field_id": "inventories@6M-2025-09-30",
+   "field_id": "inventories@AT-2025-09-30",
    "type": "number",
    "doc": "shyamdhani_RHP.pdf",
    "page": 73,
@@ -941,8 +941,8 @@
    "expected": "451509000.00",
    "unit": "INR",
    "printed": "4,515.09",
-   "period": "6M-2025-09-30",
-   "note": "(Amount in Lakhs): value × 10^5"
+   "period": "AT-2025-09-30",
+   "note": "(Amount in Lakhs): value × 10^5 | id renamed from inventories@6M-2025-09-30 (2026-12-12): balance-sheet columns are 'as at' a date"
   },
   {
    "field_id": "inventories@FY2025",
@@ -981,7 +981,7 @@
    "note": "(Amount in Lakhs): value × 10^5"
   },
   {
-   "field_id": "trade_receivables@6M-2025-09-30",
+   "field_id": "trade_receivables@AT-2025-09-30",
    "type": "number",
    "doc": "shyamdhani_RHP.pdf",
    "page": 73,
@@ -989,8 +989,8 @@
    "expected": "102808000.00",
    "unit": "INR",
    "printed": "1,028.08",
-   "period": "6M-2025-09-30",
-   "note": "(Amount in Lakhs): value × 10^5"
+   "period": "AT-2025-09-30",
+   "note": "(Amount in Lakhs): value × 10^5 | id renamed from trade_receivables@6M-2025-09-30 (2026-12-12): balance-sheet columns are 'as at' a date"
   },
   {
    "field_id": "trade_receivables@FY2025",
@@ -1029,7 +1029,7 @@
    "note": "(Amount in Lakhs): value × 10^5"
   },
   {
-   "field_id": "lt_borrowings@6M-2025-09-30",
+   "field_id": "lt_borrowings@AT-2025-09-30",
    "type": "number",
    "doc": "shyamdhani_RHP.pdf",
    "page": 73,
@@ -1037,7 +1037,8 @@
    "expected": "115778000.00",
    "unit": "INR",
    "printed": "1,157.78",
-   "period": "6M-2025-09-30"
+   "period": "AT-2025-09-30",
+   "note": "id renamed from lt_borrowings@6M-2025-09-30 (2026-12-12): balance-sheet columns are 'as at' a date"
   },
   {
    "field_id": "lt_borrowings@FY2025",
@@ -1073,7 +1074,7 @@
    "period": "FY2023"
   },
   {
-   "field_id": "st_borrowings@6M-2025-09-30",
+   "field_id": "st_borrowings@AT-2025-09-30",
    "type": "number",
    "doc": "shyamdhani_RHP.pdf",
    "page": 73,
@@ -1081,7 +1082,8 @@
    "expected": "365991000.00",
    "unit": "INR",
    "printed": "3,659.91",
-   "period": "6M-2025-09-30"
+   "period": "AT-2025-09-30",
+   "note": "id renamed from st_borrowings@6M-2025-09-30 (2026-12-12): balance-sheet columns are 'as at' a date"
   },
   {
    "field_id": "st_borrowings@FY2025",
@@ -1159,6 +1161,13 @@
    "unit": "INR",
    "printed": "15.87",
    "period": "FY2025"
+  }
+ ],
+ "corrections": [
+  {
+   "date": "2026-12-12",
+   "fields": [],
+   "note": "7 balance-sheet stub ids renamed nM-<date> → AT-<date> (convention change, values unchanged)"
   }
  ]
 }

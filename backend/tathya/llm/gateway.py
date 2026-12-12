@@ -17,6 +17,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import pathlib
 import re
 import time
 import urllib.error
@@ -71,6 +72,7 @@ class Usage:
     errors: list[str] = field(default_factory=list)
     models_used: dict[str, int] = field(default_factory=dict)  # model -> answered calls (a list may fall through)
     tokens_by_model: dict[str, list[int]] = field(default_factory=dict)  # model -> [input, output] tokens
+    cache_hits: int = 0  # answers replayed from TATHYA_LLM_CACHE (evaluation only): no call, no tokens spent
 
 
 def _thinking(model: str) -> dict[str, Any]:
@@ -140,14 +142,34 @@ class ModelGateway:
         except EgressBlocked:
             self.usage.blocked_egress += 1
             raise
+        cache = self._cache_path(prompt, schema)
+        if cache is not None and cache.exists():  # same provider chain + prompt: replay the recorded answer
+            hit = json.loads(cache.read_text())
+            self.usage.cache_hits += 1
+            self.provider, self.model = hit["provider"], hit["model"]
+            self.usage.provider, self.usage.model = hit["provider"], hit["model"]
+            return hit["answer"]
         last: GatewayError | None = None
         for prov in self.chain or ["none"]:
             try:
-                return self._call(prov, prompt, schema)
+                answer = self._call(prov, prompt, schema)
+                if cache is not None:
+                    cache.parent.mkdir(parents=True, exist_ok=True)
+                    cache.write_text(json.dumps({"provider": self.provider, "model": self.model, "answer": answer}))
+                return answer
             except GatewayError as e:
                 last = e
                 continue  # next provider in the chain
         raise last or GatewayError("LLM provider 'none' disabled")
+
+    def _cache_path(self, prompt: str, schema: dict[str, Any] | None) -> pathlib.Path | None:
+        """Evaluation only: TATHYA_LLM_CACHE=<dir> records each answer so that scoring the same run under several
+        configurations (units handling, consistency gate, ranker) asks the model once. Off in the product."""
+        d = os.environ.get("TATHYA_LLM_CACHE")
+        if not d or not self.enabled:
+            return None
+        key = hashlib.sha256(json.dumps([self.chain, SYSTEM, prompt, schema], sort_keys=True).encode()).hexdigest()
+        return pathlib.Path(d) / f"{key}.json"
 
     def _call(self, prov: str, prompt: str, schema: dict[str, Any] | None) -> dict[str, Any]:
         status = PROVIDERS.get(prov, ("",))[0]

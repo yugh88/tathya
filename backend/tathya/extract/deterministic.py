@@ -6,6 +6,7 @@ Fields it cannot find are returned as NOT_FOUND, never guessed.
 """
 from __future__ import annotations
 
+import os
 import re
 from decimal import Decimal
 
@@ -13,6 +14,7 @@ from tathya.extract.common import Doc, first_match, fy_of, rec, statement_period
 from tathya.ingest.parse import normalise
 from tathya.models import ExtractedFieldRecord, ValidationStatus
 from tathya.numbers import SCALES, detect_scale, parse_number
+from tathya.units import governing, line_of
 
 FIN = "financials"
 EPS_PFX = r"^(?:-\s*|\(?\d\)\s*|\(?[a-h]\)\s*|\(?[ivx]{1,4}\)\s*)?"
@@ -67,6 +69,19 @@ BS_ROWS = [
     ("inventories", "Inventories", PFX + r"Inventories\b", False, 1),
     ("trade_receivables", "Trade receivables", PFX + r"Trade Receivables", False, 1),
 ]
+
+
+_GENERIC_NAME_WORDS = {"india", "limited", "private", "pvt", "ltd", "the", "of", "and", "&", "company"}
+
+
+def _distinctive(name: str) -> bool:
+    """A firm name needs at least one word beyond the generic suffixes: "India Limited" alone is a fragment."""
+    return any(w.lower().strip(".,") not in _GENERIC_NAME_WORDS for w in name.split())
+
+
+def _substantive(text: str) -> bool:
+    """Free text that is more than a list number or a fragment ("1.")."""
+    return len(re.sub(r"[\W\d_]", "", text)) >= 15
 
 
 def _scale_of(text: str) -> tuple[str, Decimal]:
@@ -124,18 +139,30 @@ def _statement(doc: Doc, heading_rx: str, rows, *, unit_map, end_page: int = 140
             continue
         p, (nums, snippet, label) = found
         done.add(fid)
+        word, decl_text = scale_word, None
+        if os.environ.get("TATHYA_UNITS") != "legacy":  # the declaration above this row's table, not the page's first
+            lines = doc.page(p).lines
+            li = line_of(lines, snippet)
+            d = governing(lines, li if li is not None else len(lines), doc.page(p - 1).lines if p > 1 else None)
+            word, decl_text = (d.word, d.text) if d else ("million", None)
         for per, pn in zip(periods, nums, strict=False):
             is_eps = fid.startswith("eps")
             unit = "INR/share" if is_eps else "INR"
-            value = pn.value if is_eps else pn.value * SCALES[scale_word]
+            value = pn.value if is_eps else pn.value * SCALES[word]
+            if unit_map == "bs":  # a balance sheet is "as at" its date, even under a "for the period ended" header
+                per = re.sub(r"^\d{1,2}M-(?=\d{4}-\d{2}-\d{2}$)", "AT-", per)
             per_id = fy_of(per) if per.startswith("AT-") and unit_map == "bs" else per
             out.append(rec(
                 f"{fid}@{per_id}", name, FIN, value, unit=unit, period=per_id,
                 source=doc.cite(p, snippet, section=label, bbox_needle=label), raw=pn.raw, critical=critical,
                 confidence=0.95,
                 note=("parentheses → negative; " if pn.negative_by_parentheses else "")
-                + ("dash → nil; " if pn.was_dash else "") + ("" if is_eps else f"scale: ₹ {scale_word}"),
+                + ("dash → nil; " if pn.was_dash else "") + ("" if is_eps else f"scale: ₹ {word}"
+                                                               + ("" if decl_text or os.environ.get("TATHYA_UNITS") ==
+                                                                  "legacy" else " ASSUMED (no unit declaration)")),
             ))
+            if not is_eps:
+                out[-1].unit_declared = decl_text
     return out
 
 
@@ -324,7 +351,7 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
         n, m = hit
         seg = re.sub(r"\(formerly known as [^)]*\)", " ", m.group(0)).replace("E-MAIL", " ").replace("E-mail", " ")
         names = re.findall(r"([A-Z][A-Za-z&.]+(?: [A-Z][A-Za-z&.]+){0,4} Limited)", seg)
-        names = [x for x in dict.fromkeys(names) if x.split()[0] not in {"MAIL", "NAME", "LOGO"}]
+        names = [x for x in dict.fromkeys(names) if x.split()[0] not in {"MAIL", "NAME", "LOGO"} and _distinctive(x)]
         if names:
             out.append(rec("brlms", "Book running lead managers", "issue", "; ".join(names), raw=m.group(0)[:300],
                            source=doc.cite(n, names[0], section="Cover page – BRLMs"), critical=True, confidence=0.9))
@@ -337,7 +364,8 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
             names = [re.sub(r"^(?:(?:E-?MAIL|EMAIL|MAIL|AND|TELEPHONE|CONTACT|PERSON|PERSONS?\(S\)|NAME|LOGO|OF|THE|BOOK|"
                             r"RUNNING|LEAD|MANAGERS?)\s+)+",
                             "", x) for x in dict.fromkeys(names)]
-            names = [x for x in names if x and x.split()[0] not in {"MAIL", "NAME", "LOGO", "Name", "Logo"}]
+            names = [x for x in names if x and x.split()[0] not in {"MAIL", "NAME", "LOGO", "Name", "Logo"}
+                     and _distinctive(x)]
             if names:
                 out.append(rec("brlms", "Book running lead managers", "issue", "; ".join(names), raw=m.group(0)[:300],
                                source=doc.cite(n, names[0], section="Cover page – BRLMs"), critical=True,
@@ -437,7 +465,7 @@ def objects_and_profile(doc: Doc) -> list[ExtractedFieldRecord]:
     osec = doc.sections.pages("objects")
     orng = range(osec[0], min(osec[0] + 4, len(doc.pages) + 1)) if osec else range(100, 200)
     hit = first_match(doc, r"OBJECTS OF THE OFFER (The objects of the Offer are .+?\.) ", orng, flags=0)
-    if hit:
+    if hit and _substantive(hit[1].group(1)):
         n, m = hit
         out.append(rec("objects_of_offer", "Objects of the offer", "objects", m.group(1), raw=m.group(1),
                        source=doc.cite(n, m.group(1), section="Objects of the Offer"), critical=True, confidence=0.9))
@@ -452,7 +480,7 @@ def objects_and_profile(doc: Doc) -> list[ExtractedFieldRecord]:
         if not hit:
             hit = first_match(doc, r"proposes to utili[sz]e the Net Proceeds(?: from the Fresh Issue)? towards "
                                    r"(?!funding the following)((?:[^.]|\.(?=\d))+?\.)", orng, flags=0)
-        if hit:
+        if hit and _substantive(hit[1].group(1)):
             n, m = hit
             out.append(rec("objects_of_offer", "Objects of the offer", "objects", m.group(1), raw=m.group(1),
                            source=doc.cite(n, m.group(1), section="Objects of the Offer"), critical=True,
@@ -502,23 +530,33 @@ def objects_and_profile(doc: Doc) -> list[ExtractedFieldRecord]:
         doc.find_pages(r"RISK FACTORS", flags=0, start=20, end=60)
     if rf:
         # sequential parser: accept headings numbered 1, 2, 3 ... in document order (robust to any first word)
-        expected, k, ir_page = 1, 0, None
-        for p in range(rf[0], min(rf[0] + 25, len(doc.pages) + 1)):
+        expected, k, ir_page, last_p = 1, 0, None, None
+        end = min(rf[0] + 25, len(doc.pages) + 1)
+        ir_rx = re.compile(r"\bINTERNAL RISK(?:S| FACTORS)?\b", re.I)
+        # numbered lists before the "Internal Risks" heading (the SEBI materiality criteria, definitions) are not
+        # risks: when the section has that heading, numbering starts after it, whichever page it is on
+        first_ir = next((p for p in range(rf[0], min(rf[0] + 8, end)) if ir_rx.search(doc.page(p).norm())), None)
+        for p in range(first_ir or rf[0], end):
             txt_p = doc.page(p).norm()
             if k == 0 and ir_page is not None and p > ir_page + 1:
                 break  # risk 1 starts right under "Internal Risks"; a later "1." is a cross-reference (OCR lost the number)
-            if k == 0:  # numbered lists before the "Internal Risks" heading (definitions, notes) are not risks
-                ir = re.search(r"\bINTERNAL RISK(?:S| FACTORS)?\b", txt_p, re.I)
+            if k > 0 and last_p is not None and p > last_p + 3:
+                break  # risk k+1 follows risk k within a few pages; a "k+1." further on is something else
+            if k == 0:
+                ir = ir_rx.search(txt_p)
                 if ir:
                     txt_p = txt_p[ir.end():]
                     ir_page = p if ir_page is None else ir_page
             # "2.We depend ..." (no space) and decimals inside the heading ("derive 41.31% of ...") are allowed
-            for m in re.finditer(r"(?:^|\s)(\d{1,2})\.\s*([A-Z](?:[^.]|\.(?=\d)){30,600}?\.)", txt_p):
+            for m in re.finditer(r"(?:^|\s)(\d{1,2})\.\s*([A-Z](?:[^.]|\.(?=\d)){30,600}?(?:\.(?!\d)|\s*$))", txt_p):  # or runs onto the next page
                 if int(m.group(1)) != expected:
                     continue
+                txt = m.group(2)
+                if re.search(r"\s\d{1,2}\.$", txt):
+                    continue  # the match ran into the next item's number ("... dated March 2, 2023 3."): a fragment
                 k += 1
                 expected += 1
-                txt = m.group(2)
+                last_p = p
                 out.append(rec(f"risk_{k:02d}", f"Risk factor #{k}", "risk", txt, raw=txt, confidence=0.85,
                                source=doc.cite(p, txt[:160], section="Risk Factors", bbox_needle=txt[:50]),
                                critical=k <= 3))

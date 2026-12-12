@@ -45,15 +45,7 @@
   "travelstack_scan": "mainboard",
   "icel_scan": "sme"
  },
- "heldout": [
-  "atomberg",
-  "icel",
-  "matangi",
-  "shyamdhani",
-  "swara",
-  "tmc",
-  "icel_scan"
- ],
+ "heldout": [],
  "dev": [
   "crystal",
   "encube",
@@ -67,13 +59,38 @@
   "tonbo",
   "travelstack",
   "veritas",
-  "travelstack_scan"
+  "travelstack_scan",
+  "atomberg",
+  "icel",
+  "matangi",
+  "shyamdhani",
+  "swara",
+  "tmc",
+  "icel_scan"
  ],
  "pending": "3+ more SME RHPs to be added by the user (NSE blocks automated download); they go to dev unless stated.",
  "addenda": [
   {
    "date": "2026-12-12",
    "change": "added two SYNTHETIC scanned copies (scripts/make_scan.py: every page rasterised, text layer removed) to test the OCR path: travelstack_scan follows its source into dev, icel_scan follows its source into held-out. Made before any held-out scoring; page numbers and gold are the source deal's."
+  },
+  {
+   "date": "2026-12-12",
+   "change": "Held-out v1 (atomberg, icel, matangi, shyamdhani, swara, tmc, icel_scan) was scored once on 2026-12-12 (eval/heldout_log.json) and has been seen; it moves to dev for the next accuracy round. Its recorded scores stay in the report as 'held-out v1 (seen, now dev)'. A new locked held-out v2 is the user's folder data/corpus/heldout_v2."
   }
- ]
+ ],
+ "heldout_v1_seen": [
+  "atomberg",
+  "icel",
+  "matangi",
+  "shyamdhani",
+  "swara",
+  "tmc",
+  "icel_scan"
+ ],
+ "heldout_v2": {
+  "folder": "data/corpus/heldout_v2",
+  "status": "LOCKED: PDFs added by the user from recent listings; not opened, parsed or listed until this round's code is frozen (enforced by tathya.eval.splits.assert_unlocked). Then gold is labelled from the pages only, the deals are registered here, and they are scored once (eval/heldout_v2_log.json).",
+  "deals": []
+ }
 }

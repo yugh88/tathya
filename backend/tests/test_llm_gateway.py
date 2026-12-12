@@ -232,3 +232,21 @@ def test_gemini_thinking_setting_matches_the_model_generation():
     assert _thinking("gemini-2.5-flash-lite") == {"thinkingBudget": 0}
     assert _thinking("gemini-3.5-flash-lite") == {"thinkingLevel": "low"}  # 3.x answers HTTP 400 to thinkingBudget
     assert _thinking("gemini-flash-latest") == {"thinkingLevel": "low"}
+
+
+def test_eval_cache_replays_answers_without_calling(monkeypatch, tmp_path):
+    from tathya.llm import gateway as G
+    monkeypatch.setenv("GEMINI_API_KEY", "g-test")
+    monkeypatch.setenv("TATHYA_LLM_CACHE", str(tmp_path))
+    calls = []
+
+    def ok(req, timeout=0):
+        calls.append(1)
+        return _Resp({"candidates": [{"content": {"parts": [{"text": '{"a": 1}'}]}}], "usageMetadata": {}})
+    monkeypatch.setattr("urllib.request.urlopen", ok)
+    assert G.ModelGateway(provider="gemini", model="m", min_interval=0).extract_json([], "p") == {"a": 1}
+    gw = G.ModelGateway(provider="gemini", model="m", min_interval=0)
+    assert gw.extract_json([], "p") == {"a": 1} and len(calls) == 1 and gw.usage.cache_hits == 1
+    monkeypatch.delenv("TATHYA_LLM_CACHE")
+    G.ModelGateway(provider="gemini", model="m", min_interval=0).extract_json([], "p")
+    assert len(calls) == 2  # no cache outside evaluation

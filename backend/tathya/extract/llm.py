@@ -11,6 +11,7 @@ deterministically and the stats record why.
 """
 from __future__ import annotations
 
+import os
 import re
 from collections import defaultdict
 from decimal import Decimal
@@ -20,6 +21,7 @@ from tathya.extract.common import Doc, rec
 from tathya.llm.gateway import PROMPT_VERSION, EgressBlocked, GatewayError, ModelGateway
 from tathya.models import Confidentiality, ExceptionType, ExtractedFieldRecord, Severity, ValidationStatus
 from tathya.numbers import NumberParseError, parse_number
+from tathya.units import governing, line_of, parse_unit
 from tathya.validate.verify import ExceptionBook, _same, verify_citation
 
 LLM_DOC_TYPES = {"rhp", "anchor_filing"}
@@ -340,9 +342,11 @@ def llm_gap_fill(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], have: se
             items = "\n".join(f'  "{k}": {v}' for k, v in rows.items())
             spec = ("This is the restated summary " + ("statement of profit and loss" if kind == "pl" else
                                                         "statement of assets and liabilities")
-                    + ". For each row key return a list with one entry per column: "
-                    '{"period": "<id>", "value": "<number as printed, keep brackets>", "quote": "<the row label and its '
-                    'numbers, verbatim>", "page": <n>}. Period ids: ' + per_rule + ". Keys:\n" + items)
+                    + '. Return "_unit": the unit declaration printed above the table, verbatim (for example '
+                    '"(₹ in lakhs)" or "(All figures in ₹ million)"). For each row key return a list with one entry per '
+                    'column: {"period": "<id>", "value": "<number exactly as printed, keep brackets; never convert '
+                    'units>", "quote": "<the row label and its numbers, verbatim>", "page": <n>}. Period ids: '
+                    + per_rule + ". Keys:\n" + items)
             jobs.append((pages, spec, ("rows", kind)))
         for pages, spec, (mode, arg) in jobs[:max_calls]:
             try:
@@ -379,8 +383,9 @@ def llm_gap_fill(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], have: se
                     recs.append(verify_citation(r, doc))
                     stats["returned"] += 1
             else:
+                legacy = os.environ.get("TATHYA_UNITS") == "legacy"
                 sc = detect_scale(" ".join(doc.page(p).norm() for p in pages))
-                factor = SCALES[sc[0]] if sc else SCALES["million"]
+                model_unit = str(data.get("_unit") or "")[:120] or None
                 for key, entries in data.items():
                     if key not in STATEMENT_ROWS[arg] or not isinstance(entries, list):
                         continue
@@ -388,10 +393,11 @@ def llm_gap_fill(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], have: se
                         if not isinstance(e, dict) or not e.get("value") or not e.get("quote") or not e.get("period"):
                             continue
                         per = str(e["period"]).strip()
-                        if arg == "bs":
-                            if not per.startswith("AT-"):
+                        if arg == "bs":  # a balance sheet is "as at" a date, whatever the column header says
+                            m_ = re.fullmatch(r"(?:AT|\d{1,2}M)-(\d{4}-\d{2}-\d{2})", per)
+                            if not m_:
                                 continue
-                            per = fy_of(per)
+                            per = fy_of("AT-" + m_.group(1))
                         elif not re.fullmatch(r"FY\d{4}|\d{1,2}M-\d{4}-\d{2}-\d{2}", per):
                             continue
                         n_ = _as_number(str(e["value"]))
@@ -399,13 +405,26 @@ def llm_gap_fill(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], have: se
                             continue
                         is_eps = key.startswith("eps")
                         page = e.get("page") if e.get("page") in pages else pages[0]
+                        if legacy:  # the earlier behaviour, kept only to measure the units fix
+                            word, decl_text = (sc[0] if sc else "million"), None
+                        else:  # code scales by the declaration governing the quoted row; the model never converts
+                            lines = doc.page(page).lines
+                            li = line_of(lines, str(e["quote"]))
+                            d = governing(lines, li if li is not None else len(lines),
+                                          doc.page(page - 1).lines if page > 1 else None)
+                            word = d.word if d else (parse_unit(model_unit) or "million")
+                            decl_text = d.text if d else None
+                        factor = SCALES[word]
                         r = rec(f"{key}@{per}", STATEMENT_ROWS[arg][key], "financials", n_ if is_eps else n_ * factor,
                                 unit="INR/share" if is_eps else "INR", period=per, raw=str(e["value"]),
                                 critical=key in ("revenue_ops", "pat", "pbt", "total_equity"), confidence=0.7,
                                 source=doc.cite(page, str(e["quote"]), section="LLM gap fill (statement)",
                                                 bbox_needle=str(e["quote"])[:40]),
-                                note="" if is_eps else f"scale: ₹ {sc[0] if sc else 'million (assumed)'}")
+                                note="" if is_eps else f"scale: ₹ {word}" + ("" if decl_text or legacy else
+                                                                             " (no declaration on the page)"))
                         r.extractor = gateway.tag
+                        if not is_eps and not legacy:
+                            r.unit_declared, r.unit_seen = decl_text, model_unit
                         recs.append(verify_citation(r, doc))
                         stats["returned"] += 1
         stats["rejected"] += sum(r.validation_status == ValidationStatus.REJECTED for r in recs)

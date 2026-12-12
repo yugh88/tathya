@@ -5,11 +5,15 @@ import pytest
 from tathya.eval import splits
 
 
-def test_heldout_deals_are_refused_for_tuning():
+def test_heldout_deals_are_refused_for_tuning(monkeypatch):
     held = splits.heldout()
-    assert len(held) >= 6 and not set(held) & set(splits.dev())
+    assert not set(held) & set(splits.dev())
+    s = splits.splits()
+    assert set(s["heldout_v1_seen"]) <= set(splits.dev())  # v1 was scored once, then moved to dev
+    assert s["heldout_v2"]["status"].startswith("LOCKED")
+    monkeypatch.setattr(splits, "heldout", lambda: ["some_v2_deal"])
     with pytest.raises(splits.HeldOutError, match="LOCKED held-out"):
-        splits.assert_dev(held[0], "ranker training")
+        splits.assert_dev("some_v2_deal", "ranker training")
     splits.assert_dev(splits.dev()[0], "ranker training")  # dev passes
 
 

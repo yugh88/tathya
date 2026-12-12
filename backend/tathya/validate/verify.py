@@ -42,6 +42,51 @@ def verify_citation(rec: ExtractedFieldRecord, doc: Doc) -> ExtractedFieldRecord
         rec.validation_status = ValidationStatus.REJECTED
         rec.confidence = 0.0
         rec.note = (rec.note + f" | citation REJECTED (match {score:.0f}, value_in_snippet={value_in_snip})").strip(" |")
+    if rec.validation_status != ValidationStatus.REJECTED:
+        verify_units(rec, doc)
+    return rec
+
+
+def is_statement_amount(rec: ExtractedFieldRecord) -> bool:
+    return rec.unit == "INR" and bool(rec.period) and bool(rec.raw_text) and isinstance(rec.value, Decimal)
+
+
+def verify_units(rec: ExtractedFieldRecord, doc: Doc) -> ExtractedFieldRecord:
+    """A statement amount is accepted only if (1) the table it is cited from declares a unit, (2) that is the unit
+    recorded on the value, (3) for a model-extracted value, the unit the model reported is the same one, and (4) the
+    printed number in the quote times the declared factor equals the stored value. Any failure: MANUAL REVIEW."""
+    import os
+
+    from tathya.numbers import NumberParseError, parse_number
+    from tathya.units import governing, line_of, parse_unit
+    if not is_statement_amount(rec) or os.environ.get("TATHYA_UNITS") == "legacy" or rec.source is None:
+        return rec
+    p = rec.source.page
+    lines = doc.page(p).lines
+    li = line_of(lines, rec.source.snippet)
+    page_decl = governing(lines, li if li is not None else len(lines), doc.page(p - 1).lines if p > 1 else None)
+    problem = ""
+    if page_decl is None:
+        problem = "no unit declaration found for this table"
+    elif parse_unit(rec.unit_declared) != page_decl.word:
+        problem = f"value recorded in '{rec.unit_declared}', table declares '{page_decl.text}'"
+    elif rec.extractor.startswith("llm") and parse_unit(rec.unit_seen) != page_decl.word:
+        problem = (f"model reported unit '{rec.unit_seen}', table declares '{page_decl.text}'" if rec.unit_seen
+                   else "model did not report the unit it saw")
+    else:
+        try:
+            printed = parse_number(rec.raw_text).value
+        except NumberParseError:
+            printed = None
+        if printed is None or printed * page_decl.factor != rec.value:
+            problem = f"stored value ≠ printed {rec.raw_text} × {page_decl.word}"
+    if problem:
+        rec.unit_check = f"fail: {problem}"
+        if rec.validation_status == ValidationStatus.VERIFIED:
+            rec.validation_status = ValidationStatus.NEEDS_REVIEW
+        rec.note = (rec.note + f" | unit check failed ({problem}): manual review").strip(" |")
+    else:
+        rec.unit_check = "pass"
     return rec
 
 

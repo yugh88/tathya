@@ -93,6 +93,11 @@ class ExtractedFieldRecord(BaseModel):
     agreement: str | None = None  # agree | disagree | single_source
     version: int = 1
     note: str = ""
+    # statement amounts: the unit declaration as printed above the table (code scales by it), the unit the model
+    # reported seeing (model-extracted values only) and the verifier's unit check ("pass" / "fail: <reason>")
+    unit_declared: str | None = None
+    unit_seen: str | None = None
+    unit_check: str | None = None
 
 
 class MetricInput(BaseModel):

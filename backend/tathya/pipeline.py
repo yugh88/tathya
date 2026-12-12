@@ -218,6 +218,9 @@ def certified_cross_checks(facts, ms: MetricSet, book: ExceptionBook) -> list[di
     return checks
 
 
+REVIEWER_JUDGEMENT = {"business_summary", "industry_summary"}
+
+
 def load_deal(deal: str) -> tuple[dict[str, Any], pathlib.Path, pathlib.Path]:
     """Config, inputs folder and run folder for deals/<deal>/ (the generalisation set). The reference deal
     (config/tathya.yaml + inputs/) keeps var/ so the reviewer app and outputs are unaffected."""
@@ -265,6 +268,10 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
         pages = parse_pdf(path, var / "cache", d.sha256, ocr=True)
         doc = Doc(d, pages, str(path))
         recs = [verify_citation(r, doc) for r in extract_document(doc)]
+        for r in recs:  # a sentence picked to summarise the business or industry is a judgement, not a printed fact
+            if r.field_id in REVIEWER_JUDGEMENT and r.validation_status == ValidationStatus.VERIFIED:
+                r.validation_status = ValidationStatus.NEEDS_REVIEW
+                r.note = (r.note + " | free-text selection: a reviewer confirms it summarises the section").strip(" |")
         for err in doc.errors:  # a section the parser could not read: visible to the reviewer, never silent
             book.add(ExceptionType.EXTRACTION_ERROR, Severity.HIGH, d.filename,
                      f"Extractor failed on part of this document and was skipped (fields fall to NOT FOUND): {err}")

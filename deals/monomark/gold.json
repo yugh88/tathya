@@ -541,7 +541,7 @@
    "period": "FY2024"
   },
   {
-   "field_id": "total_equity@3M-2026-06-30",
+   "field_id": "total_equity@AT-2026-06-30",
    "type": "number",
    "doc": "monomark_RHP.pdf",
    "page": 86,
@@ -549,7 +549,8 @@
    "expected": "1193208000.00",
    "unit": "INR",
    "printed": "11,932.08",
-   "period": "3M-2026-06-30"
+   "period": "AT-2026-06-30",
+   "note": "id renamed from total_equity@3M-2026-06-30 (2026-12-12): balance-sheet columns are 'as at' a date"
   },
   {
    "field_id": "total_equity@FY2026",
@@ -585,7 +586,7 @@
    "period": "FY2024"
   },
   {
-   "field_id": "cash@3M-2026-06-30",
+   "field_id": "cash@AT-2026-06-30",
    "type": "number",
    "doc": "monomark_RHP.pdf",
    "page": 86,
@@ -593,8 +594,8 @@
    "expected": "163005000",
    "unit": "INR",
    "printed": "1,630.05",
-   "period": "3M-2026-06-30",
-   "note": "₹ lakhs"
+   "period": "AT-2026-06-30",
+   "note": "₹ lakhs | id renamed from cash@3M-2026-06-30 (2026-12-12): balance-sheet columns are 'as at' a date"
   },
   {
    "field_id": "cash@FY2026",
@@ -641,6 +642,13 @@
    "field_id": "anchor_price",
    "type": "absent",
    "note": "anchor data is not in an RHP"
+  }
+ ],
+ "corrections": [
+  {
+   "date": "2026-12-12",
+   "fields": [],
+   "note": "2 balance-sheet stub ids renamed nM-<date> → AT-<date> (convention change, values unchanged)"
   }
  ]
 }
