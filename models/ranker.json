@@ -17,6 +17,9 @@
   "retr_top3",
   "per_period",
   "rhp",
+  "unit_pass",
+  "unit_fail",
+  "cons_fail_n",
   "g_financials",
   "g_issue",
   "g_capital",
@@ -27,50 +30,228 @@
   "g_anchor"
  ],
  "coef": [
-  0.8760538534178065,
-  0.19397629378915418,
-  -0.5673633321387911,
-  1.0047737634424205,
-  0.8760538534178065,
-  0.9585849558341478,
+  0.6471417934919973,
+  2.0990344674129044,
+  0.6599740503143805,
+  0.9849986373755091,
+  0.6471417934919973,
+  0.8289144676554063,
+  -1.5952278382300606,
+  -0.2649840382404329,
+  -0.2649840382404329,
+  1.0580978583494278,
   0.0,
+  0.011138124330135637,
+  0.2805873015516458,
+  0.6997090085404524,
+  0.22061974593925193,
+  0.35232545762554635,
+  -0.2113498549214211,
   0.0,
-  0.0,
-  0.17792134359734668,
-  0.0,
-  0.001852630485999591,
-  -0.6257783147731304,
-  1.6043519012254315,
-  0.2298943972932048,
-  -0.2622895543971324,
-  0.22989439729320135,
-  0.36135546119231976,
-  0.5775107679522206,
-  -0.32177896230351777,
-  0.3919258297852938,
-  -1.4379575432682181,
-  -0.32686573336924735,
-  0.5243162017410194
+  -1.5952278382300604,
+  0.22061974593925315,
+  0.8690823719223505,
+  -0.09876043764529778,
+  -1.384219606252515,
+  0.08837122739900362,
+  0.4094378527778878,
+  0.2746134842444253,
+  0.0633588792547903
  ],
- "threshold": 0.979357815551995,
+ "threshold": 0.9902004630271359,
  "target_precision": 0.99,
- "loo_precision_at_threshold": 0.9932885906040269,
- "loo_share_auto_accepted": 0.32461873638344224,
- "n_candidates": 918,
- "n_wrong": 31,
+ "threshold_rule": "lowest threshold with auto-accepted precision >= 99% in every leave-one-RHP-out fold",
+ "loro_min_fold_precision": 1.0,
+ "loro_precision_at_threshold": 1.0,
+ "loro_recall_of_correct_candidates": 0.8812698412698413,
+ "folds": {
+  "aj_packaging_sme": {
+   "candidates": 71,
+   "wrong": 2,
+   "accepted": 50,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.7246376811594203
+  },
+  "atomberg": {
+   "candidates": 106,
+   "wrong": 0,
+   "accepted": 100,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.9433962264150944
+  },
+  "crystal": {
+   "candidates": 100,
+   "wrong": 1,
+   "accepted": 94,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.9494949494949495
+  },
+  "encube": {
+   "candidates": 116,
+   "wrong": 0,
+   "accepted": 111,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.9568965517241379
+  },
+  "foodlink": {
+   "candidates": 54,
+   "wrong": 0,
+   "accepted": 51,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.9444444444444444
+  },
+  "gvf": {
+   "candidates": 52,
+   "wrong": 0,
+   "accepted": 49,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.9423076923076923
+  },
+  "icel": {
+   "candidates": 76,
+   "wrong": 0,
+   "accepted": 50,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.6578947368421053
+  },
+  "mahanadi": {
+   "candidates": 66,
+   "wrong": 0,
+   "accepted": 63,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.9545454545454546
+  },
+  "matangi": {
+   "candidates": 88,
+   "wrong": 1,
+   "accepted": 67,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.7701149425287356
+  },
+  "monomark": {
+   "candidates": 55,
+   "wrong": 0,
+   "accepted": 52,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.9454545454545454
+  },
+  "shreyas_fabtech_sme": {
+   "candidates": 92,
+   "wrong": 5,
+   "accepted": 69,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.7931034482758621
+  },
+  "shyamdhani": {
+   "candidates": 96,
+   "wrong": 0,
+   "accepted": 75,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.78125
+  },
+  "sillverton": {
+   "candidates": 51,
+   "wrong": 0,
+   "accepted": 48,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.9411764705882353
+  },
+  "socialworth": {
+   "candidates": 62,
+   "wrong": 0,
+   "accepted": 59,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.9516129032258065
+  },
+  "svatantra": {
+   "candidates": 61,
+   "wrong": 0,
+   "accepted": 58,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.9508196721311475
+  },
+  "swara": {
+   "candidates": 93,
+   "wrong": 1,
+   "accepted": 84,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.9130434782608695
+  },
+  "tmc": {
+   "candidates": 92,
+   "wrong": 0,
+   "accepted": 82,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.8913043478260869
+  },
+  "tonbo": {
+   "candidates": 128,
+   "wrong": 1,
+   "accepted": 109,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.8582677165354331
+  },
+  "travelstack": {
+   "candidates": 65,
+   "wrong": 0,
+   "accepted": 59,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.9076923076923077
+  },
+  "veritas": {
+   "candidates": 63,
+   "wrong": 1,
+   "accepted": 58,
+   "accepted_wrong": 0,
+   "precision": 1.0,
+   "recall": 0.9354838709677419
+  }
+ },
+ "n_candidates": 1587,
+ "n_wrong": 12,
  "deals": [
+  "aj_packaging_sme",
+  "atomberg",
   "crystal",
   "encube",
   "foodlink",
   "gvf",
+  "icel",
+  "icel_scan",
   "mahanadi",
+  "matangi",
   "monomark",
+  "shreyas_fabtech_sme",
+  "shyamdhani",
   "sillverton",
   "socialworth",
   "svatantra",
+  "swara",
+  "tmc",
   "tonbo",
   "travelstack",
+  "travelstack_scan",
   "veritas"
  ],
- "note": "trained on DEV deals only; threshold from leave-one-deal-out scores"
+ "engine_tree": "cc342a1cf26998e3",
+ "note": "trained on DEV deals only (held-out v2 refused), on runs of the current committed engine only (engine_tree); folds by RHP (a scan shares its RHP's fold)"
 }

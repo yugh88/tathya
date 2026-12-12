@@ -164,12 +164,12 @@ def render(g: dict[str, Any]) -> list[str]:
                           "asked. This is a lower bound on what the model path recovers, not its ceiling."]
     L += render_first_runs(g.get("first_run_snapshots") or {}, g["deals"])
     L += render_heldout(g.get("heldout"))
+    L += ["", "Reading (held-out v1, as scored then): on RHPs it was not tuned on, the rule extractor committed to fewer "
+              "values and got about 1 in 17 of them wrong; misses surfaced as NOT FOUND, never as estimates. Round 2 "
+              "below fixes those causes and re-measures on a new held-out set."]
     L += render_round2()
     c = g["calibration"]
-    L += ["", "Reading: on RHPs it was not tuned on, the rule extractor commits to fewer values and gets about 1 in 17 "
-              "of them wrong (held-out, above); misses surface as NOT FOUND, never as estimates. Recall on new issuers "
-              "comes mostly from the model gap fill, whose values always go to a reviewer.", "",
-          "## Confidence calibration (deterministic engine, all labelled RHPs pooled)", "",
+    L += ["", "## Confidence calibration (deterministic engine, all labelled RHPs pooled)", "",
           f"{c['predictions']} committed values, {c['wrong']} wrong; Brier score "
           f"{c['brier']:.4f}." if c["brier"] is not None else "no predictions", "",
           "| confidence bin | n | mean confidence | observed accuracy |", "|---|---|---|---|"]
@@ -308,9 +308,6 @@ def render_heldout(h: dict[str, Any] | None) -> list[str]:
     return L
 
 
-if __name__ == "__main__":
-    out = main()
-    print("\n".join(render(out)))
 
 
 # ---------------- accuracy round 2 ----------------
@@ -411,7 +408,14 @@ def render_round2() -> list[str]:
             L += ["Not yet scored."]
             continue
         st = json.loads(p.read_text())
-        L += [f"Run {st['date']} on {len(st['deals'])} RHPs: {', '.join(st['deals'])}.", ""]
+        L += [f"Run {st['date']} on {len(st['deals'])} RHPs: {', '.join(st['deals'])}.", "",
+              "Each row adds one step to the one above, on the same code (switches `TATHYA_UNITS=legacy`, "
+              "`TATHYA_GATE=off`): **rules** and **+ model** use the old unit handling (one scale per document, the "
+              "model converts); **+ units fix** reads the unit declared on each table, the model reports the unit it "
+              "saw and code scales; **+ consistency gate** sends every value in a failed check to manual review; "
+              "**+ ranker** may withdraw VERIFIED (never grant it). Model answers come from the eval answer cache "
+              "(`TATHYA_LLM_CACHE`, Gemini flash-lite models, Public documents only), so every model stage sees the "
+              "same answers; tokens are counted when an answer is first asked and show 0 on a replay.", ""]
         L += _stage_table(st) + [""] + _safety(st) + ["", "Reviewer workload per RHP:", ""] + _review_table(st)
         if name == "heldout_v2":
             log = splits.final_runs(v2=True)
@@ -423,14 +427,21 @@ def render_round2() -> list[str]:
         if "loro_min_fold_precision" in m:
             folds = m["folds"]
             L += ["", "### Ranker (logistic regression, leave-one-RHP-out)", "",
-                  f"Trained on {m['n_candidates']} candidate values ({m['n_wrong']} wrong) from every stored engine run "
-                  f"on {len(m['deals'])} dev deals; features include the unit check and the consistency results. "
+                  f"Trained on {m['n_candidates']} candidate values ({m['n_wrong']} wrong) from the runs of the current "
+                  f"engine (`engine_tree` {m.get('engine_tree')}) in its shipping setting on {len(m['deals'])} dev "
+                  "deals; features include the unit check and the consistency results. Runs of earlier engine "
+                  "versions and of the ablation stages are excluded: they hold errors this engine no longer makes "
+                  "(e.g. lakh tables at the wrong scale) that look like correct VERIFIED values on every feature, and "
+                  "kept they made the every-fold threshold unreachable (the ranker then withdrew everything). "
                   f"Threshold {m['threshold']:.3f}: the lowest at which auto-accepted precision is ≥ 99% in **every** "
                   f"fold (worst fold {_pct(m['loro_min_fold_precision'])}); at it, out-of-fold precision "
                   f"{_pct(m['loro_precision_at_threshold'])} and recall of correct candidates "
                   f"{_pct(m['loro_recall_of_correct_candidates'])}. The ranker only keeps or withdraws the engine's "
                   "VERIFIED, so it can raise precision but never recall. The dev '+ ranker' row uses, for each RHP, "
-                  "the model trained without it.", "",
+                  "a model whose weights and threshold were both chosen without it (the other RHPs' out-of-fold scores come "
+                  "from models that did see it: a second-order leak). On dev the gate alone already auto-verifies "
+                  "nothing wrong, so here the ranker only costs recall; whether it earns its place is a held-out "
+                  "question.", "",
                   "| fold (RHP) | candidates | wrong | auto-accepted | wrong accepted | precision | recall |",
                   "|---|---|---|---|---|---|---|"]
             for d, f in folds.items():
@@ -449,3 +460,8 @@ def render_round2() -> list[str]:
                   "sha256-checked at start-up, BM25 fallback logged). `eval/retrieval.json` also holds the shipped "
                   "model scored on the dev pages it was trained on (in-sample, not a generalisation number)."]
     return L
+
+
+if __name__ == "__main__":
+    out = main()
+    print("\n".join(render(out)))
