@@ -27,6 +27,70 @@ EXPECTED_POLICY = {"R1_RATING": "MANUAL_REVIEW", "R2_MCAP": "MANUAL_REVIEW", "R3
 BASELINE_MANUAL_HOURS = {"read RHP & locate fields": 6.0, "build IPO Working": 4.0, "anchor & market data": 1.5,
                          "policy & limit checks": 1.5, "draft IC note": 3.0}
 ASSUMED_REVIEW_HOURS = 3.0  # reviewer time on TATHYA draft: verify exceptions, sample citations, edit narrative
+TIME_STUDY = ROOT / "eval" / "timing_study.json"
+LOCATE = "read RHP & locate fields"
+
+
+def productivity(tm: dict) -> dict:
+    """Time to first draft. Uses the team time study (eval/timing_study.json) where it timed something and the
+    stated assumptions where it did not: the same calculation as the reviewer app's "Time saved" tile. A stage
+    the team excluded (with its reason, in the study file) falls back to its assumed hours."""
+    machine_h = (tm.get("rhp_cold_parse_seconds", 0) + tm.get("pipeline_warm_seconds", 0)) / 3600
+    st = json.loads(TIME_STUDY.read_text()) if TIME_STUDY.exists() else {}
+    m = st.get("manual") if st.get("manual") and not st.get("manual_excluded") else None
+    r = st.get("review") if (st.get("review") or {}).get("approved") and st["review"].get("full_review_hours") else None
+    stages = {} if st.get("stages_excluded") else (st.get("stages") or {})
+    hours: dict[str, float] = {}
+    source: dict[str, str] = {}
+    for k, assumed in BASELINE_MANUAL_HOURS.items():
+        if k == LOCATE and m:
+            hours[k], source[k] = m["extrapolated_hours"], "timed"
+        elif k in stages:
+            hours[k], source[k] = stages[k]["extrapolated_hours"], "timed"
+        else:
+            hours[k], source[k] = assumed, "assumed"
+    manual = sum(hours.values())
+    review = r["full_review_hours"] if r else ASSUMED_REVIEW_HOURS
+    tathya_h = machine_h + review
+    old = sum(BASELINE_MANUAL_HOURS.values())
+    return {"source": "team time study (eval/timing_study.json)" if (m or r or stages) else "assumptions only",
+            "baseline_hours": round(manual, 2), "baseline_by_stage": hours, "baseline_source": source,
+            "stages_excluded": st.get("stages_excluded"),
+            "machine_hours_measured": round(machine_h, 4),
+            "review_hours": review, "review_source": "timed" if r else "assumed",
+            "reduction": 1 - tathya_h / manual, "hours_freed": round(manual - tathya_h, 2),
+            # inputs the reviewer app's tile recomputes from
+            "baseline_breakdown": BASELINE_MANUAL_HOURS, "reviewer_hours_ASSUMPTION": ASSUMED_REVIEW_HOURS,
+            "superseded": {"what": f"assumption-only estimate: {old} h baseline and {ASSUMED_REVIEW_HOURS} h review, both assumed",
+                           "baseline_manual_hours_ASSUMPTION": old,
+                           "reduction": 1 - (machine_h + ASSUMED_REVIEW_HOURS) / old,
+                           "superseded_by": "the team time study above"}}
+
+
+def _productivity_row(pr: dict) -> str:
+    timed = [k for k, v in pr["baseline_source"].items() if v == "timed"]
+    assumed = [k for k, v in pr["baseline_source"].items() if v == "assumed"]
+    return (f"| Productivity | ≥60% less first-draft time | **{pr['reduction']:.0%}** (team time study: "
+            f"{pr['baseline_hours']} h by hand, of which {', '.join(timed) or 'nothing'} timed and "
+            f"{len(assumed)} stage{'s' if len(assumed) != 1 else ''} assumed; TATHYA "
+            f"{pr['machine_hours_measured'] * 3600:.0f} s machine + {pr['review_hours']} h review {pr['review_source']}. "
+            f"Supersedes the assumption-only {pr['superseded']['reduction']:.0%}) | "
+            f"{'✅' if pr['reduction'] >= .6 else '⚠️'} |")
+
+
+def refresh_productivity() -> dict:
+    """Recompute only the productivity block of eval/metrics.json and its report row, from the machine timing
+    already measured there and the study file (no re-timing, no other metric touched)."""
+    mp = ROOT / "eval" / "metrics.json"
+    o = json.loads(mp.read_text())
+    o["productivity"] = productivity(o["timing"])
+    mp.write_text(json.dumps(o, indent=1, default=str))
+    rp = ROOT / "eval" / "report.md"
+    rep = rp.read_text()
+    rows = [ln for ln in rep.splitlines() if ln.startswith("| Productivity |")]
+    if len(rows) == 1:
+        rp.write_text(rep.replace(rows[0], _productivity_row(o["productivity"])))
+    return o["productivity"]
 
 
 def _norm(s: str) -> str:
@@ -310,12 +374,7 @@ def main() -> None:
     from tathya.eval.synthetic import main as synthetic
 
     syn = synthetic()
-    manual = sum(BASELINE_MANUAL_HOURS.values())
-    machine_h = (tm.get("rhp_cold_parse_seconds", 0) + tm.get("pipeline_warm_seconds", 0)) / 3600
-    tathya_h = machine_h + ASSUMED_REVIEW_HOURS
-    prod = {"baseline_manual_hours_ASSUMPTION": manual, "baseline_breakdown": BASELINE_MANUAL_HOURS,
-            "machine_hours_measured": round(machine_h, 4), "reviewer_hours_ASSUMPTION": ASSUMED_REVIEW_HOURS,
-            "reduction": 1 - tathya_h / manual}
+    prod = productivity(tm)
     exc_by_type: dict[str, int] = {}
     for e in run["exceptions"]:
         exc_by_type[e["type"]] = exc_by_type.get(e["type"], 0) + 1
@@ -371,9 +430,7 @@ def render(o: dict, ex: dict) -> str:
          f"({c.get('ic_note_populated_pct', 'n/a')}%)**; {c.get('items_populated', 'n/a')}/{c.get('items_total', 'n/a')} items "
          f"({c.get('item_populated_pct', 'n/a')}%); recommendation section human-only | "
          f"{'✅' if isinstance(c.get('ic_note_populated_pct'), (int, float)) and c['ic_note_populated_pct'] >= 90 else '…'} |",
-         f"| Productivity | ≥60% less first-draft time | **{pr['reduction']:.0%}** (baseline {pr['baseline_manual_hours_ASSUMPTION']} h "
-         f"ASSUMED vs {pr['machine_hours_measured'] * 3600:.0f} s machine + {pr['reviewer_hours_ASSUMPTION']} h review ASSUMED) | "
-         f"{'✅' if pr['reduction'] >= .6 else '⚠️'} |",
+         _productivity_row(pr),
          f"| Usability & auditability | correct/approve/regenerate/history | **{o['usability']['passed']}/{o['usability']['steps']}** "
          f"reviewer-journey steps pass (backend; UI journey separate) | {'✅' if o['usability']['passed'] == o['usability']['steps'] else '⚠️'} |",
          "", f"Timing: RHP cold parse {tm.get('rhp_cold_parse_seconds')} s for {tm.get('rhp_pages')} pages; "
@@ -446,4 +503,9 @@ def render(o: dict, ex: dict) -> str:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    if sys.argv[1:] == ["productivity"]:
+        print(json.dumps(refresh_productivity(), indent=1))
+    else:
+        main()

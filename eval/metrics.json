@@ -569,7 +569,28 @@
   "pipeline_warm_seconds": 4.21
  },
  "productivity": {
-  "baseline_manual_hours_ASSUMPTION": 16.0,
+  "source": "team time study (eval/timing_study.json)",
+  "baseline_hours": 10.33,
+  "baseline_by_stage": {
+   "read RHP & locate fields": 0.33,
+   "build IPO Working": 4.0,
+   "anchor & market data": 1.5,
+   "policy & limit checks": 1.5,
+   "draft IC note": 3.0
+  },
+  "baseline_source": {
+   "read RHP & locate fields": "timed",
+   "build IPO Working": "assumed",
+   "anchor & market data": "assumed",
+   "policy & limit checks": "assumed",
+   "draft IC note": "assumed"
+  },
+  "stages_excluded": "Samples were timed while distracted and rushed, so they are not a fair measure of manual work; to be re-timed",
+  "machine_hours_measured": 0.0031,
+  "review_hours": 0.89,
+  "review_source": "timed",
+  "reduction": 0.9135463052597612,
+  "hours_freed": 9.44,
   "baseline_breakdown": {
    "read RHP & locate fields": 6.0,
    "build IPO Working": 4.0,
@@ -577,9 +598,13 @@
    "policy & limit checks": 1.5,
    "draft IC note": 3.0
   },
-  "machine_hours_measured": 0.0031,
   "reviewer_hours_ASSUMPTION": 3.0,
-  "reduction": 0.8123083333333333
+  "superseded": {
+   "what": "assumption-only estimate: 16.0 h baseline and 3.0 h review, both assumed",
+   "baseline_manual_hours_ASSUMPTION": 16.0,
+   "reduction": 0.8123083333333333,
+   "superseded_by": "the team time study above"
+  }
  },
  "exceptions_by_type": {
   "stale_market_data": 6,
