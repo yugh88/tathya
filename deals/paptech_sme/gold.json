@@ -1,0 +1,1189 @@
+{
+ "case": "paptech_sme_RHP.pdf (sme)",
+ "labelled_by": "Claude Code, transcribed from the RHP pages only (no extractor or model output was run or seen on this RHP)",
+ "reviewed_by": "pending: human verification by the team",
+ "labelled_on": "2026-12-12",
+ "status": "held-out v2 gold: labelled after the code freeze (commit fb4b355), before the one final scoring",
+ "split": "heldout_v2",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending",
+ "rhp_sha256": "2da62c80b885d8abb7f357a23fb9ee682e19f3557f22e1fd9bae302ce8c16abd",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Built Issue PAPTECH CORP LIMITED",
+   "expected_contains": [
+    "PAPTECH CORP LIMITED"
+   ]
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "Corporate Identity Number: U46696MH2024PLC421392",
+   "expected_contains": [
+    "U46696MH2024PLC421392"
+   ]
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "THE PROMOTERS OF OUR COMPANY Hardik Savla, Pritesh Shah, Rushabh Savla, Kirtikumar Gala and Pritesh Shah HUF",
+   "expected_contains": [
+    "Hardik Savla",
+    "Pritesh Shah",
+    "Rushabh Savla",
+    "Kirtikumar Gala"
+   ]
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Built Issue",
+   "expected_contains": [
+    "Book Built"
+   ]
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "Fresh Issue of upto 39,96,000 Equity Shares of Rs. 10 each",
+   "expected": "10",
+   "unit": "INR/share",
+   "printed": "10"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "Fresh Issue of upto 39,96,000 Equity Shares of Rs. 10 each",
+   "expected": "3996000",
+   "unit": "shares",
+   "printed": "39,96,000"
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "aggregating to [●] Lakhs NIL Total Issue",
+   "expected": "0",
+   "unit": "shares",
+   "printed": "NIL",
+   "note": "OFS size cell 'NIL'; selling shareholders 'Not Applicable'"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "absent",
+   "note": "No offer for sale (selling shareholders: Not Applicable)."
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "BOOK RUNNING LEAD MANAGER TO THE ISSUE REGISTRAR TO THE ISSUE ARYAMAN FINANCIAL SERVICES LIMITED",
+   "expected_contains": [
+    "ARYAMAN FINANCIAL SERVICES LIMITED"
+   ]
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "BID/ISSUE OPENS ON: TUESDAY, 15TH DECEMBER, 2026",
+   "expected_contains": [
+    "15TH DECEMBER, 2026"
+   ]
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "BID/ISSUE CLOSES ON: THURSDAY, 17TH DECEMBER, 2026",
+   "expected_contains": [
+    "17TH DECEMBER, 2026"
+   ]
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "absent",
+   "note": "ANCHOR PORTION ISSUE OPENS/CLOSES ON: NOT APPLICABLE (no anchor investors in this issue, p1)"
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 262,
+   "quote": "Not more than 50% of the Net Issue being available for allocation to QIB Bidders",
+   "expected": "50",
+   "unit": "%",
+   "printed": "50",
+   "note": "as printed in the Issue Structure (regulatory share); the share counts printed on p59 (QIB 3,79,200, NII and individual 17,06,400 each of a 37,92,000 net issue) are 10% / 45% / 45%"
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 262,
+   "quote": "Not less than 15% of the Net Issue Not less than 35% of the Net Issue",
+   "expected": "15",
+   "unit": "%",
+   "printed": "15",
+   "note": "as printed in the Issue Structure (regulatory share); the share counts printed on p59 (QIB 3,79,200, NII and individual 17,06,400 each of a 37,92,000 net issue) are 10% / 45% / 45%"
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 262,
+   "quote": "Not less than 15% of the Net Issue Not less than 35% of the Net Issue",
+   "expected": "35",
+   "unit": "%",
+   "printed": "35",
+   "note": "Individual Investors; as printed in the Issue Structure (regulatory share); the share counts printed on p59 (QIB 3,79,200, NII and individual 17,06,400 each of a 37,92,000 net issue) are 10% / 45% / 45%"
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "Market lot [●] in the RHP (p12)"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Equity shares outstanding prior to the Issue 1,00,99,899 Equity Shares",
+   "expected": "10099899",
+   "unit": "shares",
+   "printed": "1,00,99,899"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Equity shares outstanding after the Issue Upto 1,40,95,899 Equity Shares",
+   "expected": "14095899",
+   "unit": "shares",
+   "printed": "1,40,95,899"
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 87,
+   "quote": "A Promoters & Promoters Group 10 1,00,99,899",
+   "expected": "10099899",
+   "unit": "shares",
+   "printed": "1,00,99,899",
+   "note": "100.00% pre-issue"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 107,
+   "quote": "Industry P/E ratio Particulars P/E Highest 11.83 Lowest 2.86 Industry Average 7.35",
+   "expected": "7.35",
+   "unit": "x",
+   "printed": "7.35"
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 107,
+   "quote": "Industry P/E ratio Particulars P/E Highest 11.83 Lowest 2.86 Industry Average 7.35",
+   "expected": "2.86",
+   "unit": "x",
+   "printed": "2.86"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 96,
+   "quote": "1. Repayment or pre-payment, in full or part, of certain borrowings availed by our Company",
+   "expected_contains": [
+    "Repayment",
+    "borrowings"
+   ]
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Present Issue of Equity Shares by our Company(1)(2) Upto 39,96,000* Equity Shares",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "entire issue is a fresh issue"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 25,
+   "quote": "1. Our Company intends to utilise a portion of the Net Proceeds of the Issue towards the working capital requirements",
+   "expected_contains": [
+    "working capital requirements"
+   ]
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 26,
+   "quote": "2. Our Registered office, Processing Units and Warehouses are not owned by us",
+   "expected_contains": [
+    "not owned by us"
+   ]
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 27,
+   "quote": "3. A significant portion of our business operations and revenue generation is concentrated in the States of Maharashtra and Gujarat",
+   "expected_contains": [
+    "Maharashtra and Gujarat"
+   ]
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Revenue from Operations 19 7,017.55 20,853.60 14,707.85 7,227.73",
+   "expected": "701755000.00",
+   "unit": "INR",
+   "printed": "7,017.55",
+   "period": "3M-2026-06-30",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Revenue from Operations 19 7,017.55 20,853.60 14,707.85 7,227.73",
+   "expected": "2085360000.00",
+   "unit": "INR",
+   "printed": "20,853.60",
+   "period": "FY2026",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Revenue from Operations 19 7,017.55 20,853.60 14,707.85 7,227.73",
+   "expected": "1470785000.00",
+   "unit": "INR",
+   "printed": "14,707.85",
+   "period": "FY2025",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Revenue from Operations 19 7,017.55 20,853.60 14,707.85 7,227.73",
+   "expected": "722773000.00",
+   "unit": "INR",
+   "printed": "7,227.73",
+   "period": "FY2024",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "other_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Other Income 20 7.76 99.18 54.39 4.87",
+   "expected": "776000.00",
+   "unit": "INR",
+   "printed": "7.76",
+   "period": "3M-2026-06-30",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Other Income 20 7.76 99.18 54.39 4.87",
+   "expected": "9918000.00",
+   "unit": "INR",
+   "printed": "99.18",
+   "period": "FY2026",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Other Income 20 7.76 99.18 54.39 4.87",
+   "expected": "5439000.00",
+   "unit": "INR",
+   "printed": "54.39",
+   "period": "FY2025",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Other Income 20 7.76 99.18 54.39 4.87",
+   "expected": "487000.00",
+   "unit": "INR",
+   "printed": "4.87",
+   "period": "FY2024",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "total_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Total Income 7,025.31 20,952.77 14,762.24 7,232.61",
+   "expected": "702531000.00",
+   "unit": "INR",
+   "printed": "7,025.31",
+   "period": "3M-2026-06-30",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Total Income 7,025.31 20,952.77 14,762.24 7,232.61",
+   "expected": "2095277000.00",
+   "unit": "INR",
+   "printed": "20,952.77",
+   "period": "FY2026",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Total Income 7,025.31 20,952.77 14,762.24 7,232.61",
+   "expected": "1476224000.00",
+   "unit": "INR",
+   "printed": "14,762.24",
+   "period": "FY2025",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Total Income 7,025.31 20,952.77 14,762.24 7,232.61",
+   "expected": "723261000.00",
+   "unit": "INR",
+   "printed": "7,232.61",
+   "period": "FY2024",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Total Expenses 6,783.73 19,986.30 14,278.18 7,150.47",
+   "expected": "678373000.00",
+   "unit": "INR",
+   "printed": "6,783.73",
+   "period": "3M-2026-06-30",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Total Expenses 6,783.73 19,986.30 14,278.18 7,150.47",
+   "expected": "1998630000.00",
+   "unit": "INR",
+   "printed": "19,986.30",
+   "period": "FY2026",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Total Expenses 6,783.73 19,986.30 14,278.18 7,150.47",
+   "expected": "1427818000.00",
+   "unit": "INR",
+   "printed": "14,278.18",
+   "period": "FY2025",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Total Expenses 6,783.73 19,986.30 14,278.18 7,150.47",
+   "expected": "715047000.00",
+   "unit": "INR",
+   "printed": "7,150.47",
+   "period": "FY2024",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Finance cost 23 105.33 323.86 124.44 81.43",
+   "expected": "10533000.00",
+   "unit": "INR",
+   "printed": "105.33",
+   "period": "3M-2026-06-30",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Finance cost 23 105.33 323.86 124.44 81.43",
+   "expected": "32386000.00",
+   "unit": "INR",
+   "printed": "323.86",
+   "period": "FY2026",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Finance cost 23 105.33 323.86 124.44 81.43",
+   "expected": "12444000.00",
+   "unit": "INR",
+   "printed": "124.44",
+   "period": "FY2025",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Finance cost 23 105.33 323.86 124.44 81.43",
+   "expected": "8143000.00",
+   "unit": "INR",
+   "printed": "81.43",
+   "period": "FY2024",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Depreciation and Amortisation Expenses 24 11.00 25.15 8.86 2.75",
+   "expected": "1100000.00",
+   "unit": "INR",
+   "printed": "11.00",
+   "period": "3M-2026-06-30",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Depreciation and Amortisation Expenses 24 11.00 25.15 8.86 2.75",
+   "expected": "2515000.00",
+   "unit": "INR",
+   "printed": "25.15",
+   "period": "FY2026",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Depreciation and Amortisation Expenses 24 11.00 25.15 8.86 2.75",
+   "expected": "886000.00",
+   "unit": "INR",
+   "printed": "8.86",
+   "period": "FY2025",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Depreciation and Amortisation Expenses 24 11.00 25.15 8.86 2.75",
+   "expected": "275000.00",
+   "unit": "INR",
+   "printed": "2.75",
+   "period": "FY2024",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "(III) Profit/(Loss) Before Tax 241.58 966.47 484.06 82.14",
+   "expected": "24158000.00",
+   "unit": "INR",
+   "printed": "241.58",
+   "period": "3M-2026-06-30",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "(III) Profit/(Loss) Before Tax 241.58 966.47 484.06 82.14",
+   "expected": "96647000.00",
+   "unit": "INR",
+   "printed": "966.47",
+   "period": "FY2026",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "(III) Profit/(Loss) Before Tax 241.58 966.47 484.06 82.14",
+   "expected": "48406000.00",
+   "unit": "INR",
+   "printed": "484.06",
+   "period": "FY2025",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "(III) Profit/(Loss) Before Tax 241.58 966.47 484.06 82.14",
+   "expected": "8214000.00",
+   "unit": "INR",
+   "printed": "82.14",
+   "period": "FY2024",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "(IV) Profit/(Loss) After Tax 180.78 711.92 348.94 81.54",
+   "expected": "18078000.00",
+   "unit": "INR",
+   "printed": "180.78",
+   "period": "3M-2026-06-30",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "(IV) Profit/(Loss) After Tax 180.78 711.92 348.94 81.54",
+   "expected": "71192000.00",
+   "unit": "INR",
+   "printed": "711.92",
+   "period": "FY2026",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "(IV) Profit/(Loss) After Tax 180.78 711.92 348.94 81.54",
+   "expected": "34894000.00",
+   "unit": "INR",
+   "printed": "348.94",
+   "period": "FY2025",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "(IV) Profit/(Loss) After Tax 180.78 711.92 348.94 81.54",
+   "expected": "8154000.00",
+   "unit": "INR",
+   "printed": "81.54",
+   "period": "FY2024",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Restated Earning per share (Face Value-10)* 31 Basic 1.79 7.05 3.46 0.81",
+   "expected": "1.79",
+   "unit": "INR/share",
+   "printed": "1.79",
+   "period": "3M-2026-06-30",
+   "note": "the 'Restated Earning per share' row (bonus-adjusted, matches the peer table's 7.05); the row above it (180.78 / 711.92 / 387.13 / 815.39) is before the bonus issue"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Restated Earning per share (Face Value-10)* 31 Basic 1.79 7.05 3.46 0.81",
+   "expected": "7.05",
+   "unit": "INR/share",
+   "printed": "7.05",
+   "period": "FY2026",
+   "note": "the 'Restated Earning per share' row (bonus-adjusted, matches the peer table's 7.05); the row above it (180.78 / 711.92 / 387.13 / 815.39) is before the bonus issue"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Restated Earning per share (Face Value-10)* 31 Basic 1.79 7.05 3.46 0.81",
+   "expected": "3.46",
+   "unit": "INR/share",
+   "printed": "3.46",
+   "period": "FY2025",
+   "note": "the 'Restated Earning per share' row (bonus-adjusted, matches the peer table's 7.05); the row above it (180.78 / 711.92 / 387.13 / 815.39) is before the bonus issue"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Restated Earning per share (Face Value-10)* 31 Basic 1.79 7.05 3.46 0.81",
+   "expected": "0.81",
+   "unit": "INR/share",
+   "printed": "0.81",
+   "period": "FY2024",
+   "note": "the 'Restated Earning per share' row (bonus-adjusted, matches the peer table's 7.05); the row above it (180.78 / 711.92 / 387.13 / 815.39) is before the bonus issue"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Basic 1.79 7.05 3.46 0.81 Diluted 1.79 7.05 3.46 0.81",
+   "expected": "1.79",
+   "unit": "INR/share",
+   "printed": "1.79",
+   "period": "3M-2026-06-30",
+   "note": "the 'Restated Earning per share' row (bonus-adjusted, matches the peer table's 7.05); the row above it (180.78 / 711.92 / 387.13 / 815.39) is before the bonus issue"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Basic 1.79 7.05 3.46 0.81 Diluted 1.79 7.05 3.46 0.81",
+   "expected": "7.05",
+   "unit": "INR/share",
+   "printed": "7.05",
+   "period": "FY2026",
+   "note": "the 'Restated Earning per share' row (bonus-adjusted, matches the peer table's 7.05); the row above it (180.78 / 711.92 / 387.13 / 815.39) is before the bonus issue"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Basic 1.79 7.05 3.46 0.81 Diluted 1.79 7.05 3.46 0.81",
+   "expected": "3.46",
+   "unit": "INR/share",
+   "printed": "3.46",
+   "period": "FY2025",
+   "note": "the 'Restated Earning per share' row (bonus-adjusted, matches the peer table's 7.05); the row above it (180.78 / 711.92 / 387.13 / 815.39) is before the bonus issue"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 62,
+   "quote": "Basic 1.79 7.05 3.46 0.81 Diluted 1.79 7.05 3.46 0.81",
+   "expected": "0.81",
+   "unit": "INR/share",
+   "printed": "0.81",
+   "period": "FY2024",
+   "note": "the 'Restated Earning per share' row (bonus-adjusted, matches the peer table's 7.05); the row above it (180.78 / 711.92 / 387.13 / 815.39) is before the bonus issue"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "Total Equity 1,734.80 1,554.02 842.10 (6.33)",
+   "expected": "173480000.00",
+   "unit": "INR",
+   "printed": "1,734.80",
+   "period": "AT-2026-06-30",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "Total Equity 1,734.80 1,554.02 842.10 (6.33)",
+   "expected": "155402000.00",
+   "unit": "INR",
+   "printed": "1,554.02",
+   "period": "FY2026",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "Total Equity 1,734.80 1,554.02 842.10 (6.33)",
+   "expected": "84210000.00",
+   "unit": "INR",
+   "printed": "842.10",
+   "period": "FY2025",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "Total Equity 1,734.80 1,554.02 842.10 (6.33)",
+   "expected": "-633000.00",
+   "unit": "INR",
+   "printed": "(6.33)",
+   "period": "FY2024",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "c) Cash and Cash Equivalents 16 308.57 236.33 58.70 124.43",
+   "expected": "30857000.00",
+   "unit": "INR",
+   "printed": "308.57",
+   "period": "AT-2026-06-30",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "c) Cash and Cash Equivalents 16 308.57 236.33 58.70 124.43",
+   "expected": "23633000.00",
+   "unit": "INR",
+   "printed": "236.33",
+   "period": "FY2026",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "c) Cash and Cash Equivalents 16 308.57 236.33 58.70 124.43",
+   "expected": "5870000.00",
+   "unit": "INR",
+   "printed": "58.70",
+   "period": "FY2025",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "c) Cash and Cash Equivalents 16 308.57 236.33 58.70 124.43",
+   "expected": "12443000.00",
+   "unit": "INR",
+   "printed": "124.43",
+   "period": "FY2024",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "total_assets@AT-2026-06-30",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "Total Assets 12,073.72 10,007.23 6,195.16 2,132.14",
+   "expected": "1207372000.00",
+   "unit": "INR",
+   "printed": "12,073.72",
+   "period": "AT-2026-06-30",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "Total Assets 12,073.72 10,007.23 6,195.16 2,132.14",
+   "expected": "1000723000.00",
+   "unit": "INR",
+   "printed": "10,007.23",
+   "period": "FY2026",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "Total Assets 12,073.72 10,007.23 6,195.16 2,132.14",
+   "expected": "619516000.00",
+   "unit": "INR",
+   "printed": "6,195.16",
+   "period": "FY2025",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "Total Assets 12,073.72 10,007.23 6,195.16 2,132.14",
+   "expected": "213214000.00",
+   "unit": "INR",
+   "printed": "2,132.14",
+   "period": "FY2024",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "inventories@AT-2026-06-30",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "a) Inventories 14 4,344.75 2,794.89 2,025.61 169.00",
+   "expected": "434475000.00",
+   "unit": "INR",
+   "printed": "4,344.75",
+   "period": "AT-2026-06-30",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "a) Inventories 14 4,344.75 2,794.89 2,025.61 169.00",
+   "expected": "279489000.00",
+   "unit": "INR",
+   "printed": "2,794.89",
+   "period": "FY2026",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "a) Inventories 14 4,344.75 2,794.89 2,025.61 169.00",
+   "expected": "202561000.00",
+   "unit": "INR",
+   "printed": "2,025.61",
+   "period": "FY2025",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "a) Inventories 14 4,344.75 2,794.89 2,025.61 169.00",
+   "expected": "16900000.00",
+   "unit": "INR",
+   "printed": "169.00",
+   "period": "FY2024",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "b) Trade Receivables 15 6,686.49 5,926.00 3,527.87 1,763.87",
+   "expected": "668649000.00",
+   "unit": "INR",
+   "printed": "6,686.49",
+   "period": "AT-2026-06-30",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "b) Trade Receivables 15 6,686.49 5,926.00 3,527.87 1,763.87",
+   "expected": "592600000.00",
+   "unit": "INR",
+   "printed": "5,926.00",
+   "period": "FY2026",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "b) Trade Receivables 15 6,686.49 5,926.00 3,527.87 1,763.87",
+   "expected": "352787000.00",
+   "unit": "INR",
+   "printed": "3,527.87",
+   "period": "FY2025",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "b) Trade Receivables 15 6,686.49 5,926.00 3,527.87 1,763.87",
+   "expected": "176387000.00",
+   "unit": "INR",
+   "printed": "1,763.87",
+   "period": "FY2024",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "b) Long-term borrowings 5 2,234.41 2,497.05 1,673.09 554.18",
+   "expected": "223441000.00",
+   "unit": "INR",
+   "printed": "2,234.41",
+   "period": "AT-2026-06-30",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "b) Long-term borrowings 5 2,234.41 2,497.05 1,673.09 554.18",
+   "expected": "249705000.00",
+   "unit": "INR",
+   "printed": "2,497.05",
+   "period": "FY2026",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "b) Long-term borrowings 5 2,234.41 2,497.05 1,673.09 554.18",
+   "expected": "167309000.00",
+   "unit": "INR",
+   "printed": "1,673.09",
+   "period": "FY2025",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "b) Long-term borrowings 5 2,234.41 2,497.05 1,673.09 554.18",
+   "expected": "55418000.00",
+   "unit": "INR",
+   "printed": "554.18",
+   "period": "FY2024",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "a) Short-term borrowings 6 2,856.07 1,577.49 1,459.43 305.91",
+   "expected": "285607000.00",
+   "unit": "INR",
+   "printed": "2,856.07",
+   "period": "AT-2026-06-30",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "a) Short-term borrowings 6 2,856.07 1,577.49 1,459.43 305.91",
+   "expected": "157749000.00",
+   "unit": "INR",
+   "printed": "1,577.49",
+   "period": "FY2026",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "a) Short-term borrowings 6 2,856.07 1,577.49 1,459.43 305.91",
+   "expected": "145943000.00",
+   "unit": "INR",
+   "printed": "1,459.43",
+   "period": "FY2025",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 61,
+   "quote": "a) Short-term borrowings 6 2,856.07 1,577.49 1,459.43 305.91",
+   "expected": "30591000.00",
+   "unit": "INR",
+   "printed": "305.91",
+   "period": "FY2024",
+   "note": "value × 10^5: the summary tables print no unit line; the restated statements they summarise (Annexure I-II, pp181-183) and the KPI table (p108, same revenue 20,853.60) are '(Rs in lakhs)'"
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 107,
+   "quote": "2026 45.81% 2",
+   "expected": "45.81",
+   "unit": "%",
+   "printed": "45.81",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 107,
+   "quote": "2025 41.44% 1",
+   "expected": "41.44",
+   "unit": "%",
+   "printed": "41.44",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "absent",
+   "note": "'2024 NA* NA': net worth was negative at March 31, 2024 (p107)"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "type": "number",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 107,
+   "quote": "March 31, 2026 15.39",
+   "expected": "15.39",
+   "unit": "INR/share",
+   "printed": "15.39",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "no anchor portion in this issue"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "no anchor portion in this issue"
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "MUFG Intime India Private Limited (Formerly Link Intime India Private Limited)",
+   "expected_contains": [
+    "MUFG Intime"
+   ]
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "proposed to be listed on the SME Platform of BSE Limited",
+   "expected_contains": [
+    "SME Platform of BSE"
+   ]
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 129,
+   "quote": "We are engaged in the processing of paper reels into precision-cut sheets",
+   "expected_contains": [
+    "processing of paper reels"
+   ]
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "doc": "paptech_sme_RHP.pdf",
+   "page": 120,
+   "quote": "The global pulp and paper market size was valued at USD 351.7 billion in 2025",
+   "expected_contains": [
+    "pulp and paper market"
+   ],
+   "note": "free-text selection"
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "absent",
+   "note": "No credit rating of the company is stated (no rating is required for the issue, p78)."
+  }
+ ]
+}

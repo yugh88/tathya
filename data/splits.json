@@ -21,7 +21,11 @@
   "icel": "electrical (SME)",
   "shyamdhani": "FMCG spices (SME)",
   "travelstack_scan": "tech (SYNTHETIC SCAN of travelstack)",
-  "icel_scan": "electrical (SME) (SYNTHETIC SCAN of icel)"
+  "icel_scan": "electrical (SME) (SYNTHETIC SCAN of icel)",
+  "milestone_gears": "auto components (gears)",
+  "paptech_sme": "paper distribution and processing (SME)",
+  "dasra_healthcare_sme": "hospitals (SME)",
+  "paptech_sme_scan": "paper distribution and processing (SME) (SYNTHETIC SCAN of paptech_sme)"
  },
  "board": {
   "veritas": "mainboard",
@@ -45,7 +49,11 @@
   "travelstack_scan": "mainboard",
   "icel_scan": "sme",
   "aj_packaging_sme": "sme",
-  "shreyas_fabtech_sme": "sme"
+  "shreyas_fabtech_sme": "sme",
+  "milestone_gears": "mainboard",
+  "paptech_sme": "sme",
+  "dasra_healthcare_sme": "sme",
+  "paptech_sme_scan": "sme"
  },
  "heldout": [],
  "dev": [
@@ -110,9 +118,17 @@
     "pdf": "dasra_healthcare_sme_RHP.pdf",
     "board": "SME",
     "sha256": "a2e736327acd2199c4b60cb6fd9aa04c9706e5a0e2f985bee511e64b40dff757"
+   },
+   "paptech_sme_scan": {
+    "pdf": "paptech_sme_RHP_SYNTHETIC_SCAN.pdf",
+    "board": "SME",
+    "sha256": "a1518cfbf6f2398330f8f27d64956eedd853f6d1d5a38178c4ec811235a4ed0e",
+    "synthetic": true,
+    "source": "paptech_sme",
+    "note": "SYNTHETIC SCAN (scripts/make_scan.py, 200 dpi 1-bit, text layer removed) of paptech_sme; same pages and gold"
    }
   },
-  "synthetic_scan": "one SYNTHETIC scanned copy of one v2 RHP is made at labelling time (scripts/make_scan.py), labelled SYNTHETIC, scored with the same gold",
+  "synthetic_scan": "paptech_sme_scan: SYNTHETIC scanned copy of paptech_sme (scripts/make_scan.py), labelled SYNTHETIC, scored with the same gold",
   "excluded": {
    "veritas_finance": {
     "reason": "byte-identical to dev RHP 'veritas' (sha256 621fb7a1…): already tuned on, so not unseen",
@@ -123,7 +139,12 @@
     "sha256": "5948bb3a8bcc99a980f40fb7165b1d4cedc40886659e5e31c76679a49b5046fb"
    }
   },
-  "checked_on": "2026-12-12, by sha256 only (content not opened)"
+  "checked_on": "2026-12-12, by sha256 only (content not opened)",
+  "labelled": {
+   "on": "2026-12-12/13",
+   "by": "Claude Code from the pages only, after the code freeze at commit fb4b355; human verification pending",
+   "note": "dasra_healthcare_sme's restated statements are scanned pages in the original filing: those values were read from rendered page images (marked quote_source in its gold.json)"
+  }
  },
  "dev_incoming": {
   "note": "SME RHPs added by the user for dev (2026-12-12); deals and gold to be created",

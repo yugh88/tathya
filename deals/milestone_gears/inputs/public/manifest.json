@@ -1,0 +1,13 @@
+[
+  {
+    "file": "milestone_gears_RHP.pdf",
+    "url": null,
+    "kind": "rhp",
+    "source_owner": "issuer filing (mainboard), PDF supplied by the user",
+    "content_type": "application/pdf",
+    "bytes": 13345551,
+    "sha256": "ba640db1dd8af8f2dc368fb75d9963a16fc300aca2109e19df62a75ef4796285",
+    "retrieved_at": "2026-12-12T15:23:11+00:00",
+    "note": "added to data/corpus/heldout_v2 by the user 2026-12-12; held-out v2 (LOCKED)"
+  }
+]

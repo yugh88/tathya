@@ -1,0 +1,6 @@
+# Corpus deal (see data/splits.json: held-out v2, LOCKED). Overrides the `deal` block of config/tathya.yaml.
+deal:
+  id: DASRA-2026
+  issuer: Dasra Healthcare Limited
+  board: sme
+  as_of: "2026-12-14"   # no anchor date in the issue programme: the working day before bid open (Tuesday, December 15, 2026)

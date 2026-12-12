@@ -1,0 +1,7 @@
+# SYNTHETIC SCAN of deals/paptech_sme (scripts/make_scan.py)
+# Corpus deal (see data/splits.json: held-out v2, LOCKED). Overrides the `deal` block of config/tathya.yaml.
+deal:
+  id: SCAN-PAPTECH-2026
+  issuer: Paptech Corp Limited
+  board: sme
+  as_of: "2026-12-14"   # no anchor portion (cover: NOT APPLICABLE): the working day before bid open (Tuesday, 15th December, 2026)

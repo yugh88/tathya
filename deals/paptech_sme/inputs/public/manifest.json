@@ -1,0 +1,13 @@
+[
+  {
+    "file": "paptech_sme_RHP.pdf",
+    "url": null,
+    "kind": "rhp",
+    "source_owner": "BSE SME (issuer filing), PDF supplied by the user",
+    "content_type": "application/pdf",
+    "bytes": 6562477,
+    "sha256": "2da62c80b885d8abb7f357a23fb9ee682e19f3557f22e1fd9bae302ce8c16abd",
+    "retrieved_at": "2026-12-12T15:25:27+00:00",
+    "note": "added to data/corpus/heldout_v2 by the user 2026-12-12; held-out v2 (LOCKED)"
+  }
+]

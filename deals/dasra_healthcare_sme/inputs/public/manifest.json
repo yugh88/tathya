@@ -1,0 +1,13 @@
+[
+  {
+    "file": "dasra_healthcare_sme_RHP.pdf",
+    "url": null,
+    "kind": "rhp",
+    "source_owner": "NSE Emerge (issuer filing), PDF supplied by the user",
+    "content_type": "application/pdf",
+    "bytes": 13095819,
+    "sha256": "a2e736327acd2199c4b60cb6fd9aa04c9706e5a0e2f985bee511e64b40dff757",
+    "retrieved_at": "2026-12-12T18:44:40+00:00",
+    "note": "added to data/corpus/heldout_v2 by the user 2026-12-12; held-out v2 (LOCKED); the restated statements (pp58-60, 200-262) are scanned pages"
+  }
+]
