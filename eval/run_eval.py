@@ -28,8 +28,8 @@ from typing import Any
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
-from tathya.eval import splits  # noqa: E402
-from tathya.eval.harness import _norm  # noqa: E402
+from tathya.eval import splits
+from tathya.eval.harness import text_contains
 
 BAD = ("not_found", "rejected", "conflict")
 GROUP = {"financials": ["revenue_ops", "other_income", "total_income", "finance_costs", "dep_amort", "total_expenses",
@@ -69,7 +69,7 @@ def correct(g: dict, f: dict) -> bool:
             return Decimal(str(got)) == Decimal(g["expected"])
         except Exception:  # noqa: BLE001
             return False
-    return all(_norm(c) in _norm(str(got)) for c in g.get("expected_contains", []))
+    return all(text_contains(c, str(got)) for c in g.get("expected_contains", []))
 
 
 def score(run: dict, gold: dict) -> dict[str, Any]:

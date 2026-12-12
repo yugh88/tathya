@@ -1,0 +1,7 @@
+# SYNTHETIC SCAN of deals/travelstack (scripts/make_scan.py)
+# Corpus deal (see data/splits.json for its split). Overrides the `deal` block of config/tathya.yaml.
+deal:
+  id: SCAN-TRAVELSTACK-2026
+  issuer: Travelstack Tech Limited
+  board: mainboard
+  as_of: "2026-12-03"   # anchor bidding day as printed on the RHP cover, before bid open (04-Dec)

@@ -1,0 +1,13 @@
+[
+ {
+  "file": "icel_RHP_SYNTHETIC_SCAN.pdf",
+  "url": "https://nsearchives.nseindia.in/emerge/corporates/content/ICElectricalsCompanyLimited_RHP.zip",
+  "kind": "rhp",
+  "source_owner": "SYNTHETIC scan made by the team from NSE Emerge (issuer filing)",
+  "content_type": "application/pdf",
+  "bytes": 92020774,
+  "sha256": "d40210393aa6100c573e7903f5db6f78386dae6b2de779fa367fcd15a016e052",
+  "retrieved_at": "2026-12-12T11:32:39+00:00",
+  "note": "SYNTHETIC SCAN: icel_RHP_NSE.pdf rasterised at 150 dpi greyscale, text layer removed (scripts/make_scan.py); tests the OCR path only"
+ }
+]

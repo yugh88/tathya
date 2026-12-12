@@ -1,0 +1,13 @@
+[
+ {
+  "file": "travelstack_RHP_SYNTHETIC_SCAN.pdf",
+  "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796022174989.pdf",
+  "kind": "rhp",
+  "source_owner": "SYNTHETIC scan made by the team from SEBI (issuer filing)",
+  "content_type": "application/pdf",
+  "bytes": 72022133,
+  "sha256": "ee8736c17194c122b6a97e5b2d45ac7415745fbf6b1cb63b84bc8ec26ca90c34",
+  "retrieved_at": "2026-12-12T11:32:19+00:00",
+  "note": "SYNTHETIC SCAN: travelstack_RHP.pdf rasterised at 150 dpi greyscale, text layer removed (scripts/make_scan.py); tests the OCR path only"
+ }
+]

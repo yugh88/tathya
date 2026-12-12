@@ -29,6 +29,8 @@ PL_ROWS = [
     ("total_income", "Total income", r"^Total Income\b", False),
     ("finance_costs", "Finance costs", r"^Finance Costs?\b", True),
     ("dep_amort", "Depreciation and amortisation", r"^Depreciation and Amorti[sz]ation", True),
+    # "Depreciation/amortiza tion/impairment" (slash form, word broken by the line wrap)
+    ("dep_amort", "Depreciation and amortisation", r"^Depreciation\s*(?:and|&|/|,)\s*amorti[sz]a\s?tion", True),
     ("total_expenses", "Total expenses", r"^Total expenses\b", False),
     # the final PBT row only: not "Profit before tax & share of associates ..." nor "... before tax and exceptional items"
     ("pbt", "Restated profit before tax", r"^(Restated )?Profit before tax\b(?!\s*(?:&|and\b|,|before\b))(?!.*\bexceptional\b)", True),
@@ -44,6 +46,9 @@ PL_ROWS = [
     # "Earnings per share – Basic (in ₹)" / "Earnings per equity share: Diluted"
     ("eps_basic", "Basic EPS", r"^Earnings per (?:equity )?share\s*[-–—:]\s*Basic\b", True),
     ("eps_diluted", "Diluted EPS", r"^Earnings per (?:equity )?share\s*[-–—:]\s*Diluted\b", True),
+    # bare "Basic" / "Diluted" rows under an "Earnings per equity share (face value ₹2 each):" line
+    ("eps_basic", "Basic EPS", EPS_PFX + r"Basic\s*(?:\((?:in\s*)?(?:₹|INR|Rs\.?)\))?\s*\*?$", True, 1, r"^\W{0,3}Earnings per\b"),
+    ("eps_diluted", "Diluted EPS", EPS_PFX + r"Diluted\s*(?:\((?:in\s*)?(?:₹|INR|Rs\.?)\))?\s*\*?$", True, 1, r"^\W{0,3}Earnings per\b"),
     # one combined row: "Basic and Diluted Earnings per equity share (in ₹)", "Basic & Diluted (₹)" -> same value for both
     ("eps_basic", "Basic EPS", EPS_PFX + r"Basic\s*(?:and|&|/)\s*Diluted\b", True),
     ("eps_diluted", "Diluted EPS", EPS_PFX + r"Basic\s*(?:and|&|/)\s*Diluted\b", True),
@@ -204,7 +209,7 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
                            source=doc.cite(n, m.group(1), section="Cover page – Offer for sale"), critical=True,
                            confidence=0.9, note="Cover: no offer for sale (fresh issue only)"))
     # Fresh issue: explicit 'Not applicable' on the cover table is itself the fact (OFS-only)
-    hit = first_match(doc, r"TYPE FRESH ISSUE SIZE.{0,200}?Offer for Sale Not applicable",
+    hit = first_match(doc, r"TYPE(?: OF (?:THE )?(?:OFFER|ISSUE))? FRESH ISSUE SIZE.{0,200}?Offer for Sale Not applicable",
                       [1])
     if hit:
         n, m = hit
@@ -255,6 +260,40 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
                            _num(m.group(1)), unit="shares", raw=m.group(1), critical=True, source=src, confidence=0.88))
             out.append(rec("promoter_group_pre_pct", "Promoter & group holding (pre-offer)", "capital",
                            _num(m.group(2)), unit="%", raw=m.group(2), source=src, confidence=0.88))
+    if not any(r.field_id == "promoter_group_pre_shares" for r in out) and cs:
+        # the promoter-holding table's plain "Total" row, taken only when the shareholding-pattern row "(A) Promoter
+        # & Promoter Group" (whose cells the text layer may split, "6,618,36 3,000") carries the same digits
+        hit = first_match(doc, r"Shareholding of (?:our )?Promoters? and (?:the )?Promoter Group.{0,3000}?"
+                               r"\bTotal ([\d,]{7,})\*? (\d{1,3}\.\d{2})", cs)
+        row = first_match(doc, r"\(A\)\s*Promoters? (?:and|&) Promoter Group (.{0,300}?)\(B\)", cs)
+        if hit and row:
+            digits = re.sub(r"\D", "", row[1].group(1))
+            n, m = hit
+            if digits.count(re.sub(r"\D", "", m.group(1))) >= 2:
+                src = doc.cite(n, m.group(0)[-60:], section="Capital Structure – Promoter & group holding",
+                               bbox_needle="Total")
+                out.append(rec("promoter_group_pre_shares", "Promoter & group shares (pre-offer)", "capital",
+                               _num(m.group(1)), unit="shares", raw=m.group(1), critical=True, source=src,
+                               confidence=0.86, note=f"Equals the shareholding-pattern row (A) on page {row[0]}"))
+    if not any(r.field_id == "promoter_group_pre_shares" for r in out) and cs:
+        # Row (A) "Promoters and Promoter Group" whose count cells the text layer split ("245,45 4,368") but one cell
+        # (e.g. dematerialised shares) prints whole: take that whole figure, and only when it equals the sentence
+        # "our Promoters hold X ... members of Promoter Group (other than our Promoters) hold Y" (X + Y, checked in code)
+        hit = first_match(doc, r"our Promoters hold ([\d,]{5,}) Equity Shares.{0,80}? members of (?:the |our )?Promoter Group"
+                               r" \(other than our Promoters\) hold ([\d,]{5,}) Equity Shares", cs)
+        row = first_match(doc, r"\(A\)\s*Promoters? (?:and|&) Promoter Group (.{0,300}?)\(B\)", cs)
+        if hit and row:
+            total = _num(hit[1].group(1)) + _num(hit[1].group(2))
+            n, m = row
+            whole = next((t for t in re.findall(r"(?<![\d,])\d{1,3}(?:,\d{2,3})+(?![\d,])", m.group(1))
+                          if _num(t) == total), None)
+            if whole:
+                out.append(rec("promoter_group_pre_shares", "Promoter & group shares (pre-offer)", "capital",
+                               _num(whole), unit="shares", raw=whole, critical=True,
+                               source=doc.cite(n, m.group(0), section="Capital Structure – Shareholding pattern",
+                                               bbox_needle="(A)"), confidence=0.86,
+                               note=f"Row (A) figure {whole} equals promoters {hit[1].group(1)} + promoter group "
+                                    f"{hit[1].group(2)} stated on page {hit[0]} (checked in code)"))
     hit = first_match(doc, r"\(C2\) Shares held by Employee Trusts (\d+) ([\d,]+)", range(100, 160))
     if hit:
         n, m = hit
@@ -294,8 +333,9 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
         if hit:
             n, m = hit
             seg = re.sub(r"\((?:formerly|previously) known as [^)]*\)", " ", m.group(0))
-            names = re.findall(r"([A-Z][A-Za-z&.]+(?: [A-Z][A-Za-z&.()]+){0,5} Limited)", seg)
-            names = [re.sub(r"^(?:(?:E-?MAIL|EMAIL|AND|TELEPHONE|CONTACT|PERSON|NAME|LOGO|OF|BOOK|RUNNING|LEAD|MANAGERS?)\s+)+",
+            names = re.findall(r"([A-Z][A-Za-z&.]+(?: (?:&|[A-Z][A-Za-z&.()]+)){0,5} Limited)", seg)
+            names = [re.sub(r"^(?:(?:E-?MAIL|EMAIL|MAIL|AND|TELEPHONE|CONTACT|PERSON|PERSONS?\(S\)|NAME|LOGO|OF|THE|BOOK|"
+                            r"RUNNING|LEAD|MANAGERS?)\s+)+",
                             "", x) for x in dict.fromkeys(names)]
             names = [x for x in names if x and x.split()[0] not in {"MAIL", "NAME", "LOGO", "Name", "Logo"}]
             if names:

@@ -1,0 +1,640 @@
+{
+ "case": "sillverton_RHP.pdf (mainboard)",
+ "labelled_by": "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)",
+ "reviewed_by": "Claude Code: values that matched the rules engine accepted after reading the page line; every disagreement or gap decided against the page text (overrides below)",
+ "labelled_on": "2026-12-12",
+ "status": "corpus gold: critical mandatory fields; team-reviewed, not an organiser answer key",
+ "split": "dev",
+ "rhp_sha256": "7d06ee79ca84f7ff2d4c1ba3d195fa7febffcf995c6d163b21eade5eca6217da",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending: random 10% hand check by the team",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "doc": "sillverton_RHP.pdf",
+   "page": 1,
+   "quote": "SILLVERTON INDUSTRIES LIMITED",
+   "expected_contains": [
+    "SILLVERTON INDUSTRIES LIMITED"
+   ]
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "doc": "sillverton_RHP.pdf",
+   "page": 1,
+   "quote": "CORPORATE IDENTITY NUMBER: U21093UP1995PLC018048",
+   "expected_contains": [
+    "U21093UP1995PLC018048"
+   ]
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "doc": "sillverton_RHP.pdf",
+   "page": 1,
+   "quote": "ers of our company: akshay jain, rajeev jain, rajesh jain, monica jain and sanjeev jain details of the offer to the public type fresh issue size offer for sale size total offer size eligibility and share reservation among qibs, niis and riis fresh issue and offer for sale fresh i",
+   "expected_contains": [
+    "AKSHAY JAIN",
+    "RAJEEV JAIN",
+    "RAJESH JAIN",
+    "MONICA JAIN AND SANJEEV JAIN"
+   ]
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "doc": "sillverton_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Built Offer",
+   "expected_contains": [
+    "Book Built"
+   ]
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 1,
+   "quote": "of face value of ₹ 5",
+   "expected": "5",
+   "unit": "INR/share",
+   "printed": "5"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "absent",
+   "note": "Fresh issue of up to [●] Equity Shares aggregating up to ₹2,558.00 million (amount only)."
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 1,
+   "quote": "Up to 23,500,000",
+   "expected": "23500000",
+   "unit": "shares",
+   "printed": "23500000"
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "doc": "sillverton_RHP.pdf",
+   "page": 2,
+   "quote": "Pantomath Capital Advisors Private Limited",
+   "expected_contains": [
+    "Pantomath Capital Advisors Private Limited"
+   ]
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "doc": "sillverton_RHP.pdf",
+   "page": 2,
+   "quote": " bid/offer opens on wednesday, december 16, 2026 bid/offer closes on# friday, december 18, 2026 # upi mandate end time and date shall be at 5:00 pm on the bid/offer closing date.",
+   "expected_contains": [
+    "Wednesday, December 16, 2026"
+   ]
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "doc": "sillverton_RHP.pdf",
+   "page": 2,
+   "quote": "id/offer closes on# friday, december 18, 2026 # upi mandate end time and date shall be at 5:00 pm on the bid/offer closing date.",
+   "expected_contains": [
+    "Friday, December 18, 2026"
+   ]
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 3,
+   "quote": "50% of the Offer shall be allocated on a proportionate basis to Qualified Institutional Buyers (“QIBs” and such portion, the “QIB Portion”), provided that our Company",
+   "expected": "50",
+   "unit": "%"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "text",
+   "doc": "sillverton_RHP.pdf",
+   "page": 1,
+   "quote": "Up to 3,117,820 Equity Shares of face value",
+   "expected_contains": [
+    "3117820"
+   ]
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 98,
+   "quote": "245,454,368 Equity Shares of face value of ₹ 5 each",
+   "expected": "245454368",
+   "unit": "shares",
+   "printed": "245,454,368",
+   "note": "equity shares only; the draft's 247,454,368 adds 2,000,000 preference shares"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "absent",
+   "note": "[•] (capital after the offer shown as [•])."
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 108,
+   "quote": "- 245,454,368",
+   "expected": "245454368",
+   "unit": "shares",
+   "printed": "245,454,368",
+   "note": "shareholding-pattern row (A); only the last (dematerialised) cell prints the count unsplit; row (A) Promoters and Promoter Group (100%); the draft took promoters only (Total (A) 143,399,616 on p111)"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 166,
+   "quote": "20.77",
+   "expected": "20.77",
+   "unit": "x",
+   "printed": "20.77"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "doc": "sillverton_RHP.pdf",
+   "page": 130,
+   "quote": "Funding capital expenditure requirements within our existing Manufacturing Facility and repayment of bridge loan",
+   "expected_contains": [
+    "Funding capital expenditure requirements within our"
+   ]
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "doc": "sillverton_RHP.pdf",
+   "page": 1,
+   "quote": "up to ₹ 2,558.00",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "fresh issue aggregating up to ₹2,558.00 million"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "doc": "sillverton_RHP.pdf",
+   "page": 32,
+   "quote": "1. The Competition Commission of India (“CCI”) had conducted a search operation at our Registered and Corporate",
+   "expected_contains": [
+    "The Competition Commission of India"
+   ]
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "doc": "sillverton_RHP.pdf",
+   "page": 33,
+   "quote": "2. While, we have a diversified product portfolio of paper-based products, however, during the six months period ended",
+   "expected_contains": [
+    "While, we have a diversified product"
+   ]
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "doc": "sillverton_RHP.pdf",
+   "page": 34,
+   "quote": "3. Our dependence on our Subsidiary, Garg Duplex and Paper Mills Private Limited, for leased machinery, and land",
+   "expected_contains": [
+    "Our dependence on our Subsidiary, Garg"
+   ]
+  },
+  {
+   "field_id": "revenue_ops@6M-2026-09-30",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "6,395.30",
+   "expected": "6395300000.00",
+   "unit": "INR",
+   "printed": "6,395.30",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "10,362.10",
+   "expected": "10362100000.00",
+   "unit": "INR",
+   "printed": "10,362.10",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "9,983.99",
+   "expected": "9983990000.00",
+   "unit": "INR",
+   "printed": "9,983.99",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "8,795.85",
+   "expected": "8795850000.00",
+   "unit": "INR",
+   "printed": "8,795.85",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pat@6M-2026-09-30",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "755.41",
+   "expected": "755410000.00",
+   "unit": "INR",
+   "printed": "755.41",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "1,015.67",
+   "expected": "1015670000.00",
+   "unit": "INR",
+   "printed": "1,015.67",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "1,038.07",
+   "expected": "1038070000.00",
+   "unit": "INR",
+   "printed": "1,038.07",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "886.20",
+   "expected": "886200000.00",
+   "unit": "INR",
+   "printed": "886.20",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pbt@6M-2026-09-30",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "1,078.01",
+   "expected": "1078010000.00",
+   "unit": "INR",
+   "printed": "1,078.01",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "1,425.03",
+   "expected": "1425030000.00",
+   "unit": "INR",
+   "printed": "1,425.03",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "1,393.69",
+   "expected": "1393690000.00",
+   "unit": "INR",
+   "printed": "1,393.69",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "1,052.40",
+   "expected": "1052400000.00",
+   "unit": "INR",
+   "printed": "1,052.40",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "finance_costs@6M-2026-09-30",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "131.79",
+   "expected": "131790000.00",
+   "unit": "INR",
+   "printed": "131.79",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "121.44",
+   "expected": "121440000.00",
+   "unit": "INR",
+   "printed": "121.44",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "86.19",
+   "expected": "86190000.00",
+   "unit": "INR",
+   "printed": "86.19",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "79.41",
+   "expected": "79410000.00",
+   "unit": "INR",
+   "printed": "79.41",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "dep_amort@6M-2026-09-30",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "164.38",
+   "expected": "164380000.00",
+   "unit": "INR",
+   "printed": "164.38",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "246.92",
+   "expected": "246920000.00",
+   "unit": "INR",
+   "printed": "246.92",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "201.11",
+   "expected": "201110000.00",
+   "unit": "INR",
+   "printed": "201.11",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "173.71",
+   "expected": "173710000.00",
+   "unit": "INR",
+   "printed": "173.71",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_basic@6M-2026-09-30",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "3.08",
+   "expected": "3.08",
+   "unit": "INR/share",
+   "printed": "3.08",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "4.14",
+   "expected": "4.14",
+   "unit": "INR/share",
+   "printed": "4.14",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "4.23",
+   "expected": "4.23",
+   "unit": "INR/share",
+   "printed": "4.23",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "3.61",
+   "expected": "3.61",
+   "unit": "INR/share",
+   "printed": "3.61",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_diluted@6M-2026-09-30",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "3.08",
+   "expected": "3.08",
+   "unit": "INR/share",
+   "printed": "3.08",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "4.14",
+   "expected": "4.14",
+   "unit": "INR/share",
+   "printed": "4.14",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "4.23",
+   "expected": "4.23",
+   "unit": "INR/share",
+   "printed": "4.23",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 81,
+   "quote": "3.61",
+   "expected": "3.61",
+   "unit": "INR/share",
+   "printed": "3.61",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_equity@AT-2026-09-30",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 79,
+   "quote": "12,709.04",
+   "expected": "12709040000.00",
+   "unit": "INR",
+   "printed": "12,709.04",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 79,
+   "quote": "12,270.04",
+   "expected": "12270040000.00",
+   "unit": "INR",
+   "printed": "12,270.04",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 79,
+   "quote": "7,860.83",
+   "expected": "7860830000.00",
+   "unit": "INR",
+   "printed": "7,860.83",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 79,
+   "quote": "6,424.16",
+   "expected": "6424160000.00",
+   "unit": "INR",
+   "printed": "6,424.16",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "cash@AT-2026-09-30",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 79,
+   "quote": "193.05",
+   "expected": "193050000.00",
+   "unit": "INR",
+   "printed": "193.05",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 79,
+   "quote": "54.69",
+   "expected": "54690000.00",
+   "unit": "INR",
+   "printed": "54.69",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 79,
+   "quote": "103.34",
+   "expected": "103340000.00",
+   "unit": "INR",
+   "printed": "103.34",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "sillverton_RHP.pdf",
+   "page": 79,
+   "quote": "184.54",
+   "expected": "184540000.00",
+   "unit": "INR",
+   "printed": "184.54",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  }
+ ]
+}

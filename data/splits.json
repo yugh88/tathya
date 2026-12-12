@@ -19,7 +19,9 @@
   "encube": "pharma",
   "tmc": "electrical equipment",
   "icel": "electrical (SME)",
-  "shyamdhani": "FMCG spices (SME)"
+  "shyamdhani": "FMCG spices (SME)",
+  "travelstack_scan": "tech (SYNTHETIC SCAN of travelstack)",
+  "icel_scan": "electrical (SME) (SYNTHETIC SCAN of icel)"
  },
  "board": {
   "veritas": "mainboard",
@@ -39,7 +41,9 @@
   "encube": "mainboard",
   "tmc": "mainboard",
   "icel": "sme",
-  "shyamdhani": "sme"
+  "shyamdhani": "sme",
+  "travelstack_scan": "mainboard",
+  "icel_scan": "sme"
  },
  "heldout": [
   "atomberg",
@@ -47,7 +51,8 @@
   "matangi",
   "shyamdhani",
   "swara",
-  "tmc"
+  "tmc",
+  "icel_scan"
  ],
  "dev": [
   "crystal",
@@ -61,7 +66,14 @@
   "svatantra",
   "tonbo",
   "travelstack",
-  "veritas"
+  "veritas",
+  "travelstack_scan"
  ],
- "pending": "3+ more SME RHPs to be added by the user (NSE blocks automated download); they go to dev unless stated."
+ "pending": "3+ more SME RHPs to be added by the user (NSE blocks automated download); they go to dev unless stated.",
+ "addenda": [
+  {
+   "date": "2026-12-12",
+   "change": "added two SYNTHETIC scanned copies (scripts/make_scan.py: every page rasterised, text layer removed) to test the OCR path: travelstack_scan follows its source into dev, icel_scan follows its source into held-out. Made before any held-out scoring; page numbers and gold are the source deal's."
+  }
+ ]
 }

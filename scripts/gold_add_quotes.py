@@ -10,8 +10,8 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "backend"))
-from tathya.ingest.parse import normalise, parse_pdf  # noqa: E402
-from tathya.numbers import fmt_indian  # noqa: E402
+from tathya.ingest.parse import normalise, parse_pdf
+from tathya.numbers import fmt_indian
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 

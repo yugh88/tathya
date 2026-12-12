@@ -1,0 +1,754 @@
+{
+ "case": "mahanadi_RHP.pdf (mainboard)",
+ "labelled_by": "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)",
+ "reviewed_by": "Claude Code: values that matched the rules engine accepted after reading the page line; every disagreement or gap decided against the page text (overrides below)",
+ "labelled_on": "2026-12-12",
+ "status": "corpus gold: critical mandatory fields; team-reviewed, not an organiser answer key",
+ "split": "dev",
+ "rhp_sha256": "d9b2e2dd66287a9ae108d8ad83bdb25d016d83a1b3cb536a0774395c8664c3bb",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending: random 10% hand check by the team",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 1,
+   "quote": "MAHANADI COALFIELDS LIMITED",
+   "expected_contains": [
+    "MAHANADI COALFIELDS LIMITED"
+   ]
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 1,
+   "quote": "CORPORATE IDENTITY NUMBER: U10102OR1992GOI003038",
+   "expected_contains": [
+    "U10102OR1992GOI003038"
+   ]
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 1,
+   "quote": "l.in our promoters: president of india, acting through the ministry of coal, government of india and coal india limited details of the offer to the public type of offer fresh issue size offer for sale size total offer size eligibility and reservation offer for sale not applicable",
+   "expected_contains": [
+    "PRESIDENT OF INDIA",
+    "ACTING THROUGH THE MINISTRY OF COAL",
+    "GOVERNMENT OF INDIA AND COAL INDIA LIMITED"
+   ]
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Built Issue",
+   "expected_contains": [
+    "Book Built"
+   ]
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 1,
+   "quote": "face value of ₹ 2",
+   "expected": "2",
+   "unit": "INR/share",
+   "printed": "2"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 1,
+   "quote": "Not applicable Up to 661,836,300",
+   "expected": "0",
+   "unit": "shares",
+   "printed": "661,836,300",
+   "note": "Fresh issue 'Not applicable' (pure offer for sale); the draft repeated the OFS"
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 1,
+   "quote": "Not applicable Up to 661,836,300",
+   "expected": "661836300",
+   "unit": "shares",
+   "printed": "661,836,300"
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 2,
+   "quote": "SBI Capital Markets Limited",
+   "expected_contains": [
+    "SBI Capital Markets Limited",
+    "Axis Capital Limited",
+    "BOB Capital Markets Limited",
+    "IDBI Capital Markets & Securities Limited",
+    "IIFL Capital Services Limited"
+   ]
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 3,
+   "quote": " bid/offer opens on thursday, november 19, 2026 bid/offer closes on(1) monday, november 23, 2026 (1) upi mandate end time and date shall be at 5:00 pm on the bid/offer closing date.",
+   "expected_contains": [
+    "THURSDAY, NOVEMBER 19, 2026"
+   ]
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 3,
+   "quote": "/offer closes on(1) monday, november 23, 2026 (1) upi mandate end time and date shall be at 5:00 pm on the bid/offer closing date.",
+   "expected_contains": [
+    "MONDAY, NOVEMBER 23, 2026"
+   ]
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 3,
+   "quote": "more than 50% of the Net Offer shall be available for allocation on a proportionate basis to QIBs (such portion the “QIB Portion”) provided that our Company, in consultation with the BRLMs, may allocate up to 60% of the QIB Portion to Anchor Investors",
+   "expected": "50",
+   "unit": "%",
+   "printed": "50"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "text",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 1,
+   "quote": "Up to 661,836,300 Equity Shares of face",
+   "expected_contains": [
+    "661,836,300"
+   ],
+   "note": "share count, not text (draft stored the printed string)"
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 114,
+   "quote": "6,618,363,000*",
+   "expected": "6618363000",
+   "unit": "shares",
+   "printed": "6,618,363,000"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 108,
+   "quote": "6,618,363,000 Equity Shares bearing face value of ₹ 2 each",
+   "expected": "6618363000",
+   "unit": "shares",
+   "printed": "6,618,363,000",
+   "note": "pure OFS: capital after the offer equals before; the draft took the ₹ column"
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 114,
+   "quote": "6,618,363,000*",
+   "expected": "6618363000",
+   "unit": "shares",
+   "printed": "6,618,363,000"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 126,
+   "quote": "11.57",
+   "expected": "11.57",
+   "unit": "x",
+   "printed": "11.57"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 122,
+   "quote": "The objects of the Offer are to (i) to carry out the Offer for Sale of up to 661,836,300 equity shares of face value of ₹ 2 each of",
+   "expected_contains": [
+    "The objects of the Offer are"
+   ]
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 1,
+   "quote": "Not applicable Up to 661,836,300",
+   "expected_contains": [
+    "No"
+   ],
+   "note": "no fresh issue"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 24,
+   "quote": "Our revenues are primarily derived from the sale of raw non-coking coal, which accounted for 97.38%, 97.13%,",
+   "expected_contains": [
+    "Our revenues are primarily derived from"
+   ]
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 26,
+   "quote": "Our business is primarily dependent on the sale of coal to the thermal power sector, with our revenue from sale of",
+   "expected_contains": [
+    "Our business is primarily dependent on"
+   ]
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 28,
+   "quote": "Our revenue from government-owned and controlled power generation companies and utilities contributed 41.68%,",
+   "expected_contains": [
+    "Our revenue from government-owned and controlled power generation"
+   ]
+  },
+  {
+   "field_id": "revenue_ops@6M-2026-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "160,930.40",
+   "expected": "160930400000.00",
+   "unit": "INR",
+   "printed": "160,930.40",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "revenue_ops@6M-2025-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "147,245.40",
+   "expected": "147245400000.00",
+   "unit": "INR",
+   "printed": "147,245.40",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "305,495.90",
+   "expected": "305495900000.00",
+   "unit": "INR",
+   "printed": "305,495.90",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "313,530.20",
+   "expected": "313530200000.00",
+   "unit": "INR",
+   "printed": "313,530.20",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "316,343.50",
+   "expected": "316343500000.00",
+   "unit": "INR",
+   "printed": "316,343.50",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pat@6M-2026-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "48,806.60",
+   "expected": "48806600000.00",
+   "unit": "INR",
+   "printed": "48,806.60",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "pat@6M-2025-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "45,737.10",
+   "expected": "45737100000.00",
+   "unit": "INR",
+   "printed": "45,737.10",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "106,981.20",
+   "expected": "106981200000.00",
+   "unit": "INR",
+   "printed": "106,981.20",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "108,251.20",
+   "expected": "108251200000.00",
+   "unit": "INR",
+   "printed": "108,251.20",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "118,415.50",
+   "expected": "118415500000.00",
+   "unit": "INR",
+   "printed": "118,415.50",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pbt@6M-2026-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "65,752.00",
+   "expected": "65752000000.00",
+   "unit": "INR",
+   "printed": "65,752.00",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "pbt@6M-2025-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "61,260.40",
+   "expected": "61260400000.00",
+   "unit": "INR",
+   "printed": "61,260.40",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "143,614.10",
+   "expected": "143614100000.00",
+   "unit": "INR",
+   "printed": "143,614.10",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "141,615.60",
+   "expected": "141615600000.00",
+   "unit": "INR",
+   "printed": "141,615.60",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "155,899.20",
+   "expected": "155899200000.00",
+   "unit": "INR",
+   "printed": "155,899.20",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "finance_costs@6M-2026-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "508.10",
+   "expected": "508100000.00",
+   "unit": "INR",
+   "printed": "508.10",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "finance_costs@6M-2025-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "428.20",
+   "expected": "428200000.00",
+   "unit": "INR",
+   "printed": "428.20",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "912.50",
+   "expected": "912500000.00",
+   "unit": "INR",
+   "printed": "912.50",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "712.20",
+   "expected": "712200000.00",
+   "unit": "INR",
+   "printed": "712.20",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "680.00",
+   "expected": "680000000.00",
+   "unit": "INR",
+   "printed": "680.00",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "dep_amort@6M-2026-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "8,379.70",
+   "expected": "8379700000.00",
+   "unit": "INR",
+   "printed": "8,379.70",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "dep_amort@6M-2025-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "8,654.20",
+   "expected": "8654200000.00",
+   "unit": "INR",
+   "printed": "8,654.20",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "16,322.70",
+   "expected": "16322700000.00",
+   "unit": "INR",
+   "printed": "16,322.70",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "10,983.30",
+   "expected": "10983300000.00",
+   "unit": "INR",
+   "printed": "10,983.30",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 92,
+   "quote": "9,789.90",
+   "expected": "9789900000.00",
+   "unit": "INR",
+   "printed": "9,789.90",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_basic@6M-2026-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 93,
+   "quote": "7.37",
+   "expected": "7.37",
+   "unit": "INR/share",
+   "printed": "7.37",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "eps_basic@6M-2025-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 93,
+   "quote": "6.91",
+   "expected": "6.91",
+   "unit": "INR/share",
+   "printed": "6.91",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 93,
+   "quote": "16.13",
+   "expected": "16.13",
+   "unit": "INR/share",
+   "printed": "16.13",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 93,
+   "quote": "16.35",
+   "expected": "16.35",
+   "unit": "INR/share",
+   "printed": "16.35",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 93,
+   "quote": "17.89",
+   "expected": "17.89",
+   "unit": "INR/share",
+   "printed": "17.89",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_diluted@6M-2026-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 93,
+   "quote": "7.37",
+   "expected": "7.37",
+   "unit": "INR/share",
+   "printed": "7.37",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "eps_diluted@6M-2025-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 93,
+   "quote": "6.91",
+   "expected": "6.91",
+   "unit": "INR/share",
+   "printed": "6.91",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 93,
+   "quote": "16.13",
+   "expected": "16.13",
+   "unit": "INR/share",
+   "printed": "16.13",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 93,
+   "quote": "16.35",
+   "expected": "16.35",
+   "unit": "INR/share",
+   "printed": "16.35",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 93,
+   "quote": "17.89",
+   "expected": "17.89",
+   "unit": "INR/share",
+   "printed": "17.89",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_equity@AT-2026-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 90,
+   "quote": "224,463.63",
+   "expected": "224463630000.00",
+   "unit": "INR",
+   "printed": "224,463.63",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "total_equity@AT-2025-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 90,
+   "quote": "199,594.23",
+   "expected": "199594230000.00",
+   "unit": "INR",
+   "printed": "199,594.23",
+   "period": "AT-2025-09-30"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 90,
+   "quote": "214,312.03",
+   "expected": "214312030000.00",
+   "unit": "INR",
+   "printed": "214,312.03",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 90,
+   "quote": "183,520.23",
+   "expected": "183520230000.00",
+   "unit": "INR",
+   "printed": "183,520.23",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 90,
+   "quote": "161,778.83",
+   "expected": "161778830000.00",
+   "unit": "INR",
+   "printed": "161,778.83",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "cash@AT-2026-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 90,
+   "quote": "35,607.80",
+   "expected": "35607800000.00",
+   "unit": "INR",
+   "printed": "35,607.80",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "cash@AT-2025-09-30",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 90,
+   "quote": "21,191.40",
+   "expected": "21191400000.00",
+   "unit": "INR",
+   "printed": "21,191.40",
+   "period": "AT-2025-09-30"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 90,
+   "quote": "18,468.20",
+   "expected": "18468200000.00",
+   "unit": "INR",
+   "printed": "18,468.20",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 90,
+   "quote": "20,884.90",
+   "expected": "20884900000.00",
+   "unit": "INR",
+   "printed": "20,884.90",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "mahanadi_RHP.pdf",
+   "page": 90,
+   "quote": "8,672.00",
+   "expected": "8672000000.00",
+   "unit": "INR",
+   "printed": "8,672.00",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  }
+ ]
+}

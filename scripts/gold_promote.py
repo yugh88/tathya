@@ -24,8 +24,8 @@ import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
-from tathya.ingest.parse import normalise, parse_pdf  # noqa: E402
-from tathya.locate.retrieve import spec_for  # noqa: E402
+from tathya.ingest.parse import normalise, parse_pdf
+from tathya.locate.retrieve import spec_for
 
 UNITS = {"face_value": "INR/share", "eps_basic": "INR/share", "eps_diluted": "INR/share", "qib_portion_pct": "%",
          "peer_pe_avg": "x"}
@@ -65,7 +65,7 @@ def number_from(v: dict) -> str | None:
 
 
 def verify_quote(pages, page: int, quote: str) -> bool:
-    n = lambda s: re.sub(r"\s+", " ", normalise(s)).strip().lower()  # noqa: E731
+    n = lambda s: re.sub(r"\s+", " ", normalise(s)).strip().lower()
     return bool(quote) and 1 <= page <= len(pages) and n(quote) in n(pages[page - 1].text)
 
 

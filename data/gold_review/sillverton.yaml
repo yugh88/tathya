@@ -1,0 +1,18 @@
+deal: sillverton
+split: dev
+board: mainboard
+labelled_by: "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)"
+reviewed_by: "Claude Code: values that matched the rules engine accepted after reading the page line; every disagreement or gap decided against the page text (overrides below)"
+reviewed_on: "2026-12-12"
+accept_located: true
+overrides:
+  fresh_issue_shares: {absent: "Fresh issue of up to [●] Equity Shares aggregating up to ₹2,558.00 million (amount only)."}
+  qib_portion_pct: {expected: "50", page: 3, quote_find: "50% of the Offer shall be allocated on a proportionate basis to Qualified"}
+  pre_offer_shares: {expected: "245454368", page: 98, printed: "245,454,368", quote_find: "245,454,368 Equity Shares of face value", why: "equity shares only; the draft's 247,454,368 adds 2,000,000 preference shares"}
+  post_offer_shares: {absent: "[•] (capital after the offer shown as [•])."}
+  promoter_group_pre_shares: {expected: "245454368", page: 108, printed: "245,454,368", quote_find: "245,454,368", why: "shareholding-pattern row (A); only the last (dematerialised) cell prints the count unsplit; row (A) Promoters and Promoter Group (100%); the draft took promoters only (Total (A) 143,399,616 on p111)"}
+  company_receives_proceeds: {expected_contains: ["Yes"], page: 1, quote_find: "up to ₹ 2,558.00", why: "fresh issue aggregating up to ₹2,558.00 million"}
+  risk_01: {expected_contains: ["The Competition Commission of India"], page: 32, quote_find: "1. The Competition Commission of India"}
+  price_band_low: {absent: "[●] in the RHP"}
+  price_band_high: {absent: "[●] in the RHP"}
+  lot_size: {absent: "[●] in the RHP"}

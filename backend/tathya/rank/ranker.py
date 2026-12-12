@@ -159,9 +159,8 @@ def choose_threshold(scores: list[float], y: list[int], target: float = 0.99) ->
     """Lowest threshold whose accepted set has precision >= target; returns (t, precision, share accepted)."""
     best = (1.01, 1.0, 0.0)
     pairs = sorted(zip(scores, y, strict=True), reverse=True)
-    tp = n = 0
-    for s, lab in pairs:
-        n += 1
+    tp = 0
+    for n, (s, lab) in enumerate(pairs, start=1):
         tp += lab
         if tp / n >= target:
             best = (s, tp / n, n / len(pairs))

@@ -33,6 +33,15 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", str(s)).replace("’", "'").strip().lower()
 
 
+def text_contains(item: str, got: str) -> bool:
+    """A gold text item is in the extracted text. An item that is only a grouped number ("661,836,300") also
+    matches the same digits with other grouping or none ("661836300", "66,18,36,300"), and only as a whole number."""
+    if re.fullmatch(r"\d{1,3}(?:,\d{2,3})+", item.strip()):  # whole numbers only: "1,000" is not in "21,000"
+        digits = item.replace(",", "")
+        return any(re.sub(r"\D", "", tok) == digits for tok in re.findall(r"\d[\d,]*\d|\d", str(got)))
+    return _norm(item) in _norm(got)
+
+
 def extraction_accuracy(run: dict, gold: dict) -> dict:
     facts = run["facts"]
     rows = []
@@ -53,7 +62,7 @@ def extraction_accuracy(run: dict, gold: dict) -> dict:
                 ok = False
             page_ok = str(page) == str(g["page"])
         else:
-            ok = all(_norm(c) in _norm(got) for c in g["expected_contains"])
+            ok = all(text_contains(c, got) for c in g["expected_contains"])
             gp = str(g["page"])
             page_ok = (str(page) == gp) or ("-" in gp and int(gp.split("-")[0]) <= int(page or 0) <= int(gp.split("-")[1]))
         crit = f is not None and f.get("criticality") == "critical"

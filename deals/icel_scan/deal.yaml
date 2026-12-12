@@ -1,0 +1,7 @@
+# SYNTHETIC SCAN of deals/icel (scripts/make_scan.py)
+# Held-out generalisation deal (round 3): the first SME IPO. Labelled before the first run, scored once.
+deal:
+  id: SCAN-ICEL-2026
+  issuer: IC Electricals Company Limited
+  board: sme
+  as_of: "2026-07-02"   # anchor bid day, before bid open (03-Jul)

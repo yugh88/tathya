@@ -1,0 +1,17 @@
+deal: mahanadi
+split: dev
+board: mainboard
+labelled_by: "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)"
+reviewed_by: "Claude Code: values that matched the rules engine accepted after reading the page line; every disagreement or gap decided against the page text (overrides below)"
+reviewed_on: "2026-12-12"
+accept_located: true
+overrides:
+  fresh_issue_shares: {expected: "0", page: 1, quote_find: "Not applicable Up to 661,836,300", why: "Fresh issue 'Not applicable' (pure offer for sale); the draft repeated the OFS"}
+  brlms: {expected_contains: ["SBI Capital Markets Limited", "Axis Capital Limited", "BOB Capital Markets Limited", "IDBI Capital Markets & Securities Limited", "IIFL Capital Services Limited"], page: 2, quote_find: "SBI Capital Markets Limited"}
+  post_offer_shares: {expected: "6618363000", page: 108, printed: "6,618,363,000", quote_find: "6,618,363,000 Equity Shares bearing", why: "pure OFS: capital after the offer equals before; the draft took the ₹ column"}
+  company_receives_proceeds: {expected_contains: ["No"], page: 1, quote_find: "Not applicable Up to 661,836,300", why: "no fresh issue"}
+  promoter_ofs_row_01: {expected: "661836300", page: 1, printed: "661,836,300", quote_find: "Up to 661,836,300 Equity Shares of face", why: "share count, not text (draft stored the printed string)"}
+  risk_03: {expected_contains: ["Our revenue from government-owned and controlled power generation"], page: 28, quote_find: "Our revenue from government-owned and controlled power"}
+  price_band_low: {absent: "[●] in the RHP"}
+  price_band_high: {absent: "[●] in the RHP"}
+  lot_size: {absent: "[●] in the RHP"}

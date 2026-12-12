@@ -1,0 +1,923 @@
+{
+ "deal": "sillverton",
+ "rhp": "sillverton_RHP.pdf",
+ "rhp_sha256": "7d06ee79ca84f7ff2d4c1ba3d195fa7febffcf995c6d163b21eade5eca6217da",
+ "drafted_on": "2026-12-12",
+ "drafted_by": "model bootstrap: mlx/mlx-community/Qwen2.5-7B-Instruct-4bit",
+ "seconds": 216.8,
+ "calls": 70,
+ "sections": {
+  "definitions": [
+   7,
+   31
+  ],
+  "risk_factors": [
+   32,
+   74
+  ],
+  "the_offer": [
+   75,
+   77
+  ],
+  "summary_financials": [
+   78,
+   88
+  ],
+  "general_information": [
+   89,
+   97
+  ],
+  "capital_structure": [
+   98,
+   129
+  ],
+  "objects": [
+   130,
+   164
+  ],
+  "basis_price": [
+   165,
+   176
+  ],
+  "tax_benefits": [
+   177,
+   181
+  ],
+  "industry": [
+   182,
+   242
+  ],
+  "business": [
+   243,
+   271
+  ],
+  "regulations": [
+   272,
+   281
+  ],
+  "history": [
+   282,
+   291
+  ],
+  "management": [
+   292,
+   309
+  ],
+  "promoters": [
+   310,
+   315
+  ],
+  "dividend": [
+   316,
+   316
+  ],
+  "restated_financials": [
+   317,
+   377
+  ],
+  "other_financial": [
+   378,
+   409
+  ],
+  "capitalisation": [
+   410,
+   410
+  ],
+  "indebtedness": [
+   411,
+   431
+  ],
+  "group_companies": [
+   432,
+   434
+  ],
+  "regulatory_disclosures": [
+   435,
+   446
+  ],
+  "terms": [
+   447,
+   453
+  ],
+  "offer_structure": [
+   454,
+   457
+  ],
+  "offer_procedure": [
+   458,
+   498
+  ],
+  "material_contracts": [
+   499,
+   502
+  ],
+  "declaration": [
+   503,
+   532
+  ]
+ },
+ "status": "DRAFT: not gold until each value is reviewed against its page",
+ "fields": {
+  "company_name": {
+   "field_id": "company_name",
+   "printed": "SILLVERTON INDUSTRIES LIMITED",
+   "page": 1,
+   "quote": "SILLVERTON INDUSTRIES LIMITED",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "cin": {
+   "field_id": "cin",
+   "printed": "U21093UP1995PLC018048",
+   "page": 1,
+   "quote": "CORPORATE IDENTITY NUMBER: U21093UP1995PLC018048",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "promoters": {
+   "field_id": "promoters",
+   "printed": "AKSHAY JAIN, RAJEEV JAIN, RAJESH JAIN, MONICA JAIN AND SANJEEV JAIN",
+   "page": 1,
+   "quote": "ers of our company: akshay jain, rajeev jain, rajesh jain, monica jain and sanjeev jain details of the offer to the public type fresh issue size offer for sale size total offer size eligibility and share reservation among qibs, niis and riis fresh issue and offer for sale fresh i",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "issue_type": {
+   "field_id": "issue_type",
+   "printed": "Book Built",
+   "page": 1,
+   "quote": "100% Book Built Offer",
+   "status": "derived_from_cover"
+  },
+  "face_value": {
+   "field_id": "face_value",
+   "printed": "5",
+   "page": 1,
+   "quote": "of face value of ₹ 5",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "fresh_issue_shares": {
+   "field_id": "fresh_issue_shares",
+   "printed": "255800000",
+   "page": 1,
+   "quote": null,
+   "status": "not_located: value not found verbatim on any page shown",
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "ofs_shares": {
+   "field_id": "ofs_shares",
+   "printed": "23500000",
+   "page": 1,
+   "quote": "Up to 23,500,000",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "brlms": {
+   "field_id": "brlms",
+   "printed": "Pantomath Capital Advisors Private Limited",
+   "page": 2,
+   "quote": "Pantomath Capital Advisors Private Limited",
+   "status": "located_on_page",
+   "model_page": 2,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "bid_open_date": {
+   "field_id": "bid_open_date",
+   "printed": "Wednesday, December 16, 2026",
+   "page": 2,
+   "quote": " bid/offer opens on wednesday, december 16, 2026 bid/offer closes on# friday, december 18, 2026 # upi mandate end time and date shall be at 5:00 pm on the bid/offer closing date.",
+   "status": "located_on_page",
+   "model_page": 2,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "bid_close_date": {
+   "field_id": "bid_close_date",
+   "printed": "Friday, December 18, 2026",
+   "page": 2,
+   "quote": "id/offer closes on# friday, december 18, 2026 # upi mandate end time and date shall be at 5:00 pm on the bid/offer closing date.",
+   "status": "located_on_page",
+   "model_page": 2,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "qib_portion_pct": {
+   "field_id": "qib_portion_pct",
+   "status": "model_null",
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "promoter_ofs_row_01": {
+   "field_id": "promoter_ofs_row_01",
+   "printed": "3117820",
+   "page": 1,
+   "quote": "Up to 3,117,820 Equity Shares of face value",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "price_band_low": {
+   "field_id": "price_band_low",
+   "status": "model_null",
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "price_band_high": {
+   "field_id": "price_band_high",
+   "status": "model_null",
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "lot_size": {
+   "field_id": "lot_size",
+   "printed": "1",
+   "page": 1,
+   "quote": null,
+   "status": "not_located: value not found verbatim on any page shown",
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "pre_offer_shares": {
+   "field_id": "pre_offer_shares",
+   "printed": "247,454,368",
+   "page": 98,
+   "quote": "247,454,368 shares",
+   "status": "located_on_page",
+   "model_page": 105,
+   "pages_shown": [
+    98,
+    111,
+    121,
+    127
+   ]
+  },
+  "post_offer_shares": {
+   "field_id": "post_offer_shares",
+   "printed": "261,954,368",
+   "page": 105,
+   "quote": null,
+   "status": "not_located: value not found verbatim on any page shown",
+   "pages_shown": [
+    98,
+    111,
+    121,
+    127
+   ]
+  },
+  "promoter_group_pre_shares": {
+   "field_id": "promoter_group_pre_shares",
+   "printed": "143,399,616",
+   "page": 111,
+   "quote": "As on the date of this Red Herring Prospectus, our Promoters hold 143,399,616 Equity Shares of face value of ₹ 5",
+   "status": "located_on_page",
+   "model_page": 111,
+   "pages_shown": [
+    98,
+    111,
+    121,
+    127
+   ]
+  },
+  "peer_pe_avg": {
+   "field_id": "peer_pe_avg",
+   "printed": "20.77",
+   "page": 166,
+   "quote": "20.77",
+   "status": "located_on_page",
+   "model_page": 167,
+   "pages_shown": [
+    166,
+    167
+   ]
+  },
+  "objects_of_offer": {
+   "field_id": "objects_of_offer",
+   "printed": "Funding capital expenditure requirements within our existing Manufacturing Facility and repayment of bridge loan utilized towards installation of 14MW waste-to-energy captive power plant, installation of Compressed Bio Gas plant, enhancement of rewinder and sheeter capacity, and construction of in-house warehouses. Repayment and/or pre-payment, in part or full, of certain borrowings availed by our Company. General corporate purposes.",
+   "page": 130,
+   "quote": "Funding capital expenditure requirements within our existing Manufacturing Facility and repayment of bridge loan",
+   "status": "located_on_page",
+   "model_page": 130,
+   "pages_shown": [
+    130,
+    132,
+    164
+   ]
+  },
+  "company_receives_proceeds": {
+   "field_id": "company_receives_proceeds",
+   "printed": "No",
+   "page": null,
+   "quote": null,
+   "status": "derived_from_cover: REVIEW",
+   "note": "no fresh issue found on the cover"
+  },
+  "risk_01": {
+   "field_id": "risk_01",
+   "printed": "The Competition Commission of India (CCI) had conducted a search operation at our Registered and Corporate Office, and any adverse outcome arising from or pursuant to such proceedings may adversely affect our business, financial condition and results of operations",
+   "page": 33,
+   "quote": null,
+   "status": "not_located: value not found verbatim on any page shown",
+   "pages_shown": [
+    32,
+    33,
+    34
+   ]
+  },
+  "risk_02": {
+   "field_id": "risk_02",
+   "printed": "While, we have a diversified product portfolio of paper-based products, however, during the six months period ended September 30, 2026 and the preceding three Fiscals, about 39.32% to 58.41% of our revenue was derived from the sale of writing and printing paper products. Additionally, demand for our products may decrease due to increasing digitisation reducing the demand for physical paper. Any variations in demand and changes in consumer preference of writing and printing papers, could have an adverse effect on our business, results of operations and financial condition",
+   "page": 33,
+   "quote": "2. While, we have a diversified product portfolio of paper-based products, however, during the six months period ended",
+   "status": "located_on_page",
+   "model_page": 33,
+   "pages_shown": [
+    32,
+    33,
+    34
+   ]
+  },
+  "risk_03": {
+   "field_id": "risk_03",
+   "printed": "Our dependence on our Subsidiary, Garg Duplex and Paper Mills Private Limited, for leased machinery, and land under an unregistered lease agreement, and regulatory approvals for our cupstock paper manufacturing operations exposes us to operational and compliance-related risks",
+   "page": 34,
+   "quote": "3. Our dependence on our Subsidiary, Garg Duplex and Paper Mills Private Limited, for leased machinery, and land",
+   "status": "located_on_page",
+   "model_page": 34,
+   "pages_shown": [
+    32,
+    33,
+    34
+   ]
+  },
+  "revenue_ops@6M-2026-09-30": {
+   "field_id": "revenue_ops@6M-2026-09-30",
+   "printed": "6,395.30",
+   "page": 81,
+   "quote": "6,395.30",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "6395300000.00"
+  },
+  "revenue_ops@FY2026": {
+   "field_id": "revenue_ops@FY2026",
+   "printed": "10,362.10",
+   "page": 81,
+   "quote": "10,362.10",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "10362100000.00"
+  },
+  "revenue_ops@FY2025": {
+   "field_id": "revenue_ops@FY2025",
+   "printed": "9,983.99",
+   "page": 81,
+   "quote": "9,983.99",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "9983990000.00"
+  },
+  "revenue_ops@FY2024": {
+   "field_id": "revenue_ops@FY2024",
+   "printed": "8,795.85",
+   "page": 81,
+   "quote": "8,795.85",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "8795850000.00"
+  },
+  "pat@6M-2026-09-30": {
+   "field_id": "pat@6M-2026-09-30",
+   "printed": "755.41",
+   "page": 81,
+   "quote": "755.41",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "755410000.00"
+  },
+  "pat@FY2026": {
+   "field_id": "pat@FY2026",
+   "printed": "1,015.67",
+   "page": 81,
+   "quote": "1,015.67",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "1015670000.00"
+  },
+  "pat@FY2025": {
+   "field_id": "pat@FY2025",
+   "printed": "1,038.07",
+   "page": 81,
+   "quote": "1,038.07",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "1038070000.00"
+  },
+  "pat@FY2024": {
+   "field_id": "pat@FY2024",
+   "printed": "886.20",
+   "page": 81,
+   "quote": "886.20",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "886200000.00"
+  },
+  "pbt@6M-2026-09-30": {
+   "field_id": "pbt@6M-2026-09-30",
+   "printed": "1,078.01",
+   "page": 81,
+   "quote": "1,078.01",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "1078010000.00"
+  },
+  "pbt@FY2026": {
+   "field_id": "pbt@FY2026",
+   "printed": "1,425.03",
+   "page": 81,
+   "quote": "1,425.03",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "1425030000.00"
+  },
+  "pbt@FY2025": {
+   "field_id": "pbt@FY2025",
+   "printed": "1,393.69",
+   "page": 81,
+   "quote": "1,393.69",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "1393690000.00"
+  },
+  "pbt@FY2024": {
+   "field_id": "pbt@FY2024",
+   "printed": "1,052.40",
+   "page": 81,
+   "quote": "1,052.40",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "1052400000.00"
+  },
+  "finance_costs@6M-2026-09-30": {
+   "field_id": "finance_costs@6M-2026-09-30",
+   "printed": "131.79",
+   "page": 81,
+   "quote": "131.79",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "131790000.00"
+  },
+  "finance_costs@FY2026": {
+   "field_id": "finance_costs@FY2026",
+   "printed": "121.44",
+   "page": 81,
+   "quote": "121.44",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "121440000.00"
+  },
+  "finance_costs@FY2025": {
+   "field_id": "finance_costs@FY2025",
+   "printed": "86.19",
+   "page": 81,
+   "quote": "86.19",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "86190000.00"
+  },
+  "finance_costs@FY2024": {
+   "field_id": "finance_costs@FY2024",
+   "printed": "79.41",
+   "page": 81,
+   "quote": "79.41",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "79410000.00"
+  },
+  "dep_amort@6M-2026-09-30": {
+   "field_id": "dep_amort@6M-2026-09-30",
+   "printed": "164.38",
+   "page": 81,
+   "quote": "164.38",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "164380000.00"
+  },
+  "dep_amort@FY2026": {
+   "field_id": "dep_amort@FY2026",
+   "printed": "246.92",
+   "page": 81,
+   "quote": "246.92",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "246920000.00"
+  },
+  "dep_amort@FY2025": {
+   "field_id": "dep_amort@FY2025",
+   "printed": "201.11",
+   "page": 81,
+   "quote": "201.11",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "201110000.00"
+  },
+  "dep_amort@FY2024": {
+   "field_id": "dep_amort@FY2024",
+   "printed": "173.71",
+   "page": 81,
+   "quote": "173.71",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": "million",
+   "expected": "173710000.00"
+  },
+  "eps_basic@6M-2026-09-30": {
+   "field_id": "eps_basic@6M-2026-09-30",
+   "printed": "3.08",
+   "page": 81,
+   "quote": "3.08",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": null,
+   "expected": "3.08"
+  },
+  "eps_basic@FY2026": {
+   "field_id": "eps_basic@FY2026",
+   "printed": "4.14",
+   "page": 81,
+   "quote": "4.14",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": null,
+   "expected": "4.14"
+  },
+  "eps_basic@FY2025": {
+   "field_id": "eps_basic@FY2025",
+   "printed": "4.23",
+   "page": 81,
+   "quote": "4.23",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": null,
+   "expected": "4.23"
+  },
+  "eps_basic@FY2024": {
+   "field_id": "eps_basic@FY2024",
+   "printed": "3.61",
+   "page": 81,
+   "quote": "3.61",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": null,
+   "expected": "3.61"
+  },
+  "eps_diluted@6M-2026-09-30": {
+   "field_id": "eps_diluted@6M-2026-09-30",
+   "printed": "3.08",
+   "page": 81,
+   "quote": "3.08",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": null,
+   "expected": "3.08"
+  },
+  "eps_diluted@FY2026": {
+   "field_id": "eps_diluted@FY2026",
+   "printed": "4.14",
+   "page": 81,
+   "quote": "4.14",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": null,
+   "expected": "4.14"
+  },
+  "eps_diluted@FY2025": {
+   "field_id": "eps_diluted@FY2025",
+   "printed": "4.23",
+   "page": 81,
+   "quote": "4.23",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": null,
+   "expected": "4.23"
+  },
+  "eps_diluted@FY2024": {
+   "field_id": "eps_diluted@FY2024",
+   "printed": "3.61",
+   "page": 81,
+   "quote": "3.61",
+   "status": "located_on_page",
+   "model_page": 81,
+   "pages_shown": [
+    81,
+    82
+   ],
+   "scale": null,
+   "expected": "3.61"
+  },
+  "total_equity@AT-2026-09-30": {
+   "field_id": "total_equity@AT-2026-09-30",
+   "printed": "12,709.04",
+   "page": 79,
+   "quote": "12,709.04",
+   "status": "located_on_page",
+   "model_page": 79,
+   "pages_shown": [
+    79,
+    80
+   ],
+   "scale": "million",
+   "expected": "12709040000.00"
+  },
+  "total_equity@FY2026": {
+   "field_id": "total_equity@FY2026",
+   "printed": "12,270.04",
+   "page": 79,
+   "quote": "12,270.04",
+   "status": "located_on_page",
+   "model_page": 79,
+   "pages_shown": [
+    79,
+    80
+   ],
+   "scale": "million",
+   "expected": "12270040000.00"
+  },
+  "total_equity@FY2025": {
+   "field_id": "total_equity@FY2025",
+   "printed": "7,860.83",
+   "page": 79,
+   "quote": "7,860.83",
+   "status": "located_on_page",
+   "model_page": 79,
+   "pages_shown": [
+    79,
+    80
+   ],
+   "scale": "million",
+   "expected": "7860830000.00"
+  },
+  "total_equity@FY2024": {
+   "field_id": "total_equity@FY2024",
+   "printed": "6,424.16",
+   "page": 79,
+   "quote": "6,424.16",
+   "status": "located_on_page",
+   "model_page": 79,
+   "pages_shown": [
+    79,
+    80
+   ],
+   "scale": "million",
+   "expected": "6424160000.00"
+  },
+  "cash@AT-2026-09-30": {
+   "field_id": "cash@AT-2026-09-30",
+   "printed": "193.05",
+   "page": 79,
+   "quote": "193.05",
+   "status": "located_on_page",
+   "model_page": 79,
+   "pages_shown": [
+    79,
+    80
+   ],
+   "scale": "million",
+   "expected": "193050000.00"
+  },
+  "cash@FY2026": {
+   "field_id": "cash@FY2026",
+   "printed": "54.69",
+   "page": 79,
+   "quote": "54.69",
+   "status": "located_on_page",
+   "model_page": 79,
+   "pages_shown": [
+    79,
+    80
+   ],
+   "scale": "million",
+   "expected": "54690000.00"
+  },
+  "cash@FY2025": {
+   "field_id": "cash@FY2025",
+   "printed": "103.34",
+   "page": 79,
+   "quote": "103.34",
+   "status": "located_on_page",
+   "model_page": 79,
+   "pages_shown": [
+    79,
+    80
+   ],
+   "scale": "million",
+   "expected": "103340000.00"
+  },
+  "cash@FY2024": {
+   "field_id": "cash@FY2024",
+   "printed": "184.54",
+   "page": 79,
+   "quote": "184.54",
+   "status": "located_on_page",
+   "model_page": 79,
+   "pages_shown": [
+    79,
+    80
+   ],
+   "scale": "million",
+   "expected": "184540000.00"
+  },
+  "anchor_shares": {
+   "field_id": "anchor_shares",
+   "status": "absent_expected",
+   "note": "anchor data is not in an RHP"
+  },
+  "anchor_price": {
+   "field_id": "anchor_price",
+   "status": "absent_expected",
+   "note": "anchor data is not in an RHP"
+  }
+ }
+}
