@@ -1,0 +1,75 @@
+[
+ {
+  "date": "2026-12-12T19:04:29+00:00",
+  "commit": "f1c01bf",
+  "heldout": [
+   "dasra_healthcare_sme",
+   "milestone_gears",
+   "paptech_sme",
+   "paptech_sme_scan"
+  ],
+  "rerun_reason": null,
+  "results": {
+   "s_rules": {
+    "gold_with_value": 406,
+    "shown": 69,
+    "correct_shown": 61,
+    "auto": 64,
+    "correct_auto": 60,
+    "precision": 0.8840579710144928,
+    "recall": 0.15024630541871922,
+    "f1": 0.2568421052631579,
+    "auto_precision": 0.9375,
+    "auto_recall": 0.1477832512315271
+   },
+   "s_llm": {
+    "gold_with_value": 406,
+    "shown": 203,
+    "correct_shown": 164,
+    "auto": 64,
+    "correct_auto": 60,
+    "precision": 0.8078817733990148,
+    "recall": 0.4039408866995074,
+    "f1": 0.5385878489326765,
+    "auto_precision": 0.9375,
+    "auto_recall": 0.1477832512315271
+   },
+   "s_units": {
+    "gold_with_value": 406,
+    "shown": 203,
+    "correct_shown": 192,
+    "auto": 64,
+    "correct_auto": 60,
+    "precision": 0.9458128078817734,
+    "recall": 0.4729064039408867,
+    "f1": 0.6305418719211822,
+    "auto_precision": 0.9375,
+    "auto_recall": 0.1477832512315271
+   },
+   "s_gate": {
+    "gold_with_value": 406,
+    "shown": 203,
+    "correct_shown": 192,
+    "auto": 64,
+    "correct_auto": 60,
+    "precision": 0.9458128078817734,
+    "recall": 0.4729064039408867,
+    "f1": 0.6305418719211822,
+    "auto_precision": 0.9375,
+    "auto_recall": 0.1477832512315271
+   },
+   "ranker": {
+    "gold_with_value": 406,
+    "shown": 203,
+    "correct_shown": 192,
+    "auto": 52,
+    "correct_auto": 48,
+    "precision": 0.9458128078817734,
+    "recall": 0.4729064039408867,
+    "f1": 0.6305418719211822,
+    "auto_precision": 0.9230769230769231,
+    "auto_recall": 0.11822660098522167
+   }
+  }
+ }
+]

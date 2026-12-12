@@ -421,6 +421,22 @@ def render_round2() -> list[str]:
             log = splits.final_runs(v2=True)
             if log:
                 L += ["", f"Recorded in `eval/heldout_v2_log.json`: {log[-1]['date']}, commit `{log[-1]['commit']}`."]
+            mp_ = ROOT / "eval" / "round2_v2_misses.json"
+            if mp_.exists():
+                ms = json.loads(mp_.read_text())
+                L += ["", "**Result against the goal:** auto-verified precision on held-out v2 is below the 99% target. "
+                          + ms["note"], "", "Wrong values that were auto-verified:", ""]
+                L += [f"- {w['values']}: got {w['got']}, gold {w['gold']}. Cause: {w['cause']}. "
+                      f"Missing check: {w['missing_check']}." for w in ms["wrong_auto_verified"]]
+                L += ["", "Top remaining misses, with reasons:", ""]
+                L += [f"{i}. **{m['what']}**: {m['reason']}." for i, m in enumerate(ms["top_misses"], 1)]
+                L += ["", f"Ranker on v2: {ms['ranker']}"]
+            loc = ROOT / "eval" / "statement_locate_heldout_v2.json"
+            if loc.exists():
+                sl = json.loads(loc.read_text())
+                L += ["", "Statement location on v2 (`eval/statement_locate_heldout_v2.json`, diagnosed after the "
+                          "scoring): " + "; ".join(f"{d} {k}: {v['reason']}" for d, x in sl.items()
+                                                    for k, v in x.items()) + "."]
     mp = ROOT / "models" / "ranker.json"
     if mp.exists():
         m = json.loads(mp.read_text())

@@ -1,0 +1,124 @@
+{
+ "milestone_gears": {
+  "pl": {
+   "section_pages": [
+    83,
+    84,
+    85,
+    86,
+    87,
+    88
+   ],
+   "heading_pages": [],
+   "generic_page": null,
+   "upper_lines_on_section_pages": [
+    "SUMMARY FINANCIAL INFORMATION"
+   ],
+   "reason": "heading style: no statement heading matched on the section pages"
+  },
+  "bs": {
+   "section_pages": [
+    83,
+    84,
+    85,
+    86,
+    87,
+    88
+   ],
+   "heading_pages": [],
+   "generic_page": null,
+   "upper_lines_on_section_pages": [
+    "SUMMARY FINANCIAL INFORMATION"
+   ],
+   "reason": "heading style: no statement heading matched on the section pages"
+  }
+ },
+ "paptech_sme": {
+  "pl": {
+   "section_pages": [],
+   "heading_pages": [],
+   "generic_page": null,
+   "reason": "section map: no Summary Financial Information section and no summary-statement heading"
+  },
+  "bs": {
+   "section_pages": [],
+   "heading_pages": [
+    5,
+    61
+   ],
+   "generic_page": null,
+   "page": 5,
+   "route": "digital",
+   "heading_line": null,
+   "periods": [],
+   "header_text": "CONTENTS SECTION I \u2013 GENERAL ................................................................................................................................................ 1 DEFINITIONS AND ABBREVIATIONS ..............",
+   "reason": "period header: no period parsed"
+  }
+ },
+ "dasra_healthcare_sme": {
+  "pl": {
+   "section_pages": [
+    57,
+    58,
+    59,
+    60,
+    61,
+    62
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    59,
+    0
+   ],
+   "page": 59,
+   "route": "ocr",
+   "heading_line": 0,
+   "periods": [],
+   "header_text": "Particulars Note For the period ended 30th) For the year ended 31st Far the year ended 31st For the year ended Sist . Septmber 2026 March 2036 March 2025 March 2024 L Continuing operations (1) Revenue From Operations (Nc",
+   "reason": "period header: no period parsed (OCR page)"
+  },
+  "bs": {
+   "section_pages": [
+    57,
+    58,
+    59,
+    60,
+    61,
+    62
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    58,
+    0
+   ],
+   "page": 58,
+   "route": "ocr",
+   "heading_line": 0,
+   "periods": [],
+   "header_text": "STATEMENT OF ASSETS AND LIABILITIES DASRA HEALTHCARE LIMITED BHILWARA, RALASTHAN: 311001 CIN: - UBS LIOR] 20MPLOI9S525, E MLAIL ID: dasrahealthearelttda@emailcom MOBILE NiO. 9871553500 Restated statement of Assets and Li",
+   "reason": "period header: no period parsed (OCR page)"
+  }
+ },
+ "paptech_sme_scan": {
+  "pl": {
+   "section_pages": [],
+   "heading_pages": [],
+   "generic_page": null,
+   "reason": "section map: no Summary Financial Information section and no summary-statement heading"
+  },
+  "bs": {
+   "section_pages": [],
+   "heading_pages": [
+    5,
+    61
+   ],
+   "generic_page": null,
+   "page": 5,
+   "route": "ocr",
+   "heading_line": null,
+   "periods": [],
+   "header_text": "CONTENTS SECTION I \u2014 GENERAL. .............ccscssssscsscscsscscscsscssssssssssccsccsccscssssssssessescscsecsecsscsscssessessesseccsccscsscssosscssessesceecentemmennnntats 1 DEFINITIONS AND ABBREVIATIONS 1.0.0... ccecsece",
+   "reason": "period header: no period parsed (OCR page)"
+  }
+ }
+}
