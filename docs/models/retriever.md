@@ -6,7 +6,8 @@
 | Base model | `BAAI/bge-small-en-v1.5` (MIT licence), 33M parameters, 384-d. |
 | Fine-tuning | `scripts/train_retriever.py`, Apple MPS (training only), 2 epochs, MultipleNegativesRankingLoss on (field query, gold page, BM25 hard negative) triplets; max 384 tokens, batch 8, seed 20261212. |
 | Training data | `var/train/retrieval_dev.json` (`python -m tathya.eval.retrieval_export`): 847 labelled fields on the 12 **DEV** RHPs, with page text from the public filings. Held-out RHPs are never exported. |
-| Deployed form | int8 ONNX, per-channel weights, 32.5 MB (`scripts/export_onnx.py`); loaded by `tathya.locate.embed.OnnxEmbedder` with onnxruntime + tokenizers only (no torch). CPU-only, 2 threads, so it runs on t4g/t3.small. Parity with the PyTorch model on 60 real dev pages: cosine ≥ 0.9926 (mean 0.9962). sha256 is in `card.json`. |
+| Deployed form | int8 ONNX, per-channel weights, 32.5 MB (`scripts/export_onnx.py`); loaded by `tathya.locate.embed.OnnxEmbedder` with onnxruntime + tokenizers only (no torch). CPU-only, 2 threads, so it runs on t4g/t3.small. Parity with the PyTorch model on 60 real dev pages: cosine ≥ 0.9926 (mean 0.9962). |
+| Distribution | Not in git. Published as the GitHub Release asset `retriever-bge-small-tathya-v1/model.onnx`; the API downloads it at startup in the background (`tathya.locate.embed.ensure_model`) and uses it only if its sha256 equals `card.json`'s. `TATHYA_RETRIEVER_URL` points it at another https copy (the private S3 bucket on AWS). On any failure the log says `retriever: FALLING BACK TO BM25 ONLY: <reason>` and the status shows `bm25 (<reason>)`. |
 | Used by | `extract/llm.py` page locator, fused with BM25 by reciprocal-rank fusion inside each section tier. Switch: `config/tathya.yaml` → `retrieval.embedder` (`none` = BM25 only). With no `model.onnx` the locator falls back to BM25. |
 | Not used by | The rule extractor, and the ranker's retrieval features (the ranker was trained on BM25 ranks). |
 

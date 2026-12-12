@@ -10,5 +10,6 @@
  "parity_vs_pytorch_on_60_dev_pages": {
   "min_cosine": 0.9926,
   "mean_cosine": 0.9962
- }
+ },
+ "url": "https://github.com/yugh88/tathya/releases/download/retriever-bge-small-tathya-v1/model.onnx"
 }
