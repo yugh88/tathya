@@ -1,0 +1,3 @@
+# fake key in a unit test (backend/tests/test_llm_gateway.py:151, "sk-test-SECRET-123"): checks the key never leaks into errors
+2bad719ef6cc720a8bf05f199c5bbf85caacb991:backend/tests/test_llm_gateway.py:generic-api-key:151
+d7c0f61f464d07f23ee9bff005f5b088d2b7db9d:backend/tests/test_llm_gateway.py:generic-api-key:151

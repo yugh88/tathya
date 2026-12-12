@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import pathlib
 import subprocess
 from functools import lru_cache
@@ -46,6 +47,21 @@ def assert_dev(deal: str, purpose: str) -> None:
     if deal in heldout():
         raise HeldOutError(f"'{deal}' is in the LOCKED held-out set (data/splits.json); refusing to use it for "
                            f"{purpose}. Held-out deals are scored once, by eval/run_eval.py --final-heldout.")
+
+
+LOCKED_V2 = ROOT / "data" / "corpus" / "heldout_v2"
+
+
+def assert_unlocked(path: str | pathlib.Path, purpose: str = "reading") -> None:
+    """Held-out v2 PDFs (data/corpus/heldout_v2) are not opened or parsed until the round's code is frozen:
+    TATHYA_HELDOUT_V2=label unlocks them for gold labelling (pages only), =final for the one scoring run."""
+    try:
+        pathlib.Path(path).resolve().relative_to(LOCKED_V2.resolve())
+    except ValueError:
+        return
+    if os.environ.get("TATHYA_HELDOUT_V2") not in ("label", "final"):
+        raise HeldOutError(f"{path} is in the LOCKED held-out v2 folder; refusing {purpose}. Set TATHYA_HELDOUT_V2="
+                           "label (gold labelling, after code freeze) or =final (the single scoring run).")
 
 
 def assert_dev_all(deals: list[str], purpose: str) -> None:

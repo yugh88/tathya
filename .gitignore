@@ -38,3 +38,6 @@ demo/
 
 # fine-tuned retriever weights (32.5 MB; sha256 in models/bge-small-tathya/card.json; rebuild: scripts/train_retriever.py --export-only, scripts/export_onnx.py)
 models/bge-small-tathya/model.onnx
+
+# corpus PDFs added by hand (data/corpus/dev, data/corpus/heldout_v2): never tracked
+data/corpus/

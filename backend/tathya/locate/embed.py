@@ -6,8 +6,12 @@ tokens) and the query prefix match how the model was trained (scripts/train_retr
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import logging
+import os
 import pathlib
+import urllib.request
 from collections.abc import Iterable, Iterator
 from functools import lru_cache
 
@@ -15,6 +19,59 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 DEFAULT = ROOT / "models" / "bge-small-tathya"
+log = logging.getLogger("tathya.retriever")
+STATUS: dict[str, str] = {"retriever": "unknown"}  # shown on /health: "fine-tuned" or "bm25 (<reason>)"
+
+
+def _sha256(p: pathlib.Path) -> str:
+    h = hashlib.sha256()
+    with p.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def ensure_model(path: pathlib.Path | str = DEFAULT, timeout: float = 120.0) -> bool:
+    """Make sure the fine-tuned weights are present and intact. The 32.5 MB model.onnx is not in git: it is
+    downloaded from card.json's "url" (or TATHYA_RETRIEVER_URL: a GitHub Release asset or the private S3 bucket)
+    and accepted only if its sha256 equals card.json's. Any failure leaves retrieval on BM25 alone, logged."""
+    d = pathlib.Path(path)
+    card = json.loads((d / "card.json").read_text()) if (d / "card.json").exists() else {}
+    want, target = card.get("sha256"), d / "model.onnx"
+    if not want:
+        return _fallback("no card.json with a sha256")
+    if target.exists():
+        if _sha256(target) == want:
+            STATUS["retriever"] = "fine-tuned"
+            return True
+        target.unlink()  # a corrupt or different file is never used
+        log.warning("retriever: model.onnx checksum mismatch; removed, downloading again")
+    url = os.environ.get("TATHYA_RETRIEVER_URL") or card.get("url")
+    if not url or not url.startswith("https://"):
+        return _fallback("no https download URL configured")
+    part = target.with_suffix(".part")
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as r, part.open("wb") as f:  # noqa: S310 - https only
+            while chunk := r.read(1 << 20):
+                f.write(chunk)
+    except Exception as e:  # noqa: BLE001 - any download failure means BM25 only
+        part.unlink(missing_ok=True)
+        return _fallback(f"download failed ({type(e).__name__})")
+    if _sha256(part) != want:
+        part.unlink()
+        return _fallback("downloaded file failed the sha256 check")
+    part.rename(target)
+    _load.cache_clear()
+    configured.cache_clear()
+    STATUS["retriever"] = "fine-tuned"
+    log.info("retriever: fine-tuned model downloaded and verified (sha256 %s…)", want[:12])
+    return True
+
+
+def _fallback(reason: str) -> bool:
+    STATUS["retriever"] = f"bm25 ({reason})"
+    log.warning("retriever: FALLING BACK TO BM25 ONLY: %s", reason)
+    return False
 
 
 @lru_cache(maxsize=2)
@@ -71,4 +128,8 @@ def configured() -> OnnxEmbedder | None:
     if name.lower() in ("", "none"):
         return None
     path = pathlib.Path(name) if pathlib.Path(name).is_absolute() else ROOT / name
-    return OnnxEmbedder(path) if OnnxEmbedder.available(path) else None
+    if OnnxEmbedder.available(path):
+        STATUS["retriever"] = STATUS["retriever"] if STATUS["retriever"] != "unknown" else "fine-tuned"
+        return OnnxEmbedder(path)
+    _fallback(f"{path.name}/model.onnx not present")
+    return None

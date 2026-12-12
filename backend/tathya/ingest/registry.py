@@ -50,6 +50,8 @@ def sha256_file(p: pathlib.Path) -> str:
 
 
 def quarantine_check(p: pathlib.Path) -> None:
+    from tathya.eval.splits import assert_unlocked
+    assert_unlocked(p, "ingestion")
     ext = p.suffix.lower()
     if ext not in ALLOWED:
         raise QuarantineError(f"extension not allowed: {ext}")

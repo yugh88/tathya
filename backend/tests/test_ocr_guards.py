@@ -51,3 +51,33 @@ def test_ranker_never_promotes_a_value_the_engine_sent_to_review(monkeypatch):
     R.apply_ranker(run, model)
     assert run["facts"]["a"]["validation_status"] == "needs_review"  # model value: stays with the reviewer
     assert run["facts"]["b"]["validation_status"] == "verified"      # control: a verified value above threshold
+
+
+def test_heldout_v2_folder_is_locked(monkeypatch, tmp_path):
+    import pytest
+
+    from tathya.eval import splits
+    monkeypatch.setattr(splits, "LOCKED_V2", tmp_path)
+    monkeypatch.delenv("TATHYA_HELDOUT_V2", raising=False)
+    with pytest.raises(splits.HeldOutError):
+        splits.assert_unlocked(tmp_path / "x.pdf")
+    splits.assert_unlocked(tmp_path.parent / "elsewhere.pdf")  # other paths are not affected
+    monkeypatch.setenv("TATHYA_HELDOUT_V2", "final")
+    splits.assert_unlocked(tmp_path / "x.pdf")
+
+
+def test_retriever_download_is_checksum_verified(monkeypatch, tmp_path):
+    import hashlib
+    import io
+    import json
+
+    from tathya.locate import embed as E
+    good = b"onnx-bytes"
+    (tmp_path / "card.json").write_text(json.dumps({"sha256": hashlib.sha256(good).hexdigest(),
+                                                    "url": "https://example.invalid/model.onnx"}))
+    monkeypatch.setattr(E.urllib.request, "urlopen", lambda url, timeout=0: io.BytesIO(b"tampered"))
+    assert E.ensure_model(tmp_path) is False and not (tmp_path / "model.onnx").exists()
+    assert E.STATUS["retriever"].startswith("bm25 (downloaded file failed the sha256 check")
+    monkeypatch.setattr(E.urllib.request, "urlopen", lambda url, timeout=0: io.BytesIO(good))
+    assert E.ensure_model(tmp_path) is True and (tmp_path / "model.onnx").read_bytes() == good
+    assert E.STATUS["retriever"] == "fine-tuned"

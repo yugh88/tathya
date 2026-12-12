@@ -100,6 +100,8 @@ def ocr_page(page: pymupdf.Page, dpi: int = 300, langs: str | None = None) -> tu
 def parse_pdf(path: str | pathlib.Path, cache_dir: str | pathlib.Path | None = None, sha256: str | None = None,
               ocr: bool = True, keep_words: bool = True) -> list[Page]:
     path = pathlib.Path(path)
+    from tathya.eval.splits import assert_unlocked
+    assert_unlocked(path, "parsing")
     cache = None
     if cache_dir and sha256:
         cache = pathlib.Path(cache_dir) / f"{sha256}.pages.json"

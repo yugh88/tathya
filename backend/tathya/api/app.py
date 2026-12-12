@@ -51,6 +51,13 @@ app.add_middleware(CORSMiddleware, allow_origins=[o for o in os.environ.get("TAT
 _lock = threading.Lock()
 
 
+@app.on_event("startup")
+def _fetch_retriever() -> None:
+    """Fetch and checksum the fine-tuned retriever in the background; the API serves at once (BM25 until ready)."""
+    from tathya.locate.embed import ensure_model
+    threading.Thread(target=ensure_model, name="retriever-fetch", daemon=True).start()
+
+
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
     resp = await call_next(request)
