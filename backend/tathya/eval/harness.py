@@ -132,6 +132,38 @@ def refresh_redteam() -> dict:
     return o["redteam"]
 
 
+AWS_COST = ROOT / "eval" / "aws_cost.json"
+
+
+def _cost_row() -> str:
+    """Cost row from eval/aws_cost.json (written by scripts/aws_cost.py from the AWS Price List API)."""
+    if not AWS_COST.exists():
+        return "| Cost (AWS ap-south-1) | stated per IPO | not priced: run `python scripts/aws_cost.py` | ⏳ |"
+    c = json.loads(AWS_COST.read_text())
+    fx = c["fixed_per_ipo_usd"]
+    spend = c["real_spend"]
+    real = f"real spend ${spend['usd']} ({spend['from']} to {spend['to']}, tag Project=tathya)" if spend.get("usd") \
+        else "real spend: none yet (not deployed)"
+    per = " / ".join(f"${fx[n]}" for n in fx) + " at " + " / ".join(fx) + " IPOs a year"
+    return (f"| Cost (AWS ap-south-1) | stated per IPO | list price ${c['monthly_usd']['total']} a month if left running "
+            f"(Price List {c['price_list_date']}); per IPO: marginal ≈ ${c['marginal_per_ipo_usd']}, fixed {per}; "
+            f"{real} | {'✅' if spend.get('usd') else '🟡'} |")
+
+
+def refresh_cost() -> str:
+    """Rewrite only the cost row of eval/report.md from eval/aws_cost.json."""
+    rp = ROOT / "eval" / "report.md"
+    rep, row = rp.read_text(), _cost_row()
+    rows = [ln for ln in rep.splitlines() if ln.startswith("| Cost (AWS ap-south-1) |")]
+    if rows:
+        rep = rep.replace(rows[0], row)
+    else:
+        prod = [ln for ln in rep.splitlines() if ln.startswith("| Productivity |")][0]
+        rep = rep.replace(prod, prod + "\n" + row)
+    rp.write_text(rep)
+    return row
+
+
 def refresh_productivity() -> dict:
     """Recompute only the productivity block of eval/metrics.json and its report row, from the machine timing
     already measured there and the study file (no re-timing, no other metric touched)."""
@@ -485,6 +517,7 @@ def render(o: dict, ex: dict) -> str:
          f"({c.get('item_populated_pct', 'n/a')}%); recommendation section human-only | "
          f"{'✅' if isinstance(c.get('ic_note_populated_pct'), (int, float)) and c['ic_note_populated_pct'] >= 90 else '…'} |",
          _productivity_row(pr),
+         _cost_row(),
          f"| Usability & auditability | correct/approve/regenerate/history | **{o['usability']['passed']}/{o['usability']['steps']}** "
          f"reviewer-journey steps pass (backend; UI journey separate) | {'✅' if o['usability']['passed'] == o['usability']['steps'] else '⚠️'} |",
          "", f"Timing: RHP cold parse {tm.get('rhp_cold_parse_seconds')} s for {tm.get('rhp_pages')} pages; "
@@ -543,6 +576,8 @@ if __name__ == "__main__":
 
     if sys.argv[1:] == ["productivity"]:
         print(json.dumps(refresh_productivity(), indent=1))
+    elif sys.argv[1:] == ["cost"]:
+        print(refresh_cost())
     elif sys.argv[1:] == ["redteam"]:
         r = refresh_redteam()
         print({k: (f"{v['caught']}/{v['attacks']}" if "caught" in v else v.get("landed")) for k, v in r.items() if isinstance(v, dict)})

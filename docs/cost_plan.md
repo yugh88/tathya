@@ -6,7 +6,7 @@ Two parts: the **prototype deployment** in `infra/`, priced from the AWS Price L
 
 ## Prototype deployment (`infra/`): list prices
 
-Unit prices come from the AWS Price List API (`aws pricing get-products`, publication date 2026-12-11, region ap-south-1, on-demand, USD). A month is 730 hours.
+Unit prices come from the AWS Price List API (publication date 2026-12-11, region ap-south-1, on-demand, USD), fetched and summed by `scripts/aws_cost.py` into `eval/aws_cost.json`. A month is 730 hours.
 
 | Resource | Unit price | Quantity | Per month |
 |---|---|---|---|
@@ -23,11 +23,11 @@ Excluded by design: NAT gateway (≈ $0.056 per hour plus data), load balancer, 
 
 ### Cost per IPO on the prototype
 
-The instance is a fixed cost: analysing one more RHP adds seconds of CPU on a machine that is running anyway. The deterministic pipeline measured 11.0 s on a laptop for the 554-page Tonbo RHP: a 6.83 s cold parse plus 4.21 s for the pipeline (`eval/metrics.json`). On a t4g.small it will be slower, so time it after deploying. Even at 2 minutes, the marginal compute is 2/60 × $0.019 ≈ **$0.0006 per IPO**. No model tokens are spent: the hosted demo runs with the model path off. Spread over volume, the fixed ≈ $164 a year is:
+The instance is a fixed cost: analysing one more RHP adds seconds of CPU on a machine that is running anyway. The deterministic pipeline measured 11.0 s on a laptop for the 554-page Tonbo RHP: a 6.83 s cold parse plus 4.21 s for the pipeline (`eval/metrics.json`). On a t4g.small it will be slower, so time it after deploying. Even at 2 minutes, the marginal compute is 2/60 × $0.019 ≈ **$0.0006 per IPO**. No model tokens are spent: the hosted demo runs with the model path off. Spread over volume, the fixed ≈ $165 a year is:
 
 | IPOs appraised per year | Infrastructure cost per IPO |
 |---|---|
-| 10 | ≈ $16.4 |
+| 10 | ≈ $16.5 |
 | 50 | ≈ $3.3 |
 | 366 (FY26 volume) | ≈ $0.45 |
 

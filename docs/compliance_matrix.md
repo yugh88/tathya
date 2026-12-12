@@ -63,6 +63,6 @@ Status: ✅ built and tested · 🟡 partly built (gap stated) · ⏳ waiting on
 | Rule | Evidence |
 |---|---|
 | No investment decision by the system | recommendation fields human-only (test above); disclaimer on every output |
-| No fabricated values | NOT FOUND across 332 first-run fields on unseen RHPs, only 2 wrong values; red team 0/315 |
+| No fabricated values | First runs on 11 unseen RHPs: 174 of 184 committed values right (10 wrong), every one with a verbatim-verified quote; the other gold fields of 713 were left NOT FOUND, not guessed (`eval/report.md`); red team 0/315 |
 | No LLM arithmetic | model output is copied text only; all metrics via `Decimal` engine |
-| Data stays in India (PoC) | AWS ap-south-1 target architecture (deck slide; IaC not written yet) 🗺 |
+| Data stays in India (PoC) | AWS ap-south-1 deployment as Terraform (`infra/`): validated, planned (26 resources), not yet applied 🟡; controls in `docs/security/checklist.md`, cost in `docs/cost_plan.md` (≈ $13.7 a month at list prices, no spend yet) |

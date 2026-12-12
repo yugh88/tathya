@@ -54,7 +54,7 @@ def rows(m: dict, run: dict) -> list[dict]:
         ("Reduction", f"{pr['reduction']:.0%} less", "productivity.reduction (time study)", None),
         ("Hours freed per IPO", f"{freed} h", "productivity.hours_freed", None),
         ("50 IPOs", f"{round(freed * 50)} h", "hours freed (as shown, rounded) × 50", None),
-        ("Red-team injections landed", f"{ct['landed']}/{ct['trials']}", "redteam.containment", None),
+        ("Red-team injections landed", f"{ct['landed']}/{ct['trials']}", "redteam.containment", "0/120"),
         ("R2 market cap", f"{lo} - {hi} cr", "latest run: mcap_low, mcap_high", None),
         ("Unseen IPOs, first runs", f"{wrong} wrong in {pooled['gold_with_value']}",
          f"generalisation.first_run_snapshots.pooled: {pooled['correct_shown']}/{pooled['shown']} committed values right "

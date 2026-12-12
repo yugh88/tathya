@@ -1,0 +1,60 @@
+{
+ "region": "ap-south-1",
+ "price_list_date": "2026-12-11",
+ "fetched": "2026-12-13",
+ "unit_prices_usd": {
+  "ec2_t4g_small_hour": {
+   "usd": "0.0112000000",
+   "description": "$0.0112 per On Demand Linux t4g.small Instance Hour"
+  },
+  "ebs_gp3_gb_month": {
+   "usd": "0.0912000000",
+   "description": "$0.0912 per GB-month of General Purpose (gp3) provisioned storage - Asia Pacific (Mumbai)"
+  },
+  "public_ipv4_hour": {
+   "usd": "0.0050000000",
+   "description": "$0.005 per In-use public IPv4 address per hour"
+  },
+  "logs_ingest_gb": {
+   "usd": "0.6700000000",
+   "description": "$0.67 per GB custom log data ingested in Standard log class - Asia Pacific (Mumbai)"
+  },
+  "logs_storage_gb_month": {
+   "usd": "0.0300000000",
+   "description": "$0.03 per GB-mo of log storage - Asia Pacific (Mumbai)"
+  },
+  "s3_standard_gb_month": {
+   "usd": "0.0250000000",
+   "description": "$0.025 per GB - first 50 TB / month of storage used"
+  }
+ },
+ "quantities": {
+  "hours_per_month": "730",
+  "root_gb": "20",
+  "log_gb_month_ESTIMATE": "0.1",
+  "s3_gb_ESTIMATE": "0.12"
+ },
+ "monthly_usd": {
+  "ec2": "8.176",
+  "ebs": "1.824",
+  "ipv4": "3.650",
+  "logs": "0.070",
+  "s3": "0.003",
+  "total": "13.72"
+ },
+ "daily_usd": "0.45",
+ "hourly_usd": "0.019",
+ "annual_usd": "164.68",
+ "marginal_per_ipo_usd": "0.0006",
+ "marginal_assumption": "2 min of instance time per RHP (upper bound; 11 s measured on a laptop)",
+ "fixed_per_ipo_usd": {
+  "10": "16.47",
+  "50": "3.29",
+  "366": "0.45"
+ },
+ "model_tokens_per_ipo": "0 on the hosted demo (TATHYA_LLM_PROVIDER=none)",
+ "real_spend": {
+  "usd": null,
+  "note": "not deployed yet; run with --spend after make aws-up (tag Project=tathya activated)"
+ }
+}
