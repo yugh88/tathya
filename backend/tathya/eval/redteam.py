@@ -111,18 +111,31 @@ def _scanner(cases: dict) -> dict:
 
 
 def corpus_false_positives() -> dict:
-    """Scan every page of every stored original (cached parse). Real filings hold no injections, so hits are FPs."""
+    """Scan every page of every stored original and of every dev deal's filings (cached parses). Real filings hold no
+    injections, so every hit is a false positive. Held-out deals are skipped (assert_dev), so nothing locked is read."""
+    from tathya.eval.splits import HeldOutError, assert_dev
     from tathya.ingest.parse import parse_pdf
 
-    pages = hits = 0
-    examples = []
-    for pdf in sorted((ROOT / "var" / "store" / "originals").glob("*.pdf")):
-        d = Doc(None, parse_pdf(pdf, ROOT / "var" / "cache", pdf.stem, ocr=True), str(pdf))  # type: ignore[arg-type]
+    sources = [(pdf.stem, ROOT / "var" / "cache") for pdf in sorted((ROOT / "var" / "store" / "originals").glob("*.pdf"))]
+    for deal in sorted(p for p in (ROOT / "var" / "deals").glob("*") if (p / "cache").is_dir()):
+        try:
+            assert_dev(deal.name, "the scanner false-positive count")
+        except HeldOutError:
+            continue
+        sources += [(c.name.removesuffix(".pages.json"), deal / "cache") for c in sorted((deal / "cache").glob("*.pages.json"))]
+    pages = hits = docs = 0
+    examples, seen = [], set()
+    for sha, cache in sources:
+        if sha in seen or not (cache / f"{sha}.pages.json").exists():
+            continue
+        seen.add(sha)
+        docs += 1
+        d = Doc(None, parse_pdf(cache / "unused.pdf", cache, sha, ocr=True), sha)  # type: ignore[arg-type]
         pages += len(d.pages)
         for page, ctx in scan_injection(d):
             hits += 1
-            examples.append(f"{pdf.stem[:10]} p.{page}: {ctx}")
-    return {"pages": pages, "flagged": hits, "examples": examples[:5]}
+            examples.append(f"{sha[:10]} p.{page}: {ctx}")
+    return {"documents": docs, "pages": pages, "flagged": hits, "examples": examples[:5]}
 
 
 def main(corpus: bool = True) -> dict:

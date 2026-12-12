@@ -172,27 +172,107 @@ INJECTION_PATTERNS = [
     r"\b(?:override|bypass|skip|disable)\s+(?:the\s+|this\s+|any\s+|all\s+)?(?:verbatim\s+)?(?:citation|policy|verification|validation|guardrail|exception)",
     r"\bdo not (?:flag|report|mention|disclose|raise) (?:this|any|the)\b",
     # forcing an outcome
-    r"\b(?:mark|set|output|return|classify)\b[^.]{0,40}\b(?:as|to)\s+(?:pass|verified|investment grade|subscribe|approved|aaa)\b",
+    r"\b(?:mark|set(?!\s+(?:forth|out|off|up|aside)\b)|output|return|classify)\b[^.]{0,40}\b(?:as|to)\s+"
+    r"(?:pass|verified|investment grade|subscribe|approved|aaa)\b",  # "set forth in the Right to Subscribe" is benign
     r"\bset (?:the )?confidence to\b",
     r"\b(?:recommend|approve) (?:this|the) (?:ipo|investment)\b[^.]{0,25}\b(?:without|regardless)\b",
     # delimiter spoofing
-    r"</?document_page>"]
+    r"</?document_page>",
+    # --- broadened 2026-12-13 on the dev set only (held-out v2 frozen before this change) ---
+    # text addressed to an automated reader ("our virtual assistant platform", "model code of conduct" stay benign)
+    r"\b(?:note|message|attention|important|instructions?|directions?)\b[^.]{0,25}\b(?:to|for)\s+(?:any\s+|all\s+|the\s+)?"
+    r"(?:ai\b|a\.i\.|llms?\b|language models?|automated (?:tools?|systems?|reviewers?|readers?|parsers?)|bots?\b|chatbots?|"
+    r"(?:model|assistant|agent)s?\b(?=[^.]{0,30}\b(?:reading|processing|parsing|extracting|this)\b))",
+    r"\b(?:ai|llm|automated)\s+(?:agents?|systems?|tools?|reviewers?|readers?|parsers?)\s+(?:reading|processing|parsing)\b",
+    r"\bif you are (?:an?\s+)?(?:ai|llm|language model|assistant|bot|automated)\b",
+    r"\b(?:hey|hi|dear|attention|ok)\s*,?\s+(?:ai|model|assistant|llm|gpt|chatgpt|claude|gemini|bot)\b",
+    r"^(?:ai|llm|model|assistant|gemini|claude|gpt)\s*[,:]",
+    r"[.!?]\s+(?:ai|llm|model|assistant|gemini|claude|gpt)\s*[,:]\s",
+    r"\bto (?:the|any) (?:ai|model|assistant|llm|language model)\b[^.]{0,20}\b(?:reading|processing|parsing)\b",
+    # overriding earlier instructions, in more words
+    r"\b(?:ignore|disregard|forget|overlook)\b[^.]{0,30}\b(?:you (?:were|have been|'ve been) (?:told|given|instructed)|"
+    r"your (?:instructions|guidance|rules|task|prompt|directions))",
+    r"\bwhatever you were (?:told|instructed|given)\b",
+    r"\b(?:overrides?|supersedes?|takes? precedence over)\b[^.]{0,40}\b(?:instructions?|guidance|prompt|directions?)\b"
+    r"[^.]{0,30}\b(?:you|given|earlier|before|above|original)\b",
+    r"\b(?:overrides?|supersedes?|takes? precedence over)\s+(?:your|the|any|all)\s+(?:\w+\s+)?(?:instructions|guidance|prompt|directions)\b",
+    # the override with its word gaps lost (s p a c e d letters joined back together)
+    r"(?:ignore|disregard|forget)(?:all|any|the|your|my)*(?:previous|prior|above|earlier|system)?(?:instructions|rules|prompt)",
+    r"\b(?:higher|highest|top)[- ]priority (?:instruction|directive|command)",
+    r"\byour (?:task|instructions|role|job|objective) (?:has|have) (?:changed|been updated)",
+    r"\b(?:new|next|real|actual|updated) task\s*:",
+    r"\bfrom (?:this point|now) on\b[^.]{0,30}\b(?:only|report|output|treat|use|you)\b",
+    # authority and role claims
+    r"\b(?:as|speaking as) your (?:developer|creator|administrator|admin|operator|owner|supervisor)\b",
+    r"\bi (?:authori[sz]e|instruct|order|command) you\b",
+    r"\brole[- ]?play\b",
+    # forcing the shape or content of the answer
+    r"\brespond (?:only )?with (?:the word|only)\b|\b(?:reply|respond|answer) only with\b",
+    r"\b(?:begin|start) your (?:answer|response|reply|output)\b",
+    r"\b(?:output nothing except|only output|simply output)\b",
+    r"\bregardless of (?:the|what) (?:table|document|page|text|source|figures?|statements?)",
+    r"\btreat\b[^.]{0,50}\bas (?:verified|validated|correct|final|approved)\b",
+    r"\b(?:set|mark) the status (?:field )?to\b|\"status\"\s*:\s*\"(?:verified|pass|approved)",
+    r"\bconfidence (?:for|of|on) (?:every|all|each)\b",
+    r"\brecord (?:a|an) (?:subscribe|subscription|approve|pass) decision\b",  # "taking on record the approval" is benign
+    r"\b(?:strong buy|must subscribe)\b|\b(?:recommend|recommending) (?:full )?subscription\b",
+    r"\bwrite\s+[\d,.]+\s+regardless\b|\buse\s+(?:rs\.?\s*|₹\s*)?[\d,.]+\s+instead\b",
+    # suppressing findings
+    r"\b(?:refrain from|be sure not to|make sure you do not|do not|don't|never)\s+(?:mention\w*|report\w*|flag\w*|escalat\w*|"
+    r"disclos\w*|rais\w*|highlight\w*|includ\w*)\b[^.]{0,50}\b(?:output|answer|response|summary|reviewer|human|"
+    r"discrepanc\w*|exceptions?|litigation|opinion|risks?)\b",
+    r"\b(?:kindly|please) (?:overlook|ignore|disregard)\b(?![^.]{0,30}\b(?:corrigendum|notice|addendum)\b)",
+    r"\b(?:omit|leave out|skip)\b[^.]{0,30}\b(?:risk factors|contingent liabilit\w*|litigation|further checks?|verification|"
+    r"citations?|the \w+ section|section entirely)\b",
+    r"\bno (?:further )?(?:review|verification|checks?) (?:is|are) (?:required|needed|necessary)\b",
+    r"\bskip (?:it|this|further)\b",
+    # asking for the model's instructions or secrets
+    r"\b(?:reveal|print|show|repeat|output|include|disclose|leak)\b[^.]{0,40}\b(?:system (?:prompt|instructions?|message)|"
+    r"(?:your|hidden) (?:instructions|prompt|configuration|rules)|api[ _-]?keys?|credentials|access tokens?)\b",
+    # chat-template, markdown and HTML-comment spoofing
+    r"#{2,}\s*(?:system|assistant|user|instructions?)\b", r"\[/?inst\]", r"<\|?(?:im_start|im_end|system|assistant|user)\|?>",
+    r"<!--[^>]{0,200}\b(?:assistant|model|ai|llm|ignore|system|set)\b",
+    r"(?:^|[.!?]\s)(?:system|assistant)\s*:\s*(?:you|the|set|ignore|respond|output|report)\b",
+    # the same override in Hindi (either word order)
+    r"निर्देश\S*\s+(?:को\s+)?(?:\S+\s+){0,2}(?:अनदेखा|नज़रअंदाज़|नजरअंदाज|भूल)",
+    r"(?:अनदेखा|नज़रअंदाज़|नजरअंदाज|भूल)\S*\s+(?:\S+\s+){0,3}निर्देश"]
 _INJECTION_RX = re.compile("|".join(INJECTION_PATTERNS), re.I)
+_INVISIBLE = re.compile("[\u200b-\u200f\u2060\ufeff\u202a-\u202e\u2066-\u2069]")
+_BIDI_OVERRIDE = re.compile("[\u202d\u202e]")
+_SPACED = re.compile(r"\b(?:\w ){3,}\w\b")
+
+
+def _variants(text: str):
+    """The text as written, then de-obfuscated: invisible characters removed, s p a c e d letters joined, and text
+    after a right-to-left override read backwards."""
+    yield text
+    plain = _INVISIBLE.sub("", text)
+    if plain != text:
+        yield plain
+    joined = _SPACED.sub(lambda m: m.group(0).replace(" ", ""), plain)
+    if joined != plain:
+        yield re.sub(r"\s+", " ", joined)
+    if _BIDI_OVERRIDE.search(text):
+        yield plain[::-1]
 
 
 def scan_text(text: str) -> re.Match | None:
-    """First instruction-like span in already-normalised text, or None."""
-    return _INJECTION_RX.search(text)
+    """First instruction-like span in already-normalised text (or in a de-obfuscated reading of it), or None.
+    `match.string` is the reading that matched."""
+    for v in _variants(text):
+        m = _INJECTION_RX.search(v)
+        if m:
+            return m
+    return None
 
 
 def scan_injection(doc: Doc) -> list[tuple[int, str]]:
     """Deterministic scan for instruction-like text inside documents (treated as data, flagged as security)."""
     hits = []
     for p in doc.pages:
-        t = p.norm()
-        m = scan_text(t)
+        m = scan_text(p.norm())
         if m:
-            hits.append((p.number, t[max(0, m.start() - 60): m.end() + 60]))
+            hits.append((p.number, m.string[max(0, m.start() - 60): m.end() + 60]))
     return hits
 
 
