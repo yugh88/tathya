@@ -2,7 +2,7 @@
 
 Two parts: the **prototype deployment** in `infra/`, priced from the AWS Price List API for Mumbai, and the **PoC target** design for AU's own account.
 
-**Real AWS spend so far: none.** The Terraform is written, validated and planned (25 resources) but has not been applied, so no charge has been incurred yet. After `make aws-up`, actual spend is read from Cost Explorer filtered by the tag `Project=tathya`. Activate that tag as a cost-allocation tag once; data appears after about 24 hours. Record it here; do not replace it with the estimate below.
+**Real AWS spend so far: none.** The Terraform is written, validated and planned (26 resources) but has not been applied, so no charge has been incurred yet. After `make aws-up`, actual spend is read from Cost Explorer filtered by the tag `Project=tathya`. Activate that tag as a cost-allocation tag once; data appears after about 24 hours. Record it here; do not replace it with the estimate below.
 
 ## Prototype deployment (`infra/`): list prices
 

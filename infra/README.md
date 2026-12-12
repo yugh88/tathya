@@ -9,7 +9,7 @@ make aws-down    # terraform destroy: removes everything below, bucket emptied f
 
 Needs Terraform ≥ 1.11, the AWS CLI with credentials for the target account (region ap-south-1), Node and the backend virtualenv. `OWNER=<team or role>` sets the Owner tag; the default is `tathya-team`. Do not use an email address there.
 
-## What it creates (25 resources)
+## What it creates (26 resources)
 
 | Resource | Why |
 |---|---|

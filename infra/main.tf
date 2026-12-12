@@ -10,6 +10,10 @@ data "aws_ssm_parameter" "al2023" {
 
 data "aws_availability_zones" "up" {
   state = "available"
+  filter { # zones only, never Local or Wavelength zones
+    name   = "zone-type"
+    values = ["availability-zone"]
+  }
 }
 
 locals {
@@ -24,6 +28,12 @@ resource "aws_vpc" "this" {
   enable_dns_support   = true
   enable_dns_hostnames = true
   tags                 = { Name = local.name }
+}
+
+# the VPC's default security group allows nothing (nothing uses it)
+resource "aws_default_security_group" "default" {
+  vpc_id = aws_vpc.this.id
+  tags   = { Name = "${local.name}-default-deny" }
 }
 
 resource "aws_internet_gateway" "this" {
@@ -70,6 +80,7 @@ resource "aws_security_group" "web" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "https" {
+  description       = "HTTPS to Caddy"
   security_group_id = aws_security_group.web.id
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "tcp"
@@ -78,6 +89,7 @@ resource "aws_vpc_security_group_ingress_rule" "https" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "http" {
+  description       = "HTTP: ACME challenge and redirect to HTTPS only"
   security_group_id = aws_security_group.web.id
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "tcp"
@@ -86,6 +98,7 @@ resource "aws_vpc_security_group_ingress_rule" "http" {
 }
 
 resource "aws_vpc_security_group_egress_rule" "all" {
+  description       = "Outbound: package mirrors, Let's Encrypt, SSM and CloudWatch endpoints"
   security_group_id = aws_security_group.web.id
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "-1"
@@ -147,6 +160,14 @@ resource "aws_s3_bucket_lifecycle_configuration" "this" {
     }
     expiration {
       days = 30
+    }
+  }
+  rule {
+    id     = "abort-incomplete-uploads"
+    status = "Enabled"
+    filter {}
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 1
     }
   }
 }
@@ -258,6 +279,7 @@ resource "aws_instance" "app" {
   vpc_security_group_ids      = [aws_security_group.web.id]
   iam_instance_profile        = aws_iam_instance_profile.instance.name
   associate_public_ip_address = true
+  ebs_optimized               = true
   user_data_replace_on_change = true
 
   user_data = templatefile("${path.module}/user_data.sh.tftpl", {
