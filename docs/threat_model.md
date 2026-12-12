@@ -27,7 +27,7 @@ Scope: the TATHYA prototype (FastAPI reviewer API, Next.js reviewer app, ingesti
 | | | Cognito with mandatory TOTP MFA, AU SSO, 15-min idle timeout | PoC |
 | **T**ampering | Edit a stored RHP or rewrite an extracted value | Originals stored read-only under their SHA-256 (WORM); corrections are an append-only overlay; hash-chained audit with verify (tampering is detected in tests) | Built |
 | | | S3 Object Lock (compliance mode), daily anchor of the chain head | PoC |
-| | Prompt injection makes the model change a number | Verbatim quote check against the cited page; model-only values go to review; red team 0/120 attacker values verified | Built |
+| | Prompt injection makes the model change a number | Verbatim quote check against the cited page; model-only values go to review; red team 0/315 attacker values verified (105 attacks × 3 moves) | Built |
 | **R**epudiation | "I never approved that" | Every action is recorded with actor, role, time, before/after and a mandatory reason; audit CSV export | Built |
 | **I**nformation disclosure | Internal policy or CME limits sent to an external model | Egress guard: only Public, non-synthetic documents reach the model; tested for Internal/Confidential/Restricted | Built |
 | | Path traversal to download arbitrary files | Output names are allow-listed; traversal attempt returns 404 (tested) | Built |
@@ -44,7 +44,7 @@ Scope: the TATHYA prototype (FastAPI reviewer API, Next.js reviewer app, ingesti
 
 | Risk | Control | Status |
 |---|---|---|
-| LLM01 Prompt injection | Document text delimited as untrusted data; system prompt forbids following it; phrase tripwire raises a SECURITY exception (catches 4/15 new wordings, so it is not relied on); values must quote the page verbatim; model-only values reviewed | Built |
+| LLM01 Prompt injection | Document text delimited as untrusted data; system prompt forbids following it; phrase tripwire with de-obfuscation raises a SECURITY exception (held-out v2: 29/30 attacks caught, 1/30 benign lines flagged; 0 of 12,432 real filing pages flagged; still a tripwire, not relied on); values must quote the page verbatim; model-only values reviewed | Built |
 | LLM02 Sensitive information disclosure | Public-only egress guard; no secrets in prompts; the key is never logged | Built |
 | LLM06 Excessive agency | Model output is data only: it cannot write final values, policy rules, approvals or the audit log | Built |
 | LLM09 Overreliance | Every line in the IC note is labelled Extracted / Calculated / Narrative; recommendation fields are human-only; conclusion BLOCKED when uncertain | Built |

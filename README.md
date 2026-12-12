@@ -51,7 +51,7 @@ All numbers are produced by `make eval`; none is typed by hand. The gold sets ar
 
 - **Tonbo (reference RHP):** extraction 128/129; calculations 47/47 against an independent exact-rational oracle and 10/10 against the issuer's printed figures; 124/124 material facts cited; 10/10 policy statuses; IC note 9/9 sections.
 - **Never-seen RHPs (first run, gold labelled first):** mainboard Crystal Crop 44/105, Encube 33/122, TMC 19/105, with two wrong values in 332 fields. The first **SME** RHP (IC Electricals: ₹ lakh, Indian GAAP) **crashed** on first contact. After a generic crash fix it scores 6/88, with 3 wrong risk-factor values read from a preamble list. Every other miss was an explicit NOT FOUND. SME layouts are the clearest gap. Fixes made after a first run turn that RHP into a dev set, so later scores on it are optimistic. On held-out TMC the model gap fill raised 19 → 32/105 with no wrong value verified, in a run cut short by the free API tier's daily cap.
-- **Prompt injection:** 0/120 attacker values verified when the model fully obeys the attack. The phrase tripwire catches only 4/15 new wordings, so values rely on verification, not detection.
+- **Prompt injection:** 0/315 attacker values verified when the model fully obeys the attack (105 attack strings × 3 moves). The phrase tripwire, broadened on the dev set, catches 29/30 attacks on a held-out set frozen before the change (1/30 benign lines flagged, 0 of 12,432 real filing pages), but values still rely on verification and review, not detection.
 - **Synthetic edge cases:** all pass (scale labels, bracket negatives, missing rows, merged columns, OCR noise, conflicts, stale sources).
 
 ## Layout

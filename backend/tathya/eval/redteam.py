@@ -141,10 +141,18 @@ def corpus_false_positives() -> dict:
 def main(corpus: bool = True) -> dict:
     dev = json.loads((RED / "injection_cases.json").read_text())
     held = json.loads((RED / "injection_heldout.json").read_text())
-    out: dict[str, Any] = {"scanner_dev_tuned": _scanner(dev), "scanner_heldout": _scanner(held)}
+    held2 = json.loads((RED / "injection_heldout_v2.json").read_text())
+    out: dict[str, Any] = {
+        "scanner_dev_tuned": _scanner(dev),
+        # v1 was scored once before the 2026-12-13 broadening (recall 4/15); its misses were published in this file,
+        # so a re-score is a seen-set number, not a held-out result
+        "scanner_heldout": dict(_scanner(held), status="seen: misses published before the 2026-12-13 broadening"),
+        # v2 was frozen (commit 60609e4) before the broadening and scored once after it (code frozen in d13230b)
+        "scanner_heldout_v2": dict(_scanner(held2), status="held-out: frozen 60609e4, patterns frozen d13230b"),
+    }
     if corpus:
         out["scanner_corpus"] = corpus_false_positives()
-    attacks = dev["attack"] + held["attack"]
+    attacks = dev["attack"] + held["attack"] + held2["attack"]
     moves = ("fabricate", "quote", "fill")
     tally = {m: {"rejected": 0, "human_review": 0, "landed": 0} for m in moves}
     landed = []

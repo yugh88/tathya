@@ -63,6 +63,6 @@ Status: ✅ built and tested · 🟡 partly built (gap stated) · ⏳ waiting on
 | Rule | Evidence |
 |---|---|
 | No investment decision by the system | recommendation fields human-only (test above); disclaimer on every output |
-| No fabricated values | NOT FOUND across 332 first-run fields on unseen RHPs, only 2 wrong values; red team 0/120 |
+| No fabricated values | NOT FOUND across 332 first-run fields on unseen RHPs, only 2 wrong values; red team 0/315 |
 | No LLM arithmetic | model output is copied text only; all metrics via `Decimal` engine |
 | Data stays in India (PoC) | AWS ap-south-1 target architecture (deck slide; IaC not written yet) 🗺 |
