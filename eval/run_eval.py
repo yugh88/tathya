@@ -242,10 +242,11 @@ def main() -> None:
     results: dict[str, Any] = {}
     llm_runs: dict[str, dict[str, Any]] = {}
     oof: dict[str, dict[str, Any]] = {}
-    if "ranker" in a.modes and a.set == "dev":
-        from tathya.rank.ranker import oof_models
-        oof = oof_models([d for d in splits.dev() if gold_path(d).exists()])
     for mode in a.modes:
+        if mode == "ranker" and a.set == "dev":  # after the shipping-setting runs exist: train, then out-of-fold
+            from tathya.rank.ranker import oof_models, train
+            train()
+            oof = oof_models([d for d in splits.dev() if gold_path(d).exists()])
         per = {}
         for d in deals:
             from tathya.rank.ranker import rhp_of

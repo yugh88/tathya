@@ -265,17 +265,31 @@ def _dataset_cached(deals: tuple[str, ...]) -> tuple[list[list[float]], list[int
 
 
 def oof_models(deals: list[str]) -> dict[str, dict[str, Any]]:
-    """One model per dev RHP, trained on the other RHPs only, with the threshold chosen by leave-one-RHP-out (the
-    one train() stores). Used to score the ranker stage on dev without testing on training data."""
+    """One model per dev RHP, trained on the other RHPs only, with its threshold chosen (every-fold rule) on the
+    other RHPs' out-of-fold scores, so neither the weights nor the threshold saw the RHP it is scored on. Used to
+    score the ranker stage on dev. (The other RHPs' out-of-fold scores come from models that did see this RHP: a
+    second-order leak, stated in the report.)"""
     from sklearn.linear_model import LogisticRegression
     stored = json.loads(MODEL.read_text())
+    from tathya.pipeline import engine_stamp
+    if stored.get("engine_tree") != engine_stamp()["tree"]:
+        raise RuntimeError("models/ranker.json was trained on another engine's runs: run `ranker train` first")
     X, y, grp = _dataset_cached(tuple(deals))
     folds = [rhp_of(g) for g in grp]
-    out = {}
+    models, oof = {}, [0.0] * len(y)
     for r in sorted(set(folds)):
         tr = [i for i in range(len(y)) if folds[i] != r]
+        te = [i for i in range(len(y)) if folds[i] == r]
         m = LogisticRegression(C=1.0, max_iter=2000, fit_intercept=False).fit([X[i] for i in tr], [y[i] for i in tr])
-        out[r] = {**stored, "coef": [float(c) for c in m.coef_[0]], "note": f"out-of-fold: trained without {r}"}
+        models[r] = m
+        for i, p_ in zip(te, m.predict_proba([X[i] for i in te])[:, 1], strict=True):
+            oof[i] = float(p_)
+    out = {}
+    for r, m in models.items():
+        others = [i for i in range(len(y)) if folds[i] != r]
+        sel = choose_threshold_per_fold([oof[i] for i in others], [y[i] for i in others], [folds[i] for i in others])
+        out[r] = {**stored, "coef": [float(c) for c in m.coef_[0]], "threshold": sel["threshold"],
+                  "note": f"out-of-fold: weights and threshold chosen without {r}"}
     return out
 
 

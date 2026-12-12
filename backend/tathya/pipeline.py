@@ -388,17 +388,27 @@ def _jsonable(o: Any) -> Any:
     raise TypeError(type(o))
 
 
+ENGINE_EXCLUDE = ("rank/", "eval/")  # ranker and scoring code: they never change what a run extracts
+
+
 def engine_stamp() -> dict[str, Any]:
-    """Which engine code produced a run: the git tree id of backend/tathya (changes only when engine code changes)
-    and whether that code had uncommitted edits, plus the ablation switches in force. The ranker trains only on
-    runs of the current committed engine in its shipping setting."""
+    """Which engine produced a run: a hash of the committed blobs under backend/tathya except rank/ and eval/
+    (changes only when extraction/validation code changes), whether that code had uncommitted edits, and the
+    ablation switches in force. The ranker trains only on runs of the current committed engine in its shipping
+    setting."""
+    import hashlib
     import subprocess
     root = pathlib.Path(__file__).resolve().parent
+    keep = lambda path: not path.startswith(ENGINE_EXCLUDE)  # noqa: E731
     try:
-        tree = subprocess.run(["git", "rev-parse", "HEAD:backend/tathya"], cwd=root, capture_output=True, text=True,
-                              check=True).stdout.strip()
-        dirty = bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "--", "."], cwd=root,
-                                    capture_output=True, text=True, check=True).stdout.strip())
+        ls = subprocess.run(["git", "ls-tree", "-r", "HEAD", "."], cwd=root, capture_output=True, text=True,
+                            check=True).stdout.splitlines()
+        rows = sorted(ln for ln in ls if keep(ln.split("\t", 1)[1]))
+        tree = hashlib.sha256("\n".join(rows).encode()).hexdigest()[:16]
+        st = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "."], cwd=root,
+                            capture_output=True, text=True, check=True).stdout.splitlines()
+        rel = [ln[3:].split("backend/tathya/", 1)[-1] for ln in st if ln.strip()]
+        dirty = any(keep(r) for r in rel)
     except Exception:  # noqa: BLE001 - no git: unknown engine, never used for training
         tree, dirty = None, True
     return {"tree": tree, "dirty": dirty,  # ablation switches: only the shipping setting (both on) trains the ranker
