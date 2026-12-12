@@ -114,3 +114,12 @@ def test_ranker_threshold_holds_in_every_fold_and_scans_share_their_rhp_fold():
     assert sel["threshold"] == 0.8 and sel["min_fold_precision"] == 1.0
     # with a looser target fold b (2 right of 3) passes and the threshold can go lower
     assert choose_threshold_per_fold(scores, y, folds, target=0.6)["threshold"] == 0.5
+
+
+def test_ranker_trains_only_on_runs_of_the_current_committed_engine():
+    from tathya.rank.ranker import _engine_ok
+    assert _engine_ok({"engine": {"tree": "abc", "dirty": False}}, "abc")
+    assert not _engine_ok({"engine": {"tree": "abc", "dirty": True}}, "abc")  # uncommitted edits
+    assert not _engine_ok({"engine": {"tree": "old", "dirty": False}}, "abc")  # an earlier engine
+    assert not _engine_ok({}, "abc")  # unstamped (older) run
+    assert not _engine_ok({"engine": {"tree": None, "dirty": True}}, None)

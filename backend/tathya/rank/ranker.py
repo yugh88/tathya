@@ -23,7 +23,6 @@ from functools import lru_cache
 from typing import Any
 
 from tathya.eval import splits
-from tathya.eval.harness import _norm
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 MODEL = ROOT / "models" / "ranker.json"
@@ -110,18 +109,28 @@ def _correct(g: dict, f: dict) -> bool:
             return Decimal(str(f.get("value"))) == Decimal(g["expected"])
         except Exception:  # noqa: BLE001
             return False
-    return all(_norm(c) in _norm(str(f.get("value"))) for c in g.get("expected_contains", []))
+    from tathya.eval.harness import text_contains  # the scorer's own rule (whole numbers, calendar dates)
+    return all(text_contains(c, str(f.get("value"))) for c in g.get("expected_contains", []))
 
 
 def _run_files(deal: str) -> list[pathlib.Path]:
     d = ROOT / "var" / "runs" if deal == "tonbo" else ROOT / "var" / "deals" / deal / "runs"
-    files = sorted(p for p in d.glob("RUN-*.json"))
-    first = ROOT / "eval" / "generalisation" / "first_runs" / f"{deal}.json"  # tracked copy of the frozen first run
-    return files + ([first] if first.exists() else [])
+    return sorted(p for p in d.glob("RUN-*.json"))
 
 
-def dataset(deals: list[str]) -> tuple[list[list[float]], list[int], list[str]]:
+def _engine_ok(run: dict, tree: str | None) -> bool:
+    """Train only on runs of the current committed engine. Runs of earlier engine versions hold errors since fixed
+    (e.g. a Notes column read as figures) that look like correct VERIFIED values on every feature: kept, they only
+    teach the ranker that VERIFIED can't be trusted and make the every-fold threshold unreachable."""
+    e = run.get("engine") or {}
+    return tree is not None and e.get("tree") == tree and not e.get("dirty")
+
+
+def dataset(deals: list[str], tree: str | None = None) -> tuple[list[list[float]], list[int], list[str]]:
     splits.assert_dev_all(deals, "ranker training")
+    if tree is None:
+        from tathya.pipeline import engine_stamp
+        tree = engine_stamp()["tree"]
     X: list[list[float]] = []
     y: list[int] = []
     grp: list[str] = []
@@ -135,6 +144,8 @@ def dataset(deals: list[str]) -> tuple[list[list[float]], list[int], list[str]]:
             try:
                 run = json.loads(rf.read_text())
             except json.JSONDecodeError:
+                continue
+            if not _engine_ok(run, tree):
                 continue
             for fid, f in run.get("facts", {}).items():
                 g = gold.get(fid)
@@ -239,7 +250,9 @@ def train(deals: list[str] | None = None, C: float = 1.0) -> dict[str, Any]:
              "every leave-one-RHP-out fold", "loro_min_fold_precision": sel["min_fold_precision"],
              "loro_precision_at_threshold": sel.get("precision"), "loro_recall_of_correct_candidates": sel["recall"],
              "folds": fold_stats, "n_candidates": len(y), "n_wrong": len(y) - sum(y), "deals": sorted(set(grp)),
-             "note": "trained on DEV deals only (held-out v2 refused); folds by RHP (a scan shares its RHP's fold)"}
+             "engine_tree": __import__("tathya.pipeline", fromlist=["engine_stamp"]).engine_stamp()["tree"],
+             "note": "trained on DEV deals only (held-out v2 refused), on runs of the current committed engine only "
+                     "(engine_tree); folds by RHP (a scan shares its RHP's fold)"}
     MODEL.parent.mkdir(parents=True, exist_ok=True)
     MODEL.write_text(json.dumps(model, indent=1))
     return model

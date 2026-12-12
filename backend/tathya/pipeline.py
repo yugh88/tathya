@@ -388,10 +388,26 @@ def _jsonable(o: Any) -> Any:
     raise TypeError(type(o))
 
 
+def engine_stamp() -> dict[str, Any]:
+    """Which engine code produced a run: the git tree id of backend/tathya (changes only when engine code changes)
+    and whether that code had uncommitted edits. The ranker trains only on runs of the current committed engine."""
+    import subprocess
+    root = pathlib.Path(__file__).resolve().parent
+    try:
+        tree = subprocess.run(["git", "rev-parse", "HEAD:backend/tathya"], cwd=root, capture_output=True, text=True,
+                              check=True).stdout.strip()
+        dirty = bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "--", "."], cwd=root,
+                                    capture_output=True, text=True, check=True).stdout.strip())
+    except Exception:  # noqa: BLE001 - no git: unknown engine, never used for training
+        return {"tree": None, "dirty": True}
+    return {"tree": tree, "dirty": dirty}
+
+
 def save_run(res: RunResult, out: pathlib.Path) -> pathlib.Path:
     out.mkdir(parents=True, exist_ok=True)
     payload = {
         "run_id": res.run_id, "started_at": res.started_at, "seconds": res.seconds, "config": res.config,
+        "engine": engine_stamp(),
         "documents": [d.model_dump(mode="json") for d in res.documents], "rejected": res.rejected,
         "facts": {k: v.model_dump(mode="json") for k, v in sorted(res.facts.items())},
         "metrics": [m.model_dump(mode="json") for m in res.metrics.records],
