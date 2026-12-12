@@ -1,53 +1,48 @@
 "use client";
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { api, session, type User } from "@/lib/api";
-import type { UnitMode } from "@/lib/format";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { api, rq } from "@/lib/api";
 
 type Ctx = {
-  run: any | null; error: string | null; loading: boolean; refresh: () => Promise<void>;
-  user: User | null; unit: UnitMode; setUnit: (u: UnitMode) => void; toast: (m: string) => void;
-  drafts: React.MutableRefObject<Map<string, unknown>>;
+  runId: string; run: any | null; error: string | null; loading: boolean; refresh: () => Promise<void>;
+  /** the version on screen: null = current */
+  view: number | null; setView: (v: number | null) => void;
+  /** a link inside this workspace */
+  href: (path: string) => string;
+  /** an API path for this run at the version on screen */
+  q: (path: string) => string;
 };
 const RunCtx = createContext<Ctx>(null as unknown as Ctx);
 export const useRun = () => useContext(RunCtx);
 
-/** useState that survives switching tabs: unsaved form input lives in the app shell, not in the page. */
-export function useDraft<T>(key: string, init: T): [T, (v: T | ((p: T) => T)) => void] {
-  const { drafts } = useRun();
-  const [v, setV] = useState<T>(() => (drafts.current.has(key) ? (drafts.current.get(key) as T) : init));
-  const set = useCallback((n: T | ((p: T) => T)) => setV((prev) => {
-    const next = typeof n === "function" ? (n as (p: T) => T)(prev) : n;
-    drafts.current.set(key, next);
-    return next;
-  }), [key, drafts]);
-  return [v, set];
-}
-
-export function RunProvider({ children }: { children: React.ReactNode }) {
+/** One state for the whole workspace: the run keyed by its ID, at one version. Every section reads it from here,
+ *  so no section can show a different run or version from the others. */
+export function RunProvider({ runId, children }: { runId: string; children: React.ReactNode }) {
+  const key = `tathya.view.${runId}`;
   const [run, setRun] = useState<any | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [user, setUser] = useState<User | null>(null);
-  const [unit, setUnitState] = useState<UnitMode>("crore");
-  const [msg, setMsg] = useState<string | null>(null);
-  const drafts = useRef(new Map<string, unknown>());
+  const [view, setViewState] = useState<number | null>(null);
+  const [ready, setReady] = useState(false);
 
+  useEffect(() => { // a deep link ?v=N wins; otherwise what this tab was viewing
+    const fromUrl = Number(new URLSearchParams(window.location.search).get("v")) || null;
+    const saved = Number(sessionStorage.getItem(key)) || null;
+    setViewState(fromUrl ?? saved);
+    setReady(true);
+  }, [key]);
+  const setView = (v: number | null) => {
+    if (v) sessionStorage.setItem(key, String(v)); else sessionStorage.removeItem(key);
+    setViewState(v);
+  };
   const refresh = useCallback(async () => {
-    try { setRun(await api("/api/run")); setError(null); } catch (e: any) { setError(e.message); } finally { setLoading(false); }
-  }, []);
-  useEffect(() => {
-    const s = session();
-    if (!s) { window.location.href = "/login"; return; }
-    setUser(s);
-    setUnitState((localStorage.getItem("tathya.unit") as UnitMode) || "crore");
-    refresh();
-  }, [refresh]);
-  const setUnit = (u: UnitMode) => { localStorage.setItem("tathya.unit", u); setUnitState(u); };
-  const toast = (m: string) => { setMsg(m); setTimeout(() => setMsg(null), 3500); };
-  return (
-    <RunCtx.Provider value={{ run, error, loading, refresh, user, unit, setUnit, toast, drafts }}>
-      {children}
-      {msg && <div className="toast" role="status" aria-live="polite">{msg}</div>}
-    </RunCtx.Provider>
-  );
+    try {
+      const r = await api(rq("/api/run", runId, view));
+      if (view && r.state.version === r.state.current_version) { sessionStorage.removeItem(key); }
+      setRun(r); setError(null);
+    } catch (e: any) { setError(e.message); } finally { setLoading(false); }
+  }, [runId, view, key]);
+  useEffect(() => { if (ready) refresh(); }, [ready, refresh]);
+  const href = (path: string) => `/run/${runId}${path}`;
+  const q = (path: string) => rq(path, runId, view);
+  return <RunCtx.Provider value={{ runId, run, error, loading, refresh, view, setView, href, q }}>{children}</RunCtx.Provider>;
 }

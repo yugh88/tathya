@@ -10,11 +10,14 @@ pytestmark = pytest.mark.skipif(not RHP, reason="public inputs not downloaded (s
 
 
 @pytest.fixture(scope="module")
-def run_and_gold():
+def run_and_gold(tmp_path_factory):
     from tathya.pipeline import run
 
-    r = run(use_llm=False, log=lambda *a: None)
-    run_json = json.loads((ROOT / "var" / "runs" / "latest.json").read_text())
+    var = tmp_path_factory.mktemp("var")  # never the working var/: its latest run, review state and audit chain stay as they are
+    if (ROOT / "var" / "cache").is_dir():  # parsed pages are cached by SHA-256: same bytes, same pages
+        (var / "cache").symlink_to(ROOT / "var" / "cache")
+    r = run(use_llm=False, log=lambda *a: None, var=var)
+    run_json = json.loads((var / "runs" / "latest.json").read_text())
     gold = json.loads((ROOT / "eval" / "gold" / "tonbo.json").read_text())
     return r, run_json, gold
 

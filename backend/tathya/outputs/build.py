@@ -44,9 +44,10 @@ def _cfg() -> dict:
 class Ctx:
     """Effective view of a run: facts with reviewer overrides applied, metrics by id, doc labels."""
 
-    def __init__(self, run: dict, store: ReviewStore):
+    def __init__(self, run: dict, store: ReviewStore, stamp: dict | None = None):
         self.run = run
         self.store = store
+        self.stamp = stamp or {}  # run id + version (+ approval) the outputs are built from
         self.overrides = store.overrides(run["run_id"])
         self.actions = store.actions(run["run_id"])
         self.facts = run["facts"]
@@ -65,6 +66,15 @@ class Ctx:
             return float(Decimal(str(v))) if v is not None else None
         except Exception:  # noqa: BLE001
             return None
+
+    def stamp_text(self) -> str:
+        """'Run RUN-… · version N · approved by X' (or 'not approved'), printed on every output."""
+        st = self.stamp
+        if not st:
+            return f"Run {self.run['run_id']} · unversioned build"
+        ap = st.get("approval")
+        return (f"Run {st['run_id']} · version {st['version']} · "
+                + (f"approved by {ap['by']} ({ap['at'][:16].replace('T', ' ')} UTC)" if ap else "not approved"))
 
     def m(self, mid: str) -> dict | None:
         return self.metrics.get(mid)
@@ -159,6 +169,7 @@ def build_working(ctx: Ctx, out: pathlib.Path) -> dict:
     pol = run["policy"]
     rows = [("Deal", run["config"].get("deal", {}).get("id")), ("Board", run["config"].get("deal", {}).get("board")),
             ("Appraisal as-of date", run["config"].get("deal", {}).get("as_of")), ("Run id", run["run_id"]),
+            ("Built from", ctx.stamp_text()),
             ("Generated (UTC)", dt.datetime.now(dt.UTC).strftime("%Y-%m-%d %H:%M")),
             ("Policy version", pol["version"]), ("Policy conclusion", pol["conclusion"]),
             ("Reviewer corrections applied", len(ctx.overrides)),
@@ -857,7 +868,10 @@ def build_ic_note(ctx: Ctx, out: pathlib.Path, template: pathlib.Path | None) ->
     h.alignment = 0
     p = doc.add_paragraph()
     p.add_run("DRAFT · Prototype – not an official AU Bank product · ").italic = True
-    p.add_run(f"Run {run['run_id']} · as-of {run['config'].get('deal', {}).get('as_of')} · policy {pol['version']}").italic = True
+    p.add_run(f"{ctx.stamp_text()} · as-of {run['config'].get('deal', {}).get('as_of')} · policy {pol['version']}").italic = True
+    for sec in doc.sections:  # the stamp on every page, so a printed page says which version it came from
+        fp = sec.footer.paragraphs[0] if sec.footer.paragraphs else sec.footer.add_paragraph()
+        fp.text = f"TATHYA · {ctx.stamp_text()}"
     if pol["blocked"]:
         t = doc.add_table(rows=1, cols=1)
         c = t.rows[0].cells[0]
@@ -945,7 +959,7 @@ def build_exception_report(ctx: Ctx, xlsx: pathlib.Path, md: pathlib.Path) -> di
     wb = Workbook()
     ws = wb.active
     ws.title = "Summary"
-    _title(ws, "Exception report", f"Run {run['run_id']}")
+    _title(ws, "Exception report", ctx.stamp_text())
     _hdr(ws, 3, ["PS category", "Count", "Open"], [30, 10, 10])
     counts: dict[str, list[int]] = {k: [0, 0] for k in ["Missing fields", "Conflicting values", "Stale market data",
                                                         "Unsupported calculations", "Policy breaches", "Policy uncertainty",
@@ -970,7 +984,7 @@ def build_exception_report(ctx: Ctx, xlsx: pathlib.Path, md: pathlib.Path) -> di
             r += 1
     xlsx.parent.mkdir(parents=True, exist_ok=True)
     wb.save(xlsx)
-    lines = [f"# Exception report – {run['run_id']}", "", "| PS category | Count | Open |", "|---|---|---|"]
+    lines = [f"# Exception report – {run['run_id']}", "", f"Built from: {ctx.stamp_text()}", "", "| PS category | Count | Open |", "|---|---|---|"]
     lines += [f"| {k} | {n} | {o} |" for k, (n, o) in counts.items()]
     lines += ["", "## Detail", ""]
     lines += [f"- **{e['exc_id']}** [{e['severity']}] {PS_CATEGORY.get(e['type'], e['type'])} · `{e['subject']}` – {e['message']}"
@@ -986,7 +1000,8 @@ def build_audit_trail(ctx: Ctx, xlsx: pathlib.Path) -> dict:
     wb = Workbook()
     ws = wb.active
     ws.title = "Field_lineage"
-    _title(ws, "Audit trail – field lineage", "Original values are never overwritten; reviewer adjustments are overlays with rationale.")
+    _title(ws, "Audit trail – field lineage", f"{ctx.stamp_text()}. Original values are never overwritten; reviewer "
+           "adjustments are overlays with rationale.")
     _hdr(ws, 3, ["Field ID", "Source file", "Page / section", "Original value", "Reviewer adjustment", "Rationale", "By", "Timestamp", "Version"],
          [28, 36, 30, 20, 20, 40, 14, 24, 8])
     r = 4
@@ -1020,10 +1035,13 @@ def build_audit_trail(ctx: Ctx, xlsx: pathlib.Path) -> dict:
 
 # ===================================================================== entry point
 def build_all(run_path: pathlib.Path | None = None, outdir: pathlib.Path | None = None, pdf: bool = True,
-              var: pathlib.Path | None = None) -> dict:
+              var: pathlib.Path | None = None, run: dict | None = None, stamp: dict | None = None,
+              update_latest: bool = True) -> dict:
+    """`run` is an effective run view (calculations and policy for the stamped version, see review.state);
+    `stamp` (run_id, version, approval) is printed on every file."""
     var = var or ROOT / "var"
-    run = json.loads((run_path or var / "runs" / "latest.json").read_text())
-    ctx = Ctx(run, ReviewStore(var))
+    run = run or json.loads((run_path or var / "runs" / "latest.json").read_text())
+    ctx = Ctx(run, ReviewStore(var), stamp)
     cfg = _cfg()
     outdir = outdir or var / "outputs" / run["run_id"]
     deal = run["config"].get("deal", {}).get("id", "DEAL")
@@ -1035,6 +1053,8 @@ def build_all(run_path: pathlib.Path | None = None, outdir: pathlib.Path | None 
     res["exceptions"] = build_exception_report(ctx, outdir / f"Exception_Report_{deal}.xlsx", outdir / f"Exception_Report_{deal}.md")
     res["audit"] = build_audit_trail(ctx, outdir / f"Audit_Trail_{deal}.xlsx")
     res["completeness"] = comp
+    if not update_latest:
+        return res
     (var / "outputs").mkdir(parents=True, exist_ok=True)
     (var / "outputs" / "completeness.json").write_text(json.dumps({**comp, "run_id": run["run_id"]}, indent=1))
     latest = var / "outputs" / "latest"

@@ -23,7 +23,7 @@ Scope: the TATHYA prototype (FastAPI reviewer API, Next.js reviewer app, ingesti
 
 | Threat | Example | Controls | Status |
 |---|---|---|---|
-| **S**poofing | Someone uses a reviewer's session to approve | JWT on every request; argon2 password hashes; production refuses to start without a JWT secret | Built |
+| **S**poofing | Someone uses a reviewer's session to approve | JWT on every request; argon2 password hashes; the role comes from the server's user table, never from the token (a forged role claim gets 403, tested); the JWT secret comes from the environment or SSM Parameter Store, and production or the public demo refuses to start with a missing, short (<32 characters) or `dev-only-` secret; one previous secret is accepted during rotation; locally a random per-process secret | Built |
 | | | Cognito with mandatory TOTP MFA, AU SSO, 15-min idle timeout | PoC |
 | **T**ampering | Edit a stored RHP or rewrite an extracted value | Originals stored read-only under their SHA-256 (WORM); corrections are an append-only overlay; hash-chained audit with verify (tampering is detected in tests) | Built |
 | | | S3 Object Lock (compliance mode), daily anchor of the chain head | PoC |
@@ -31,10 +31,12 @@ Scope: the TATHYA prototype (FastAPI reviewer API, Next.js reviewer app, ingesti
 | **R**epudiation | "I never approved that" | Every action is recorded with actor, role, time, before/after and a mandatory reason; audit CSV export | Built |
 | **I**nformation disclosure | Internal policy or CME limits sent to an external model | Egress guard: only Public, non-synthetic documents reach the model; tested for Internal/Confidential/Restricted | Built |
 | | Path traversal to download arbitrary files | Output names are allow-listed; traversal attempt returns 404 (tested) | Built |
+| | Error messages leak internals | Validation errors name the field, never echo the input; unhandled errors return "internal error" only (tested) | Built |
 | | Data at rest or in transit | SSE-KMS with a customer key, TLS 1.3, VPC endpoints for Bedrock/Textract/S3, data kept in ap-south-1 | PoC |
-| **D**enial of service | Zip bomb or a 10,000-page PDF | Size cap 64 MB, page cap 1,500, encrypted PDFs rejected | Built |
-| | Request floods | WAF rate limits, autoscaling | PoC |
-| **E**levation of privilege | Analyst approves own work; auditor edits | Server-side role checks; maker ≠ checker; auditor read-only; regenerate blocked for auditors | Built |
+| **D**enial of service | Zip bomb or a 10,000-page PDF | Upload: PDF only (name and `%PDF-` signature, else 415), 64 MB (413), 1,200 pages (422); encrypted PDFs rejected at quarantine | Built |
+| | Request floods, password guessing | Rate limits in the API: login 20 per 5 min per IP and 5 failures per 15 min per username, upload 6 per 10 min per user, model calls 10 per hour per user (429, tested) | Built |
+| | | WAF rate limits, autoscaling | PoC |
+| **E**levation of privilege | Analyst approves own work; auditor edits | Server-side role checks; maker ≠ checker enforced in the API, so an analyst calling the endpoint directly gets 403, and so does an approver who corrected, resolved or reviewed anything on the run; approval is bound to a version (approving a stale version gets 409); auditor read-only; regenerate blocked for auditors (API tests) | Built |
 | | Malicious PDF exploits the parser | JavaScript/Launch/EmbeddedFile rejected at intake | Built |
 | | | Parsing in an isolated worker without network egress | PoC |
 

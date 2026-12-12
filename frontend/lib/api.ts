@@ -40,3 +40,24 @@ export async function blobUrl(path: string): Promise<string> {
   const b = await api<Blob>(path);
   return URL.createObjectURL(b);
 }
+
+/** An API path scoped to one run (and, for reads, one version): every screen reads the same run state. */
+export function rq(path: string, run: string, v?: number | null): string {
+  const [p, q = ""] = path.split("?");
+  const sp = new URLSearchParams(q);
+  sp.set("run", run);
+  if (v) sp.set("v", String(v));
+  return `${p}?${sp.toString()}`;
+}
+
+export async function download(path: string, name: string) {
+  const u = await blobUrl(path);
+  const a = document.createElement("a"); a.href = u; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(u), 2000);
+}
+
+/** Guided-path steps a browser has done on a run (opened a field, opened the audit, downloaded a file). */
+export function markSeen(run: string, k: string) {
+  const key = `tathya.seen.${run}`;
+  sessionStorage.setItem(key, JSON.stringify({ ...JSON.parse(sessionStorage.getItem(key) || "{}"), [k]: true }));
+}

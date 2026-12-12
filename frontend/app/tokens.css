@@ -45,6 +45,11 @@
   --font: var(--font-jakarta), "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
+  /* spacing scale: every gap and padding is one of these */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
+  /* type scale */
+  --fs-1: 12px; --fs-2: 13px; --fs-3: 14px; --fs-4: 17px; --fs-5: 22px; --fs-6: 26px;
+
   /* radii */
   --r-panel: 22px;
   --r-tile: 20px;

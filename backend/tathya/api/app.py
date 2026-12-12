@@ -1,50 +1,72 @@
 """TATHYA reviewer API (FastAPI).
 
-Read endpoints serve the latest run with reviewer overlays applied; write endpoints go through ReviewStore
-(role checks, mandatory reasons, maker ≠ checker) and are mirrored into the hash-chained audit log.
-Originals are never modified. Page images come from the read-only WORM store.
+Every screen reads one state: a run, keyed by run ID, at a version (tathya.review.state). Read endpoints take `run` (a
+run ID; default the reference deal's latest run) and `v` (a version; default current). Write endpoints go through
+ReviewStore (role checks, mandatory reasons, maker ≠ checker) in the API, not only in the UI, and are mirrored into the
+hash-chained audit log. Originals are never modified. Page images come from the read-only WORM store.
 """
 from __future__ import annotations
 
+import collections
 import csv
 import datetime as dt
 import functools
 import io
 import json
+import logging
 import os
 import pathlib
+import re
+import secrets
 import threading
+import time
+import uuid
 
 import jwt
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from tathya.audit.chain import AuditChain
+from tathya.review import state
 from tathya.review.store import ReviewError, ReviewStore
+from tathya.secrets import get_secret, load_secrets
 
+log = logging.getLogger("tathya.api")
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 VAR = pathlib.Path(os.environ.get("TATHYA_VAR", ROOT / "var"))
-JWT_SECRET = os.environ.get("TATHYA_JWT_SECRET") or "dev-only-" + str(ROOT)  # production: set via secret manager
 PROD = os.environ.get("TATHYA_ENV") == "production"
-if PROD and not os.environ.get("TATHYA_JWT_SECRET"):
-    raise RuntimeError("TATHYA_JWT_SECRET must be set in production")
+# Hosted prototype (TATHYA_PUBLIC_DEMO=1): fictional demo accounts with the published demo password, on public data and
+# SYNTHETIC limits only. A real deployment leaves it unset and uses SSO + MFA; production then refuses the default password.
+PUBLIC_DEMO = os.environ.get("TATHYA_PUBLIC_DEMO") == "1"
+ENV_LABEL = os.environ.get("TATHYA_ENV_LABEL") or ("Local" if not PROD else "Hosted")  # e.g. "AWS ap-south-1"
+
+# ---------------------------------------------------------------- secrets (env or Parameter Store, never code)
+load_secrets()
+JWT_SECRET = get_secret("TATHYA_JWT_SECRET")
+if JWT_SECRET is None:
+    if PROD or PUBLIC_DEMO:
+        raise RuntimeError("TATHYA_JWT_SECRET must come from the environment or Parameter Store")
+    JWT_SECRET = secrets.token_urlsafe(48)  # local dev: a fresh secret per process (sessions end on restart)
+    log.warning("TATHYA_JWT_SECRET not set: using a random per-process secret (local development only)")
+elif (PROD or PUBLIC_DEMO) and (len(JWT_SECRET) < 32 or JWT_SECRET.startswith("dev-only-")):
+    raise RuntimeError("TATHYA_JWT_SECRET is too short or a development value")
+JWT_PREVIOUS = get_secret("TATHYA_JWT_SECRET_PREVIOUS")  # accepted for verification only, during a rotation
 
 # argon2id at the OWASP Password Storage minimum (19 MiB, t=2, p=1): the library default (64 MiB, p=4) took ~1.7 s per
 # sign-in on the hosted demo's shared CPU. Production sign-in is AU SSO + MFA, so this hash only guards the demo accounts.
 _ph = PasswordHasher(time_cost=2, memory_cost=19456, parallelism=1)
-# Hosted prototype (TATHYA_PUBLIC_DEMO=1): fictional demo accounts with the published demo password, on public data and
-# SYNTHETIC limits only. A real deployment leaves it unset and uses SSO + MFA; production then refuses the default password.
-PUBLIC_DEMO = os.environ.get("TATHYA_PUBLIC_DEMO") == "1"
-_demo_pw = os.environ.get("TATHYA_DEMO_PASSWORD") or ("" if PROD and not PUBLIC_DEMO else "tathya-demo")
+_demo_pw = get_secret("TATHYA_DEMO_PASSWORD") or ("" if PROD and not PUBLIC_DEMO else "tathya-demo")
 USERS = {u: {"role": r, "name": n, "hash": _ph.hash(_demo_pw) if _demo_pw else None}
          for u, r, n in (("asha", "analyst", "Asha (DCM analyst)"), ("ravi", "reviewer", "Ravi (reviewer)"),
                          ("meera", "approver", "Meera (approver)"), ("audit", "auditor", "Internal audit (read-only)"))}
 
-app = FastAPI(title="TATHYA reviewer API", version="0.1.0",
+app = FastAPI(title="TATHYA reviewer API", version="0.2.0",
               description="Prototype – not an official AU Bank product. Inputs for IC decision; no investment advice.")
 app.add_middleware(CORSMiddleware, allow_origins=[o for o in os.environ.get("TATHYA_CORS", "http://localhost:3000").split(",") if o],
                    allow_methods=["GET", "POST"], allow_headers=["Authorization", "Content-Type"])
@@ -66,6 +88,72 @@ async def security_headers(request: Request, call_next):
     return resp
 
 
+# ---------------------------------------------------------------- safe errors
+@app.exception_handler(RequestValidationError)
+async def bad_request(request: Request, exc: RequestValidationError) -> JSONResponse:
+    """Name the fields that are wrong, never echo what was sent."""
+    where = sorted({".".join(str(x) for x in e.get("loc", [])[1:]) or "body" for e in exc.errors()})
+    return JSONResponse({"detail": f"invalid request: {', '.join(where)}"}, status_code=422)
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_error(request: Request, exc: StarletteHTTPException) -> JSONResponse:
+    return JSONResponse({"detail": exc.detail if isinstance(exc.detail, str) else "request failed"},
+                        status_code=exc.status_code, headers=getattr(exc, "headers", None))
+
+
+@app.exception_handler(Exception)
+async def unhandled(request: Request, exc: Exception) -> JSONResponse:  # never leak stack traces
+    log.exception("unhandled error on %s", request.url.path)
+    return JSONResponse({"detail": "internal error"}, status_code=500)
+
+
+# ---------------------------------------------------------------- rate limiting (per process; the demo runs one)
+class RateLimiter:
+    def __init__(self) -> None:
+        self.hits: dict[str, collections.deque] = collections.defaultdict(collections.deque)
+        self.lock = threading.Lock()
+
+    def _q(self, key: str, window: float) -> collections.deque:
+        q, now = self.hits[key], time.monotonic()
+        while q and q[0] <= now - window:
+            q.popleft()
+        return q
+
+    def check(self, key: str, limit: int, window: float) -> None:
+        with self.lock:
+            q = self._q(key, window)
+            if len(q) >= limit:
+                retry = int(window - (time.monotonic() - q[0])) + 1
+                raise HTTPException(429, "too many attempts; try again later", headers={"Retry-After": str(retry)})
+
+    def hit(self, key: str, window: float) -> None:
+        with self.lock:
+            self._q(key, window).append(time.monotonic())
+
+    def take(self, key: str, limit: int, window: float) -> None:
+        self.check(key, limit, window)
+        self.hit(key, window)
+
+    def reset(self) -> None:
+        with self.lock:
+            self.hits.clear()
+
+
+LIMITER = RateLimiter()
+LIMITS = {  # (attempts, seconds); env overrides for load tests, e.g. TATHYA_RL_LOGIN_IP=100/300
+    k: tuple(int(x) for x in os.environ.get(f"TATHYA_RL_{k.upper()}", v).split("/"))
+    for k, v in {"login_ip": "20/300", "login_fail": "5/900", "upload": "6/600", "model": "10/3600"}.items()}
+
+
+def _client(request: Request) -> str:
+    if os.environ.get("TATHYA_TRUST_PROXY") == "1":  # behind Caddy on the EC2 host
+        fwd = request.headers.get("X-Forwarded-For", "")
+        if fwd:
+            return fwd.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
 # ---------------------------------------------------------------- auth
 class Login(BaseModel):
     username: str = Field(max_length=40)
@@ -73,32 +161,46 @@ class Login(BaseModel):
 
 
 def _token(user: str) -> str:
-    exp = dt.datetime.now(dt.UTC) + dt.timedelta(hours=8)
-    return jwt.encode({"sub": user, "role": USERS[user]["role"], "exp": exp}, JWT_SECRET, algorithm="HS256")
+    now = dt.datetime.now(dt.UTC)
+    return jwt.encode({"sub": user, "iat": now, "exp": now + dt.timedelta(hours=8), "iss": "tathya"}, JWT_SECRET,
+                      algorithm="HS256")
 
 
 def current(request: Request) -> dict:
     h = request.headers.get("Authorization", "")
     if not h.startswith("Bearer "):
         raise HTTPException(401, "login required")
-    try:
-        claims = jwt.decode(h[7:], JWT_SECRET, algorithms=["HS256"])
-    except jwt.PyJWTError:
-        raise HTTPException(401, "invalid or expired token") from None
+    claims = None
+    for key in (JWT_SECRET, JWT_PREVIOUS):
+        if not key:
+            continue
+        try:
+            claims = jwt.decode(h[7:], key, algorithms=["HS256"])
+            break
+        except jwt.PyJWTError:
+            continue
+    if claims is None:
+        raise HTTPException(401, "invalid or expired token")
     if claims.get("sub") not in USERS:
         raise HTTPException(401, "unknown user")
+    # the role comes from the server's user table, never from the token: a forged "role" claim changes nothing
     return {"user": claims["sub"], "role": USERS[claims["sub"]]["role"], "name": USERS[claims["sub"]]["name"]}
 
 
 @app.post("/api/auth/login")
-def login(body: Login) -> dict:
+def login(body: Login, request: Request) -> dict:
+    LIMITER.take(f"login_ip:{_client(request)}", *LIMITS["login_ip"])
+    LIMITER.check(f"login_fail:{body.username}", *LIMITS["login_fail"])
     u = USERS.get(body.username)
-    if not u or not u["hash"]:
+    ok = False
+    if u and u["hash"]:
+        try:
+            ok = _ph.verify(u["hash"], body.password)
+        except VerifyMismatchError:
+            ok = False
+    if not ok:
+        LIMITER.hit(f"login_fail:{body.username}", LIMITS["login_fail"][1])
         raise HTTPException(401, "invalid credentials")
-    try:
-        _ph.verify(u["hash"], body.password)
-    except VerifyMismatchError:
-        raise HTTPException(401, "invalid credentials") from None
     return {"token": _token(body.username), "user": body.username, "role": u["role"], "name": u["name"]}
 
 
@@ -107,80 +209,156 @@ def me(who: dict = Depends(current)) -> dict:
     return who
 
 
-# ---------------------------------------------------------------- data access
-def _run() -> dict:
-    p = VAR / "runs" / "latest.json"
-    if not p.exists():
-        raise HTTPException(404, "no run yet – POST /api/runs")
-    return json.loads(p.read_text())
+def _role(who: dict, *roles: str) -> None:
+    if who["role"] not in roles:
+        raise HTTPException(403, f"role '{who['role']}' may not do this")
+
+
+# ---------------------------------------------------------------- data access: one state per run and version
+def _load(run: str | None) -> dict:
+    try:
+        return state.load_run(VAR, run)
+    except state.StateError:
+        raise HTTPException(422, "malformed run id") from None
+    except FileNotFoundError:
+        raise HTTPException(404, "unknown run" if run else "no run yet") from None
 
 
 def _store() -> ReviewStore:
     return ReviewStore(VAR)
 
 
-def _effective(run: dict, st: ReviewStore) -> dict:
-    ov = st.overrides(run["run_id"])
-    acts = st.actions(run["run_id"])
-    accepted = {a.subject for a in acts if a.kind == "accept"}
+def _latest_id() -> str | None:
+    try:
+        return state.load_run(VAR, None)["run_id"]
+    except FileNotFoundError:
+        return None
+
+
+SECTION_TITLES = {
+    "definitions": "Definitions and abbreviations", "summary": "Offer document summary", "risk_factors": "Risk factors",
+    "the_offer": "The offer", "summary_financials": "Summary financial information",
+    "general_information": "General information", "capital_structure": "Capital structure",
+    "objects": "Objects of the offer", "basis_price": "Basis for offer price", "tax_benefits": "Statement of tax benefits",
+    "industry": "Industry overview", "business": "Our business", "regulations": "Key regulations and policies",
+    "history": "History and corporate matters", "management": "Our management", "promoters": "Promoters and promoter group",
+    "group_companies": "Group companies", "dividend": "Dividend policy", "restated_financials": "Restated financial information",
+    "other_financial": "Other financial information", "capitalisation": "Capitalisation statement",
+    "mdna": "Management's discussion and analysis", "indebtedness": "Financial indebtedness",
+    "litigation": "Outstanding litigation", "approvals": "Government approvals",
+    "regulatory_disclosures": "Other regulatory and statutory disclosures", "terms": "Terms of the offer",
+    "offer_structure": "Offer structure", "offer_procedure": "Offer procedure", "aoa": "Articles of association",
+    "material_contracts": "Material contracts", "declaration": "Declaration"}
+DOC_GROUP = {"anchor_filing": "Anchor allocation (exchange filing)", "price_band_ad": "Price band advertisement",
+             "prospectus": "Prospectus (final)", "exchange_notice": "Exchange notice"}
+
+
+@functools.lru_cache(maxsize=32)
+def _section_ranges(sha: str, suffix: str) -> dict[str, list[int]]:
+    """Section ranges for a run saved before they were stored on the run: rebuilt from the parse cache."""
+    from tathya.ingest.parse import parse_pdf
+    from tathya.locate.sections import build_index
+
+    pages = parse_pdf(VAR / "store" / "originals" / f"{sha}{suffix}", VAR / "cache", sha, ocr=True)
+    return {k: list(v) for k, v in build_index(pages).ranges.items()}
+
+
+def _annotate(run: dict, store: ReviewStore) -> dict:
+    """Each field gets the RHP section its cited page falls in (or its document, if not the RHP), for grouping, and
+    any model answer still waiting in the review queue."""
+    docs = {d["filename"]: d for d in run["documents"]}
+    ranges = run.get("sections") or {}
+    for d in run["documents"]:
+        if d["doc_type"] == "rhp" and d["doc_id"] not in ranges:
+            try:
+                ranges[d["doc_id"]] = _section_ranges(d["sha256"], pathlib.Path(d["filename"]).suffix.lower())
+            except Exception:  # noqa: BLE001 - grouping falls back to the document
+                ranges[d["doc_id"]] = {}
+    from tathya.extract.llm import GAP_FIELDS
+
+    acts = store.actions(run["run_id"])
+    last_value = {a.subject: a.seq for a in acts if a.kind in state.VALUE_KINDS}
+    pending = {a.subject: a for a in acts if a.kind == "suggest"}
     for fid, f in run["facts"].items():
-        f["original_value"] = f.get("value")
-        if fid in ov:
-            f["value"] = ov[fid].after
-            f["review"] = {"kind": ov[fid].kind, "by": ov[fid].user, "reason": ov[fid].reason, "at": ov[fid].timestamp,
-                           "version": ov[fid].version}
-        elif fid in accepted:
-            f["review"] = {"kind": "accept"}
-    resolved = {a.reason.split(":", 1)[0] for a in acts if a.kind == "resolve"}
-    for e in run["exceptions"]:
-        if e["exc_id"] in resolved:
-            e["status"] = "resolved"
-    status = {a.subject: a.after for a in acts if a.kind == "section_status"}
-    approvals = [a.__dict__ for a in acts if a.kind == "approve"]
-    run["review"] = {"section_status": status, "approvals": approvals, "actions": len(acts)}
+        s = f.get("source") or {}
+        d = docs.get(s.get("file", ""))
+        title, order = "Not located in the documents", 10_000
+        if d and d["doc_type"] == "rhp":
+            sid = next((k for k, (a, b) in ranges.get(d["doc_id"], {}).items() if a <= s.get("page", 0) <= b), None)
+            title = SECTION_TITLES.get(sid, "Cover and front pages") if sid else "Cover and front pages"
+            order = ranges.get(d["doc_id"], {}).get(sid, [0])[0] if sid else 0
+        elif d:
+            title, order = DOC_GROUP.get(d["doc_type"], d["filename"]), 5_000
+        f["rhp_section"], f["section_order"] = title, order
+        f["model_findable"] = fid in GAP_FIELDS  # "find with the model" covers these fields only
+        sug = pending.get(fid)
+        if sug and sug.seq > last_value.get(fid, 0):
+            f["suggestion"] = {**(sug.after or {}), "by": sug.user, "at": sug.timestamp}
     return run
+
+
+def _view(run_id: str | None, v: int | None, who: dict | None = None) -> dict:
+    store = _store()
+    try:
+        r = state.effective(_load(run_id), store, VAR, v)
+    except state.StateError as e:
+        raise HTTPException(404, str(e)) from None
+    r = _annotate(r, store)
+    if who and who["role"] == "analyst" and r["proposal"].get("synthetic") is False:
+        r["proposal"] = {k: ("•••" if "limit" in k or "utilised" in k else v) for k, v in r["proposal"].items()}
+    return r
 
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"ok": True, "run": (VAR / "runs" / "latest.json").exists()}
+    return {"ok": True, "run": (VAR / "runs" / "latest.json").exists(), "environment": ENV_LABEL,
+            "data": "public + synthetic data only", "api_version": app.version}
 
 
-@app.get("/api/deals")
+@app.get("/api/runs")
+def runs(who: dict = Depends(current)) -> list[dict]:
+    """IPO workspaces: the newest run of each deal, plus how many earlier runs it has."""
+    store = _store()
+    by_deal: dict[str, list[dict]] = collections.defaultdict(list)
+    for s in state.list_runs(VAR):
+        by_deal[s["deal_id"] or s["run_id"]].append(s)
+    out = []
+    for runs_ in by_deal.values():
+        s = dict(runs_[0])
+        acts = store.actions(s["run_id"])
+        cur = state.current_version(acts)
+        s.update(version=cur, earlier_runs=[r["run_id"] for r in runs_[1:6]], earlier_count=len(runs_) - 1,
+                 approved=state.approval_for(acts, cur) is not None)
+        out.append(s)
+    return sorted(out, key=lambda s: s["run_id"], reverse=True)
+
+
+@app.get("/api/deals")  # kept for older clients and the eval harness: the reference deal only
 def deals(who: dict = Depends(current)) -> list[dict]:
-    run = _effective(_run(), _store())
+    run = _view(None, None)
     facts = [f for f in run["facts"].values() if f.get("value") is not None]
     conf = sum(f.get("confidence", 0) for f in facts) / len(facts) if facts else 0
     open_exc = sum(1 for e in run["exceptions"] if e["status"] == "open")
-    if run["review"]["approvals"]:
-        status = "Approved (draft for IC)"
-    elif run["policy"]["blocked"]:
-        status = "Blocked"
-    elif open_exc:
-        status = "Needs review"
-    else:
-        status = "Ready"
+    status = ("Approved (draft for IC)" if run["state"]["approval"] else "Blocked" if run["policy"]["blocked"]
+              else "Needs review" if open_exc else "Ready")
     cfg = run["config"].get("deal", {})
     return [{"id": cfg.get("id"), "issuer": run["facts"].get("company_name", {}).get("value") or cfg.get("issuer"),
              "board": cfg.get("board"), "as_of": cfg.get("as_of"), "run_id": run["run_id"], "started_at": run["started_at"],
              "status": status, "conclusion": run["policy"]["conclusion"], "open_exceptions": open_exc,
              "exceptions": len(run["exceptions"]), "facts": len(facts), "metrics": len(run["metrics"]),
              "avg_confidence": round(conf, 3), "synthetic_limits": bool(run["proposal"].get("synthetic")),
-             "policy_version": run["policy"]["version"], "seconds": run["seconds"]}]
+             "policy_version": run["policy"]["version"], "seconds": run["seconds"], "version": run["state"]["version"]}]
 
 
 @app.get("/api/run")
-def get_run(who: dict = Depends(current)) -> dict:
-    run = _effective(_run(), _store())
-    if who["role"] == "analyst" and run["proposal"].get("synthetic") is False:
-        run["proposal"] = {k: ("•••" if "limit" in k or "utilised" in k else v) for k, v in run["proposal"].items()}
-    return run
+def get_run(run: str | None = None, v: int | None = None, who: dict = Depends(current)) -> dict:
+    return _view(run, v, who)
 
 
 @app.get("/api/facts/{field_id}/history")
-def fact_history(field_id: str, who: dict = Depends(current)) -> list[dict]:
-    run = _run()
-    return [a.__dict__ for a in _store().versions(run["run_id"], field_id)]
+def fact_history(field_id: str, run: str | None = None, who: dict = Depends(current)) -> list[dict]:
+    r = _load(run)
+    return [a.__dict__ for a in _store().versions(r["run_id"], field_id)]
 
 
 # ---------------------------------------------------------------- page images (WORM store, read-only)
@@ -196,9 +374,8 @@ def _page_png(path: str, page: int, zoom: float) -> tuple[bytes, float, float]:
         return pix.tobytes("png"), pg.rect.width, pg.rect.height
 
 
-def _doc_path(doc_id: str) -> pathlib.Path:
-    run = _run()
-    d = next((x for x in run["documents"] if x["doc_id"] == doc_id), None)
+def _doc_path(doc_id: str, run: str | None) -> pathlib.Path:
+    d = next((x for x in _load(run)["documents"] if x["doc_id"] == doc_id), None)
     if d is None:
         raise HTTPException(404, "unknown document")
     p = VAR / "store" / "originals" / f"{d['sha256']}{pathlib.Path(d['filename']).suffix.lower()}"
@@ -208,19 +385,19 @@ def _doc_path(doc_id: str) -> pathlib.Path:
 
 
 @app.get("/api/docs/{doc_id}/pages/{page}.png")
-def page_png(doc_id: str, page: int, zoom: float = 1.5, who: dict = Depends(current)) -> Response:
+def page_png(doc_id: str, page: int, zoom: float = 1.5, run: str | None = None, who: dict = Depends(current)) -> Response:
     zoom = max(0.5, min(zoom, 3.0))
-    png, _, _ = _page_png(str(_doc_path(doc_id)), page, round(zoom, 2))
+    png, _, _ = _page_png(str(_doc_path(doc_id, run)), page, round(zoom, 2))
     return Response(png, media_type="image/png", headers={"Cache-Control": "private, max-age=3600"})
 
 
 @app.get("/api/docs/{doc_id}/pages/{page}")
-def page_meta(doc_id: str, page: int, who: dict = Depends(current)) -> dict:
-    _, w, h = _page_png(str(_doc_path(doc_id)), page, 1.5)
+def page_meta(doc_id: str, page: int, run: str | None = None, who: dict = Depends(current)) -> dict:
+    _, w, h = _page_png(str(_doc_path(doc_id, run)), page, 1.5)
     return {"doc_id": doc_id, "page": page, "width": w, "height": h}
 
 
-# ---------------------------------------------------------------- reviewer actions
+# ---------------------------------------------------------------- reviewer actions (each names its run)
 class Correct(BaseModel):
     value: str = Field(max_length=4000)
     reason: str = Field(max_length=1000)
@@ -230,14 +407,19 @@ class Reason(BaseModel):
     reason: str = Field(default="", max_length=1000)
 
 
+class Approve(BaseModel):
+    reason: str = Field(default="", max_length=1000)
+    version: int | None = Field(default=None, ge=1)  # the version the approver was shown
+
+
 class Resolve(BaseModel):
-    field_id: str
+    field_id: str = Field(max_length=120)
     value: str = Field(max_length=4000)
     reason: str = Field(max_length=1000)
 
 
 class SectionStatus(BaseModel):
-    status: str
+    status: str = Field(max_length=20)
     reason: str = Field(default="", max_length=1000)
 
 
@@ -251,96 +433,158 @@ class Comment(BaseModel):
     text: str = Field(max_length=2000)
 
 
-def _act(fn, *a) -> dict:
+def _act(fn, *a, **kw) -> dict:
     with _lock:
         try:
-            return fn(*a).__dict__
+            return fn(*a, **kw).__dict__
         except ReviewError as e:
-            raise HTTPException(403 if "may not" in str(e) or "maker-checker" in str(e) else 422, str(e)) from None
+            msg = str(e)
+            code = 403 if ("may not" in msg or "maker-checker" in msg) else 409 if msg.startswith("stale") else 422
+            raise HTTPException(code, msg) from None
 
 
 @app.post("/api/facts/{field_id}/correct")
-def correct(field_id: str, body: Correct, who: dict = Depends(current)) -> dict:
-    return _act(_store().correct, _run(), field_id, body.value, body.reason, who["user"], who["role"])
+def correct(field_id: str, body: Correct, run: str | None = None, who: dict = Depends(current)) -> dict:
+    return _act(_store().correct, _load(run), field_id, body.value, body.reason, who["user"], who["role"])
 
 
 @app.post("/api/facts/{field_id}/accept")
-def accept(field_id: str, who: dict = Depends(current)) -> dict:
-    return _act(_store().accept, _run(), field_id, who["user"], who["role"])
+def accept(field_id: str, run: str | None = None, who: dict = Depends(current)) -> dict:
+    return _act(_store().accept, _load(run), field_id, who["user"], who["role"])
 
 
 @app.post("/api/facts/{field_id}/na")
-def mark_na(field_id: str, body: Reason, who: dict = Depends(current)) -> dict:
-    return _act(_store().mark_na, _run(), field_id, body.reason, who["user"], who["role"])
+def mark_na(field_id: str, body: Reason, run: str | None = None, who: dict = Depends(current)) -> dict:
+    return _act(_store().mark_na, _load(run), field_id, body.reason, who["user"], who["role"])
 
 
 @app.post("/api/exceptions/{exc_id}/resolve")
-def resolve(exc_id: str, body: Resolve, who: dict = Depends(current)) -> dict:
-    return _act(_store().resolve_conflict, _run(), exc_id, body.field_id, body.value, body.reason, who["user"], who["role"])
+def resolve(exc_id: str, body: Resolve, run: str | None = None, who: dict = Depends(current)) -> dict:
+    return _act(_store().resolve_conflict, _load(run), exc_id, body.field_id, body.value, body.reason, who["user"],
+                who["role"])
 
 
 @app.post("/api/sections/{name}/status")
-def section_status(name: str, body: SectionStatus, who: dict = Depends(current)) -> dict:
-    return _act(_store().section_status, _run(), name, body.status, who["user"], who["role"], body.reason)
+def section_status(name: str, body: SectionStatus, run: str | None = None, who: dict = Depends(current)) -> dict:
+    return _act(_store().section_status, _load(run), name, body.status, who["user"], who["role"], body.reason)
 
 
 @app.post("/api/comments")
-def comment(body: Comment, who: dict = Depends(current)) -> dict:
-    return _act(_store().comment, _run(), body.subject, body.text, who["user"], who["role"])
+def comment(body: Comment, run: str | None = None, who: dict = Depends(current)) -> dict:
+    return _act(_store().comment, _load(run), body.subject, body.text, who["user"], who["role"])
 
 
 @app.post("/api/approve")
-def approve(body: Reason, who: dict = Depends(current)) -> dict:
-    return _act(_store().approve, _run(), who["user"], who["role"], body.reason)
+def approve(body: Approve, run: str | None = None, who: dict = Depends(current)) -> dict:
+    return _act(_store().approve, _load(run), who["user"], who["role"], body.reason, version=body.version)
 
 
 @app.get("/api/actions")
-def actions(who: dict = Depends(current)) -> list[dict]:
-    return [a.__dict__ for a in _store().actions(_run()["run_id"])]
+def actions(run: str | None = None, who: dict = Depends(current)) -> list[dict]:
+    return [a.__dict__ for a in _store().actions(_load(run)["run_id"])]
 
 
+# ---------------------------------------------------------------- find a NOT FOUND field with the model
+def _gateway():
+    from tathya.llm.gateway import ModelGateway
+    return ModelGateway()
+
+
+@app.post("/api/facts/{field_id}/find")
+def find_with_model(field_id: str, run: str | None = None, who: dict = Depends(current)) -> dict:
+    """Ask the model for one NOT FOUND field, on the run's PUBLIC RHP pages only. The answer (quote checked against the
+    page) goes into the review queue; it never changes a value."""
+    _role(who, "analyst", "reviewer")
+    r = _load(run)
+    f = r["facts"].get(field_id)
+    if f is None:
+        raise HTTPException(404, "unknown field")
+    if f.get("value") is not None:
+        raise HTTPException(409, "this field already has a value; the model is asked only for NOT FOUND fields")
+    from tathya.extract.llm import GAP_FIELDS, llm_gap_fill
+
+    if field_id not in GAP_FIELDS:
+        raise HTTPException(422, "the model path does not cover this field; locate it in the RHP by hand")
+    rhps = [d for d in r["documents"] if d["doc_type"] == "rhp" and d["confidentiality"] == "Public"]
+    if not rhps:
+        raise HTTPException(403, "only Public documents can be sent to an external model; this run has no Public RHP")
+    gw = _gateway()
+    if not gw.enabled:
+        raise HTTPException(503, "the model path is off in this environment; nothing was sent")
+    LIMITER.take(f"model:{who['user']}", *LIMITS["model"])
+    from tathya.extract.common import Doc
+    from tathya.ingest.parse import parse_pdf
+    from tathya.models import DocumentRecord
+
+    d = rhps[0]
+    path = VAR / "store" / "originals" / f"{d['sha256']}.pdf"
+    doc = Doc(DocumentRecord.model_validate(d), parse_pdf(path, VAR / "cache", d["sha256"], ocr=True), str(path))
+    gap, stats = llm_gap_fill([(doc, [])], set(), gw, max_calls=1, log=lambda *a: None, only={field_id})
+    rec = next((x for _, rs in gap for x in rs if x.field_id == field_id), None)
+    answer = {"value": None if rec is None or rec.value is None else str(rec.value),
+              "page": rec.source.page if rec and rec.source else None,
+              "quote": rec.source.snippet if rec and rec.source else None,
+              "quote_verified": bool(rec and rec.validation_status.value not in ("rejected", "not_found")),
+              "status": "MANUAL REVIEW" if rec and rec.value is not None else "NOT FOUND",
+              "provider": gw.provider, "model": gw.model, "document": d["filename"],
+              "pages_sent": sorted(set(stats.get("pages_sent", []))), "error": stats.get("fallback")}
+    act = _act(_store().suggest, r, field_id, answer, who["user"], who["role"])
+    return {"field_id": field_id, "suggestion": answer, "action": act["seq"]}
+
+
+# ---------------------------------------------------------------- IC note, regenerate & outputs (stamped)
 @app.get("/api/note")
-def note(who: dict = Depends(current)) -> dict:
-    """IC-note section model (same builder as the .docx): verified facts, calculated facts, narrative, sources, status."""
+def note(run: str | None = None, v: int | None = None, who: dict = Depends(current)) -> dict:
+    """IC-note section model (same builder as the .docx) for the run at a version."""
     from tathya.outputs.build import Ctx, _sections, section_completeness
 
-    run = _run()
-    secs = _sections(Ctx(run, _store()))
-    return {"sections": secs, "completeness": section_completeness(secs), "policy": run["policy"]}
+    r = _view(run, v)
+    secs = _sections(Ctx(r, _store()))
+    return {"sections": secs, "completeness": section_completeness(secs), "policy": r["policy"], "state": r["state"]}
 
 
-# ---------------------------------------------------------------- regenerate & outputs
 @app.post("/api/regenerate")
-def regenerate(who: dict = Depends(current)) -> dict:
-    if who["role"] == "auditor":
-        raise HTTPException(403, "auditor is read-only")
+def regenerate(run: str | None = None, who: dict = Depends(current)) -> dict:
+    """Recompute calculations and policy checks for the current version, then rebuild every output from that state,
+    stamped with run ID, version and approval."""
+    _role(who, "analyst", "reviewer", "approver")
     from tathya.outputs.build import build_all
 
+    r = _load(run)
+    rid = r["run_id"]
     with _lock:
-        r = build_all(var=VAR, pdf=True)
-    AuditChain(VAR / "audit" / "audit.jsonl").append(actor=f"user:{who['user']}", action="regenerate_outputs",
-                                                     subject=r["run_id"], after={"outdir": pathlib.Path(r["outdir"]).name},
-                                                     reason="reviewer requested regeneration", version=1)
-    return {"run_id": r["run_id"], "completeness": r["completeness"], "files": _outputs_list()}
-
-
-def _outputs_list() -> list[dict]:
-    d = VAR / "outputs" / "latest"
-    if not d.exists():
-        return []
-    return [{"name": p.name, "bytes": p.stat().st_size,
-             "modified": dt.datetime.fromtimestamp(p.stat().st_mtime, dt.UTC).isoformat(timespec="seconds")}
-            for p in sorted(d.iterdir()) if p.is_file()]
+        store = _store()
+        acts = store.actions(rid)
+        cur = state.current_version(acts)
+        state.derive(r, acts, cur, VAR)
+        eff = state.effective(r, store, VAR, cur)
+        outdir = state.outputs_dir(VAR, rid, cur)
+        approval = state.approval_for(acts, cur)
+        res = build_all(run=eff, outdir=outdir, var=VAR, pdf=True, stamp={"run_id": rid, "version": cur, "approval": approval},
+                        update_latest=rid == _latest_id())  # var/outputs/latest follows the reference deal only
+        man = state.write_manifest(outdir, rid, cur, approval)
+    AuditChain(VAR / "audit" / "audit.jsonl").append(
+        actor=f"user:{who['user']}", action="regenerate_outputs", subject=rid, page_or_section=f"{rid} v{cur}",
+        after={"version": cur, "files": [f["name"] for f in man["files"]], "approved": bool(approval)},
+        reason="recomputed calculations and policy checks for this version; outputs rebuilt and stamped", version=1)
+    return {"run_id": rid, "version": cur, "completeness": res["completeness"], "files": man["files"],
+            "approval": approval}
 
 
 @app.get("/api/outputs")
-def outputs(who: dict = Depends(current)) -> list[dict]:
-    return _outputs_list()
+def outputs(run: str | None = None, who: dict = Depends(current)) -> dict:
+    rid = _load(run)["run_id"]
+    man = state.outputs_manifest(VAR, rid)
+    return man or {"run_id": rid, "version": None, "files": []}
 
 
 @app.get("/api/outputs/{name}")
-def output_file(name: str, who: dict = Depends(current)) -> FileResponse:
-    d = (VAR / "outputs" / "latest").resolve()
+def output_file(name: str, run: str | None = None, who: dict = Depends(current)) -> FileResponse:
+    rid = _load(run)["run_id"]
+    man = state.outputs_manifest(VAR, rid)
+    if not man or name not in {f["name"] for f in man["files"]}:
+        raise HTTPException(404, "not found")
+    d = state.outputs_dir(VAR, rid, man["version"]).resolve()
     p = (d / name).resolve()
     if p.parent != d or not p.is_file():
         raise HTTPException(404, "not found")
@@ -349,67 +593,171 @@ def output_file(name: str, who: dict = Depends(current)) -> FileResponse:
 
 @app.post("/api/runs")
 def new_run(who: dict = Depends(current)) -> dict:
-    if who["role"] not in ("analyst", "reviewer"):
-        raise HTTPException(403, "only analyst/reviewer can start a run")
+    """Re-run the reference deal's pipeline over inputs/ (deterministic)."""
+    _role(who, "analyst", "reviewer")
     from tathya.pipeline import run as run_pipeline
-    from tathya.pipeline import save_run
 
     with _lock:
         r = run_pipeline(use_llm=False, log=lambda *a: None)
-        save_run(r, VAR / "runs")
     return {"run_id": r.run_id, "facts": len(r.facts), "exceptions": len(r.exceptions.items), "conclusion": r.policy.conclusion}
 
 
-# ---------------------------------------------------------------- ingestion (upload with metadata)
-MAX_UPLOAD = 64 * 1024 * 1024
+# ---------------------------------------------------------------- analyse a new RHP (upload → staged run)
+MAX_UPLOAD = int(os.environ.get("TATHYA_MAX_UPLOAD_MB", "64")) * 1024 * 1024
+MAX_PAGES = int(os.environ.get("TATHYA_MAX_PAGES", "1200"))
+STAGES = ["parse", "locate", "extract", "verify", "calculate", "policy"]
+JOBS: dict[str, dict] = {}
+_SAFE_NAME = re.compile(r"[^A-Za-z0-9._ -]+")
 
 
-@app.post("/api/ingest")
-async def ingest(file: UploadFile = File(...), owner: str = Form(...), confidentiality: str = Form(...),
-                 version_date: str = Form(""), doc_type: str = Form(""), who: dict = Depends(current)) -> dict:
-    if who["role"] not in ("analyst", "reviewer"):
-        raise HTTPException(403, "only analyst/reviewer can upload")
+def _job_dir(job_id: str) -> pathlib.Path:
+    return VAR / "analyses" / job_id
+
+
+def _save_job(job: dict) -> None:
+    _job_dir(job["id"]).mkdir(parents=True, exist_ok=True)
+    (_job_dir(job["id"]) / "job.json").write_text(json.dumps(job, indent=1))
+
+
+def _coverage(facts: dict) -> dict:
+    vals = list(facts.values())
+    found = [f for f in vals if f.value is not None]
+    return {"fields": len(vals), "found": len(found),
+            "to_review": sum(1 for f in found if f.validation_status.value != "verified"),
+            "not_found": len(vals) - len(found)}
+
+
+def _analyse(job: dict, inputs: pathlib.Path, cfg: dict) -> None:
+    from tathya.pipeline import run as run_pipeline
+
+    t0 = time.perf_counter()
+    # parse results are cached by SHA-256: a re-uploaded RHP skips parsing, so its time is not a cold-start time
+    job["parse_cached"] = (VAR / "cache" / f"{job['sha256']}.pages.json").exists()
+
+    def progress(stage: str, detail: str = "") -> None:
+        if stage not in STAGES:
+            return
+        now = round(time.perf_counter() - t0, 2)
+        for s in job["stages"]:
+            if s["stage"] == stage and s["started_s"] is None:
+                s["started_s"] = now
+        job["stage"] = stage
+        _save_job(job)
+
+    try:
+        res = run_pipeline(inputs=inputs, use_llm=False, log=lambda *a: None, cfg=cfg, var=VAR, progress=progress,
+                           save_latest=False, origin="analysis")
+        job.update(status="done", run_id=res.run_id, coverage=_coverage(res.facts), seconds=round(res.seconds, 2),
+                   conclusion=res.policy.conclusion, stage=None)
+    except Exception:  # noqa: BLE001 - the user sees which stage failed, never the internals
+        log.exception("analysis %s failed", job["id"])
+        job.update(status="failed", error=f"the analysis stopped during '{job.get('stage') or 'start'}'")
+    _save_job(job)
+
+
+@app.post("/api/analyses")
+async def analyse(request: Request, file: UploadFile = File(...), board: str = Form("mainboard"), as_of: str = Form(""),
+                  confidentiality: str = Form("Public"), who: dict = Depends(current)) -> dict:
+    """Upload one RHP (PDF only, size and page caps, quarantine) and run the pipeline on it in the background.
+    Poll GET /api/analyses/{id} for the stage; the run opens as its own workspace."""
+    _role(who, "analyst", "reviewer")
+    LIMITER.take(f"upload:{who['user']}", *LIMITS["upload"])
+    if board not in ("mainboard", "sme"):
+        raise HTTPException(422, "board must be mainboard or sme")
     if confidentiality not in ("Public", "Internal", "Confidential", "Restricted"):
-        raise HTTPException(422, "confidentiality must be Public/Internal/Confidential/Restricted")
+        raise HTTPException(422, "confidentiality must be Public, Internal, Confidential or Restricted")
+    try:
+        day = dt.date.fromisoformat(as_of) if as_of else dt.date.today()
+    except ValueError:
+        raise HTTPException(422, "as-of must be a date (YYYY-MM-DD)") from None
+    name = _SAFE_NAME.sub("_", pathlib.Path(file.filename or "rhp.pdf").name).strip(" .") or "rhp.pdf"
+    if not name.lower().endswith(".pdf"):
+        raise HTTPException(415, "PDF only")
     data = await file.read(MAX_UPLOAD + 1)
     if len(data) > MAX_UPLOAD:
-        raise HTTPException(413, "file exceeds 64 MB")
+        raise HTTPException(413, f"file exceeds {MAX_UPLOAD // (1024 * 1024)} MB")
+    if not data.startswith(b"%PDF-"):
+        raise HTTPException(415, "PDF only: the file does not start with a PDF signature")
+    job_id = "ANL-" + dt.datetime.now(dt.UTC).strftime("%Y%m%dT%H%M%S") + "-" + uuid.uuid4().hex[:6]
+    sub = "public" if confidentiality == "Public" else "private"
+    inputs = _job_dir(job_id) / "inputs"
+    dest = inputs / sub / name
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(data)
     import hashlib
-    import tempfile
 
+    import pymupdf
+
+    from tathya.eval.splits import HeldOutError
     from tathya.ingest.registry import QuarantineError, quarantine_check
 
-    name = pathlib.Path(file.filename or "upload").name.replace("..", "_")
-    ok, reason = True, ""
-    with tempfile.TemporaryDirectory() as td:
-        tmp = pathlib.Path(td) / name
-        tmp.write_bytes(data)
-        try:
-            quarantine_check(tmp)
-        except QuarantineError as e:
-            ok, reason = False, str(e)
     sha = hashlib.sha256(data).hexdigest()
-    AuditChain(VAR / "audit" / "audit.jsonl").append(actor=f"user:{who['user']}", action="upload" if ok else "upload_rejected",
-                                                     subject=name, after={"sha256": sha, "confidentiality": confidentiality,
-                                                                          "owner": owner}, reason=reason or "", version=1)
-    if not ok:
-        raise HTTPException(422, f"quarantine rejected the file: {reason}")
-    dest = ROOT / "inputs" / "uploads"
-    dest.mkdir(parents=True, exist_ok=True)
-    (dest / name).write_bytes(data)
-    (dest / f"{name}.meta.json").write_text(json.dumps({"source_owner": owner, "confidentiality": confidentiality,
-                                                        "version_date": version_date or None, "doc_type": doc_type or None,
-                                                        "uploaded_by": who["user"], "sha256": sha}))
-    return {"file": name, "sha256": sha, "bytes": len(data), "quarantine": "passed",
-            "next": "POST /api/runs to re-run the pipeline over inputs/"}
+    try:
+        quarantine_check(dest)
+        with pymupdf.open(dest) as pdf:
+            pages = pdf.page_count
+        if pages > MAX_PAGES:
+            raise QuarantineError(f"too many pages: {pages} (limit {MAX_PAGES})")
+    except (QuarantineError, HeldOutError) as e:
+        import shutil
+
+        shutil.rmtree(_job_dir(job_id), ignore_errors=True)
+        reason = "this file is a locked held-out RHP" if isinstance(e, HeldOutError) else str(e)
+        AuditChain(VAR / "audit" / "audit.jsonl").append(actor=f"user:{who['user']}", action="upload_rejected", subject=name,
+                                                         after={"sha256": sha}, reason=reason, version=1)
+        raise HTTPException(422, f"quarantine rejected the file: {reason}") from None
+    except Exception:  # noqa: BLE001 - unreadable PDF
+        import shutil
+
+        shutil.rmtree(_job_dir(job_id), ignore_errors=True)
+        raise HTTPException(422, "quarantine rejected the file: not a readable PDF") from None
+    meta = {"kind": "rhp", "source_owner": f"uploaded by {who['user']}", "confidentiality": confidentiality}
+    if sub == "public":
+        (inputs / "public" / "manifest.json").write_text(json.dumps([{"file": name, **meta}]))
+    else:
+        dest.with_name(name + ".meta.json").write_text(json.dumps({"source_owner": meta["source_owner"], "doc_type": "rhp",
+                                                                   "confidentiality": confidentiality}))
+    from tathya.pipeline import _load_config
+
+    cfg = _load_config()
+    cfg = {**cfg, "deal": {**cfg.get("deal", {}), "id": job_id, "issuer": f"Uploaded RHP ({name})", "board": board,
+                           "as_of": day.isoformat()}}
+    job = {"id": job_id, "status": "running", "stage": None, "file": name, "pages": pages, "sha256": sha, "board": board,
+           "as_of": day.isoformat(), "confidentiality": confidentiality, "by": who["user"],
+           "created": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+           "stages": [{"stage": s, "started_s": None} for s in STAGES]}
+    JOBS[job_id] = job
+    _save_job(job)
+    AuditChain(VAR / "audit" / "audit.jsonl").append(actor=f"user:{who['user']}", action="upload", subject=name,
+                                                     after={"sha256": sha, "pages": pages, "analysis": job_id,
+                                                            "confidentiality": confidentiality},
+                                                     reason="analyse a new RHP", version=1)
+    threading.Thread(target=_analyse, args=(job, inputs, cfg), name=f"analyse-{job_id}", daemon=True).start()
+    return job
+
+
+@app.get("/api/analyses/{job_id}")
+def analysis(job_id: str, who: dict = Depends(current)) -> dict:
+    if not re.fullmatch(r"ANL-\d{8}T\d{6}-[0-9a-f]{6}", job_id):
+        raise HTTPException(422, "malformed analysis id")
+    if job_id in JOBS:
+        return JOBS[job_id]
+    p = _job_dir(job_id) / "job.json"
+    if not p.exists():
+        raise HTTPException(404, "unknown analysis")
+    return json.loads(p.read_text())
 
 
 # ---------------------------------------------------------------- audit
 @app.get("/api/audit")
-def audit(who: dict = Depends(current), limit: int = 500) -> dict:
+def audit(who: dict = Depends(current), limit: int = 500, run: str | None = None) -> dict:
     ch = AuditChain(VAR / "audit" / "audit.jsonl")
     ok, seq, msg = AuditChain.verify(ch.events)
-    ev = [json.loads(e.model_dump_json()) for e in ch.events[-max(1, min(limit, 5000)):]]
+    ev = [json.loads(e.model_dump_json()) for e in ch.events]
+    if run:
+        rid = _load(run)["run_id"]
+        ev = [e for e in ev if rid in json.dumps(e, default=str)]
+    ev = ev[-max(1, min(limit, 5000)):]
     return {"intact": ok, "broken_at": seq, "message": msg, "events": len(ch.events), "head": ch.head, "items": ev[::-1]}
 
 
@@ -428,15 +776,15 @@ def audit_csv(who: dict = Depends(current)) -> Response:
 
 # ---------------------------------------------------------------- productivity & eval
 @app.post("/api/timing")
-def timing_record(body: TimingIn, who: dict = Depends(current)) -> dict:
-    return _act(_store().timing, _run(), body.subject, body.payload, who["user"], who["role"])
+def timing_record(body: TimingIn, run: str | None = None, who: dict = Depends(current)) -> dict:
+    return _act(_store().timing, _load(run), body.subject, body.payload, who["user"], who["role"])
 
 
 @app.get("/api/metrics/timing")
 def timing_metrics(who: dict = Depends(current)) -> dict:
     from tathya.review.timing import study, summary
 
-    run = _run()
+    run = _load(None)
     out = summary(_store().actions(run["run_id"]), run=run)  # for the current run's task lists and live review timer
     merged = study(_store(), VAR / "runs")
     study_file = ROOT / "eval" / "timing_study.json"  # a test excluded from the study, with its reason
@@ -456,11 +804,11 @@ def timing_metrics(who: dict = Depends(current)) -> dict:
 
 @app.get("/api/metrics/eval")
 def eval_metrics(who: dict = Depends(current)) -> dict:
+    """Evaluation on the reference deal's gold set (eval/metrics.json). `deal` names it, so a screen showing another
+    RHP can say that its accuracy has not been measured."""
     p = ROOT / "eval" / "metrics.json"
-    return json.loads(p.read_text()) if p.exists() else {}
+    if not p.exists():
+        return {}
+    from tathya.pipeline import _load_config
 
-
-@app.exception_handler(Exception)
-async def unhandled(request: Request, exc: Exception) -> JSONResponse:  # never leak stack traces
-    return JSONResponse({"detail": "internal error"}, status_code=500)
-
+    return {**json.loads(p.read_text()), "deal": _load_config().get("deal", {}).get("id")}

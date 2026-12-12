@@ -84,6 +84,8 @@ class RunResult:
     llm_stats: dict[str, Any] = field(default_factory=dict)
     per_doc_counts: dict[str, int] = field(default_factory=dict)
     consistency: list[dict] = field(default_factory=list)  # keep last: RunResult is built positionally
+    sections: dict[str, dict[str, list[int]]] = field(default_factory=dict)  # RHP section ranges per doc_id
+    origin: str = "pipeline"  # "pipeline" (reference deal) or "analysis" (an RHP uploaded in the app)
 
 
 def _load_config() -> dict[str, Any]:
@@ -232,14 +234,19 @@ def load_deal(deal: str) -> tuple[dict[str, Any], pathlib.Path, pathlib.Path]:
 
 
 def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, log=print,
-        deal: str | None = None) -> RunResult:
+        deal: str | None = None, cfg: dict[str, Any] | None = None, var: pathlib.Path | None = None,
+        progress=None, save_latest: bool = True, origin: str = "pipeline") -> RunResult:
+    """`progress(stage, detail)` is called as each stage starts: parse, locate, extract, verify (per document), then
+    calculate and policy. `cfg`/`var` run an uploaded RHP with its own deal config into a chosen var/ tree;
+    `save_latest=False` leaves var/runs/latest.json (the reference deal) untouched."""
     t0 = time.perf_counter()
+    step = progress or (lambda stage, detail="": None)
     if deal:
         cfg, inputs, var = load_deal(deal)
     else:
-        cfg = _load_config()
+        cfg = cfg or _load_config()
         inputs = pathlib.Path(inputs or ROOT / "inputs")
-        var = ROOT / "var"
+        var = var or ROOT / "var"
     run_id = dt.datetime.now(dt.UTC).strftime("RUN-%Y%m%dT%H%M%SZ")
     audit = AuditChain(var / "audit" / "audit.jsonl")
     docs, rejected = scan_inputs(inputs, var / "store")
@@ -253,6 +260,7 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
     book = ExceptionBook()
     per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]] = []
     counts: dict[str, int] = {}
+    sections: dict[str, dict[str, list[int]]] = {}
     seen_sha: set[str] = set()
     for d in docs:
         if d.use == "post_decision_excluded":
@@ -265,9 +273,16 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
         path = var / "store" / "originals" / f"{d.sha256}.pdf"
         if d.doc_type not in ("rhp", "prospectus", "price_band_ad", "anchor_filing", "exchange_notice"):
             continue
+        step("parse", d.filename)
         pages = parse_pdf(path, var / "cache", d.sha256, ocr=True)
         doc = Doc(d, pages, str(path))
-        recs = [verify_citation(r, doc) for r in extract_document(doc)]
+        if d.doc_type in ("rhp", "prospectus"):
+            step("locate", d.filename)
+            sections[d.doc_id] = {k: list(v) for k, v in doc.sections.ranges.items()}  # built once, reused by extractors
+        step("extract", d.filename)
+        raw = extract_document(doc)
+        step("verify", d.filename)
+        recs = [verify_citation(r, doc) for r in raw]
         for r in recs:  # a sentence picked to summarise the business or industry is a judgement, not a printed fact
             if r.field_id in REVIEWER_JUDGEMENT and r.validation_status == ValidationStatus.VERIFIED:
                 r.validation_status = ValidationStatus.NEEDS_REVIEW
@@ -353,6 +368,7 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
         if f.validation_status == ValidationStatus.VERIFIED and f.confidence < 0.7:
             book.add(ExceptionType.LOW_CONFIDENCE, Severity.MEDIUM, fid, f"Low confidence {f.confidence:.2f}")
     proposal = load_proposal(docs, cfg, inputs)
+    step("calculate", f"{len(facts)} fields")
     ms = compute_metrics(facts, proposal)
     for m in ms.records:
         if m.exception_status not in (CalcStatus.OK,):
@@ -360,6 +376,7 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
             book.add(ExceptionType.UNSUPPORTED_CALC, sev, m.metric_id,
                      f"{m.metric}: {m.exception_status.value}. {m.note}".strip())
     checks = certified_cross_checks(facts, ms, book)
+    step("policy", cfg["policy"]["file"])
     engine = PolicyEngine(ROOT / cfg["policy"]["file"])
     pol = engine.evaluate(policy_inputs(facts, ms, proposal), board=cfg["deal"]["board"])
     for t in pol.tests:
@@ -374,7 +391,8 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
                     rejected, facts, ms, pol, book, proposal, cfg, checks, llm_stats, counts)
     res.consistency = [{"id": c.id, "description": c.description, "fields": c.fields, "status": c.status,
                         "detail": c.detail} for c in consistency]
-    save_run(res, var / "runs")
+    res.sections, res.origin = sections, origin
+    save_run(res, var / "runs", latest=save_latest)
     return res
 
 
@@ -415,10 +433,11 @@ def engine_stamp() -> dict[str, Any]:
             "units": os.environ.get("TATHYA_UNITS", "on"), "gate": os.environ.get("TATHYA_GATE", "on")}
 
 
-def save_run(res: RunResult, out: pathlib.Path) -> pathlib.Path:
+def save_run(res: RunResult, out: pathlib.Path, latest: bool = True) -> pathlib.Path:
     out.mkdir(parents=True, exist_ok=True)
     payload = {
         "run_id": res.run_id, "started_at": res.started_at, "seconds": res.seconds, "config": res.config,
+        "origin": getattr(res, "origin", "pipeline"), "sections": getattr(res, "sections", {}),
         "engine": engine_stamp(),
         "documents": [d.model_dump(mode="json") for d in res.documents], "rejected": res.rejected,
         "facts": {k: v.model_dump(mode="json") for k, v in sorted(res.facts.items())},
@@ -434,7 +453,8 @@ def save_run(res: RunResult, out: pathlib.Path) -> pathlib.Path:
     }
     p = out / f"{res.run_id}.json"
     p.write_text(json.dumps(payload, indent=1, default=_jsonable, ensure_ascii=False))
-    (out / "latest.json").write_text(p.read_text())
+    if latest:
+        (out / "latest.json").write_text(p.read_text())
     return p
 
 

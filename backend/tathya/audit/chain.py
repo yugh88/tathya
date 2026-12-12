@@ -6,9 +6,11 @@ Storage-agnostic: works on a list (tests), JSONL file (local) or DB rows (API).
 """
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
 import pathlib
+import threading
 from collections.abc import Iterable
 from decimal import Decimal
 from typing import Any
@@ -16,6 +18,7 @@ from typing import Any
 from tathya.models import AuditEvent
 
 GENESIS = "0" * 64
+_APPEND = threading.Lock()  # one writer at a time in this process; flock below covers other processes
 
 
 def _default(o: Any) -> Any:
@@ -37,6 +40,23 @@ def compute_hash(ev: AuditEvent) -> str:
     return hashlib.sha256(ev.prev_hash.encode() + canonical(ev)).hexdigest()
 
 
+def _last_event(f) -> AuditEvent | None:
+    """Last event in an open JSONL file (reads backwards from the end, not the whole file)."""
+    f.seek(0, 2)
+    end = f.tell()
+    if end == 0:
+        return None
+    step, pos = 4096, end
+    while pos > 0:
+        pos = max(0, pos - step)
+        f.seek(pos)
+        lines = [ln for ln in f.read(end - pos).split(b"\n") if ln.strip()]  # bytes: a seek never splits a character
+        if len(lines) >= 2 or pos == 0:
+            return AuditEvent.model_validate_json(lines[-1].decode()) if lines else None
+        step *= 2
+    return None
+
+
 class AuditChain:
     def __init__(self, path: str | pathlib.Path | None = None):
         self.path = pathlib.Path(path) if path else None
@@ -51,13 +71,24 @@ class AuditChain:
         return self.events[-1].hash if self.events else GENESIS
 
     def append(self, **kw: Any) -> AuditEvent:
-        ev = AuditEvent(seq=len(self.events) + 1, prev_hash=self.head, **kw)
-        ev.hash = compute_hash(ev)
+        if not self.path:
+            ev = AuditEvent(seq=len(self.events) + 1, prev_hash=self.head, **kw)
+            ev.hash = compute_hash(ev)
+            self.events.append(ev)
+            return ev
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with _APPEND, self.path.open("a+b") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)  # the file, not this object's memory, is the chain: chain from its last event
+            try:
+                last = _last_event(f)
+                ev = AuditEvent(seq=(last.seq if last else 0) + 1, prev_hash=last.hash if last else GENESIS, **kw)
+                ev.hash = compute_hash(ev)
+                f.seek(0, 2)
+                f.write((ev.model_dump_json() + "\n").encode())
+                f.flush()
+            finally:
+                fcntl.flock(f, fcntl.LOCK_UN)
         self.events.append(ev)
-        if self.path:
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            with self.path.open("a") as f:
-                f.write(ev.model_dump_json() + "\n")
         return ev
 
     @staticmethod

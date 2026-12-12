@@ -17,6 +17,7 @@ from tathya.audit.chain import AuditChain
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 
 ROLES = {"analyst", "reviewer", "approver", "auditor"}
+VALUE_KINDS = ("correct", "mark_na", "resolve")  # actions that change a value: each creates a new run version
 CAN = {
     "correct": {"analyst", "reviewer"},
     "mark_na": {"analyst", "reviewer"},
@@ -26,6 +27,7 @@ CAN = {
     "section_status": {"reviewer"},
     "approve": {"approver"},
     "timing": {"analyst", "reviewer", "approver"},
+    "suggest": {"analyst", "reviewer"},  # ask the model for a NOT FOUND field: the answer is queued, never applied
 }
 
 
@@ -46,6 +48,7 @@ class Action:
     after: Any = None
     reason: str = ""
     version: int = 1
+    run_version: int | None = None  # the run version this action created (value changes) or acted on (the rest)
 
 
 class ReviewStore:
@@ -88,13 +91,16 @@ class ReviewStore:
         if role not in CAN.get(kind, set()):
             raise ReviewError(f"role '{role}' may not '{kind}'")
         prior = self.versions(run_id, subject)
+        run_acts = self.actions(run_id)
+        cur = 1 + sum(1 for p in run_acts if p.kind in VALUE_KINDS)
         a = Action(seq=len(self.actions()) + 1, run_id=run_id, kind=kind, subject=subject, user=user, role=role,
                    timestamp=dt.datetime.now(dt.UTC).isoformat().replace("+00:00", "Z"), before=before, after=after,
-                   reason=reason, version=(max((p.version for p in prior), default=1) + 1) if kind != "comment" else 1)
+                   reason=reason, version=(max((p.version for p in prior), default=1) + 1) if kind != "comment" else 1,
+                   run_version=cur + 1 if kind in VALUE_KINDS else cur)
         with self.path.open("a") as fh:
             fh.write(json.dumps(a.__dict__, default=str) + "\n")
         self.audit.append(actor=f"user:{user}", action=f"review:{kind}", subject=subject, before=before, after=after,
-                          reason=reason, version=a.version, page_or_section=run_id)
+                          reason=reason, version=a.version, page_or_section=f"{run_id} v{a.run_version}")
         return a
 
     def correct(self, run: dict, field_id: str, new_value: str, reason: str, user: str, role: str) -> Action:
@@ -144,6 +150,18 @@ class ReviewStore:
     def comment(self, run: dict, subject: str, text: str, user: str, role: str) -> Action:
         return self._append(run["run_id"], "comment", subject, user, role, None, text, "")
 
+    def suggest(self, run: dict, field_id: str, answer: dict, user: str, role: str) -> Action:
+        """A model's answer for a NOT FOUND field, put in the review queue. It changes no value and creates no version:
+        a person applies it with a correction (maker) that an approver then checks (checker)."""
+        self._authorize("suggest", role)
+        f = run["facts"].get(field_id)
+        if f is None:
+            raise ReviewError(f"unknown field {field_id}")
+        if f.get("value") is not None:
+            raise ReviewError(f"{field_id} already has a value; the model is asked only for NOT FOUND fields")
+        return self._append(run["run_id"], "suggest", field_id, user, role, None, answer,
+                            "model answer for a NOT FOUND field, queued for review")
+
     def section_status(self, run: dict, section: str, status: str, user: str, role: str, reason: str = "") -> Action:
         self._authorize("section_status", role)
         if status not in ("draft", "reviewed", "returned"):
@@ -181,11 +199,17 @@ class ReviewStore:
             payload = {}
         return self._append(run["run_id"], "timing", subject, user, role, None, payload, "team time study")
 
-    def approve(self, run: dict, user: str, role: str, reason: str = "") -> Action:
+    def approve(self, run: dict, user: str, role: str, reason: str = "", version: int | None = None) -> Action:
+        """Approve the run at its current version. `version` is the version the approver was looking at: if the run
+        has moved on since, the approval is refused (approve what you saw, never a later edit)."""
         self._authorize("approve", role)
-        makers = {a.user for a in self.actions(run["run_id"]) if a.kind in ("correct", "resolve", "section_status", "mark_na", "accept")}
+        acts = self.actions(run["run_id"])
+        makers = {a.user for a in acts if a.kind in ("correct", "resolve", "section_status", "mark_na", "accept")}
         if user in makers:
             raise ReviewError("maker-checker: the approver must not have edited or reviewed this run")
+        cur = 1 + sum(1 for a in acts if a.kind in VALUE_KINDS)
+        if version is not None and version != cur:
+            raise ReviewError(f"stale: you are approving version {version} but the current version is {cur}")
         if run["policy"]["blocked"]:
             # approval of the *draft for IC circulation* is allowed; the investment conclusion stays human-only
             reason = (reason + " | ").lstrip(" |") + "policy conclusion BLOCKED: approved for IC circulation as draft only"

@@ -14,6 +14,9 @@ export default {
   reactStrictMode: true,
   devIndicators: false,
   poweredByHeader: false,
+  async redirects() { // the old five-stage screens: their content now lives in a run workspace
+    return [{ source: "/deal/:path*", destination: "/", permanent: false }];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: [
       { key: "Content-Security-Policy", value: csp },

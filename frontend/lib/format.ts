@@ -31,9 +31,3 @@ export function periodLabel(p?: string | null): string {
   if (at) return `as at ${m[+at[2] - 1]}-${at[1]}`;
   return p;
 }
-
-export const STATUS_TONE: Record<string, string> = {
-  PASS: "pass", FAIL: "fail", CONDITIONAL: "cond", MANUAL_REVIEW: "manual",
-  verified: "pass", needs_review: "cond", conflict: "fail", not_found: "fail", rejected: "fail", corrected: "ai",
-  critical: "fail", high: "fail", medium: "cond", low: "muted", open: "cond", resolved: "pass",
-};

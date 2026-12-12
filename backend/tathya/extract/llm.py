@@ -306,8 +306,10 @@ def _gap_prompt(doc: Doc, pages: list[int], spec: str) -> str:
 
 
 def llm_gap_fill(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], have: set[str], gateway: ModelGateway,
-                 max_calls: int = 12, log=print) -> tuple[list[tuple[Doc, list[ExtractedFieldRecord]]], dict[str, Any]]:
-    """Ask the model only for what the deterministic pass did not find. Public RHPs only (gateway enforces it)."""
+                 max_calls: int = 12, log=print, only: set[str] | None = None,
+                 ) -> tuple[list[tuple[Doc, list[ExtractedFieldRecord]]], dict[str, Any]]:
+    """Ask the model only for what the deterministic pass did not find. Public RHPs only (gateway enforces it).
+    `only` restricts the request to those GAP_FIELDS (the reviewer app's "find with the model"): no statement reads."""
     from tathya.extract.common import fy_of
     from tathya.numbers import SCALES, detect_scale
 
@@ -320,7 +322,7 @@ def llm_gap_fill(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], have: se
         jobs: list[tuple[list[int], str, Any]] = []
         groups: dict[str, list[str]] = defaultdict(list)
         for fid, (loc, *_r) in GAP_FIELDS.items():
-            if fid not in have:
+            if fid not in have and (only is None or fid in only):
                 groups[loc].append(fid)
         for loc, fids in groups.items():
             pages = _locate(doc, loc)
@@ -329,7 +331,7 @@ def llm_gap_fill(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], have: se
                 spec = ("Return a JSON object with exactly these keys; each value is null or "
                         '{"value": "<as printed>", "quote": "<verbatim>", "page": <n>}:\n' + items)
                 jobs.append((pages, spec, ("fields", fids)))
-        for kind, rows in STATEMENT_ROWS.items():
+        for kind, rows in ({} if only is not None else STATEMENT_ROWS).items():
             if all(any(h.startswith(k + "@") for h in have) for k in rows) and sum(
                     h.split("@")[0] in rows for h in have) >= 3 * len(rows):
                 continue  # statement already read deterministically
@@ -349,6 +351,7 @@ def llm_gap_fill(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], have: se
                     + per_rule + ". Keys:\n" + items)
             jobs.append((pages, spec, ("rows", kind)))
         for pages, spec, (mode, arg) in jobs[:max_calls]:
+            stats.setdefault("pages_sent", []).extend(pages)  # pages offered to the model (public RHP), for the audit
             try:
                 data = gateway.extract_json([doc.record], _gap_prompt(doc, pages, spec))
             except EgressBlocked as e:
