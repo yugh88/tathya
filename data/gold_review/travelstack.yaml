@@ -1,0 +1,21 @@
+deal: travelstack
+split: dev
+board: mainboard
+labelled_by: "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)"
+reviewed_by: "Claude Code: values that matched the rules engine accepted after reading the page line; every disagreement or gap decided against the page text (overrides below)"
+reviewed_on: "2026-12-12"
+accept_located: true
+overrides:
+  fresh_issue_shares: {absent: "Fresh issue stated only as an amount (up to ₹2,000.00 million); share count [●]. 26,437,236 in the draft is the OFS."}
+  ofs_shares: {expected: "26437236", page: 1, printed: "26,437,236", quote_find: "26,437,236", why: "cover table total OFS = 8,700,000 promoter + 17,737,236 investor (p4)"}
+  qib_portion_pct: {expected: "75", page: 4, quote_find: "not less than 75% of the Offer", why: "Regulation 6(2) issue: not less than 75% to QIBs"}
+  post_offer_shares: {absent: "[●] (fresh issue is amount-based; depends on the offer price)."}
+  promoter_group_pre_shares: {expected: "37202720", page: 141, printed: "37,202,720", quote_find: "37,202,720", why: "Shareholding pattern (A) Promoter and Promoter Group; 36,502,620 in the draft is the promoters alone (p133)"}
+  peer_pe_avg: {absent: "RHP states there are no listed comparable companies (Basis for Offer Price, p165)."}
+  company_receives_proceeds: {expected_contains: ["Yes"], page: 1, quote_find: "2,000.00 million", why: "Fresh issue up to ₹2,000.00 million"}
+  risk_02: {expected_contains: ["performance and reliability"], page: 30, quote_find: "performance and reliabil", why: "apostrophe style differs between extractors"}
+  pbt@FY2025: {expected: "-62710000", page: 78, printed: "(62.71)", quote_find: "(62.71)", why: "line V, profit before tax after exceptional items; the draft took line III"}
+  total_equity@FY2024: {expected: "-5728080000", page: 76, printed: "(5,728.08)", quote_find: "(5,728.08)", why: "Total equity (C), negative"}
+  price_band_low: {absent: "[●] in the RHP"}
+  price_band_high: {absent: "[●] in the RHP"}
+  lot_size: {absent: "[●] in the RHP"}

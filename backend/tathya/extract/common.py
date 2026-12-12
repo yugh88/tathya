@@ -105,10 +105,18 @@ def table_row(page: Page, label_rx: str, ncols: int, max_label_lines: int = 2, o
         ln = lines[i]
         label_lines = 1
         if not rx.search(normalise(ln)):
-            nxt = lines[i + 1] if i + 1 < len(lines) else ""
-            if not nxt or try_num(nxt) is not None or not rx.search(normalise(ln + " " + nxt)):
+            # a label wrapped over several text lines ("Revenue / from / operations"): join up to 5 number-free lines
+            joined, k = ln, i + 1
+            while k < len(lines) and k - i < 5 and lines[k].strip() and try_num(lines[k]) is None:
+                joined += " " + lines[k]
+                k += 1
+                if rx.search(normalise(joined)):
+                    break
+            else:
                 continue
-            label_lines = 2
+            if not rx.search(normalise(joined)):
+                continue
+            label_lines = k - i
         seen += 1
         if seen < occurrence:
             continue

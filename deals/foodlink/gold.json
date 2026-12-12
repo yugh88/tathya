@@ -1,0 +1,632 @@
+{
+ "case": "foodlink_RHP.pdf (mainboard)",
+ "labelled_by": "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)",
+ "reviewed_by": "Claude Code: values that matched the rules engine accepted after reading the page line; every disagreement or gap decided against the page text (overrides below)",
+ "labelled_on": "2026-12-12",
+ "status": "corpus gold: critical mandatory fields; team-reviewed, not an organiser answer key",
+ "split": "dev",
+ "rhp_sha256": "aea74a0811bdf223c4373a0c03d8b48e811fb76f9e7f2345810e188adc2e00f9",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending: random 10% hand check by the team",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "doc": "foodlink_RHP.pdf",
+   "page": 1,
+   "quote": "FOODLINK F&B HOLDINGS (INDIA) LIMITED",
+   "expected_contains": [
+    "FOODLINK F&B HOLDINGS (INDIA) LIMITED"
+   ]
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "doc": "foodlink_RHP.pdf",
+   "page": 1,
+   "quote": "Corporate Identity Number: U74120MH2015PLC269627",
+   "expected_contains": [
+    "U74120MH2015PLC269627"
+   ]
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "doc": "foodlink_RHP.pdf",
+   "page": 1,
+   "quote": "OUR PROMOTER: SANJAY MANOHAR VAZIRANI",
+   "expected_contains": [
+    "SANJAY MANOHAR VAZIRANI"
+   ]
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "doc": "foodlink_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Built Offer",
+   "expected_contains": [
+    "Book Built"
+   ]
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 1,
+   "quote": "value ₹ 2 each",
+   "expected": "2",
+   "unit": "INR/share",
+   "printed": "2"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "absent",
+   "note": "Fresh issue stated only as an amount (up to ₹1,920.00 million); share count [●]."
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 1,
+   "quote": "Up to 8,835,382",
+   "expected": "8835382",
+   "unit": "shares",
+   "printed": "8835382"
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "doc": "foodlink_RHP.pdf",
+   "page": 2,
+   "quote": "email and telephone equirus capital limited (formerly known as equirus capital private limited) jenny bagrecha / jamila vadgamwala email: foodlink.ipo@equirus.com tel: +91 22 4332 0724 jm financial limited prachee dhuri email: foodlink.ipo@jmfl.com tel: +91 22 6630 3030 registrar",
+   "expected_contains": [
+    "Equirus Capital Limited",
+    "JM Financial Limited"
+   ]
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "doc": "foodlink_RHP.pdf",
+   "page": 2,
+   "quote": " bid/offer opens on thursday, november 26, 2026 bid/offer closes on monday, november 30, 2026^ * the anchor investor bidding date shall be one working day prior to the bid/ offer opening date. ^ upi mandate end time and date shall be at 5:00 pm on the bid/offer closing date.",
+   "expected_contains": [
+    "Thursday, November 26, 2026"
+   ]
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "doc": "foodlink_RHP.pdf",
+   "page": 2,
+   "quote": "bid/offer closes on monday, november 30, 2026^ * the anchor investor bidding date shall be one working day prior to the bid/ offer opening date. ^ upi mandate end time and date shall be at 5:00 pm on the bid/offer closing date.",
+   "expected_contains": [
+    "Monday, November 30, 2026"
+   ]
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 3,
+   "quote": "the SEBI ICDR Regulations, through the Book Building Process wherein in terms of Regulation 32(2) of the SEBI ICDR Regulations, not less than 75% of the Offer shall be available for allocation on a proportionate basis to Qualified Institutional Buyers",
+   "expected": "75",
+   "unit": "%",
+   "printed": "75"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "text",
+   "doc": "foodlink_RHP.pdf",
+   "page": 3,
+   "quote": "OF FACE VALUE OF ₹ 2 EACH (THE “OFFERED SHARES”) AGGREGATING UP TO ₹ [●] MILLION (THE “OFFER FOR SALE”), COMPRISING UP TO 2,286,446 EQUITY SHARES OF FACE VALUE OF ₹ 2 EACH",
+   "expected_contains": [
+    "2286446"
+   ]
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 113,
+   "quote": "52,298,600 Equity Shares of face value of ₹ 2 each",
+   "expected": "52298600",
+   "unit": "shares",
+   "printed": "52,298,600"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "absent",
+   "note": "[●] (fresh issue is amount-based; depends on the offer price)."
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 141,
+   "quote": "33,155,985",
+   "expected": "33155985",
+   "unit": "shares",
+   "printed": "33,155,985"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "absent",
+   "note": "RHP states there are no listed companies with a similar business model (Basis for Offer Price, p184)."
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "doc": "foodlink_RHP.pdf",
+   "page": 155,
+   "quote": "Funding of capital expenditure towards setting up one new centralized kitchen (“Proposed Centralized Kitchen”) by",
+   "expected_contains": [
+    "Funding of capital expenditure towards setting"
+   ]
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "doc": "foodlink_RHP.pdf",
+   "page": 1,
+   "quote": "1,920.00",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "Fresh issue up to ₹1,920.00 million"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "doc": "foodlink_RHP.pdf",
+   "page": 27,
+   "quote": "We have not yet identified any location for opening the Proposed Centralized Kitchen, the Proposed Banquets, and",
+   "expected_contains": [
+    "We have not yet identified any"
+   ]
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "doc": "foodlink_RHP.pdf",
+   "page": 28,
+   "quote": "We have not yet placed orders in relation to the capital expenditure for setting up the Proposed Centralized Kitchen,",
+   "expected_contains": [
+    "We have not yet placed orders"
+   ]
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "doc": "foodlink_RHP.pdf",
+   "page": 29,
+   "quote": "tralized kitchen by our company; (ii) funding of capital expenditure towards setting up the proposed banquets by our company; and (iii) investment in foodlink global restaurants & catering services llc, our material subsidiary, for funding of capital expenditure towards setting u",
+   "expected_contains": [
+    "Our Company and certain of our"
+   ]
+  },
+  {
+   "field_id": "revenue_ops@6M-2026-09-30",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "2,198.25",
+   "expected": "2198250000.00",
+   "unit": "INR",
+   "printed": "2,198.25",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "5,674.99",
+   "expected": "5674990000.00",
+   "unit": "INR",
+   "printed": "5,674.99",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "4,508.61",
+   "expected": "4508610000.00",
+   "unit": "INR",
+   "printed": "4,508.61",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "3,771.93",
+   "expected": "3771930000.00",
+   "unit": "INR",
+   "printed": "3,771.93",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pat@6M-2026-09-30",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "(161.50)",
+   "expected": "-161500000.00",
+   "unit": "INR",
+   "printed": "-161.50",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "291.07",
+   "expected": "291070000.00",
+   "unit": "INR",
+   "printed": "291.07",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "142.61",
+   "expected": "142610000.00",
+   "unit": "INR",
+   "printed": "142.61",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "(153.52)",
+   "expected": "-153520000.00",
+   "unit": "INR",
+   "printed": "-153.52",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pbt@6M-2026-09-30",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "(143.05)",
+   "expected": "-143050000.00",
+   "unit": "INR",
+   "printed": "-143.05",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "289.96",
+   "expected": "289960000.00",
+   "unit": "INR",
+   "printed": "289.96",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "120.31",
+   "expected": "120310000.00",
+   "unit": "INR",
+   "printed": "120.31",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "(184.45)",
+   "expected": "-184450000.00",
+   "unit": "INR",
+   "printed": "-184.45",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "finance_costs@6M-2026-09-30",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "63.46",
+   "expected": "63460000.00",
+   "unit": "INR",
+   "printed": "63.46",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "131.79",
+   "expected": "131790000.00",
+   "unit": "INR",
+   "printed": "131.79",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "128.60",
+   "expected": "128600000.00",
+   "unit": "INR",
+   "printed": "128.60",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "110.81",
+   "expected": "110810000.00",
+   "unit": "INR",
+   "printed": "110.81",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "dep_amort@6M-2026-09-30",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "264.66",
+   "expected": "264660000.00",
+   "unit": "INR",
+   "printed": "264.66",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "410.15",
+   "expected": "410150000.00",
+   "unit": "INR",
+   "printed": "410.15",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "410.94",
+   "expected": "410940000.00",
+   "unit": "INR",
+   "printed": "410.94",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "409.71",
+   "expected": "409710000.00",
+   "unit": "INR",
+   "printed": "409.71",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_basic@6M-2026-09-30",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "(3.09)",
+   "expected": "-3.09",
+   "unit": "INR/share",
+   "printed": "-3.09",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "5.58",
+   "expected": "5.58",
+   "unit": "INR/share",
+   "printed": "5.58",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "2.88",
+   "expected": "2.88",
+   "unit": "INR/share",
+   "printed": "2.88",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "(3.10)",
+   "expected": "-3.1",
+   "unit": "INR/share",
+   "printed": "-3.10",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_diluted@6M-2026-09-30",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "(3.09)",
+   "expected": "-3.09",
+   "unit": "INR/share",
+   "printed": "-3.09",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "5.48",
+   "expected": "5.48",
+   "unit": "INR/share",
+   "printed": "5.48",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "2.83",
+   "expected": "2.83",
+   "unit": "INR/share",
+   "printed": "2.83",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 96,
+   "quote": "(3.10)",
+   "expected": "-3.1",
+   "unit": "INR/share",
+   "printed": "-3.10",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_equity@AT-2026-09-30",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 94,
+   "quote": "2,160.14",
+   "expected": "2160140000.00",
+   "unit": "INR",
+   "printed": "2,160.14",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 94,
+   "quote": "2,293.54",
+   "expected": "2293540000.00",
+   "unit": "INR",
+   "printed": "2,293.54",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 94,
+   "quote": "1,062.20",
+   "expected": "1062200000.00",
+   "unit": "INR",
+   "printed": "1,062.20",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 94,
+   "quote": "795.90",
+   "expected": "795900000.00",
+   "unit": "INR",
+   "printed": "795.90",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "cash@AT-2026-09-30",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 94,
+   "quote": "234.15",
+   "expected": "234150000.00",
+   "unit": "INR",
+   "printed": "234.15",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 94,
+   "quote": "231.27",
+   "expected": "231270000.00",
+   "unit": "INR",
+   "printed": "231.27",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 94,
+   "quote": "63.70",
+   "expected": "63700000.00",
+   "unit": "INR",
+   "printed": "63.70",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "foodlink_RHP.pdf",
+   "page": 94,
+   "quote": "111.16",
+   "expected": "111160000.00",
+   "unit": "INR",
+   "printed": "111.16",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  }
+ ]
+}

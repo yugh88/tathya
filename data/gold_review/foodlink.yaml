@@ -1,0 +1,15 @@
+deal: foodlink
+split: dev
+board: mainboard
+labelled_by: "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)"
+reviewed_by: "Claude Code: values that matched the rules engine accepted after reading the page line; every disagreement or gap decided against the page text (overrides below)"
+reviewed_on: "2026-12-12"
+accept_located: true
+overrides:
+  fresh_issue_shares: {absent: "Fresh issue stated only as an amount (up to ₹1,920.00 million); share count [●]."}
+  post_offer_shares: {absent: "[●] (fresh issue is amount-based; depends on the offer price)."}
+  peer_pe_avg: {absent: "RHP states there are no listed companies with a similar business model (Basis for Offer Price, p184)."}
+  company_receives_proceeds: {expected_contains: ["Yes"], page: 1, quote_find: "1,920.00", why: "Fresh issue up to ₹1,920.00 million"}
+  price_band_low: {absent: "[●] in the RHP"}
+  price_band_high: {absent: "[●] in the RHP"}
+  lot_size: {absent: "[●] in the RHP"}

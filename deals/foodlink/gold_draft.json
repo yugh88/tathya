@@ -1,0 +1,938 @@
+{
+ "deal": "foodlink",
+ "rhp": "foodlink_RHP.pdf",
+ "rhp_sha256": "aea74a0811bdf223c4373a0c03d8b48e811fb76f9e7f2345810e188adc2e00f9",
+ "drafted_on": "2026-12-12",
+ "drafted_by": "model bootstrap: mlx/mlx-community/Qwen2.5-7B-Instruct-4bit",
+ "seconds": 3480.7,
+ "calls": 42,
+ "sections": {
+  "definitions": [
+   6,
+   26
+  ],
+  "risk_factors": [
+   27,
+   88
+  ],
+  "the_offer": [
+   89,
+   92
+  ],
+  "summary_financials": [
+   93,
+   103
+  ],
+  "general_information": [
+   104,
+   112
+  ],
+  "capital_structure": [
+   113,
+   154
+  ],
+  "objects": [
+   155,
+   179
+  ],
+  "basis_price": [
+   180,
+   185
+  ],
+  "tax_benefits": [
+   186,
+   194
+  ],
+  "industry": [
+   195,
+   234
+  ],
+  "business": [
+   235,
+   260
+  ],
+  "regulations": [
+   261,
+   267
+  ],
+  "history": [
+   268,
+   279
+  ],
+  "management": [
+   280,
+   299
+  ],
+  "promoters": [
+   300,
+   302
+  ],
+  "dividend": [
+   303,
+   303
+  ],
+  "restated_financials": [
+   304,
+   366
+  ],
+  "other_financial": [
+   367,
+   368
+  ],
+  "capitalisation": [
+   369,
+   369
+  ],
+  "indebtedness": [
+   370,
+   372
+  ],
+  "mdna": [
+   373,
+   407
+  ],
+  "approvals": [
+   408,
+   425
+  ],
+  "group_companies": [
+   426,
+   427
+  ],
+  "regulatory_disclosures": [
+   428,
+   440
+  ],
+  "terms": [
+   441,
+   446
+  ],
+  "offer_structure": [
+   447,
+   449
+  ],
+  "offer_procedure": [
+   450,
+   488
+  ],
+  "material_contracts": [
+   489,
+   491
+  ],
+  "declaration": [
+   492,
+   505
+  ]
+ },
+ "status": "DRAFT: not gold until each value is reviewed against its page",
+ "fields": {
+  "company_name": {
+   "field_id": "company_name",
+   "printed": "FOODLINK F&B HOLDINGS (INDIA) LIMITED",
+   "page": 1,
+   "quote": "FOODLINK F&B HOLDINGS (INDIA) LIMITED",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "cin": {
+   "field_id": "cin",
+   "printed": "U74120MH2015PLC269627",
+   "page": 1,
+   "quote": "Corporate Identity Number: U74120MH2015PLC269627",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "promoters": {
+   "field_id": "promoters",
+   "printed": "SANJAY MANOHAR VAZIRANI",
+   "page": 1,
+   "quote": "OUR PROMOTER: SANJAY MANOHAR VAZIRANI",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "issue_type": {
+   "field_id": "issue_type",
+   "printed": "Book Built",
+   "page": 1,
+   "quote": "100% Book Built Offer",
+   "status": "derived_from_cover"
+  },
+  "face_value": {
+   "field_id": "face_value",
+   "printed": "2",
+   "page": 1,
+   "quote": "value ₹ 2 each",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "fresh_issue_shares": {
+   "field_id": "fresh_issue_shares",
+   "printed": "1920000000",
+   "page": 1,
+   "quote": null,
+   "status": "not_located: value not found verbatim on any page shown",
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "ofs_shares": {
+   "field_id": "ofs_shares",
+   "printed": "8835382",
+   "page": 1,
+   "quote": "Up to 8,835,382",
+   "status": "located_on_page",
+   "model_page": 1,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "brlms": {
+   "field_id": "brlms",
+   "printed": "Equirus Capital Limited, JM Financial Limited",
+   "page": 2,
+   "quote": "email and telephone equirus capital limited (formerly known as equirus capital private limited) jenny bagrecha / jamila vadgamwala email: foodlink.ipo@equirus.com tel: +91 22 4332 0724 jm financial limited prachee dhuri email: foodlink.ipo@jmfl.com tel: +91 22 6630 3030 registrar",
+   "status": "located_on_page",
+   "model_page": 2,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "bid_open_date": {
+   "field_id": "bid_open_date",
+   "printed": "Thursday, November 26, 2026",
+   "page": 2,
+   "quote": " bid/offer opens on thursday, november 26, 2026 bid/offer closes on monday, november 30, 2026^ * the anchor investor bidding date shall be one working day prior to the bid/ offer opening date. ^ upi mandate end time and date shall be at 5:00 pm on the bid/offer closing date.",
+   "status": "located_on_page",
+   "model_page": 2,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "bid_close_date": {
+   "field_id": "bid_close_date",
+   "printed": "Monday, November 30, 2026",
+   "page": 2,
+   "quote": "bid/offer closes on monday, november 30, 2026^ * the anchor investor bidding date shall be one working day prior to the bid/ offer opening date. ^ upi mandate end time and date shall be at 5:00 pm on the bid/offer closing date.",
+   "status": "located_on_page",
+   "model_page": 2,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "qib_portion_pct": {
+   "field_id": "qib_portion_pct",
+   "printed": "75",
+   "page": 3,
+   "quote": "the SEBI ICDR Regulations, through the Book Building Process wherein in terms of Regulation 32(2) of the SEBI ICDR Regulations, not less than 75% of the Offer shall be available for allocation on a proportionate basis to Qualified Institutional Buyers",
+   "status": "located_on_page",
+   "model_page": 3,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "promoter_ofs_row_01": {
+   "field_id": "promoter_ofs_row_01",
+   "printed": "2286446",
+   "page": 3,
+   "quote": "OF FACE VALUE OF ₹ 2 EACH (THE “OFFERED SHARES”) AGGREGATING UP TO ₹ [●] MILLION (THE “OFFER FOR SALE”), COMPRISING UP TO 2,286,446 EQUITY SHARES OF FACE VALUE OF ₹ 2 EACH",
+   "status": "located_on_page",
+   "model_page": 3,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "price_band_low": {
+   "field_id": "price_band_low",
+   "printed": "2",
+   "page": 3,
+   "quote": "THE FACE VALUE OF THE EQUITY SHARES IS ₹ 2 EACH AND THE OFFER PRICE IS [●] TIMES THE FACE VALUE OF THE EQUITY SHARES. THE PRICE BAND, AND THE MINIMUM BID LOT SIZE WILL BE DECIDED",
+   "status": "located_on_page",
+   "model_page": 3,
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "price_band_high": {
+   "field_id": "price_band_high",
+   "printed": "4",
+   "page": 3,
+   "quote": null,
+   "status": "not_located: value not found verbatim on any page shown",
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "lot_size": {
+   "field_id": "lot_size",
+   "printed": "1",
+   "page": 3,
+   "quote": null,
+   "status": "not_located: value not found verbatim on any page shown",
+   "pages_shown": [
+    1,
+    2,
+    3
+   ]
+  },
+  "pre_offer_shares": {
+   "field_id": "pre_offer_shares",
+   "printed": "52,298,600",
+   "page": 113,
+   "quote": "52,298,600 Equity Shares of face value of ₹ 2 each",
+   "status": "located_on_page",
+   "model_page": 113,
+   "pages_shown": [
+    113,
+    130,
+    138,
+    141
+   ]
+  },
+  "post_offer_shares": {
+   "field_id": "post_offer_shares",
+   "printed": "61,133,982",
+   "page": 113,
+   "quote": null,
+   "status": "not_located: value not found verbatim on any page shown",
+   "pages_shown": [
+    113,
+    130,
+    138,
+    141
+   ]
+  },
+  "promoter_group_pre_shares": {
+   "field_id": "promoter_group_pre_shares",
+   "printed": "33,155,985",
+   "page": 141,
+   "quote": "33,155,985",
+   "status": "located_on_page",
+   "model_page": 141,
+   "pages_shown": [
+    113,
+    130,
+    138,
+    141
+   ]
+  },
+  "peer_pe_avg": {
+   "field_id": "peer_pe_avg",
+   "status": "model_null",
+   "pages_shown": [
+    180,
+    181
+   ]
+  },
+  "objects_of_offer": {
+   "field_id": "objects_of_offer",
+   "printed": "Funding of capital expenditure towards setting up one new centralized kitchen, funding of capital expenditure towards setting up two new banquets, investment in Foodlink Global Restaurants & Catering Services LLC for funding of capital expenditure towards setting up four new casual dining restaurants, repayment or prepayment, in full or in part, of all or a portion of certain outstanding borrowings availed by our Company and FGRCS, and general corporate purposes",
+   "page": 155,
+   "quote": "Funding of capital expenditure towards setting up one new centralized kitchen (“Proposed Centralized Kitchen”) by",
+   "status": "located_on_page",
+   "model_page": 155,
+   "pages_shown": [
+    155,
+    179
+   ]
+  },
+  "company_receives_proceeds": {
+   "field_id": "company_receives_proceeds",
+   "printed": "No",
+   "page": null,
+   "quote": null,
+   "status": "derived_from_cover: REVIEW",
+   "note": "no fresh issue found on the cover"
+  },
+  "risk_01": {
+   "field_id": "risk_01",
+   "printed": "We have not yet identified any location for opening the Proposed Centralized Kitchen, the Proposed Banquets, and the Proposed Casual Dining Restaurants for which Net Proceeds are being raised.",
+   "page": 27,
+   "quote": "We have not yet identified any location for opening the Proposed Centralized Kitchen, the Proposed Banquets, and",
+   "status": "located_on_page",
+   "model_page": 27,
+   "pages_shown": [
+    27,
+    28,
+    29
+   ]
+  },
+  "risk_02": {
+   "field_id": "risk_02",
+   "printed": "We have not yet placed orders in relation to the capital expenditure for setting up the Proposed Centralized Kitchen, the Proposed Banquets by our Company and the Proposed Casual Dining Restaurants by our Material Subsidiary, Foodlink Global Restaurants & Catering Services LLC.",
+   "page": 28,
+   "quote": "We have not yet placed orders in relation to the capital expenditure for setting up the Proposed Centralized Kitchen,",
+   "status": "located_on_page",
+   "model_page": 28,
+   "pages_shown": [
+    27,
+    28,
+    29
+   ]
+  },
+  "risk_03": {
+   "field_id": "risk_03",
+   "printed": "Our Company and certain of our Subsidiaries have incurred losses in the past, and we may not be able to achieve or maintain profitability in the future.",
+   "page": 29,
+   "quote": "tralized kitchen by our company; (ii) funding of capital expenditure towards setting up the proposed banquets by our company; and (iii) investment in foodlink global restaurants & catering services llc, our material subsidiary, for funding of capital expenditure towards setting u",
+   "status": "located_on_page",
+   "model_page": 29,
+   "pages_shown": [
+    27,
+    28,
+    29
+   ]
+  },
+  "revenue_ops@6M-2026-09-30": {
+   "field_id": "revenue_ops@6M-2026-09-30",
+   "printed": "2,198.25",
+   "page": 96,
+   "quote": "2,198.25",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "2198250000.00"
+  },
+  "revenue_ops@FY2026": {
+   "field_id": "revenue_ops@FY2026",
+   "printed": "5,674.99",
+   "page": 96,
+   "quote": "5,674.99",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "5674990000.00"
+  },
+  "revenue_ops@FY2025": {
+   "field_id": "revenue_ops@FY2025",
+   "printed": "4,508.61",
+   "page": 96,
+   "quote": "4,508.61",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "4508610000.00"
+  },
+  "revenue_ops@FY2024": {
+   "field_id": "revenue_ops@FY2024",
+   "printed": "3,771.93",
+   "page": 96,
+   "quote": "3,771.93",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "3771930000.00"
+  },
+  "pat@6M-2026-09-30": {
+   "field_id": "pat@6M-2026-09-30",
+   "printed": "-161.50",
+   "page": 96,
+   "quote": "(161.50)",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "-161500000.00"
+  },
+  "pat@FY2026": {
+   "field_id": "pat@FY2026",
+   "printed": "291.07",
+   "page": 96,
+   "quote": "291.07",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "291070000.00"
+  },
+  "pat@FY2025": {
+   "field_id": "pat@FY2025",
+   "printed": "142.61",
+   "page": 96,
+   "quote": "142.61",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "142610000.00"
+  },
+  "pat@FY2024": {
+   "field_id": "pat@FY2024",
+   "printed": "-153.52",
+   "page": 96,
+   "quote": "(153.52)",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "-153520000.00"
+  },
+  "pbt@6M-2026-09-30": {
+   "field_id": "pbt@6M-2026-09-30",
+   "printed": "-143.05",
+   "page": 96,
+   "quote": "(143.05)",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "-143050000.00"
+  },
+  "pbt@FY2026": {
+   "field_id": "pbt@FY2026",
+   "printed": "289.96",
+   "page": 96,
+   "quote": "289.96",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "289960000.00"
+  },
+  "pbt@FY2025": {
+   "field_id": "pbt@FY2025",
+   "printed": "120.31",
+   "page": 96,
+   "quote": "120.31",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "120310000.00"
+  },
+  "pbt@FY2024": {
+   "field_id": "pbt@FY2024",
+   "printed": "-184.45",
+   "page": 96,
+   "quote": "(184.45)",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "-184450000.00"
+  },
+  "finance_costs@6M-2026-09-30": {
+   "field_id": "finance_costs@6M-2026-09-30",
+   "printed": "63.46",
+   "page": 96,
+   "quote": "63.46",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "63460000.00"
+  },
+  "finance_costs@FY2026": {
+   "field_id": "finance_costs@FY2026",
+   "printed": "131.79",
+   "page": 96,
+   "quote": "131.79",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "131790000.00"
+  },
+  "finance_costs@FY2025": {
+   "field_id": "finance_costs@FY2025",
+   "printed": "128.60",
+   "page": 96,
+   "quote": "128.60",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "128600000.00"
+  },
+  "finance_costs@FY2024": {
+   "field_id": "finance_costs@FY2024",
+   "printed": "110.81",
+   "page": 96,
+   "quote": "110.81",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "110810000.00"
+  },
+  "dep_amort@6M-2026-09-30": {
+   "field_id": "dep_amort@6M-2026-09-30",
+   "printed": "264.66",
+   "page": 96,
+   "quote": "264.66",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "264660000.00"
+  },
+  "dep_amort@FY2026": {
+   "field_id": "dep_amort@FY2026",
+   "printed": "410.15",
+   "page": 96,
+   "quote": "410.15",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "410150000.00"
+  },
+  "dep_amort@FY2025": {
+   "field_id": "dep_amort@FY2025",
+   "printed": "410.94",
+   "page": 96,
+   "quote": "410.94",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "410940000.00"
+  },
+  "dep_amort@FY2024": {
+   "field_id": "dep_amort@FY2024",
+   "printed": "409.71",
+   "page": 96,
+   "quote": "409.71",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": "million",
+   "expected": "409710000.00"
+  },
+  "eps_basic@6M-2026-09-30": {
+   "field_id": "eps_basic@6M-2026-09-30",
+   "printed": "-3.09",
+   "page": 96,
+   "quote": "(3.09)",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": null,
+   "expected": "-3.09"
+  },
+  "eps_basic@FY2026": {
+   "field_id": "eps_basic@FY2026",
+   "printed": "5.58",
+   "page": 96,
+   "quote": "5.58",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": null,
+   "expected": "5.58"
+  },
+  "eps_basic@FY2025": {
+   "field_id": "eps_basic@FY2025",
+   "printed": "2.88",
+   "page": 96,
+   "quote": "2.88",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": null,
+   "expected": "2.88"
+  },
+  "eps_basic@FY2024": {
+   "field_id": "eps_basic@FY2024",
+   "printed": "-3.10",
+   "page": 96,
+   "quote": "(3.10)",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": null,
+   "expected": "-3.10"
+  },
+  "eps_diluted@6M-2026-09-30": {
+   "field_id": "eps_diluted@6M-2026-09-30",
+   "printed": "-3.09",
+   "page": 96,
+   "quote": "(3.09)",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": null,
+   "expected": "-3.09"
+  },
+  "eps_diluted@FY2026": {
+   "field_id": "eps_diluted@FY2026",
+   "printed": "5.48",
+   "page": 96,
+   "quote": "5.48",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": null,
+   "expected": "5.48"
+  },
+  "eps_diluted@FY2025": {
+   "field_id": "eps_diluted@FY2025",
+   "printed": "2.83",
+   "page": 96,
+   "quote": "2.83",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": null,
+   "expected": "2.83"
+  },
+  "eps_diluted@FY2024": {
+   "field_id": "eps_diluted@FY2024",
+   "printed": "-3.10",
+   "page": 96,
+   "quote": "(3.10)",
+   "status": "located_on_page",
+   "model_page": 96,
+   "pages_shown": [
+    96,
+    97
+   ],
+   "scale": null,
+   "expected": "-3.10"
+  },
+  "total_equity@AT-2026-09-30": {
+   "field_id": "total_equity@AT-2026-09-30",
+   "printed": "2,160.14",
+   "page": 94,
+   "quote": "2,160.14",
+   "status": "located_on_page",
+   "model_page": 94,
+   "pages_shown": [
+    94,
+    95
+   ],
+   "scale": "million",
+   "expected": "2160140000.00"
+  },
+  "total_equity@FY2026": {
+   "field_id": "total_equity@FY2026",
+   "printed": "2,293.54",
+   "page": 94,
+   "quote": "2,293.54",
+   "status": "located_on_page",
+   "model_page": 94,
+   "pages_shown": [
+    94,
+    95
+   ],
+   "scale": "million",
+   "expected": "2293540000.00"
+  },
+  "total_equity@FY2025": {
+   "field_id": "total_equity@FY2025",
+   "printed": "1,062.20",
+   "page": 94,
+   "quote": "1,062.20",
+   "status": "located_on_page",
+   "model_page": 94,
+   "pages_shown": [
+    94,
+    95
+   ],
+   "scale": "million",
+   "expected": "1062200000.00"
+  },
+  "total_equity@FY2024": {
+   "field_id": "total_equity@FY2024",
+   "printed": "795.90",
+   "page": 94,
+   "quote": "795.90",
+   "status": "located_on_page",
+   "model_page": 94,
+   "pages_shown": [
+    94,
+    95
+   ],
+   "scale": "million",
+   "expected": "795900000.00"
+  },
+  "cash@AT-2026-09-30": {
+   "field_id": "cash@AT-2026-09-30",
+   "printed": "234.15",
+   "page": 94,
+   "quote": "234.15",
+   "status": "located_on_page",
+   "model_page": 94,
+   "pages_shown": [
+    94,
+    95
+   ],
+   "scale": "million",
+   "expected": "234150000.00"
+  },
+  "cash@FY2026": {
+   "field_id": "cash@FY2026",
+   "printed": "231.27",
+   "page": 94,
+   "quote": "231.27",
+   "status": "located_on_page",
+   "model_page": 94,
+   "pages_shown": [
+    94,
+    95
+   ],
+   "scale": "million",
+   "expected": "231270000.00"
+  },
+  "cash@FY2025": {
+   "field_id": "cash@FY2025",
+   "printed": "63.70",
+   "page": 94,
+   "quote": "63.70",
+   "status": "located_on_page",
+   "model_page": 94,
+   "pages_shown": [
+    94,
+    95
+   ],
+   "scale": "million",
+   "expected": "63700000.00"
+  },
+  "cash@FY2024": {
+   "field_id": "cash@FY2024",
+   "printed": "111.16",
+   "page": 94,
+   "quote": "111.16",
+   "status": "located_on_page",
+   "model_page": 94,
+   "pages_shown": [
+    94,
+    95
+   ],
+   "scale": "million",
+   "expected": "111160000.00"
+  },
+  "anchor_shares": {
+   "field_id": "anchor_shares",
+   "status": "absent_expected",
+   "note": "anchor data is not in an RHP"
+  },
+  "anchor_price": {
+   "field_id": "anchor_price",
+   "status": "absent_expected",
+   "note": "anchor data is not in an RHP"
+  }
+ }
+}
