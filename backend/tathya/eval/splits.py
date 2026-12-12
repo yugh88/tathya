@@ -19,6 +19,7 @@ from typing import Any
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 SPLITS = ROOT / "data" / "splits.json"
 LOG = ROOT / "eval" / "heldout_log.json"
+LOG_V2 = ROOT / "eval" / "heldout_v2_log.json"
 
 
 class HeldOutError(RuntimeError):
@@ -93,19 +94,31 @@ def _commit() -> str:
         return "unknown"
 
 
-def final_runs() -> list[dict[str, Any]]:
-    return json.loads(LOG.read_text()) if LOG.exists() else []
+def final_runs(v2: bool = False) -> list[dict[str, Any]]:
+    log = LOG_V2 if v2 else LOG
+    return json.loads(log.read_text()) if log.exists() else []
 
 
-def record_final(results: dict[str, Any], rerun_reason: str | None = None) -> dict[str, Any]:
+def tree_clean() -> bool:
+    """The final scoring must run on committed code: the commit it records is then exactly the code it scored."""
+    try:
+        out = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, capture_output=True,
+                             text=True, check=True).stdout
+    except Exception:  # noqa: BLE001
+        return False
+    return not [ln for ln in out.splitlines() if ln.strip()]
+
+
+def record_final(results: dict[str, Any], rerun_reason: str | None = None, v2: bool = False) -> dict[str, Any]:
     """Record a final held-out scoring. Refuses a second one without a stated reason."""
-    runs = final_runs()
+    log = LOG_V2 if v2 else LOG
+    runs = final_runs(v2)
     if runs and not rerun_reason:
         raise HeldOutError("The held-out set was already scored on "
                            f"{runs[0]['date']} (commit {runs[0]['commit']}). Re-scoring after seeing it would make it "
                            "a dev set; pass a reason (e.g. 'crash fix only, no tuning') to record a re-run.")
     entry = {"date": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"), "commit": _commit(),
-             "heldout": heldout(), "rerun_reason": rerun_reason, "results": results}
-    LOG.parent.mkdir(parents=True, exist_ok=True)
-    LOG.write_text(json.dumps(runs + [entry], indent=1))
+             "heldout": sorted(heldout_v2()) if v2 else heldout(), "rerun_reason": rerun_reason, "results": results}
+    log.parent.mkdir(parents=True, exist_ok=True)
+    log.write_text(json.dumps(runs + [entry], indent=1))
     return entry

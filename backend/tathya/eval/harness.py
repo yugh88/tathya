@@ -33,9 +33,27 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", str(s)).replace("’", "'").strip().lower()
 
 
+_DATE_IN = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December)"
+                      r"\s+(\d{1,2}),?\s+(\d{4})\b", re.I)
+
+
+def _date_of(text: str):
+    import datetime as _dt
+    m = _DATE_IN.fullmatch(text.strip())
+    if not m:
+        return None
+    try:
+        return _dt.datetime.strptime(f"{m.group(1)[:3]} {int(m.group(2))} {m.group(3)}", "%b %d %Y").date()
+    except ValueError:
+        return None
+
+
 def text_contains(item: str, got: str) -> bool:
     """A gold text item is in the extracted text. An item that is only a grouped number ("661,836,300") also
     matches the same digits with other grouping or none ("661836300", "66,18,36,300"), and only as a whole number."""
+    d_item = _date_of(item)
+    if d_item is not None:  # a date matches the same calendar date however it is written ("December 7" = "December 07")
+        return d_item in {_date_of(m.group(0)) for m in _DATE_IN.finditer(str(got))}
     if re.fullmatch(r"\d{1,3}(?:,\d{2,3})+", item.strip()):  # whole numbers only: "1,000" is not in "21,000"
         digits = item.replace(",", "")
         return any(re.sub(r"\D", "", tok) == digits for tok in re.findall(r"\d[\d,]*\d|\d", str(got)))

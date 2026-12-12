@@ -101,3 +101,16 @@ def test_heldout_v2_locked_by_hash_and_name(tmp_path, monkeypatch):
         splits.assert_dev("some_v2_deal", "ranker training")
     monkeypatch.setattr(splits, "heldout_v2", lambda: {})
     splits.assert_dev("some_v2_deal", "ranker training")  # control: not locked once it is not listed
+
+
+def test_ranker_threshold_holds_in_every_fold_and_scans_share_their_rhp_fold():
+    from tathya.rank.ranker import choose_threshold_per_fold, rhp_of
+    assert rhp_of("icel_scan") == "icel" and rhp_of("icel") == "icel"
+    # fold b's only wrong candidate scores 0.7: no threshold at or below it can hold in fold b
+    scores = [0.95, 0.9, 0.85, 0.8, 0.7, 0.6, 0.5]
+    y = [1, 1, 1, 1, 0, 1, 1]
+    folds = ["a", "b", "a", "b", "b", "a", "a"]
+    sel = choose_threshold_per_fold(scores, y, folds, target=0.99)
+    assert sel["threshold"] == 0.8 and sel["min_fold_precision"] == 1.0
+    # with a looser target fold b (2 right of 3) passes and the threshold can go lower
+    assert choose_threshold_per_fold(scores, y, folds, target=0.6)["threshold"] == 0.5

@@ -51,3 +51,25 @@ def test_total_equity_is_not_the_balance_sheet_total():
     rx = re.compile(next(s[2] for s in D.BS_ROWS if s[0] == "total_equity"), re.I)
     assert rx.search("Total Equity") and rx.search("Total Shareholder's Fund")
     assert not rx.search("Total Equity and Liabilities") and not rx.search("Total Equity & Liability")
+
+
+def test_model_locator_gets_a_page_number(monkeypatch):
+    """The model path asks for the generic statement page too; it must receive a page number, not (page, line)."""
+    from tathya.extract import llm
+    monkeypatch.setattr(D, "_generic_statement_page", lambda doc, kind: (73, 9))
+    assert llm._locate(object(), "bs") == [73]
+
+
+def test_pat_is_the_final_line_not_the_pre_associate_subtotal():  # A J Packaging p61 (consolidated years)
+    import re
+    rxs = [re.compile(s[2], re.I) for s in D.PL_ROWS if s[0] == "pat"]
+    assert not any(r.search("IX Profit after Tax and before share of Profit from Associate") for r in rxs)
+    assert any(r.search("Net Profit after taxes") for r in rxs)  # "XI" is its own text line
+
+
+def test_sme_annexure_heading_in_title_case_and_with_slash():
+    import re
+    bs, pl = (re.compile(D.GENERIC_HEADING[k], re.I) for k in ("bs", "pl"))
+    assert D._is_heading("Annexure I - Restated Statement of Assets and Liabilities", bs)  # Shreyas p71
+    assert D._is_heading("ANNEXURE - II: RESTATED STANDALONE/CONSOLIDATED STATEMENT OF PROFIT & LOSS", pl)  # AJ p61
+    assert not D._is_heading("Annexure I - Restated Statement of Cash Flows", bs)

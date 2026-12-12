@@ -256,9 +256,9 @@ def _locate(doc: Doc, locator: str) -> list[int]:
     try:
         if locator in ("pl", "bs"):
             from tathya.extract.deterministic import _generic_statement_page
-            p = _generic_statement_page(doc, locator)
-            if p:
-                return [p]
+            hit = _generic_statement_page(doc, locator)  # (page, heading line)
+            if hit:
+                return [hit[0]]
         elif locator in _LOCATOR_FIELD:
             from tathya.locate.embed import configured
             from tathya.locate.retrieve import Retriever

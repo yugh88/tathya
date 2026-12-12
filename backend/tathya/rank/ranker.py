@@ -30,7 +30,8 @@ MODEL = ROOT / "models" / "ranker.json"
 GROUPS = ["financials", "issue", "capital", "issuer", "valuation", "objects", "risk", "anchor"]
 BAD = ("not_found", "rejected", "conflict")
 FEATURES = ["bias", "engine_verified", "is_number", "confidence", "citation_ok", "cons_pass", "cons_fail", "llm", "llm_only",
-            "agree_two", "disagree", "in_section", "retr_top1", "retr_top3", "per_period", "rhp"] + \
+            "agree_two", "disagree", "in_section", "retr_top1", "retr_top3", "per_period", "rhp", "unit_pass",
+            "unit_fail", "cons_fail_n"] + \
            [f"g_{g}" for g in GROUPS]
 
 
@@ -85,7 +86,10 @@ def features(run: dict, fid: str, f: dict) -> list[float]:
            "llm": float(ext.startswith("llm")), "llm_only": float(agr == "llm_only"),
            "agree_two": float(agr == "deterministic+llm"), "disagree": float(agr == "extractors_disagree"),
            "in_section": in_sec, "retr_top1": top1, "retr_top3": top3, "per_period": float("@" in fid),
-           "rhp": float(bool(doc) and doc.get("doc_type") == "rhp")}
+           "rhp": float(bool(doc) and doc.get("doc_type") == "rhp"),
+           "unit_pass": float(f.get("unit_check") == "pass"),
+           "unit_fail": float(str(f.get("unit_check") or "").startswith("fail")),
+           "cons_fail_n": float(sum(c["status"] == "fail" for c in cons))}
     row.update({f"g_{x}": float(g == x) for x in GROUPS})
     return [row[k] for k in FEATURES]
 
@@ -155,6 +159,41 @@ def predict(model: dict, x: list[float]) -> float:
     return _sigmoid(sum(w * v for w, v in zip(model["coef"], x, strict=True)))
 
 
+def rhp_of(deal: str) -> str:
+    """Folds are by document: a SYNTHETIC scan of an RHP is the same RHP (never train on one, test on the other)."""
+    return deal[: -len("_scan")] if deal.endswith("_scan") else deal
+
+
+def choose_threshold_per_fold(scores: list[float], y: list[int], folds: list[str], target: float = 0.99
+                              ) -> dict[str, Any]:
+    """Lowest threshold at which auto-accepted precision is >= target in EVERY leave-one-RHP-out fold (a fold that
+    accepts nothing passes). Returns the threshold, the worst fold's precision and the share of correct candidates
+    accepted (recall over candidates)."""
+    order = sorted(range(len(scores)), key=lambda i: -scores[i])
+    n_f: dict[str, int] = defaultdict(int)
+    tp_f: dict[str, int] = defaultdict(int)
+    bad: set[str] = set()  # folds currently below target
+    best: dict[str, Any] = {"threshold": 1.01, "min_fold_precision": None, "recall": 0.0, "accepted": 0,
+                            "precision": None}
+    acc = tp = 0
+    k = 0
+    while k < len(order):  # descending sweep; ties enter together
+        s_ = scores[order[k]]
+        while k < len(order) and scores[order[k]] == s_:
+            i = order[k]
+            fo = folds[i]
+            n_f[fo] += 1
+            tp_f[fo] += y[i]
+            acc += 1
+            tp += y[i]
+            (bad.add if tp_f[fo] / n_f[fo] < target else bad.discard)(fo)
+            k += 1
+        if not bad:
+            best = {"threshold": s_, "min_fold_precision": min(tp_f[f] / n_f[f] for f in n_f),
+                    "recall": tp / max(1, sum(y)), "accepted": acc, "precision": tp / acc}
+    return best
+
+
 def choose_threshold(scores: list[float], y: list[int], target: float = 0.99) -> tuple[float, float, float]:
     """Lowest threshold whose accepted set has precision >= target; returns (t, precision, share accepted)."""
     best = (1.01, 1.0, 0.0)
@@ -174,25 +213,56 @@ def train(deals: list[str] | None = None, C: float = 1.0) -> dict[str, Any]:
     if len(set(y)) < 2:
         raise RuntimeError("need both right and wrong candidates to train")
     oof = [0.0] * len(y)
+    folds = [rhp_of(g) for g in grp]
     by: dict[str, list[int]] = defaultdict(list)
-    for i, g in enumerate(grp):
+    for i, g in enumerate(folds):
         by[g].append(i)
-    for d, idx in by.items():  # leave-one-deal-out: the threshold is chosen on scores for unseen deals
-        tr = [i for i in range(len(y)) if grp[i] != d]
+    for d, idx in by.items():  # leave-one-RHP-out: the threshold is chosen on scores for unseen RHPs
+        tr = [i for i in range(len(y)) if folds[i] != d]
         if len({y[i] for i in tr}) < 2:
             continue
         m = LogisticRegression(C=C, max_iter=2000, fit_intercept=False).fit([X[i] for i in tr], [y[i] for i in tr])
         for i, p in zip(idx, m.predict_proba([X[i] for i in idx])[:, 1], strict=True):
             oof[i] = float(p)
-    t, prec, share = choose_threshold(oof, y)
+    sel = choose_threshold_per_fold(oof, y, folds)
+    t = sel["threshold"]
+    fold_stats = {}
+    for d, idx in sorted(by.items()):
+        acc = [i for i in idx if oof[i] >= t]
+        fold_stats[d] = {"candidates": len(idx), "wrong": sum(1 - y[i] for i in idx), "accepted": len(acc),
+                         "accepted_wrong": sum(1 - y[i] for i in acc),
+                         "precision": (sum(y[i] for i in acc) / len(acc)) if acc else None,
+                         "recall": sum(y[i] for i in acc) / max(1, sum(y[i] for i in idx))}
     full = LogisticRegression(C=C, max_iter=2000, fit_intercept=False).fit(X, y)
     model = {"kind": "logistic", "features": FEATURES, "coef": [float(c) for c in full.coef_[0]], "threshold": t,
-             "target_precision": 0.99, "loo_precision_at_threshold": prec, "loo_share_auto_accepted": share,
-             "n_candidates": len(y), "n_wrong": len(y) - sum(y), "deals": sorted(by),
-             "note": "trained on DEV deals only; threshold from leave-one-deal-out scores"}
+             "target_precision": 0.99, "threshold_rule": "lowest threshold with auto-accepted precision >= 99% in "
+             "every leave-one-RHP-out fold", "loro_min_fold_precision": sel["min_fold_precision"],
+             "loro_precision_at_threshold": sel.get("precision"), "loro_recall_of_correct_candidates": sel["recall"],
+             "folds": fold_stats, "n_candidates": len(y), "n_wrong": len(y) - sum(y), "deals": sorted(set(grp)),
+             "note": "trained on DEV deals only (held-out v2 refused); folds by RHP (a scan shares its RHP's fold)"}
     MODEL.parent.mkdir(parents=True, exist_ok=True)
     MODEL.write_text(json.dumps(model, indent=1))
     return model
+
+
+@lru_cache(maxsize=1)
+def _dataset_cached(deals: tuple[str, ...]) -> tuple[list[list[float]], list[int], list[str]]:
+    return dataset(list(deals))
+
+
+def oof_models(deals: list[str]) -> dict[str, dict[str, Any]]:
+    """One model per dev RHP, trained on the other RHPs only, with the threshold chosen by leave-one-RHP-out (the
+    one train() stores). Used to score the ranker stage on dev without testing on training data."""
+    from sklearn.linear_model import LogisticRegression
+    stored = json.loads(MODEL.read_text())
+    X, y, grp = _dataset_cached(tuple(deals))
+    folds = [rhp_of(g) for g in grp]
+    out = {}
+    for r in sorted(set(folds)):
+        tr = [i for i in range(len(y)) if folds[i] != r]
+        m = LogisticRegression(C=1.0, max_iter=2000, fit_intercept=False).fit([X[i] for i in tr], [y[i] for i in tr])
+        out[r] = {**stored, "coef": [float(c) for c in m.coef_[0]], "note": f"out-of-fold: trained without {r}"}
+    return out
 
 
 def compare(deals: list[str] | None = None) -> dict[str, Any]:
@@ -240,7 +310,7 @@ def apply_ranker(run: dict, model: dict | None = None) -> dict[str, int]:
         # the ranker can only keep or withdraw the engine's VERIFIED, never grant it: a value the engine sent to
         # review (every model-extracted value, any conflict or failed check) stays with the reviewer
         ok = (f["engine_status"] == "verified" and p >= model["threshold"] and x[FEATURES.index("citation_ok")]
-              and not x[FEATURES.index("cons_fail")])
+              and not x[FEATURES.index("cons_fail")] and not x[FEATURES.index("unit_fail")])
         if ok:
             f["validation_status"] = "verified"
             c["auto"] += 1

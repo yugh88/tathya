@@ -164,6 +164,7 @@ def render(g: dict[str, Any]) -> list[str]:
                           "asked. This is a lower bound on what the model path recovers, not its ceiling."]
     L += render_first_runs(g.get("first_run_snapshots") or {}, g["deals"])
     L += render_heldout(g.get("heldout"))
+    L += render_round2()
     c = g["calibration"]
     L += ["", "Reading: on RHPs it was not tuned on, the rule extractor commits to fewer values and gets about 1 in 17 "
               "of them wrong (held-out, above); misses surface as NOT FOUND, never as estimates. Recall on new issuers "
@@ -200,7 +201,7 @@ def render_first_runs(fr: dict[str, Any], now: dict[str, Any]) -> list[str]:
 
 
 def render_heldout(h: dict[str, Any] | None) -> list[str]:
-    L = ["", "## Held-out RHPs (scored once)", ""]
+    L = ["", "## Held-out v1 (seen, now dev): scored once", ""]
     if not h:
         return L + ["Not yet scored. `eval/run_eval.py --set heldout --final` runs it once and records it in "
                     "`eval/heldout_log.json`."]
@@ -310,3 +311,141 @@ def render_heldout(h: dict[str, Any] | None) -> list[str]:
 if __name__ == "__main__":
     out = main()
     print("\n".join(render(out)))
+
+
+# ---------------- accuracy round 2 ----------------
+STAGE_LABEL = {"s_rules": "rules", "s_llm": "+ model", "s_units": "+ units fix", "s_gate": "+ consistency gate",
+               "ranker": "+ ranker"}
+
+
+def _usage_cells(r: dict) -> tuple[str, str]:
+    calls = sum((s.get("usage") or {}).get("calls") or 0 for s in r["per_deal"].values())
+    tin = sum((s.get("usage") or {}).get("input_tokens") or 0 for s in r["per_deal"].values())
+    tout = sum((s.get("usage") or {}).get("output_tokens") or 0 for s in r["per_deal"].values())
+    return str(calls), f"{tin:,}/{tout:,}"
+
+
+def _stage_table(st: dict) -> list[str]:
+    L = ["| stage | P (shown) | R | auto-verified P | auto-verified R | shown/gold | manual review (values) | "
+         "model calls | tokens in/out |", "|---|---|---|---|---|---|---|---|---|"]
+    for mode, r in st["results"].items():
+        m = r["pooled"]["all"]
+        rev = sum(s.get("manual_review", 0) for s in r["per_deal"].values())
+        calls, tok = _usage_cells(r) if mode != "ranker" else ("same run as + gate", "same run")
+        L.append(f"| {STAGE_LABEL.get(mode, mode)} | {_pct(m['precision'])} | {_pct(m['recall'])} | "
+                 f"{_pct(m['auto_precision'])} | {_pct(m['auto_recall'])} | {m['shown']}/{m['gold_with_value']} | "
+                 f"{rev} | {calls} | {tok} |")
+    return L
+
+
+def _safety(st: dict) -> list[str]:
+    last = list(st["results"])[-1]
+    r = st["results"][last]["per_deal"]
+    uns = sum(len(s.get("unsourced_shown", [])) for s in r.values())
+    unsafe = [(d, f) for d, s in r.items() for f in s.get("auto_verified_unsafe", [])]
+    wrong_auto = [(d, w["field_id"]) for d, s in r.items() for w in s["wrong"] if w["status"] == "verified"]
+    return [f"Checks ({STAGE_LABEL.get(last, last)} stage): values shown without page + verbatim quote: **{uns}**; "
+            f"auto-verified values with a failed unit check or a failed consistency check: **{len(unsafe)}**"
+            + (f" ({', '.join(f'{d} `{f}`' for d, f in unsafe)})" if unsafe else "")
+            + f"; wrong values auto-verified: **{len(wrong_auto)}**"
+            + (f" ({'; '.join(f'{d} `{f}`' for d, f in wrong_auto)})" if wrong_auto else "") + "."]
+
+
+def _review_table(st: dict) -> list[str]:
+    modes = [m for m in ("s_gate", "ranker") if m in st["results"]]
+    L = ["| RHP | board | " + " | ".join(f"manual review ({STAGE_LABEL[m]})" for m in modes)
+         + " | auto-verified | NOT FOUND (gold has a value) |", "|---|---|" + "---|" * len(modes) + "---|---|"]
+    last = st["results"][modes[-1]]["per_deal"]
+    for d, s in last.items():
+        m = s["metrics"]["all"]
+        L.append(f"| {d} | {splits.board(d)} | " + " | ".join(str(st["results"][x]["per_deal"][d].get("manual_review", "—"))
+                                                            for x in modes)
+                 + f" | {m['auto']} | {len(s['not_found'])} |")
+    return L
+
+
+def render_round2() -> list[str]:
+    L = ["", "## Accuracy round 2 (units, wrong-value causes, consistency gate, ranker)", "",
+         "Splits: the 7 held-out v1 RHPs were scored once and are now dev (19 RHPs + 2 SYNTHETIC scans + 2 new SME "
+         "RHPs). A new held-out set (v2) was registered and locked (by folder, deal name and sha256) before any of its "
+         "pages were read; it is labelled from its pages after the code freeze and scored once."]
+    v2 = splits.splits().get("heldout_v2", {})
+    if v2.get("excluded"):
+        L += ["", "Held-out v2 as supplied had 5 RHPs; " + "; ".join(f"**{k}** excluded: {v['reason']}"
+                                                                    for k, v in v2["excluded"].items())
+              + f". Held-out v2 is therefore {len(v2.get('deals', {}))} RHPs ("
+              + ", ".join(f"{k} ({v['board']})" for k, v in v2.get("deals", {}).items()) + ") plus one SYNTHETIC scan."]
+    causes = json.loads((ROOT / "eval" / "round2_wrong_causes.json").read_text())
+    import sys
+    sys.path.insert(0, str(ROOT / "eval"))
+    from run_eval import score  # same scorer as every table here
+    wrong = []
+    for f in sorted((ROOT / "eval" / "heldout_runs").glob("*_rules.json")):
+        d = f.name.replace("_rules.json", "")
+        s = score(json.loads(f.read_text()), json.loads((ROOT / "deals" / d / "gold.json").read_text()))
+        wrong += [(d, w["field_id"]) for w in s["wrong"]]
+    by: dict[str, list[str]] = {}
+    for d, fid in wrong:
+        c = causes["values"].get(f"{d} {fid}") or causes["values"].get(f"{d} {fid.split('@')[0]}") or "unclassified"
+        by.setdefault(c, []).append(f"{d} `{fid}`")
+    L += ["", f"### Wrong rule values on the v1 RHPs ({len(wrong)} values, by cause; fixed generically)", "",
+          "| cause | values | generic fix |", "|---|---|---|"]
+    for c, vals in sorted(by.items(), key=lambda kv: -len(kv[1])):
+        L.append(f"| {c} | {len(vals)}: {', '.join(vals)} | {causes['causes'].get(c, {}).get('fix', '')} |")
+    L += ["", causes["not_seen_in_v1"]]
+    loc = ROOT / "eval" / "statement_locate.json"
+    if loc.exists():
+        sl = json.loads(loc.read_text())
+        found = sum(1 for d in sl.values() for k in d.values() if k["reason"] == "found")
+        L += ["", f"### Statement location (`eval/statement_locate.json`): {found}/{2 * len(sl)} statements located "
+                  "on dev", "", "Weak RHPs' reasons before the fix: ICEL, section heading 'Summary of our financial "
+                  "information' unmatched and statements starting mid-page; Matangi, dd-mm-yyyy period header; "
+                  "Shyamdhani, 'ANNEXURE 1:' headings; TMC balance sheet, plural 'STATEMENTS'. Remaining misses: "
+                  + ", ".join(f"{d} {k} ({v['reason']})" for d, x in sl.items() for k, v in x.items()
+                              if v["reason"] != "found") + "."]
+    for name, title in (("dev", "Dev (all dev RHPs; tuned on: optimistic)"),
+                        ("heldout_v2", "Held-out v2 (scored once)")):
+        p = ROOT / "eval" / f"round2_stages_{name}.json"
+        L += ["", f"### {title}", ""]
+        if not p.exists():
+            L += ["Not yet scored."]
+            continue
+        st = json.loads(p.read_text())
+        L += [f"Run {st['date']} on {len(st['deals'])} RHPs: {', '.join(st['deals'])}.", ""]
+        L += _stage_table(st) + [""] + _safety(st) + ["", "Reviewer workload per RHP:", ""] + _review_table(st)
+        if name == "heldout_v2":
+            log = splits.final_runs(v2=True)
+            if log:
+                L += ["", f"Recorded in `eval/heldout_v2_log.json`: {log[-1]['date']}, commit `{log[-1]['commit']}`."]
+    mp = ROOT / "models" / "ranker.json"
+    if mp.exists():
+        m = json.loads(mp.read_text())
+        if "loro_min_fold_precision" in m:
+            folds = m["folds"]
+            L += ["", "### Ranker (logistic regression, leave-one-RHP-out)", "",
+                  f"Trained on {m['n_candidates']} candidate values ({m['n_wrong']} wrong) from every stored engine run "
+                  f"on {len(m['deals'])} dev deals; features include the unit check and the consistency results. "
+                  f"Threshold {m['threshold']:.3f}: the lowest at which auto-accepted precision is ≥ 99% in **every** "
+                  f"fold (worst fold {_pct(m['loro_min_fold_precision'])}); at it, out-of-fold precision "
+                  f"{_pct(m['loro_precision_at_threshold'])} and recall of correct candidates "
+                  f"{_pct(m['loro_recall_of_correct_candidates'])}. The ranker only keeps or withdraws the engine's "
+                  "VERIFIED, so it can raise precision but never recall. The dev '+ ranker' row uses, for each RHP, "
+                  "the model trained without it.", "",
+                  "| fold (RHP) | candidates | wrong | auto-accepted | wrong accepted | precision | recall |",
+                  "|---|---|---|---|---|---|---|"]
+            for d, f in folds.items():
+                L.append(f"| {d} | {f['candidates']} | {f['wrong']} | {f['accepted']} | {f['accepted_wrong']} | "
+                         f"{_pct(f['precision'])} | {_pct(f['recall'])} |")
+    rf = ROOT / "eval" / "retrieval_finetune.json"
+    if rf.exists():
+        r = json.loads(rf.read_text())
+        L += ["", "### Retrieval (Prompt 1b): page recall for the field's gold page", "",
+              f"{r['cv']}, {r['conditions']['bm25']['n']} labelled field pages (scans excluded). Fine-tuned = "
+              f"bge-small-en-v1.5 tuned on dev pages of the other folds ({r['epochs']} epochs).", "",
+              "| retriever | recall@1 | recall@3 | recall@5 |", "|---|---|---|---|"]
+        for k, c in r["conditions"].items():
+            L.append(f"| {k} | {_pct(c['recall@1'])} | {_pct(c['recall@3'])} | {_pct(c['recall@5'])} |")
+        L += ["", f"Kept: {r['best']} (shipped as an int8 ONNX model, release asset `retriever-bge-small-tathya-v1`, "
+                  "sha256-checked at start-up, BM25 fallback logged). `eval/retrieval.json` also holds the shipped "
+                  "model scored on the dev pages it was trained on (in-sample, not a generalisation number)."]
+    return L

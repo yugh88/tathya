@@ -1,0 +1,27 @@
+{
+ "note": "Every wrong rules value on the 7 held-out v1 RHPs (now dev) as scored at the v1 final (eval/heldout_runs/*_rules.json against corrected gold), with its cause and the generic fix. Written by hand from the cited snippets; the values and counts in the report are recomputed from eval/heldout_runs.",
+ "causes": {
+  "wrong row: attribution split": {"fix": "table_row stops at 'Attributable to / Owners of / Non-controlling' lines: those figures belong to the split, not the line item", "commit": "d4233b6"},
+  "wrong anchor: materiality preamble": {"fix": "risk numbering starts after the 'Internal Risks' heading when the section has one (the SEBI materiality criteria are a numbered list above it)", "commit": "d4233b6"},
+  "wrong anchor: fragment heading": {"fix": "a risk heading that runs into the next item's number ('... 2023 3.') is a fragment, skipped; headings end at a full stop not followed by a digit, or run onto the next page", "commit": "d4233b6"},
+  "wrong anchor: generic name fragment": {"fix": "a BRLM name needs a word beyond generic suffixes ('India Limited' alone is rejected)", "commit": "d4233b6"},
+  "wrong anchor: bare list number": {"fix": "objects text must carry at least 15 letters ('1.' is rejected)", "commit": "d4233b6"},
+  "judgement: free-text summary": {"fix": "business and industry summaries always go to a reviewer (never auto-verified)", "commit": "d4233b6"}
+ },
+ "values": {
+  "atomberg risk_02": "wrong anchor: fragment heading",
+  "atomberg pat": "wrong row: attribution split",
+  "icel brlms": "wrong anchor: generic name fragment",
+  "icel risk_01": "wrong anchor: materiality preamble",
+  "icel risk_02": "wrong anchor: materiality preamble",
+  "icel risk_03": "wrong anchor: materiality preamble",
+  "icel_scan brlms": "wrong anchor: generic name fragment",
+  "icel_scan risk_01": "wrong anchor: materiality preamble",
+  "icel_scan risk_02": "wrong anchor: materiality preamble",
+  "icel_scan risk_03": "wrong anchor: materiality preamble",
+  "matangi objects_of_offer": "wrong anchor: bare list number",
+  "shyamdhani brlms": "wrong anchor: generic name fragment",
+  "swara industry_summary": "judgement: free-text summary"
+ },
+ "not_seen_in_v1": "No wrong value on v1 came from scale, the wrong column/year, the wrong table or a stale/restated figure in the rules path: those RHPs' statements were not located at all (NOT FOUND). Scale errors did occur in the model path (lakh read as million) and are what the units fix addresses; the column/year cause appeared on TMC once its statements were located (bare years under 'Fiscals' read as stubs), caught by consistency check C16 and fixed."
+}

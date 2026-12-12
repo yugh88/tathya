@@ -39,7 +39,9 @@ PL_ROWS = [
     ("pat", "Restated profit after tax", r"^(Restated )?Profit (/ \(Loss\) )?for the (year|period)", True),
     ("pbt", "Restated profit before tax", ROW + r"(Restated )?Profit\s*(?:/\s*\(Loss\)\s*)?before tax\b(?!\s*(?:&|and\b|,|before\b))(?!.*\bexceptional\b)", True),
     ("pat", "Restated profit after tax", ROW + r"(Restated )?Profit\s*(?:/\s*\(Loss\)\s*)?for the (year|period)", True),
-    ("pat", "Restated profit after tax", ROW + r"(Restated )?(?:Net )?Profit\s*(?:/\s*\(Loss\)\s*)?after tax\b", True),
+    # not the subtotal "Profit after Tax and before share of Profit from Associate" (the final line follows it)
+    ("pat", "Restated profit after tax", ROW + r"(Restated )?(?:Net )?Profit\s*(?:/\s*\(Loss\)\s*)?after tax(?:es)?\b"
+     r"(?!\s*(?:and|&)\s*before\b)", True),
     ("eps_basic", "Basic EPS", EPS_PFX + r"Basic(?: earnings per share| EPS| \(in ₹\)| \(₹\))", True),
     ("eps_diluted", "Diluted EPS", EPS_PFX + r"Diluted(?: earnings per share| EPS| \(in ₹\)| \(₹\))", True),
     # generic EPS labels seen across SEBI RHPs: "- Basic (in INR)*", "(1) Basic (INR)", "Basic EPS (₹)"
@@ -132,7 +134,7 @@ def _scale_of(text: str) -> tuple[str, Decimal]:
 # word these many ways: "SUMMARY RESTATED STATEMENT OF PROFIT AND LOSS", "SUMMARY OF PROFIT AND LOSS",
 # "RESTATED CONSOLIDATED STATEMENT OF PROFIT AND LOSS", "SUMMARY OF BALANCE SHEET", "... INFORMATION OF ASSETS AND
 # LIABILITIES". Cash-flow statements are excluded.
-_HEAD_WORDS = r"(?:SUMMARY|SUMMARISED|RESTATED|STATEMENTS?|CONSOLIDATED|STANDALONE|FINANCIAL|OF|OUR|THE|INFORMATION|\s)*"
+_HEAD_WORDS = r"(?:SUMMARY|SUMMARISED|RESTATED|STATEMENTS?|CONSOLIDATED|STANDALONE|FINANCIAL|OF|OUR|THE|INFORMATION|/|\s)*"
 _ANNEX = r"(?:ANNEXURE\s*[-–]?\s*[\dIVXA-Z]{1,4}\s*[:.\-–]?\s*)?"  # SME style: "ANNEXURE 1: RESTATED ..."
 GENERIC_HEADING = {
     "pl": r"^(?!.*CASH ?FLOW)" + _ANNEX + _HEAD_WORDS + r"(?:PROFIT (?:AND|&) LOSS|INCOME)\b",
@@ -143,8 +145,13 @@ _ANY_STATEMENT = re.compile("|".join(f"(?:{v})" for v in GENERIC_HEADING.values(
 
 
 def _is_heading(line: str, rx: re.Pattern) -> bool:
+    """A statement heading line: upper case, or an SME "Annexure I - Restated Statement of ..." title in any case."""
     t = normalise(line).strip()
-    return bool(rx.search(t)) and t.isupper() and len(t) <= 160
+    if len(t) > 160:
+        return False
+    if t.isupper():
+        return bool(rx.search(t))
+    return bool(re.match(r"Annexure\b", t, re.I)) and bool(re.compile(rx.pattern, re.I).search(t.upper()))
 
 
 def _generic_statement_page(doc: Doc, kind: str) -> tuple[int, int] | None:
@@ -429,7 +436,7 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
         if hit:
             n, m = hit
             seg = re.sub(r"\((?:formerly|previously) known as [^)]*\)", " ", m.group(0))
-            names = re.findall(r"([A-Z][A-Za-z&.]+(?: (?:&|[A-Z][A-Za-z&.()]+)){0,5} Limited)", seg)
+            names = re.findall(r"([A-Z][A-Za-z&.]*(?: (?:&|[A-Z][A-Za-z&.()]*)){0,5} Limited)", seg)
             names = [re.sub(r"^(?:(?:E-?MAIL|EMAIL|MAIL|AND|TELEPHONE|CONTACT|PERSON|PERSONS?\(S\)|NAME|LOGO|OF|THE|BOOK|"
                             r"RUNNING|LEAD|MANAGERS?)\s+)+",
                             "", x) for x in dict.fromkeys(names)]
