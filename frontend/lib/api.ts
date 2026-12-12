@@ -61,3 +61,14 @@ export function markSeen(run: string, k: string) {
   const key = `tathya.seen.${run}`;
   sessionStorage.setItem(key, JSON.stringify({ ...JSON.parse(sessionStorage.getItem(key) || "{}"), [k]: true }));
 }
+
+/** A generated output: a pre-signed link to the private bucket when the server has one (AWS), else the API serves it. */
+export async function downloadOutput(run: string, name: string) {
+  try {
+    const { url } = await api(rq(`/api/outputs/${encodeURIComponent(name)}/link`, run));
+    const a = document.createElement("a");
+    a.href = url; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+  } catch {
+    await download(rq(`/api/outputs/${encodeURIComponent(name)}`, run), name);
+  }
+}

@@ -263,3 +263,36 @@ def test_health_is_public_and_carries_no_run_data(client):
     assert h["ok"] and h["checks"] == {"reference_run": True, "audit_chain": True, "storage_writable": True}
     assert not {"run_id", "issuer", "facts", "user"} & set(h)
     assert client.get("/api/health").json()["ok"]
+
+
+def test_outputs_go_to_private_s3_and_download_by_presigned_link(client, monkeypatch):
+    from tathya import storage
+
+    class FakeS3:
+        def __init__(self):
+            self.put, self.signed = [], []
+
+        def upload_file(self, path, bucket, key, ExtraArgs=None):  # noqa: N803 - boto3's spelling
+            assert ExtraArgs == {"ServerSideEncryption": "AES256"}
+            self.put.append((bucket, key))
+
+        def generate_presigned_url(self, op, ExpiresIn, Params):  # noqa: N803
+            self.signed.append((op, ExpiresIn, Params))
+            return f"https://s3.example/{Params['Key']}?X-Amz-Signature=abc"
+
+    a, m = tok(client, "asha"), tok(client, "meera")
+    assert client.get(f"/api/outputs/x.docx/link?run={client.run_id}", headers=a).status_code == 404  # S3 off: 404
+    fake = FakeS3()
+    monkeypatch.setattr(storage, "_client", fake)
+    monkeypatch.setenv("TATHYA_S3_BUCKET", "tathya-test-bucket")
+    r = client.post(f"/api/regenerate?run={client.run_id}", headers=m)
+    assert r.status_code == 200, r.text
+    names = [f["name"] for f in r.json()["files"]]
+    assert {k for _, k in fake.put} == {f"outputs/{client.run_id}/v1/{n}" for n in names}
+    link = client.get(f"/api/outputs/{names[0]}/link?run={client.run_id}", headers=a).json()
+    assert link["url"].startswith("https://s3.example/outputs/") and link["expires_in"] == storage.PRESIGN_SECONDS
+    op, exp, params = fake.signed[-1]
+    assert op == "get_object" and exp == storage.PRESIGN_SECONDS and params["Bucket"] == "tathya-test-bucket"
+    assert params["ResponseContentDisposition"] == f'attachment; filename="{names[0]}"'
+    assert client.get(f"/api/outputs/../../etc/passwd/link?run={client.run_id}", headers=a).status_code == 404
+    assert client.get(f"/api/outputs/{names[0]}/link?run={client.run_id}").status_code == 401

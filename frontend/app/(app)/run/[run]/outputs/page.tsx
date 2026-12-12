@@ -5,7 +5,7 @@ import { useRun } from "@/components/RunContext";
 import { useSession } from "@/components/Session";
 import { Banner, Card, ErrorState, Loading, PageHead, StatusChip } from "@/components/ui";
 import { StalePrompt, useRegenerate } from "@/components/Workspace";
-import { api, download, markSeen, rq } from "@/lib/api";
+import { api, downloadOutput, markSeen, rq } from "@/lib/api";
 
 const FILES: [RegExp, string][] = [[/^IC_Note/, "Investment committee note"], [/^IPO_Working/, "IPO working: data, calculations, policy tests"],
   [/^Exception_Report/, "Exception report"], [/^Audit_Trail/, "Audit trail with hash chain"]];
@@ -70,7 +70,7 @@ export default function Outputs() {
             <thead><tr><th>File</th><th>Contents</th><th>Format</th><th className="num">Size</th><th>Version</th></tr></thead>
             <tbody>{man.files.map((f: any) => (
               <tr key={f.name}>
-                <td className="nowrap"><button className="linkish dl" onClick={() => { markSeen(runId, "download"); download(rq(`/api/outputs/${encodeURIComponent(f.name)}`, runId), f.name); }}>{f.name}</button></td>
+                <td className="nowrap"><button className="linkish dl" onClick={() => { markSeen(runId, "download"); downloadOutput(runId, f.name); }}>{f.name}</button></td>
                 <td className="small muted">{FILES.find(([re]) => re.test(f.name))?.[1] || ""}</td>
                 <td className="small">{FORMAT[f.name.split(".").pop() || ""] || ""}</td>
                 <td className="num small tabular muted nowrap">{kb(f.bytes)}</td>

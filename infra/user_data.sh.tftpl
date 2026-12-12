@@ -1,0 +1,164 @@
+#!/bin/bash
+# TATHYA bootstrap on Amazon Linux 2023. Bundles: source ${source_etag}, web ${web_etag}.
+# Public filings and SYNTHETIC limits only. Secrets come from Parameter Store at API start, never from this script.
+set -euxo pipefail
+exec > >(tee -a /var/log/tathya-bootstrap.log) 2>&1
+
+BUCKET="${bucket}"
+REGION="${region}"
+
+# ---------------------------------------------------------------- packages, swap, users
+dnf install -y python3.12 python3.12-pip tar gzip amazon-cloudwatch-agent
+dnf install -y nodejs22 || dnf install -y nodejs20
+NODE=$(command -v node-22 || command -v node-20 || command -v node)
+if [ ! -f /swapfile ]; then
+  fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+  echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
+id tathya >/dev/null 2>&1 || useradd --system --home-dir /opt/tathya --shell /sbin/nologin tathya
+id caddy >/dev/null 2>&1 || useradd --system --home-dir /var/lib/caddy --create-home --shell /sbin/nologin caddy
+mkdir -p /opt/tathya/app /opt/tathya/web /var/log/tathya /etc/tathya /etc/caddy
+
+# ---------------------------------------------------------------- host name and environment
+TOKEN=$(curl -sS -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 300')
+IP=$(curl -sS -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/public-ipv4)
+HOST="${domain}"
+if [ -z "$HOST" ]; then HOST="$(echo "$IP" | tr . -).sslip.io"; fi
+
+cat > /etc/tathya/env <<EOF
+TATHYA_ENV=production
+TATHYA_PUBLIC_DEMO=1
+TATHYA_ENV_LABEL="AWS ap-south-1"
+TATHYA_SSM_PREFIX=${ssm_prefix}
+AWS_REGION=$REGION
+TATHYA_S3_BUCKET=$BUCKET
+TATHYA_LLM_PROVIDER=none
+TATHYA_TRUST_PROXY=1
+TATHYA_CORS=https://$HOST
+TATHYA_COMMIT=${commit}
+EOF
+chmod 640 /etc/tathya/env && chgrp tathya /etc/tathya/env
+
+# ---------------------------------------------------------------- code (private bucket, via the S3 gateway endpoint)
+aws s3 cp "s3://$BUCKET/bundle/source.tar.gz" /tmp/source.tar.gz --region "$REGION"
+aws s3 cp "s3://$BUCKET/bundle/web.tar.gz" /tmp/web.tar.gz --region "$REGION"
+rm -rf /opt/tathya/app/* /opt/tathya/web/*
+tar -xzf /tmp/source.tar.gz -C /opt/tathya/app
+tar -xzf /tmp/web.tar.gz -C /opt/tathya/web
+python3.12 -m venv /opt/tathya/venv
+/opt/tathya/venv/bin/pip install --no-cache-dir -q -r /opt/tathya/app/backend/requirements.lock boto3
+/opt/tathya/venv/bin/pip install --no-cache-dir -q --no-deps -e /opt/tathya/app/backend
+chown -R tathya:tathya /opt/tathya /var/log/tathya
+
+# the reference run, rebuilt deterministically from the public filings in the bundle (same as `make ingest outputs`)
+runuser -u tathya -- bash -c 'set -a; . /etc/tathya/env; set +a; cd /opt/tathya/app &&
+  PYTHONPATH=backend /opt/tathya/venv/bin/python -m tathya.cli ingest &&
+  PYTHONPATH=backend /opt/tathya/venv/bin/python -m tathya.cli outputs'
+
+# ---------------------------------------------------------------- Caddy (HTTPS), checksum-verified
+cd /tmp
+CADDY="caddy_${caddy_version}_linux_${caddy_arch}.tar.gz"
+curl -fsSLO "https://github.com/caddyserver/caddy/releases/download/v${caddy_version}/$CADDY"
+curl -fsSLO "https://github.com/caddyserver/caddy/releases/download/v${caddy_version}/caddy_${caddy_version}_checksums.txt"
+grep " $CADDY\$" "caddy_${caddy_version}_checksums.txt" | sha512sum -c -
+tar -xzf "$CADDY" caddy && install -m 755 caddy /usr/local/bin/caddy
+
+cat > /etc/caddy/Caddyfile <<EOF
+$HOST {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	@api path /api/*
+	reverse_proxy @api 127.0.0.1:8000
+	reverse_proxy 127.0.0.1:3000
+}
+EOF
+
+# ---------------------------------------------------------------- services
+cat > /etc/systemd/system/tathya-api.service <<'EOF'
+[Unit]
+Description=TATHYA API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=tathya
+WorkingDirectory=/opt/tathya/app/backend
+EnvironmentFile=/etc/tathya/env
+ExecStart=/opt/tathya/venv/bin/uvicorn tathya.api.app:app --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=always
+RestartSec=3
+StandardOutput=append:/var/log/tathya/api.log
+StandardError=append:/var/log/tathya/api.log
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+cat > /etc/systemd/system/tathya-web.service <<EOF
+[Unit]
+Description=TATHYA web app
+After=tathya-api.service
+
+[Service]
+User=tathya
+WorkingDirectory=/opt/tathya/web
+Environment=NODE_ENV=production PORT=3000 HOSTNAME=127.0.0.1 TATHYA_API_INTERNAL=http://127.0.0.1:8000
+ExecStart=$NODE server.js
+Restart=always
+RestartSec=3
+StandardOutput=append:/var/log/tathya/web.log
+StandardError=append:/var/log/tathya/web.log
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+cat > /etc/systemd/system/caddy.service <<'EOF'
+[Unit]
+Description=Caddy (HTTPS reverse proxy)
+After=network-online.target tathya-web.service
+Wants=network-online.target
+
+[Service]
+User=caddy
+Environment=XDG_DATA_HOME=/var/lib/caddy XDG_CONFIG_HOME=/var/lib/caddy
+ExecStart=/usr/local/bin/caddy run --config /etc/caddy/Caddyfile
+ExecReload=/usr/local/bin/caddy reload --config /etc/caddy/Caddyfile
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+Restart=always
+StandardOutput=append:/var/log/tathya/caddy.log
+StandardError=append:/var/log/tathya/caddy.log
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+# ---------------------------------------------------------------- logs to CloudWatch (group retention set by Terraform)
+cat > /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json <<'EOF'
+{"agent": {"run_as_user": "root"},
+ "logs": {"logs_collected": {"files": {"collect_list": [
+   {"file_path": "/var/log/tathya/api.log", "log_group_name": "${log_group}", "log_stream_name": "{instance_id}/api"},
+   {"file_path": "/var/log/tathya/web.log", "log_group_name": "${log_group}", "log_stream_name": "{instance_id}/web"},
+   {"file_path": "/var/log/tathya/caddy.log", "log_group_name": "${log_group}", "log_stream_name": "{instance_id}/caddy"},
+   {"file_path": "/var/log/tathya-bootstrap.log", "log_group_name": "${log_group}", "log_stream_name": "{instance_id}/bootstrap"}]}}}}
+EOF
+/opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -s \
+  -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
+
+systemctl daemon-reload
+systemctl enable --now tathya-api tathya-web caddy
+
+# warm: certificate issued and every service answering before the first visitor
+for i in $(seq 1 60); do curl -fsS "https://$HOST/health" >/dev/null && break; sleep 5; done
+echo "TATHYA ready at https://$HOST"

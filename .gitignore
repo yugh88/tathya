@@ -46,3 +46,9 @@ data/corpus/
 *.pdf
 *.zip
 !docs/**/*.pdf
+# AWS deployment: bundles and Terraform working files (state holds resource IDs; the JWT secret is write-only, never in it)
+build/
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/*.tfplan

@@ -12,6 +12,8 @@ const csp = [
 ].join("; ");
 export default {
   reactStrictMode: true,
+  // `make aws-bundle`: a self-contained server for the EC2 deployment (Vercel ignores this)
+  ...(process.env.TATHYA_STANDALONE ? { output: "standalone", outputFileTracingRoot: import.meta.dirname } : {}),
   devIndicators: false,
   poweredByHeader: false,
   async redirects() { // the old five-stage screens: their content now lives in a run workspace

@@ -32,6 +32,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from tathya import storage
 from tathya.audit.chain import AuditChain
 from tathya.review import state
 from tathya.review.store import ReviewError, ReviewStore
@@ -593,6 +594,7 @@ def regenerate(run: str | None = None, who: dict = Depends(current)) -> dict:
         res = build_all(run=eff, outdir=outdir, var=VAR, pdf=True, stamp={"run_id": rid, "version": cur, "approval": approval},
                         update_latest=rid == _latest_id())  # var/outputs/latest follows the reference deal only
         man = state.write_manifest(outdir, rid, cur, approval)
+        storage.upload_outputs(rid, cur, [outdir / f["name"] for f in man["files"]])  # private S3 on AWS; no-op locally
     AuditChain(VAR / "audit" / "audit.jsonl").append(
         actor=f"user:{who['user']}", action="regenerate_outputs", subject=rid, page_or_section=f"{rid} v{cur}",
         after={"version": cur, "files": [f["name"] for f in man["files"]], "approved": bool(approval)},
@@ -619,6 +621,17 @@ def output_file(name: str, run: str | None = None, who: dict = Depends(current))
     if p.parent != d or not p.is_file():
         raise HTTPException(404, "not found")
     return FileResponse(p, filename=p.name)
+
+
+@app.get("/api/outputs/{name}/link")
+def output_link(name: str, run: str | None = None, who: dict = Depends(current)) -> dict:
+    """A short-lived pre-signed URL for one generated file in the private bucket (AWS). 404 when S3 is not in use:
+    the client then downloads through /api/outputs/{name}."""
+    rid = _load(run)["run_id"]
+    man = state.outputs_manifest(VAR, rid)
+    if not man or name not in {f["name"] for f in man["files"]} or not storage.bucket():
+        raise HTTPException(404, "not found")
+    return {"url": storage.presigned(rid, man["version"], name), "expires_in": storage.PRESIGN_SECONDS}
 
 
 @app.post("/api/runs")
