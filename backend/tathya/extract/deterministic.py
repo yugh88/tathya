@@ -35,6 +35,7 @@ PL_ROWS = [
     ("pat", "Restated profit after tax", r"^(Restated )?Profit (/ \(Loss\) )?for the (year|period)", True),
     ("pbt", "Restated profit before tax", ROW + r"(Restated )?Profit\s*(?:/\s*\(Loss\)\s*)?before tax\b(?!\s*(?:&|and\b|,|before\b))(?!.*\bexceptional\b)", True),
     ("pat", "Restated profit after tax", ROW + r"(Restated )?Profit\s*(?:/\s*\(Loss\)\s*)?for the (year|period)", True),
+    ("pat", "Restated profit after tax", ROW + r"(Restated )?(?:Net )?Profit\s*(?:/\s*\(Loss\)\s*)?after tax\b", True),
     ("eps_basic", "Basic EPS", EPS_PFX + r"Basic(?: earnings per share| EPS| \(in ₹\)| \(₹\))", True),
     ("eps_diluted", "Diluted EPS", EPS_PFX + r"Diluted(?: earnings per share| EPS| \(in ₹\)| \(₹\))", True),
     # generic EPS labels seen across SEBI RHPs: "- Basic (in INR)*", "(1) Basic (INR)", "Basic EPS (₹)"
@@ -83,7 +84,7 @@ GENERIC_HEADING = {
 def _generic_statement_page(doc: Doc, kind: str) -> int | None:
     rx = re.compile(GENERIC_HEADING[kind], re.I)
     for pno in doc.sections.pages("summary_financials"):
-        for line in doc.page(pno).text.splitlines()[:8]:
+        for line in doc.page(pno).text.splitlines()[:30]:  # may sit below an introductory paragraph
             if rx.search(normalise(line).strip()) and line.strip().isupper():
                 return pno
     return None
@@ -161,33 +162,47 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
 
     add("company_name", "Issuer name", G, r"(?:100% Book Built Offer )?([A-Z][A-Z&.' ]+ (?:\(?INDIA\)? )?LIMITED) "
         r"(?:\((?:formerly|previously) known as [^)]{3,120}\) )?CORPORATE IDENTITY", pages=[1], section="Cover page")
+    if not any(r.field_id == "company_name" for r in out):  # name followed by the office block instead of the CIN
+        add("company_name", "Issuer name", G, r"(?-i:(?:Book Built (?:Offer|Issue) )?([A-Z][A-Z&.']+(?: [A-Z&.'()]+)* LIMITED)) "
+            r"(?:\((?:formerly|previously) known as [^)]{3,120}\) )?(?:REGISTERED|CORPORATE IDENTITY|CIN\b)",
+            pages=[1], section="Cover page")
     add("cin", "Corporate Identity Number", G, r"CORPORATE IDENTITY NUMBER:\s*([LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6})",
         pages=[1], section="Cover page")
-    add("promoters", "Promoters", G, r"(?:OUR PROMOTERS?|(?:THE )?PROMOTERS? OF OUR COMPANY)(?::| IS| ARE)\s*(.+?)\s+DETAILS OF (?:THE )?OFFER",
+    add("promoters", "Promoters", G, r"(?:OUR PROMOTERS?|(?:THE )?PROMOTERS? OF OUR COMPANY)(?::| IS| ARE)?\s*(.+?)\s+DETAILS OF (?:THE )?(?:OFFER|ISSUE)",
         pages=[1], section="Cover page")
     if not any(r.field_id == "promoters" for r in out):  # professionally managed issuers state there is no promoter
         add("promoters", "Promoters", G, r"((?:OUR COMPANY IS A PROFESSIONALLY MANAGED COMPANY AND )?(?:OUR COMPANY )?"
                                          r"DOES NOT HAVE AN? IDENTIFIABLE PROMOTERS?)", pages=[1], section="Cover page")
-    add("issue_type", "Issue type", "issue", r"(100% Book Built Offer)", pages=[1], section="Cover page")
-    add("face_value", "Face value per share", "issue", r"face value (?:of )?₹\s?(\d+(?:\.\d+)?) each", conv=_num,
+    add("issue_type", "Issue type", "issue", r"(100% Book Built (?:Offer|Issue))", pages=[1], section="Cover page")
+    add("face_value", "Face value per share", "issue", r"face value (?:of )?₹\s?(\d+(?:\.\d+)?)(?:/-)? each", conv=_num,
         unit="INR/share", pages=[1], section="Cover page")
     add("ofs_shares", "Offer for sale (shares)", "issue",
         # not a tranche: "... of up to 8,700,000 Equity Shares ... and up to 17,737,236 Equity Shares ..., respectively"
         r"Offer for Sale of (?:up to )?([\d,]+) Equity Shares(?![^.]{0,200}?\band up ?to [\d,]+ Equity Shares)",
         conv=_num, unit="shares", section="Capital Structure")
     add("pre_offer_shares", "Paid-up equity shares before the offer", "capital",
-        r"PAID-UP SHARE CAPITAL BEFORE THE OFFER[*$#^]*\s*(?:1\.\s*)?([\d,]+) Equity Shares", conv=_num, unit="shares",
+        r"PAID-UP SHARE CAPITAL BEFORE THE (?:OFFER|ISSUE)[*$#^]*\s*(?:\(\d\)\s*)?(?:1\.\s*)?([\d,]+) Equity Shares",
+        conv=_num, unit="shares",
         section="Capital Structure")
     if not any(r.field_id == "pre_offer_shares" for r in out):
         add("pre_offer_shares", "Paid-up equity shares before the offer", "capital",
             r"Equity Shares outstanding prior to the Offer(?: \([^)]{0,80}\))? ([\d,]+) Equity Shares", conv=_num,
             unit="shares", section="The Offer")
     add("post_offer_shares", "Paid-up equity shares after the offer", "capital",
-        r"PAID-UP SHARE CAPITAL AFTER THE OFFER[*$#^]*\s*(?:1\.\s*)?([\d,]+) Equity Shares", conv=_num, unit="shares",
+        r"PAID-UP (?:SHARE )?CAPITAL AFTER THE (?:OFFER|ISSUE)[*$#^]*\s*(?:\(\d\)\s*)?(?:1\.\s*)?([\d,]+) Equity Shares",
+        conv=_num, unit="shares",
         section="Capital Structure")
     add("employee_reservation_shares", "Employee reservation (shares)", "issue",
         r"Employee Reservation Portion of up to ([\d,]+) Equity Shares", conv=_num, unit="shares", critical=False,
         section="Capital Structure")
+    # Offer for sale: the cover says there are no selling shareholders ("DETAILS OF OFFER FOR SALE ... NOT APPLICABLE")
+    if not any(r.field_id == "ofs_shares" for r in out):
+        hit = first_match(doc, r"DETAILS OF (?:THE )?OFFER FOR SALE.{0,200}?(NOT APPLICABLE|NIL)\b", [1])
+        if hit:
+            n, m = hit
+            out.append(rec("ofs_shares", "Offer for sale (shares)", "issue", Decimal(0), unit="shares", raw=m.group(1),
+                           source=doc.cite(n, m.group(1), section="Cover page – Offer for sale"), critical=True,
+                           confidence=0.9, note="Cover: no offer for sale (fresh issue only)"))
     # Fresh issue: explicit 'Not applicable' on the cover table is itself the fact (OFS-only)
     hit = first_match(doc, r"TYPE FRESH ISSUE SIZE.{0,200}?Offer for Sale Not applicable",
                       [1])
@@ -202,7 +217,7 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
     # Selling shareholders: promoter / promoter-group OFS shares (needed for post-issue free float)
     p1 = doc.page(1).norm()
     k = 0
-    for m in re.finditer(r"(Promoter Group Selling Shareholder|Promoter Selling Shareholder)\s+Up to ([\d,]+) Equity Shares", p1):
+    for m in re.finditer(r"(Promoter Group Selling Shareholder|Promoter Selling Shareholder)\s+Up to ([\d,]+) (?:Equity )?Shares", p1):
         k += 1
         out.append(rec(f"promoter_ofs_row_{k:02d}", f"Promoter/group OFS row {k}", "capital", _num(m.group(2)),
                        unit="shares", raw=m.group(2), critical=False, confidence=0.9,
@@ -280,7 +295,9 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
             n, m = hit
             seg = re.sub(r"\((?:formerly|previously) known as [^)]*\)", " ", m.group(0))
             names = re.findall(r"([A-Z][A-Za-z&.]+(?: [A-Z][A-Za-z&.()]+){0,5} Limited)", seg)
-            names = [x for x in dict.fromkeys(names) if x.split()[0] not in {"MAIL", "NAME", "LOGO", "Name", "Logo"}]
+            names = [re.sub(r"^(?:(?:E-?MAIL|EMAIL|AND|TELEPHONE|CONTACT|PERSON|NAME|LOGO|OF|BOOK|RUNNING|LEAD|MANAGERS?)\s+)+",
+                            "", x) for x in dict.fromkeys(names)]
+            names = [x for x in names if x and x.split()[0] not in {"MAIL", "NAME", "LOGO", "Name", "Logo"}]
             if names:
                 out.append(rec("brlms", "Book running lead managers", "issue", "; ".join(names), raw=m.group(0)[:300],
                                source=doc.cite(n, names[0], section="Cover page – BRLMs"), critical=True,
@@ -290,11 +307,11 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
         pages=range(1, 6), section="Cover page – Registrar")
     # Dates
     add("anchor_bid_date", "Anchor investor bidding date", "issue",
-        r"ANCHOR INVESTOR (?:BIDDING DATE|BID/ ?OFFER (?:OPENS AND CLOSES ON|PERIOD))\*?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=False, pages=range(1, 6))
+        r"ANCHOR INVESTOR (?:BIDDING DATE|BID ?/ ?(?:OFFER|ISSUE) (?:OPENS AND CLOSES ON|PERIOD))\*?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=False, pages=range(1, 6))
     add("bid_open_date", "Bid/offer opening date", "issue",
-        r"BID/ ?OFFER OPEN(?:S|ING DATE)? ON\*?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=True)
+        r"BID ?/ ?(?:OFFER|ISSUE) OPEN(?:S|ING DATE)? ON\*?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=True)
     add("bid_close_date", "Bid/offer closing date", "issue",
-        r"BID/ ?OFFER CLOS(?:ES|ING DATE)? ON(?:\(\d\))?\*?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=True)
+        r"BID ?/ ?(?:OFFER|ISSUE) CLOS(?:ES|ING DATE)? ON(?:\(\d\))?\*?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=True)
     return out
 
 
@@ -304,7 +321,9 @@ def basis_for_offer_price(doc: Doc) -> list[ExtractedFieldRecord]:
     pages = sec or doc.find_pages(r"BASIS FOR (THE )?OFFER PRICE", flags=0, start=100, end=200)
     rng = range(pages[0], min(pages[0] + 6, len(doc.pages) + 1)) if pages else range(130, 160)
     hit = first_match(doc, r"P/E Ratio#?\s+(?:Highest\s+([\d.]+)\s+)?Lowest\s+([\d.]+)\s+Average\s+([\d.]+)", rng) or \
-        first_match(doc, r"P/ ?E\b[^0-9]{0,80}?Highest\s+([\d.]+)\s+Lowest\s+([\d.]+)\s+Average\s+([\d.]+)", rng)
+        first_match(doc, r"P/ ?E\b[^0-9]{0,80}?Highest\s+([\d.]+)\s+Lowest\s+([\d.]+)\s+Average\s+([\d.]+)", rng) or \
+        first_match(doc, r"P/ ?E\b[^0-9]{0,120}?Highest\s+([\d.]+)\b(?:(?!Average).){0,80}?Lowest\s+([\d.]+)\s+"
+                         r"(?:Average|Industry Composite|Industry Average)\s+([\d.]+)", rng)
     if hit:
         n, m = hit
         src = doc.cite(n, m.group(0), section="Basis for Offer Price – Industry P/E", bbox_needle="Average")
@@ -388,6 +407,9 @@ def objects_and_profile(doc: Doc) -> list[ExtractedFieldRecord]:
         hit = first_match(doc, r"proposes to utili[sz]e the Net Proceeds[^:]{0,120}?following objects[^:]{0,60}?: "
                                r"((?:[^.]|\.(?=\d)|\.(?= [a-z])|(?<= \d)\.|(?<=^\d)\.)+?(?<![ :]\d)\.)(?= [A-Z(“\x22]|$)", orng, flags=0)
         if not hit:
+            hit = first_match(doc, r"Net Proceeds\W{0,3}\)? (?:are|is) proposed to be utili[sz]ed in the following manner: "
+                                   r"(?:[➢•▪●\-]\s*)?((?:[^.]|\.(?=\d))+?\.)", orng, flags=0)
+        if not hit:
             hit = first_match(doc, r"proposes to utili[sz]e the Net Proceeds(?: from the Fresh Issue)? towards "
                                    r"(?!funding the following)((?:[^.]|\.(?=\d))+?\.)", orng, flags=0)
         if hit:
@@ -406,7 +428,7 @@ def objects_and_profile(doc: Doc) -> list[ExtractedFieldRecord]:
                        critical=True, confidence=0.93))
     else:
         hit = first_match(doc, r"(Our Company proposes to utili[sz]e the Net Proceeds(?:[^:]{0,120}?following objects| from"
-                               r" the Fresh Issue towards))", orng)
+                               r" the Fresh Issue towards)|Net Proceeds\W{0,3}\)? (?:are|is) proposed to be utili[sz]ed)", orng)
         if hit:
             n, m = hit
             out.append(rec("company_receives_proceeds", "Company receives offer proceeds", "objects", "Yes",
@@ -447,7 +469,8 @@ def objects_and_profile(doc: Doc) -> list[ExtractedFieldRecord]:
                 ir = re.search(r"\bINTERNAL RISK(?:S| FACTORS)?\b", txt_p, re.I)
                 if ir:
                     txt_p = txt_p[ir.end():]
-            for m in re.finditer(r"(?:^|\s)(\d{1,2})\. ([A-Z][^.]{30,600}?\.)", txt_p):
+            # "2.We depend ..." (no space) and decimals inside the heading ("derive 41.31% of ...") are allowed
+            for m in re.finditer(r"(?:^|\s)(\d{1,2})\.\s*([A-Z](?:[^.]|\.(?=\d)){30,600}?\.)", txt_p):
                 if int(m.group(1)) != expected:
                     continue
                 k += 1

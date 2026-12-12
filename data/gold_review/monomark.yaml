@@ -1,0 +1,25 @@
+deal: monomark
+split: dev
+board: mainboard
+labelled_by: "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)"
+reviewed_by: "Claude Code: values that matched the rules engine accepted after reading the page line; every disagreement or gap decided against the page text (overrides below)"
+reviewed_on: "2026-12-12"
+accept_located: true
+overrides:
+  promoters: {expected_contains: ["NARENDRA CHORDIA", "MEENA CHORDIA", "NITESH CHORDIA", "GAURAV CHORDIA"], page: 1, quote_find: "MR. NARENDRA CHORDIA"}
+  fresh_issue_shares: {expected: "27000000", page: 1, printed: "2,70,00,000", quote_find: "2,70,00,000", why: "Indian grouping; the draft dropped a zero"}
+  ofs_shares: {expected: "0", page: 1, quote_find: "NIL", why: "Offer for sale size NIL; fresh issue only"}
+  promoter_ofs_row_01: {absent: "No offer for sale (NOT APPLICABLE)."}
+  pre_offer_shares: {expected: "69041200", page: 103, printed: "6,90,41,200", quote_find: "6,90,41,200 Equity Shares", why: "draft took ₹ lakhs capital (6,904.12)"}
+  post_offer_shares: {absent: "[●] (capital after the issue shown as [●])."}
+  company_receives_proceeds: {expected_contains: ["Yes"], page: 1, quote_find: "Up to 2,70,00,000", why: "fresh issue only"}
+  risk_01: {expected_contains: ["We are dependent on and derive"], page: 28, quote_find: "We are dependent on and derive", why: "risk 1 (p28); the draft took the sub-heading 'RISKS RELATING TO OUR BUSINESS'"}
+  risk_02: {expected_contains: ["We depend on metal and cement industry"], page: 30, quote_find: "We depend on metal and cement industry"}
+  risk_03: {expected_contains: ["We depend on our Industrial Operations and Maintenance"], page: 32, quote_find: "We depend on our Industrial Operations and Mainten"}
+  cash@3M-2026-06-30: {expected: "163005000", page: 86, printed: "1,630.05", quote_find: "1,630.05", why: "₹ lakhs"}
+  cash@FY2026: {expected: "84242000", page: 86, printed: "842.42", quote_find: "842.42", why: "₹ lakhs"}
+  cash@FY2025: {expected: "38961000", page: 86, printed: "389.61", quote_find: "389.61", why: "₹ lakhs"}
+  cash@FY2024: {expected: "53430000", page: 86, printed: "534.30", quote_find: "534.30", why: "₹ lakhs"}
+  price_band_low: {absent: "[●] in the RHP"}
+  price_band_high: {absent: "[●] in the RHP"}
+  lot_size: {absent: "[●] in the RHP"}

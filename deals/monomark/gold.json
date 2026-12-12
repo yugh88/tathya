@@ -1,0 +1,646 @@
+{
+ "case": "monomark_RHP.pdf (mainboard)",
+ "labelled_by": "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)",
+ "reviewed_by": "Claude Code: values that matched the rules engine accepted after reading the page line; every disagreement or gap decided against the page text (overrides below)",
+ "labelled_on": "2026-12-12",
+ "status": "corpus gold: critical mandatory fields; team-reviewed, not an organiser answer key",
+ "split": "dev",
+ "rhp_sha256": "57ff09c65274eec8ff510e4a2703e964b6e6b655371e02329122f774a35b1932",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending: random 10% hand check by the team",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "doc": "monomark_RHP.pdf",
+   "page": 1,
+   "quote": "MONOMARK ENGINEERING (INDIA) LIMITED",
+   "expected_contains": [
+    "MONOMARK ENGINEERING (INDIA) LIMITED"
+   ]
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "doc": "monomark_RHP.pdf",
+   "page": 1,
+   "quote": "Corporate Identity Number: U33200RJ2005PLC021373",
+   "expected_contains": [
+    "U33200RJ2005PLC021373"
+   ]
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "doc": "monomark_RHP.pdf",
+   "page": 1,
+   "quote": "MR. NARENDRA CHORDIA, MS. MEENA CHORDIA, MR. NITESH CHORDIA, MR. GAURAV CHORDIA AND MS. KIRTI",
+   "expected_contains": [
+    "NARENDRA CHORDIA",
+    "MEENA CHORDIA",
+    "NITESH CHORDIA",
+    "GAURAV CHORDIA"
+   ]
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "doc": "monomark_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Built Issue",
+   "expected_contains": [
+    "Book Built"
+   ]
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 2,
+   "quote": "INITIAL PUBLIC OFFER OF UP TO 2,70,00,000 EQUITY SHARES OF FACE VALUE OF ₹ 10/- EACH (“EQUITY SHARES”) OF OUR COMPANY FOR CASH AT A PRICE OF ₹ [●] PER EQUITY SHARE (INCLUDING",
+   "expected": "10",
+   "unit": "INR/share",
+   "printed": "10"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 1,
+   "quote": "Up to 2,70,00,000",
+   "expected": "27000000",
+   "unit": "shares",
+   "printed": "2,70,00,000",
+   "note": "Indian grouping; the draft dropped a zero"
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 1,
+   "quote": "NIL",
+   "expected": "0",
+   "unit": "shares",
+   "note": "Offer for sale size NIL; fresh issue only"
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "doc": "monomark_RHP.pdf",
+   "page": 1,
+   "quote": "Holani Consultants Private Limited",
+   "expected_contains": [
+    "Holani Consultants Private Limited"
+   ]
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "doc": "monomark_RHP.pdf",
+   "page": 1,
+   "quote": "id/ issue opens on: wednesday, december 02, 2026 bid/issue closes on: friday, december 04, 2026** *our company, in consultation with brlm, may consider participation by anchor investors in accordance with the sebi icdr regulations. the anchor investor bidding date shall be one wo",
+   "expected_contains": [
+    "WEDNESDAY, DECEMBER 02, 2026"
+   ]
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "doc": "monomark_RHP.pdf",
+   "page": 1,
+   "quote": "id/issue closes on: friday, december 04, 2026** *our company, in consultation with brlm, may consider participation by anchor investors in accordance with the sebi icdr regulations. the anchor investor bidding date shall be one working day prior to the bid/issue opening date. ** ",
+   "expected_contains": [
+    "FRIDAY, DECEMBER 04, 2026"
+   ]
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 2,
+   "quote": "Regulations wherein not more than 50% of the Net Issue shall be available for allocation on a proportionate basis to Qualified Institutional Buyers (“QIBs and such portion, the “QIB Portion”), provided",
+   "expected": "50",
+   "unit": "%",
+   "printed": "50"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "absent",
+   "note": "No offer for sale (NOT APPLICABLE)."
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 103,
+   "quote": "6,90,41,200 Equity Shares of face value of ₹ 10/- each",
+   "expected": "69041200",
+   "unit": "shares",
+   "printed": "6,90,41,200",
+   "note": "draft took ₹ lakhs capital (6,904.12)"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "absent",
+   "note": "[●] (capital after the issue shown as [●])."
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 111,
+   "quote": "6,30,88,200",
+   "expected": "63088200",
+   "unit": "shares",
+   "printed": "6,30,88,200"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 137,
+   "quote": "27.32",
+   "expected": "27.32",
+   "unit": "x",
+   "printed": "27.32"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "doc": "monomark_RHP.pdf",
+   "page": 115,
+   "quote": "➢ Funding the incremental working capital requirements of our Company.",
+   "expected_contains": [
+    "Funding the incremental working capital requirements"
+   ]
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "doc": "monomark_RHP.pdf",
+   "page": 1,
+   "quote": "Up to 2,70,00,000",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "fresh issue only"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "doc": "monomark_RHP.pdf",
+   "page": 28,
+   "quote": "1. We are dependent on and derive 41.31%, 35.35%, 35.74% and 42.01% of our revenue for the period",
+   "expected_contains": [
+    "We are dependent on and derive"
+   ],
+   "note": "risk 1 (p28); the draft took the sub-heading 'RISKS RELATING TO OUR BUSINESS'"
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "doc": "monomark_RHP.pdf",
+   "page": 30,
+   "quote": "2. We depend on metal and cement industry for a significant portion of our revenues. We derive",
+   "expected_contains": [
+    "We depend on metal and cement industry"
+   ]
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "doc": "monomark_RHP.pdf",
+   "page": 32,
+   "quote": "3. We depend on our Industrial Operations and Maintenance (“O&M”) services segment for a",
+   "expected_contains": [
+    "We depend on our Industrial Operations and Maintenance"
+   ]
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "14,231.73",
+   "expected": "1423173000.00",
+   "unit": "INR",
+   "printed": "14,231.73",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "56,188.89",
+   "expected": "5618889000.00",
+   "unit": "INR",
+   "printed": "56,188.89",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "47,503.19",
+   "expected": "4750319000.00",
+   "unit": "INR",
+   "printed": "47,503.19",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "38,985.95",
+   "expected": "3898595000.00",
+   "unit": "INR",
+   "printed": "38,985.95",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "302.12",
+   "expected": "30212000.00",
+   "unit": "INR",
+   "printed": "302.12",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "2,590.33",
+   "expected": "259033000.00",
+   "unit": "INR",
+   "printed": "2,590.33",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "1,821.26",
+   "expected": "182126000.00",
+   "unit": "INR",
+   "printed": "1,821.26",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "1,482.63",
+   "expected": "148263000.00",
+   "unit": "INR",
+   "printed": "1,482.63",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "396.89",
+   "expected": "39689000.00",
+   "unit": "INR",
+   "printed": "396.89",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "3,530.06",
+   "expected": "353006000.00",
+   "unit": "INR",
+   "printed": "3,530.06",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "2,571.93",
+   "expected": "257193000.00",
+   "unit": "INR",
+   "printed": "2,571.93",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "2,062.31",
+   "expected": "206231000.00",
+   "unit": "INR",
+   "printed": "2,062.31",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "224.81",
+   "expected": "22481000.00",
+   "unit": "INR",
+   "printed": "224.81",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "851.81",
+   "expected": "85181000.00",
+   "unit": "INR",
+   "printed": "851.81",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "897.37",
+   "expected": "89737000.00",
+   "unit": "INR",
+   "printed": "897.37",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "749.52",
+   "expected": "74952000.00",
+   "unit": "INR",
+   "printed": "749.52",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "198.13",
+   "expected": "19813000.00",
+   "unit": "INR",
+   "printed": "198.13",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "777.85",
+   "expected": "77785000.00",
+   "unit": "INR",
+   "printed": "777.85",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "682.62",
+   "expected": "68262000.00",
+   "unit": "INR",
+   "printed": "682.62",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "605.13",
+   "expected": "60513000.00",
+   "unit": "INR",
+   "printed": "605.13",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "0.44",
+   "expected": "0.44",
+   "unit": "INR/share",
+   "printed": "0.44",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "3.84",
+   "expected": "3.84",
+   "unit": "INR/share",
+   "printed": "3.84",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "20.21",
+   "expected": "20.21",
+   "unit": "INR/share",
+   "printed": "20.21",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "16.45",
+   "expected": "16.45",
+   "unit": "INR/share",
+   "printed": "16.45",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "0.44",
+   "expected": "0.44",
+   "unit": "INR/share",
+   "printed": "0.44",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "3.84",
+   "expected": "3.84",
+   "unit": "INR/share",
+   "printed": "3.84",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "20.21",
+   "expected": "20.21",
+   "unit": "INR/share",
+   "printed": "20.21",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 88,
+   "quote": "16.45",
+   "expected": "16.45",
+   "unit": "INR/share",
+   "printed": "16.45",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_equity@3M-2026-06-30",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 86,
+   "quote": "11,932.08",
+   "expected": "1193208000.00",
+   "unit": "INR",
+   "printed": "11,932.08",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 86,
+   "quote": "11,674.03",
+   "expected": "1167403000.00",
+   "unit": "INR",
+   "printed": "11,674.03",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 86,
+   "quote": "7,325.81",
+   "expected": "732581000.00",
+   "unit": "INR",
+   "printed": "7,325.81",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 86,
+   "quote": "6,010.80",
+   "expected": "601080000.00",
+   "unit": "INR",
+   "printed": "6,010.80",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "cash@3M-2026-06-30",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 86,
+   "quote": "1,630.05",
+   "expected": "163005000",
+   "unit": "INR",
+   "printed": "1,630.05",
+   "period": "3M-2026-06-30",
+   "note": "₹ lakhs"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 86,
+   "quote": "842.42",
+   "expected": "84242000",
+   "unit": "INR",
+   "printed": "842.42",
+   "period": "FY2026",
+   "note": "₹ lakhs"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 86,
+   "quote": "389.61",
+   "expected": "38961000",
+   "unit": "INR",
+   "printed": "389.61",
+   "period": "FY2025",
+   "note": "₹ lakhs"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "monomark_RHP.pdf",
+   "page": 86,
+   "quote": "534.30",
+   "expected": "53430000",
+   "unit": "INR",
+   "printed": "534.30",
+   "period": "FY2024",
+   "note": "₹ lakhs"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  }
+ ]
+}

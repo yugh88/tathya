@@ -1,0 +1,603 @@
+{
+ "case": "gvf_RHP.pdf (mainboard)",
+ "labelled_by": "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)",
+ "reviewed_by": "Claude Code: values that matched the rules engine accepted after reading the page line; every disagreement or gap decided against the page text (overrides below)",
+ "labelled_on": "2026-12-12",
+ "status": "corpus gold: critical mandatory fields; team-reviewed, not an organiser answer key",
+ "split": "dev",
+ "rhp_sha256": "8983ff890880a8fd4cdbe73fda3fe497f60cbecaa189991d9a9a5005fefa3add",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending: random 10% hand check by the team",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "doc": "gvf_RHP.pdf",
+   "page": 1,
+   "quote": "GUJARAT VICTORY FORGINGS LIMITED",
+   "expected_contains": [
+    "GUJARAT VICTORY FORGINGS LIMITED"
+   ]
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "doc": "gvf_RHP.pdf",
+   "page": 1,
+   "quote": "Corporate Identity Number: U27201GJ1990PLC014433",
+   "expected_contains": [
+    "U27201GJ1990PLC014433"
+   ]
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "doc": "gvf_RHP.pdf",
+   "page": 1,
+   "quote": " of our company are vijendrakumar bishamber gupta, manjuben vijendrakumar gupta and rahul vijendra agrawal details of the offer to the public type fresh issue offer for sale offer size eligibility and share reservation among qibs, nibs & ribs fresh issue and offer for sale up to ",
+   "expected_contains": [
+    "VIJENDRAKUMAR BISHAMBER GUPTA",
+    "MANJUBEN VIJENDRAKUMAR GUPTA AND RAHUL VIJENDRA AGRAWAL"
+   ]
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "doc": "gvf_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Built Offer",
+   "expected_contains": [
+    "Book Built"
+   ]
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 1,
+   "quote": "10/- each",
+   "expected": "10",
+   "unit": "INR/share",
+   "printed": "10"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 1,
+   "quote": "6,500,000",
+   "expected": "6500000",
+   "unit": "shares",
+   "printed": "6,500,000"
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 1,
+   "quote": "Up to 12,000,000 Equity",
+   "expected": "12000000",
+   "unit": "shares",
+   "printed": "12000000"
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "doc": "gvf_RHP.pdf",
+   "page": 2,
+   "quote": "email and telephone monarch networth capital limited saahil kinkhabwala/aayushi poddar e-mail: ecm@mnclgroup.com; telephone: +91-22 6647 6400 nirbhay capital services private limited kunjal soni e-mail: kunjal@nirbhaycapital.com; telephone: +91 794 897 0649 registrar to the offer",
+   "expected_contains": [
+    "Monarch Networth Capital Limited",
+    "Nirbhay Capital Services Private Limited"
+   ]
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "doc": "gvf_RHP.pdf",
+   "page": 3,
+   "quote": "er opens on monday, december 07, 2026 bid/ offer closes on wednesday, december 09, 2026 ^upi mandate end time and date shall be at 5:00 pm on the bid/offer closing date",
+   "expected_contains": [
+    "December 07, 2026"
+   ]
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "doc": "gvf_RHP.pdf",
+   "page": 3,
+   "quote": "loses on wednesday, december 09, 2026 ^upi mandate end time and date shall be at 5:00 pm on the bid/offer closing date",
+   "expected_contains": [
+    "December 09, 2026"
+   ]
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 3,
+   "quote": "in compliance with Regulation 6(1) of the SEBI ICDR Regulations wherein not more than 50% of the Offer shall be available for allocation on a proportionate basis to Qualified Institutional Buyers (“QIBs”, and",
+   "expected": "50",
+   "unit": "%",
+   "printed": "50"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "text",
+   "doc": "gvf_RHP.pdf",
+   "page": 1,
+   "quote": "Up to 12,000,000 Equity",
+   "expected_contains": [
+    "12000000"
+   ]
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 103,
+   "quote": "6,74,47,500 Equity Shares of face value of ₹ 10 each",
+   "expected": "67447500",
+   "unit": "shares",
+   "printed": "6,74,47,500",
+   "note": "draft took the ₹ capital column (674,475,000)"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "absent",
+   "note": "[●] (capital after the offer shown as [●])."
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 107,
+   "quote": "6 67,408,400",
+   "expected": "67408400",
+   "unit": "shares",
+   "printed": "67,408,400",
+   "note": "Shareholding pattern (A) Promoters and Promoter Group 99.94%; 6,72,91,100 on p108 is the promoters' own total"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 137,
+   "quote": "27.52",
+   "expected": "27.52",
+   "unit": "x",
+   "printed": "27.52",
+   "note": "single listed peer; highest = lowest = average 27.52"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "doc": "gvf_RHP.pdf",
+   "page": 119,
+   "quote": "1. Financing the capital expenditure requirement towards expansion of our existing Unit III at Vadodara by",
+   "expected_contains": [
+    "Financing the capital expenditure requirement towards"
+   ]
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "doc": "gvf_RHP.pdf",
+   "page": 1,
+   "quote": "6,500,000",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "Fresh issue of up to 6,500,000 shares"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "doc": "gvf_RHP.pdf",
+   "page": 28,
+   "quote": "Our ability to source adequate quality of copper scrap and other raw materials, including through imports,",
+   "expected_contains": [
+    "Our ability to source adequate quality of copper scrap"
+   ]
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "doc": "gvf_RHP.pdf",
+   "page": 29,
+   "quote": "Our operations and financial performance are concentrated and significantly dependent on the sale of",
+   "expected_contains": [
+    "Our operations and financial performance are concentrated"
+   ]
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "doc": "gvf_RHP.pdf",
+   "page": 30,
+   "quote": "A considerable portion of our revenue during the three months period ended June 30, 2026, and as at",
+   "expected_contains": [
+    "A considerable portion of our revenue during the three months"
+   ]
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "2,855.66",
+   "expected": "2855660000.00",
+   "unit": "INR",
+   "printed": "2,855.66",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "8,169.85",
+   "expected": "8169850000.00",
+   "unit": "INR",
+   "printed": "8,169.85",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "6,076.50",
+   "expected": "6076500000.00",
+   "unit": "INR",
+   "printed": "6,076.50",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "5,111.51",
+   "expected": "5111510000.00",
+   "unit": "INR",
+   "printed": "5,111.51",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "152.23",
+   "expected": "152230000.00",
+   "unit": "INR",
+   "printed": "152.23",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "499.23",
+   "expected": "499230000.00",
+   "unit": "INR",
+   "printed": "499.23",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "203.75",
+   "expected": "203750000.00",
+   "unit": "INR",
+   "printed": "203.75",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "93.05",
+   "expected": "93050000.00",
+   "unit": "INR",
+   "printed": "93.05",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "204.39",
+   "expected": "204390000.00",
+   "unit": "INR",
+   "printed": "204.39",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "657.22",
+   "expected": "657220000.00",
+   "unit": "INR",
+   "printed": "657.22",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "292.19",
+   "expected": "292190000.00",
+   "unit": "INR",
+   "printed": "292.19",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "157.14",
+   "expected": "157140000.00",
+   "unit": "INR",
+   "printed": "157.14",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "4.00",
+   "expected": "4000000.00",
+   "unit": "INR",
+   "printed": "4.00",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "15.85",
+   "expected": "15850000.00",
+   "unit": "INR",
+   "printed": "15.85",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "11.39",
+   "expected": "11390000.00",
+   "unit": "INR",
+   "printed": "11.39",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "5.70",
+   "expected": "5700000.00",
+   "unit": "INR",
+   "printed": "5.70",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "13.51",
+   "expected": "13510000.00",
+   "unit": "INR",
+   "printed": "13.51",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "50.98",
+   "expected": "50980000.00",
+   "unit": "INR",
+   "printed": "50.98",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "44.82",
+   "expected": "44820000.00",
+   "unit": "INR",
+   "printed": "44.82",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "33.60",
+   "expected": "33600000.00",
+   "unit": "INR",
+   "printed": "33.60",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "2.26",
+   "expected": "2.26",
+   "unit": "INR/share",
+   "printed": "2.26",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "7.39",
+   "expected": "7.39",
+   "unit": "INR/share",
+   "printed": "7.39",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "3.35",
+   "expected": "3.35",
+   "unit": "INR/share",
+   "printed": "3.35",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "1.50",
+   "expected": "1.5",
+   "unit": "INR/share",
+   "printed": "1.50",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "2.26",
+   "expected": "2.26",
+   "unit": "INR/share",
+   "printed": "2.26",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "7.39",
+   "expected": "7.39",
+   "unit": "INR/share",
+   "printed": "7.39",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "3.35",
+   "expected": "3.35",
+   "unit": "INR/share",
+   "printed": "3.35",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 86,
+   "quote": "1.50",
+   "expected": "1.5",
+   "unit": "INR/share",
+   "printed": "1.50",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 85,
+   "quote": "1,520.03",
+   "expected": "1520030000.00",
+   "unit": "INR",
+   "printed": "1,520.03",
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 85,
+   "quote": "1,368.15",
+   "expected": "1368150000.00",
+   "unit": "INR",
+   "printed": "1,368.15",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 85,
+   "quote": "16.41",
+   "expected": "16410000.00",
+   "unit": "INR",
+   "printed": "16.41",
+   "period": "AT-2026-06-30"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "gvf_RHP.pdf",
+   "page": 85,
+   "quote": "16.31",
+   "expected": "16310000",
+   "unit": "INR",
+   "printed": "16.31",
+   "period": "FY2026",
+   "note": "Cash and Cash Equivalents, March 31, 2026 column"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  }
+ ]
+}

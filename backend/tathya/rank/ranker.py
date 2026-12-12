@@ -1,0 +1,228 @@
+"""Candidate ranker: decides which extracted values are auto-accepted and which go to a reviewer.
+
+It never changes a value. For every value the engine shows, it scores how likely the value is right from features
+that do not look at the value itself: where it was cited (the SEBI section it should sit in? the page retrieval
+ranks first for this field?), which extractor produced it and whether a second one agreed, whether its verbatim
+citation verified, and whether the cross-field consistency checks passed. A value is auto-accepted only when its
+citation verified, no consistency check failed and its score clears a threshold chosen on DEV data so that
+auto-accepted precision is at least 99% (leave-one-deal-out). Everything else is NEEDS REVIEW.
+
+Model: L2 logistic regression (scikit-learn), stored as plain JSON coefficients (models/ranker.json), CPU-only.
+Training data: every engine run stored for DEV deals (all engine versions), labelled with the dev gold; held-out
+deals are refused (tathya.eval.splits.assert_dev).
+    python -m tathya.rank.ranker train
+"""
+from __future__ import annotations
+
+import json
+import math
+import pathlib
+from collections import defaultdict
+from decimal import Decimal
+from functools import lru_cache
+from typing import Any
+
+from tathya.eval import splits
+from tathya.eval.harness import _norm
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+MODEL = ROOT / "models" / "ranker.json"
+GROUPS = ["financials", "issue", "capital", "issuer", "valuation", "objects", "risk", "anchor"]
+BAD = ("not_found", "rejected", "conflict")
+FEATURES = ["bias", "engine_verified", "is_number", "confidence", "citation_ok", "cons_pass", "cons_fail", "llm", "llm_only",
+            "agree_two", "disagree", "in_section", "retr_top1", "retr_top3", "per_period", "rhp"] + \
+           [f"g_{g}" for g in GROUPS]
+
+
+@lru_cache(maxsize=64)
+def _doc_ctx(sha: str) -> Any:
+    from tathya.ingest.parse import Page, Word
+    from tathya.locate.retrieve import Retriever
+    from tathya.locate.sections import build_index
+    for c in [ROOT / "var" / "cache"] + list((ROOT / "var" / "deals").glob("*/cache")):
+        f = c / f"{sha}.pages.json"
+        if f.exists():
+            raw = json.loads(f.read_text())
+            pages = [Page(**{**p, "words": [Word(**w) for w in p["words"]]}) for p in raw]
+            idx = build_index(pages)
+            return idx, Retriever(pages, idx)
+    return None
+
+
+def _group(fid: str) -> str:
+    import sys
+    sys.path.insert(0, str(ROOT / "eval"))
+    from run_eval import group_of  # same grouping as the report
+    return group_of(fid)
+
+
+def features(run: dict, fid: str, f: dict) -> list[float]:
+    from tathya.locate.retrieve import spec_for
+    src = f.get("source") or {}
+    docs = {d["filename"]: d for d in run.get("documents", [])}
+    doc = docs.get(src.get("file") or "")
+    page = src.get("page")
+    in_sec = top1 = top3 = 0.0
+    if doc and page and doc.get("doc_type") == "rhp":
+        ctx = _doc_ctx(doc["sha256"])
+        if ctx:
+            idx, ret = ctx
+            secs = spec_for(fid).get("sections", [])
+            in_sec = float(any((s == "cover" and int(page) <= 3) or int(page) in idx.pages(s) for s in secs))
+            top = [p for p, _ in ret.top_pages(fid, k=3)]
+            top1 = float(bool(top) and top[0] == int(page))
+            top3 = float(int(page) in top)
+    cons = [c for c in run.get("consistency", []) if fid in c["fields"]]
+    ext = f.get("extractor") or ""
+    agr = f.get("agreement") or ""
+    note = f.get("note") or ""
+    g = _group(fid)
+    row = {"bias": 1.0, "engine_verified": float(f.get("engine_status", f.get("validation_status")) == "verified"),
+           "is_number": float(isinstance(f.get("value"), int | float) or _is_num(f.get("value"))),
+           "confidence": float(f.get("confidence") or 0), "citation_ok": float("citation REJECTED" not in note),
+           "cons_pass": float(sum(c["status"] == "pass" for c in cons) > 0),
+           "cons_fail": float(sum(c["status"] == "fail" for c in cons) > 0),
+           "llm": float(ext.startswith("llm")), "llm_only": float(agr == "llm_only"),
+           "agree_two": float(agr == "deterministic+llm"), "disagree": float(agr == "extractors_disagree"),
+           "in_section": in_sec, "retr_top1": top1, "retr_top3": top3, "per_period": float("@" in fid),
+           "rhp": float(bool(doc) and doc.get("doc_type") == "rhp")}
+    row.update({f"g_{x}": float(g == x) for x in GROUPS})
+    return [row[k] for k in FEATURES]
+
+
+def _is_num(v: Any) -> bool:
+    try:
+        Decimal(str(v))
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _correct(g: dict, f: dict) -> bool:
+    if g["type"] == "absent":
+        return False
+    if g["type"] == "number":
+        try:
+            return Decimal(str(f.get("value"))) == Decimal(g["expected"])
+        except Exception:  # noqa: BLE001
+            return False
+    return all(_norm(c) in _norm(str(f.get("value"))) for c in g.get("expected_contains", []))
+
+
+def _run_files(deal: str) -> list[pathlib.Path]:
+    d = ROOT / "var" / "runs" if deal == "tonbo" else ROOT / "var" / "deals" / deal / "runs"
+    files = sorted(p for p in d.glob("RUN-*.json"))
+    first = ROOT / "var" / "first_runs" / f"{deal}.json"
+    return files + ([first] if first.exists() else [])
+
+
+def dataset(deals: list[str]) -> tuple[list[list[float]], list[int], list[str]]:
+    splits.assert_dev_all(deals, "ranker training")
+    X: list[list[float]] = []
+    y: list[int] = []
+    grp: list[str] = []
+    for deal in deals:
+        gp = ROOT / "eval/gold/tonbo.json" if deal == "tonbo" else ROOT / "deals" / deal / "gold.json"
+        if not gp.exists():
+            continue
+        gold = {g["field_id"]: g for g in json.loads(gp.read_text())["fields"]}
+        seen: set[tuple] = set()
+        for rf in _run_files(deal):
+            try:
+                run = json.loads(rf.read_text())
+            except json.JSONDecodeError:
+                continue
+            for fid, f in run.get("facts", {}).items():
+                g = gold.get(fid)
+                if g is None or f.get("value") is None or f.get("validation_status") in BAD:
+                    continue
+                key = (fid, str(f.get("value")), (f.get("source") or {}).get("page"), f.get("extractor"),
+                       f.get("agreement"))
+                if key in seen:  # the same candidate from many identical runs counts once
+                    continue
+                seen.add(key)
+                X.append(features(run, fid, f))
+                y.append(int(_correct(g, f)))
+                grp.append(deal)
+    return X, y, grp
+
+
+def _sigmoid(z: float) -> float:
+    return 1 / (1 + math.exp(-max(-30.0, min(30.0, z))))
+
+
+def predict(model: dict, x: list[float]) -> float:
+    return _sigmoid(sum(w * v for w, v in zip(model["coef"], x, strict=True)))
+
+
+def choose_threshold(scores: list[float], y: list[int], target: float = 0.99) -> tuple[float, float, float]:
+    """Lowest threshold whose accepted set has precision >= target; returns (t, precision, share accepted)."""
+    best = (1.01, 1.0, 0.0)
+    pairs = sorted(zip(scores, y, strict=True), reverse=True)
+    tp = n = 0
+    for s, lab in pairs:
+        n += 1
+        tp += lab
+        if tp / n >= target:
+            best = (s, tp / n, n / len(pairs))
+    return best
+
+
+def train(deals: list[str] | None = None, C: float = 1.0) -> dict[str, Any]:
+    from sklearn.linear_model import LogisticRegression
+    deals = deals or [d for d in splits.dev()]
+    X, y, grp = dataset(deals)
+    if len(set(y)) < 2:
+        raise RuntimeError("need both right and wrong candidates to train")
+    oof = [0.0] * len(y)
+    by: dict[str, list[int]] = defaultdict(list)
+    for i, g in enumerate(grp):
+        by[g].append(i)
+    for d, idx in by.items():  # leave-one-deal-out: the threshold is chosen on scores for unseen deals
+        tr = [i for i in range(len(y)) if grp[i] != d]
+        if len({y[i] for i in tr}) < 2:
+            continue
+        m = LogisticRegression(C=C, max_iter=2000, fit_intercept=False).fit([X[i] for i in tr], [y[i] for i in tr])
+        for i, p in zip(idx, m.predict_proba([X[i] for i in idx])[:, 1], strict=True):
+            oof[i] = float(p)
+    t, prec, share = choose_threshold(oof, y)
+    full = LogisticRegression(C=C, max_iter=2000, fit_intercept=False).fit(X, y)
+    model = {"kind": "logistic", "features": FEATURES, "coef": [float(c) for c in full.coef_[0]], "threshold": t,
+             "target_precision": 0.99, "loo_precision_at_threshold": prec, "loo_share_auto_accepted": share,
+             "n_candidates": len(y), "n_wrong": len(y) - sum(y), "deals": sorted(by),
+             "note": "trained on DEV deals only; threshold from leave-one-deal-out scores"}
+    MODEL.parent.mkdir(parents=True, exist_ok=True)
+    MODEL.write_text(json.dumps(model, indent=1))
+    return model
+
+
+def apply_ranker(run: dict, model: dict | None = None) -> dict[str, int]:
+    """Set each shown value's status from the ranker: auto-accept (verified) or needs_review. Values unchanged."""
+    model = model or json.loads(MODEL.read_text())
+    c = {"auto": 0, "review": 0}
+    for fid, f in run.get("facts", {}).items():
+        if f.get("value") is None or f.get("validation_status") in BAD:
+            continue
+        f.setdefault("engine_status", f.get("validation_status"))  # the engine's own verdict, kept for audit
+        x = features(run, fid, f)
+        p = predict(model, x)
+        f["rank_p"] = round(p, 4)
+        ok = p >= model["threshold"] and x[FEATURES.index("citation_ok")] and not x[FEATURES.index("cons_fail")]
+        if ok:
+            f["validation_status"] = "verified"
+            c["auto"] += 1
+        else:
+            if f.get("validation_status") == "verified":
+                f["note"] = (f.get("note", "") + f" | ranker score {p:.2f} below auto-accept {model['threshold']:.2f}: "
+                             "reviewer to confirm").strip(" |")
+            f["validation_status"] = "needs_review"
+            c["review"] += 1
+    return c
+
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["train"]:
+        m = train()
+        print(json.dumps({k: v for k, v in m.items() if k != "coef"}, indent=1))
+        print(dict(zip(m["features"], [round(c, 2) for c in m["coef"]], strict=True)))

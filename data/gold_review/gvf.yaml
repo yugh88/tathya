@@ -1,0 +1,21 @@
+deal: gvf
+split: dev
+board: mainboard
+labelled_by: "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)"
+reviewed_by: "Claude Code: values that matched the rules engine accepted after reading the page line; every disagreement or gap decided against the page text (overrides below)"
+reviewed_on: "2026-12-12"
+accept_located: true
+overrides:
+  pre_offer_shares: {expected: "67447500", page: 103, printed: "6,74,47,500", quote_find: "6,74,47,500 Equity Shares", why: "draft took the ₹ capital column (674,475,000)"}
+  post_offer_shares: {absent: "[●] (capital after the offer shown as [●])."}
+  promoter_group_pre_shares: {expected: "67408400", page: 107, printed: "67,408,400", quote_find: "6 67,408,400", why: "Shareholding pattern (A) Promoters and Promoter Group 99.94%; 6,72,91,100 on p108 is the promoters' own total"}
+  peer_pe_avg: {expected: "27.52", page: 137, quote_find: "27.52", why: "single listed peer; highest = lowest = average 27.52"}
+  company_receives_proceeds: {expected_contains: ["Yes"], page: 1, quote_find: "6,500,000", why: "Fresh issue of up to 6,500,000 shares"}
+  risk_01: {expected_contains: ["Our ability to source adequate quality of copper scrap"], page: 28, quote_find: "Our ability to source adequate quality of copper scrap"}
+  risk_02: {expected_contains: ["Our operations and financial performance are concentrated"], page: 29, quote_find: "Our operations and financial performance are concentrated"}
+  risk_03: {expected_contains: ["A considerable portion of our revenue during the three months"], page: 30, quote_find: "A considerable portion of our revenue during the three months"}
+  cash@FY2026: {expected: "16310000", page: 85, printed: "16.31", quote_find: "16.31", why: "Cash and Cash Equivalents, March 31, 2026 column"}
+  fresh_issue_shares: {expected: "6500000", page: 1, printed: "6,500,000", quote_find: "6,500,000"}
+  price_band_low: {absent: "[●] in the RHP"}
+  price_band_high: {absent: "[●] in the RHP"}
+  lot_size: {absent: "[●] in the RHP"}

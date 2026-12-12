@@ -81,9 +81,9 @@ class RunResult:
     proposal: Proposal
     config: dict[str, Any]
     cross_checks: list[dict] = field(default_factory=list)
-    consistency: list[dict] = field(default_factory=list)
     llm_stats: dict[str, Any] = field(default_factory=dict)
     per_doc_counts: dict[str, int] = field(default_factory=dict)
+    consistency: list[dict] = field(default_factory=list)  # keep last: RunResult is built positionally
 
 
 def _load_config() -> dict[str, Any]:
@@ -277,9 +277,15 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
     if use_llm:
         from tathya.extract.llm import llm_pass
 
-        llm_recs, llm_stats = llm_pass(per_doc, max_calls=int(cfg["llm"]["max_calls_per_run"]), log=log)
-        for doc, recs in llm_recs:
-            per_doc.append((doc, recs))
+        if cfg["llm"].get("second_read", True):
+            llm_recs, llm_stats = llm_pass(per_doc, max_calls=int(cfg["llm"]["max_calls_per_run"]), log=log)
+            for doc, recs in llm_recs:
+                per_doc.append((doc, recs))
+        else:
+            from tathya.llm.gateway import ModelGateway as _GW
+            _g = _GW()
+            llm_stats = {"enabled": _g.enabled, "provider": _g.provider, "model": _g.model, "second_read": False,
+                         "fallback": None if _g.enabled else "provider disabled", "calls": 0}
     facts = reconcile([(d, [r for r in rs if not r.extractor.startswith("llm")]) for d, rs in per_doc], book)
     if use_llm:
         from tathya.extract.llm import merge_llm
@@ -290,7 +296,10 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
             from tathya.llm.gateway import ModelGateway
 
             have = {fid for fid, f in facts.items() if f.value is not None}
-            gap, gstats = llm_gap_fill(per_doc, have, ModelGateway(), log=log)
+            gw = ModelGateway()
+            gap, gstats = llm_gap_fill(per_doc, have, gw, max_calls=int(cfg["llm"].get("gap_fill_calls", 8)), log=log)
+            gstats.update({"input_tokens": gw.usage.input_tokens, "output_tokens": gw.usage.output_tokens,
+                           "usd": gw.usage.usd, "provider": gw.provider, "model": gw.model})
             gstats["merge"] = merge_llm(facts, gap, book)
             llm_stats["gap_fill"] = gstats
         for fid, f in facts.items():  # one audit entry per value that came from a model: provider, model, prompt version

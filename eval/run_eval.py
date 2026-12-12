@@ -120,9 +120,10 @@ def run_mode(deal: str, mode: str) -> dict[str, Any]:
     s = score(run, json.loads(gold_path(deal).read_text()))
     llm = run.get("llm") or {}
     gap = llm.get("gap_fill") or {}
-    s["usage"] = {"calls": (llm.get("calls") or 0) + (gap.get("calls") or 0), "provider": llm.get("provider"),
-                  "model": llm.get("model"), "input_tokens": llm.get("input_tokens"),
-                  "output_tokens": llm.get("output_tokens"), "usd": llm.get("usd"), "fallback": llm.get("fallback")}
+    s["usage"] = {"calls": (llm.get("calls") or 0) + (gap.get("calls") or 0),
+                  "provider": gap.get("provider") or llm.get("provider"), "model": gap.get("model") or llm.get("model"),
+                  "input_tokens": gap.get("input_tokens"), "output_tokens": gap.get("output_tokens"),
+                  "usd": gap.get("usd"), "fallback": llm.get("fallback") or gap.get("fallback")}
     s["cpu_seconds"] = round(time.process_time() - t0, 1)
     s["wall_seconds"] = round(time.perf_counter() - w0, 1)
     return s

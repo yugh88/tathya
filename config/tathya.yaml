@@ -14,4 +14,6 @@ templates:
   ic_note: templates/ic_note_template.docx
 llm:
   provider: env            # reads TATHYA_LLM_PROVIDER; only Public documents are ever sent
-  max_calls_per_run: 40
+  max_calls_per_run: 40      # ceiling for the optional full second read (second_read: true)
+  second_read: false         # re-read every cited page with the model (agreement check); off: quota and cost
+  gap_fill_calls: 8          # model calls per RHP, only for mandatory fields the rules did not find
