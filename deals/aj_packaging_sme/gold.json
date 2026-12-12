@@ -1,0 +1,1168 @@
+{
+ "case": "aj_packaging_sme_RHP.pdf (sme)",
+ "labelled_by": "Claude Code, transcribed from the RHP pages (a local Qwen2.5-7B draft, deals/aj_packaging_sme/gold_draft.json, was used only to point to pages; most of its values were missing or wrong)",
+ "reviewed_by": "pending: human verification by the team",
+ "labelled_on": "2026-12-12",
+ "status": "corpus gold (dev): labelled before the engine was run on this RHP",
+ "split": "dev",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending",
+ "rhp_sha256": "a456066c598eec89259f1c5e8123da9205fa37a9e327c30cdce28e9c9052c232",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 1,
+   "quote": "A J PACKAGING LIMITED",
+   "expected_contains": [
+    "A J PACKAGING LIMITED"
+   ]
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 1,
+   "quote": "CORPORATE IDENTIFICATION NUMBER: U74999TG1995PLC020965",
+   "expected_contains": [
+    "U74999TG1995PLC020965"
+   ]
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 1,
+   "quote": "PROMOTERS OF OUR COMPANY Mr. Ajay Agarwal, Mr. Nitin Agarwal, Mrs. Ranjani Agarwal, A J Cans Private Limited",
+   "expected_contains": [
+    "Ajay Agarwal",
+    "Nitin Agarwal",
+    "Ranjani Agarwal",
+    "A J Cans Private Limited"
+   ]
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Building Issue",
+   "expected_contains": [
+    "Book Building"
+   ]
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 1,
+   "quote": "Up to 27,50,000 Equity Shares of the face value of ₹ 10/- each",
+   "expected": "10",
+   "unit": "INR/share",
+   "printed": "10"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 1,
+   "quote": "Up to 27,50,000 Equity Shares of the face value of ₹ 10/- each",
+   "expected": "2750000",
+   "unit": "shares",
+   "printed": "27,50,000"
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 1,
+   "quote": "Up to 2,50,000 Equity Shares of face value of Rs. 10 each aggregating up to ₹ [●] Lakhs Up to 30,00,000",
+   "expected": "250000",
+   "unit": "shares",
+   "printed": "2,50,000"
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 1,
+   "quote": "BOOK RUNNING LEAD MANAGER D & A Financial Services Private Limited",
+   "expected_contains": [
+    "D & A Financial Services Private Limited"
+   ]
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 1,
+   "quote": "Bid / Offer Opens on: Tuesday, December 01, 2026",
+   "expected_contains": [
+    "December 01, 2026"
+   ]
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 1,
+   "quote": "Bid / Offer Closes on * Thursday, December 03, 2026",
+   "expected_contains": [
+    "December 03, 2026"
+   ]
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "text",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 1,
+   "quote": "Anchor Investor Bidding Date^: Monday, November 30, 2026",
+   "expected_contains": [
+    "November 30, 2026"
+   ]
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 2,
+   "quote": "not more than 50 % of the Net Offer shall be allocated on a proportionate basis to Qualified Institutional Buyers",
+   "expected": "50",
+   "unit": "%",
+   "printed": "50",
+   "note": "SME book-built: not more than 50% of the Net Offer to QIBs"
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 2,
+   "quote": "not less than 15% of the Net Offer shall be available for allocation on a proportionate basis to Non-Institutional Bidders",
+   "expected": "15",
+   "unit": "%",
+   "printed": "15"
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 2,
+   "quote": "not less than 35% of the Net Offer shall be available for allocation to Individual Bidders",
+   "expected": "35",
+   "unit": "%",
+   "printed": "35",
+   "note": "SME: Individual Bidders"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 1,
+   "quote": "Mrs. Ranjani Agarwal Promoter Selling Shareholder Up to 2,50,000 Equity Shares",
+   "expected": "250000",
+   "unit": "shares",
+   "printed": "2,50,000"
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP (minimum bid lot to be decided)"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 76,
+   "quote": "77,55,245 Equity Shares having Face Value of Rs.10/- each issued fully paid up before the Offer",
+   "expected": "7755245",
+   "unit": "shares",
+   "printed": "77,55,245"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 76,
+   "quote": "1,05,05,245 Equity Shares of ₹ 10/- each",
+   "expected": "10505245",
+   "unit": "shares",
+   "printed": "1,05,05,245"
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 83,
+   "quote": "0 0 0 0 0 0 7190395 (B) Public",
+   "expected": "7190395",
+   "unit": "shares",
+   "printed": "7190395",
+   "note": "shareholding pattern Table I, (A) Promoter & Promoter Group, 92.72% (demat column; the share-count cells are split in the text layer); + public 5,64,850 = 77,55,245"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 105,
+   "quote": "Industry Average – Packaging* 34.17",
+   "expected": "34.17",
+   "unit": "x",
+   "printed": "34.17",
+   "note": "Industry average P/E (peers Shetron, Kaira Can, Rajeswari)"
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 105,
+   "quote": "Lowest 6.59",
+   "expected": "6.59",
+   "unit": "x",
+   "printed": "6.59"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 94,
+   "quote": "1) For Repayment/ prepayment, in full or in part, of certain outstanding borrowings; 2) To meet the working capital requirement of Company",
+   "expected_contains": [
+    "Repayment",
+    "working capital"
+   ]
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 94,
+   "quote": "The Net Proceeds from the Issue are proposed to be utilized by our Company for the following objects",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "fresh issue of 27,50,000 shares: the company receives its proceeds (not the OFS part)"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 26,
+   "quote": "1. Approximately 70% of our revenue is generated from our top ten customers on whom we are dependent",
+   "expected_contains": [
+    "top ten customers"
+   ]
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 26,
+   "quote": "2. We generate sales from our operations in certain geographical regions",
+   "expected_contains": [
+    "certain geographical regions"
+   ]
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 27,
+   "quote": "3. The Company is dependent upon few suppliers for purchase of major portion of our raw material",
+   "expected_contains": [
+    "dependent upon few suppliers"
+   ]
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "I Revenue from Operations 7,886.25 22303.06 19,345.83 21,003.21",
+   "expected": "788625000.00",
+   "unit": "INR",
+   "printed": "7,886.25",
+   "period": "3M-2026-06-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "I Revenue from Operations 7,886.25 22303.06 19,345.83 21,003.21",
+   "expected": "2230306000.00",
+   "unit": "INR",
+   "printed": "22303.06",
+   "period": "FY2026",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "I Revenue from Operations 7,886.25 22303.06 19,345.83 21,003.21",
+   "expected": "1934583000.00",
+   "unit": "INR",
+   "printed": "19,345.83",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "I Revenue from Operations 7,886.25 22303.06 19,345.83 21,003.21",
+   "expected": "2100321000.00",
+   "unit": "INR",
+   "printed": "21,003.21",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "II Other Income 37.85 66.36 48.20 36.86",
+   "expected": "3785000.00",
+   "unit": "INR",
+   "printed": "37.85",
+   "period": "3M-2026-06-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "II Other Income 37.85 66.36 48.20 36.86",
+   "expected": "6636000.00",
+   "unit": "INR",
+   "printed": "66.36",
+   "period": "FY2026",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "II Other Income 37.85 66.36 48.20 36.86",
+   "expected": "4820000.00",
+   "unit": "INR",
+   "printed": "48.20",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "II Other Income 37.85 66.36 48.20 36.86",
+   "expected": "3686000.00",
+   "unit": "INR",
+   "printed": "36.86",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "III Total Income 7924.10 22369.42 19,394.03 21,040.07",
+   "expected": "792410000.00",
+   "unit": "INR",
+   "printed": "7924.10",
+   "period": "3M-2026-06-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "III Total Income 7924.10 22369.42 19,394.03 21,040.07",
+   "expected": "2236942000.00",
+   "unit": "INR",
+   "printed": "22369.42",
+   "period": "FY2026",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "III Total Income 7924.10 22369.42 19,394.03 21,040.07",
+   "expected": "1939403000.00",
+   "unit": "INR",
+   "printed": "19,394.03",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "III Total Income 7924.10 22369.42 19,394.03 21,040.07",
+   "expected": "2104007000.00",
+   "unit": "INR",
+   "printed": "21,040.07",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "IV Total Expenditure 7438.56 21264.63 18,671.63 20,521.08",
+   "expected": "743856000.00",
+   "unit": "INR",
+   "printed": "7438.56",
+   "period": "3M-2026-06-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "IV Total Expenditure 7438.56 21264.63 18,671.63 20,521.08",
+   "expected": "2126463000.00",
+   "unit": "INR",
+   "printed": "21264.63",
+   "period": "FY2026",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "IV Total Expenditure 7438.56 21264.63 18,671.63 20,521.08",
+   "expected": "1867163000.00",
+   "unit": "INR",
+   "printed": "18,671.63",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "IV Total Expenditure 7438.56 21264.63 18,671.63 20,521.08",
+   "expected": "2052108000.00",
+   "unit": "INR",
+   "printed": "20,521.08",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "e Financial Costs 231.18 975.28 918.49 974.27",
+   "expected": "23118000.00",
+   "unit": "INR",
+   "printed": "231.18",
+   "period": "3M-2026-06-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "e Financial Costs 231.18 975.28 918.49 974.27",
+   "expected": "97528000.00",
+   "unit": "INR",
+   "printed": "975.28",
+   "period": "FY2026",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "e Financial Costs 231.18 975.28 918.49 974.27",
+   "expected": "91849000.00",
+   "unit": "INR",
+   "printed": "918.49",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "e Financial Costs 231.18 975.28 918.49 974.27",
+   "expected": "97427000.00",
+   "unit": "INR",
+   "printed": "974.27",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "f Depreciation and Amortisation 149.22 582.72 506.39 375.65",
+   "expected": "14922000.00",
+   "unit": "INR",
+   "printed": "149.22",
+   "period": "3M-2026-06-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "f Depreciation and Amortisation 149.22 582.72 506.39 375.65",
+   "expected": "58272000.00",
+   "unit": "INR",
+   "printed": "582.72",
+   "period": "FY2026",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "f Depreciation and Amortisation 149.22 582.72 506.39 375.65",
+   "expected": "50639000.00",
+   "unit": "INR",
+   "printed": "506.39",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "f Depreciation and Amortisation 149.22 582.72 506.39 375.65",
+   "expected": "37565000.00",
+   "unit": "INR",
+   "printed": "375.65",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "VII Profit/ (Loss) before Tax 485.54 1104.79 722.40 518.99",
+   "expected": "48554000.00",
+   "unit": "INR",
+   "printed": "485.54",
+   "period": "3M-2026-06-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "VII Profit/ (Loss) before Tax 485.54 1104.79 722.40 518.99",
+   "expected": "110479000.00",
+   "unit": "INR",
+   "printed": "1104.79",
+   "period": "FY2026",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "VII Profit/ (Loss) before Tax 485.54 1104.79 722.40 518.99",
+   "expected": "72240000.00",
+   "unit": "INR",
+   "printed": "722.40",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "VII Profit/ (Loss) before Tax 485.54 1104.79 722.40 518.99",
+   "expected": "51899000.00",
+   "unit": "INR",
+   "printed": "518.99",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "XI Net Profit after taxes 348.74 791.12 511.83 378.48",
+   "expected": "34874000.00",
+   "unit": "INR",
+   "printed": "348.74",
+   "period": "3M-2026-06-30",
+   "note": "(Amount in Lakhs): value × 10^5; FY2025/FY2024 include share of profit from associate (consolidated)"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "XI Net Profit after taxes 348.74 791.12 511.83 378.48",
+   "expected": "79112000.00",
+   "unit": "INR",
+   "printed": "791.12",
+   "period": "FY2026",
+   "note": "(Amount in Lakhs): value × 10^5; FY2025/FY2024 include share of profit from associate (consolidated)"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "XI Net Profit after taxes 348.74 791.12 511.83 378.48",
+   "expected": "51183000.00",
+   "unit": "INR",
+   "printed": "511.83",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5; FY2025/FY2024 include share of profit from associate (consolidated)"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "XI Net Profit after taxes 348.74 791.12 511.83 378.48",
+   "expected": "37848000.00",
+   "unit": "INR",
+   "printed": "378.48",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5; FY2025/FY2024 include share of profit from associate (consolidated)"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "Earnings per share (face value of ₹ 10/- each): 4.50 10.20 Basic and Diluted EPS (in ₹) (Post Bonus Issue) 6.96 5.22",
+   "expected": "4.50",
+   "unit": "INR/share",
+   "printed": "4.50",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "Earnings per share (face value of ₹ 10/- each): 4.50 10.20 Basic and Diluted EPS (in ₹) (Post Bonus Issue) 6.96 5.22",
+   "expected": "10.20",
+   "unit": "INR/share",
+   "printed": "10.20",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "Earnings per share (face value of ₹ 10/- each): 4.50 10.20 Basic and Diluted EPS (in ₹) (Post Bonus Issue) 6.96 5.22",
+   "expected": "6.96",
+   "unit": "INR/share",
+   "printed": "6.96",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "Earnings per share (face value of ₹ 10/- each): 4.50 10.20 Basic and Diluted EPS (in ₹) (Post Bonus Issue) 6.96 5.22",
+   "expected": "5.22",
+   "unit": "INR/share",
+   "printed": "5.22",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "Earnings per share (face value of ₹ 10/- each): 4.50 10.20 Basic and Diluted EPS (in ₹) (Post Bonus Issue) 6.96 5.22",
+   "expected": "4.50",
+   "unit": "INR/share",
+   "printed": "4.50",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "Earnings per share (face value of ₹ 10/- each): 4.50 10.20 Basic and Diluted EPS (in ₹) (Post Bonus Issue) 6.96 5.22",
+   "expected": "10.20",
+   "unit": "INR/share",
+   "printed": "10.20",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "Earnings per share (face value of ₹ 10/- each): 4.50 10.20 Basic and Diluted EPS (in ₹) (Post Bonus Issue) 6.96 5.22",
+   "expected": "6.96",
+   "unit": "INR/share",
+   "printed": "6.96",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 61,
+   "quote": "Earnings per share (face value of ₹ 10/- each): 4.50 10.20 Basic and Diluted EPS (in ₹) (Post Bonus Issue) 6.96 5.22",
+   "expected": "5.22",
+   "unit": "INR/share",
+   "printed": "5.22",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "type": "absent",
+   "note": "no Total equity / net worth row in the statement (only Share Capital and Reserves and Surplus are printed)"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "absent",
+   "note": "no Total equity / net worth row in the statement (only Share Capital and Reserves and Surplus are printed)"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "absent",
+   "note": "no Total equity / net worth row in the statement (only Share Capital and Reserves and Surplus are printed)"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "absent",
+   "note": "no Total equity / net worth row in the statement (only Share Capital and Reserves and Surplus are printed)"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(c) Cash and Cash Equivalents 258.06 784.66 359.21 277.33",
+   "expected": "25806000.00",
+   "unit": "INR",
+   "printed": "258.06",
+   "period": "AT-2026-06-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(c) Cash and Cash Equivalents 258.06 784.66 359.21 277.33",
+   "expected": "78466000.00",
+   "unit": "INR",
+   "printed": "784.66",
+   "period": "FY2026",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(c) Cash and Cash Equivalents 258.06 784.66 359.21 277.33",
+   "expected": "35921000.00",
+   "unit": "INR",
+   "printed": "359.21",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(c) Cash and Cash Equivalents 258.06 784.66 359.21 277.33",
+   "expected": "27733000.00",
+   "unit": "INR",
+   "printed": "277.33",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@AT-2026-06-30",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "Other Current Assets 447.91 445.34 411.33 276.33 TOTAL 17,511.18 18,213.52 15,503.46 13,803.69",
+   "expected": "1751118000.00",
+   "unit": "INR",
+   "printed": "17,511.18",
+   "period": "AT-2026-06-30",
+   "note": "(Amount in Lakhs): value × 10^5; the TOTAL row under II ASSETS"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "Other Current Assets 447.91 445.34 411.33 276.33 TOTAL 17,511.18 18,213.52 15,503.46 13,803.69",
+   "expected": "1821352000.00",
+   "unit": "INR",
+   "printed": "18,213.52",
+   "period": "FY2026",
+   "note": "(Amount in Lakhs): value × 10^5; the TOTAL row under II ASSETS"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "Other Current Assets 447.91 445.34 411.33 276.33 TOTAL 17,511.18 18,213.52 15,503.46 13,803.69",
+   "expected": "1550346000.00",
+   "unit": "INR",
+   "printed": "15,503.46",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5; the TOTAL row under II ASSETS"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "Other Current Assets 447.91 445.34 411.33 276.33 TOTAL 17,511.18 18,213.52 15,503.46 13,803.69",
+   "expected": "1380369000.00",
+   "unit": "INR",
+   "printed": "13,803.69",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5; the TOTAL row under II ASSETS"
+  },
+  {
+   "field_id": "inventories@AT-2026-06-30",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(a) Inventories 8,665.65 8,638.05 6,552.71 5,668.71",
+   "expected": "866565000.00",
+   "unit": "INR",
+   "printed": "8,665.65",
+   "period": "AT-2026-06-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(a) Inventories 8,665.65 8,638.05 6,552.71 5,668.71",
+   "expected": "863805000.00",
+   "unit": "INR",
+   "printed": "8,638.05",
+   "period": "FY2026",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(a) Inventories 8,665.65 8,638.05 6,552.71 5,668.71",
+   "expected": "655271000.00",
+   "unit": "INR",
+   "printed": "6,552.71",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(a) Inventories 8,665.65 8,638.05 6,552.71 5,668.71",
+   "expected": "566871000.00",
+   "unit": "INR",
+   "printed": "5,668.71",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(b) Trade Receivables 1,316.92 1,543.95 1,542.76 1,083.63",
+   "expected": "131692000.00",
+   "unit": "INR",
+   "printed": "1,316.92",
+   "period": "AT-2026-06-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(b) Trade Receivables 1,316.92 1,543.95 1,542.76 1,083.63",
+   "expected": "154395000.00",
+   "unit": "INR",
+   "printed": "1,543.95",
+   "period": "FY2026",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(b) Trade Receivables 1,316.92 1,543.95 1,542.76 1,083.63",
+   "expected": "154276000.00",
+   "unit": "INR",
+   "printed": "1,542.76",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(b) Trade Receivables 1,316.92 1,543.95 1,542.76 1,083.63",
+   "expected": "108363000.00",
+   "unit": "INR",
+   "printed": "1,083.63",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(a) Long-term Borrowings 1,523.47 1,618.70 2,206.30 2,541.79",
+   "expected": "152347000.00",
+   "unit": "INR",
+   "printed": "1,523.47",
+   "period": "AT-2026-06-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(a) Long-term Borrowings 1,523.47 1,618.70 2,206.30 2,541.79",
+   "expected": "161870000.00",
+   "unit": "INR",
+   "printed": "1,618.70",
+   "period": "FY2026",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(a) Long-term Borrowings 1,523.47 1,618.70 2,206.30 2,541.79",
+   "expected": "220630000.00",
+   "unit": "INR",
+   "printed": "2,206.30",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(a) Long-term Borrowings 1,523.47 1,618.70 2,206.30 2,541.79",
+   "expected": "254179000.00",
+   "unit": "INR",
+   "printed": "2,541.79",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(a) Short-term Borrowings 5,545.80 5,880.99 4,772.41 4,471.59",
+   "expected": "554580000.00",
+   "unit": "INR",
+   "printed": "5,545.80",
+   "period": "AT-2026-06-30",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(a) Short-term Borrowings 5,545.80 5,880.99 4,772.41 4,471.59",
+   "expected": "588099000.00",
+   "unit": "INR",
+   "printed": "5,880.99",
+   "period": "FY2026",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(a) Short-term Borrowings 5,545.80 5,880.99 4,772.41 4,471.59",
+   "expected": "477241000.00",
+   "unit": "INR",
+   "printed": "4,772.41",
+   "period": "FY2025",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 60,
+   "quote": "(a) Short-term Borrowings 5,545.80 5,880.99 4,772.41 4,471.59",
+   "expected": "447159000.00",
+   "unit": "INR",
+   "printed": "4,471.59",
+   "period": "FY2024",
+   "note": "(Amount in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 105,
+   "quote": "Fiscal 2026 17.79",
+   "expected": "17.79",
+   "unit": "%",
+   "printed": "17.79",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 105,
+   "quote": "Fiscal 2025 13.71",
+   "expected": "13.71",
+   "unit": "%",
+   "printed": "13.71",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 105,
+   "quote": "Fiscal 2024 14.18",
+   "expected": "14.18",
+   "unit": "%",
+   "printed": "14.18",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "type": "number",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 105,
+   "quote": "As on March 31, 2026 57.33*",
+   "expected": "57.33",
+   "unit": "INR/share",
+   "printed": "57.33",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 1,
+   "quote": "REGISTRAR TO THE OFFER MUFG Intime Private Limited",
+   "expected_contains": [
+    "MUFG Intime"
+   ]
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 1,
+   "quote": "proposed to be listed on the Emerge Platform of National Stock Exchange of India (\"NSE Emerge\")",
+   "expected_contains": [
+    "Emerge"
+   ],
+   "note": "SME platform: NSE Emerge"
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 149,
+   "quote": "Our Company is engaged in the business of manufacturing metal tin cans",
+   "expected_contains": [
+    "metal tin cans"
+   ]
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "doc": "aj_packaging_sme_RHP.pdf",
+   "page": 128,
+   "quote": "The Indian metal packaging market is experiencing consistent growth",
+   "expected_contains": [
+    "metal packaging"
+   ]
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "absent",
+   "note": "No credit rating of the company is stated."
+  }
+ ]
+}

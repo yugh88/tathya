@@ -1,0 +1,1176 @@
+{
+ "case": "shreyas_fabtech_sme_RHP.pdf (sme)",
+ "labelled_by": "Claude Code, transcribed from the RHP pages (a local Qwen2.5-7B draft, deals/shreyas_fabtech_sme/gold_draft.json, was used only to point to pages; most of its values were missing or wrong)",
+ "reviewed_by": "pending: human verification by the team",
+ "labelled_on": "2026-12-12",
+ "status": "corpus gold (dev): labelled before the engine was run on this RHP",
+ "split": "dev",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending",
+ "rhp_sha256": "141d334747adaf63b92d3c4386f2502a2b566ba52486a579db4904cbd68a2c05",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "SHREYAS FABTECH LIMITED Corporate Identification Number",
+   "expected_contains": [
+    "SHREYAS FABTECH LIMITED"
+   ]
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "Corporate Identification Number: U28999MH2022PLC391593",
+   "expected_contains": [
+    "U28999MH2022PLC391593"
+   ]
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "PROMOTERS OF THE COMPANY: MR. SHREYAS KANTILAL PATEL, MRS. USHMA SHREYAS PATEL, MR. RAKESH VITHALRAO DEORE, MR. ARJAV SHREYAS PATEL AND MRS. KSHAMA ANIL BHATNAGAR",
+   "expected_contains": [
+    "SHREYAS KANTILAL PATEL",
+    "USHMA SHREYAS PATEL",
+    "RAKESH VITHALRAO DEORE",
+    "ARJAV SHREYAS PATEL",
+    "KSHAMA ANIL BHATNAGAR"
+   ]
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Built Issue",
+   "expected_contains": [
+    "Book Built"
+   ]
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "Upto 57,72,000* Equity Shares of face value of ₹ 10.00 each",
+   "expected": "10.00",
+   "unit": "INR/share",
+   "printed": "10.00"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "Upto 57,72,000* Equity Shares of face value of ₹ 10.00 each",
+   "expected": "5772000",
+   "unit": "shares",
+   "printed": "57,72,000"
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "amounting up to ₹ [●] Lakhs Nil Upto 57,72,000*",
+   "expected": "0",
+   "unit": "shares",
+   "printed": "Nil",
+   "note": "OFS size cell 'Nil'; entire offer is a fresh issue"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "absent",
+   "note": "No offer for sale (entire offer is a fresh issue)."
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "BOOK RUNNING LEAD MANAGER TO THE OFFER Name and Logo Contact Person Email & Contact No. GRETEX CORPORATE SERVICES LIMITED",
+   "expected_contains": [
+    "GRETEX CORPORATE SERVICES LIMITED"
+   ]
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "OFFER OPENS ON Monday, December 7, 2026",
+   "expected_contains": [
+    "December 7, 2026"
+   ]
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "OFFER CLOSES ON Wednesday, December 9, 2026",
+   "expected_contains": [
+    "December 9, 2026"
+   ]
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "text",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "ANCHOR INVESTOR BID/ OFFER PERIOD Friday, December 4, 2026",
+   "expected_contains": [
+    "December 4, 2026"
+   ]
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 2,
+   "quote": "not more than 50.00% of the Net Issue shall be available for allocation on a proportionate basis to Qualified Institutional Buyers",
+   "expected": "50.00",
+   "unit": "%",
+   "printed": "50.00"
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 2,
+   "quote": "not less than 15% of the Net Offer shall be available for allocation on a proportionate basis to Non-Institutional Bidders",
+   "expected": "15",
+   "unit": "%",
+   "printed": "15"
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 2,
+   "quote": "not less than 35% of the Net offer shall be available for allocation to Individual Bidders",
+   "expected": "35",
+   "unit": "%",
+   "printed": "35",
+   "note": "SME: Individual Bidders"
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 117,
+   "quote": "P/E at Floor Price of Rs. 66.00",
+   "expected": "66.00",
+   "unit": "INR/share",
+   "printed": "66.00",
+   "note": "the RHP prints the band in Basis for Offer Price (cover still says [●])"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 117,
+   "quote": "P/E at Cap Price of Rs. 70.00",
+   "expected": "70.00",
+   "unit": "INR/share",
+   "printed": "70.00"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 9,
+   "quote": "Bid Lot 2,000 Equity Shares each and in multiples of 2,000 equity shares thereafter",
+   "expected": "2000",
+   "unit": "shares",
+   "printed": "2,000"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 95,
+   "quote": "1,48,42,953 Equity Shares of ₹ 10.00 each 1,484.30",
+   "expected": "14842953",
+   "unit": "shares",
+   "printed": "1,48,42,953"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 95,
+   "quote": "Upto 2,06,14,953 Equity Shares of ₹ 10.00 each 2,061.50",
+   "expected": "20614953",
+   "unit": "shares",
+   "printed": "2,06,14,953"
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 99,
+   "quote": "A Promot ers & Promot er Group 6 1,48,37,553",
+   "expected": "14837553",
+   "unit": "shares",
+   "printed": "1,48,37,553",
+   "note": "Table I, Promoters & Promoter Group 99.96%; + public 5,400 = 1,48,42,953"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "absent",
+   "note": "single listed peer (Sambhv Steel Tubes, P/E 24.76); no industry average P/E is printed"
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 118,
+   "quote": "Sambhv Steel Tubes Limited 161.06 5.05 24.76",
+   "expected": "24.76",
+   "unit": "x",
+   "printed": "24.76",
+   "note": "the only listed peer"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 107,
+   "quote": "1) Capital Expenditure towards purchase of Machineries.",
+   "expected_contains": [
+    "Capital Expenditure",
+    "Machineries"
+   ]
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 107,
+   "quote": "Our Company intends to utilize the Net Offer Proceeds for the following Objects",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "entire offer is a fresh issue"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 33,
+   "quote": "1. We are heavily dependent on few suppliers from whom we procure our material on a regular basis",
+   "expected_contains": [
+    "heavily dependent on few suppliers"
+   ]
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 34,
+   "quote": "2. Our top 5 and top 10 customers contribute a major portion of our revenues",
+   "expected_contains": [
+    "top 5 and top 10 customers"
+   ]
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 35,
+   "quote": "3. We have experienced significant working capital requirements in past",
+   "expected_contains": [
+    "significant working capital requirements"
+   ]
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "a) Revenue From Operations 1,668.73 6,480.97 7,554.76 3,526.89",
+   "expected": "166873000.00",
+   "unit": "INR",
+   "printed": "1,668.73",
+   "period": "3M-2026-06-30",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "a) Revenue From Operations 1,668.73 6,480.97 7,554.76 3,526.89",
+   "expected": "648097000.00",
+   "unit": "INR",
+   "printed": "6,480.97",
+   "period": "FY2026",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "a) Revenue From Operations 1,668.73 6,480.97 7,554.76 3,526.89",
+   "expected": "755476000.00",
+   "unit": "INR",
+   "printed": "7,554.76",
+   "period": "FY2025",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "a) Revenue From Operations 1,668.73 6,480.97 7,554.76 3,526.89",
+   "expected": "352689000.00",
+   "unit": "INR",
+   "printed": "3,526.89",
+   "period": "FY2024",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "b) Other Income 148.17 222.68 189.47 36.46",
+   "expected": "14817000.00",
+   "unit": "INR",
+   "printed": "148.17",
+   "period": "3M-2026-06-30",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "b) Other Income 148.17 222.68 189.47 36.46",
+   "expected": "22268000.00",
+   "unit": "INR",
+   "printed": "222.68",
+   "period": "FY2026",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "b) Other Income 148.17 222.68 189.47 36.46",
+   "expected": "18947000.00",
+   "unit": "INR",
+   "printed": "189.47",
+   "period": "FY2025",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "b) Other Income 148.17 222.68 189.47 36.46",
+   "expected": "3646000.00",
+   "unit": "INR",
+   "printed": "36.46",
+   "period": "FY2024",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "Total Income 1,816.90 6,703.65 7,744.23 3,563.34",
+   "expected": "181690000.00",
+   "unit": "INR",
+   "printed": "1,816.90",
+   "period": "3M-2026-06-30",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "Total Income 1,816.90 6,703.65 7,744.23 3,563.34",
+   "expected": "670365000.00",
+   "unit": "INR",
+   "printed": "6,703.65",
+   "period": "FY2026",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "Total Income 1,816.90 6,703.65 7,744.23 3,563.34",
+   "expected": "774423000.00",
+   "unit": "INR",
+   "printed": "7,744.23",
+   "period": "FY2025",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "Total Income 1,816.90 6,703.65 7,744.23 3,563.34",
+   "expected": "356334000.00",
+   "unit": "INR",
+   "printed": "3,563.34",
+   "period": "FY2024",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "Total Expenses 1,484.06 4,939.83 6,497.17 2,895.70",
+   "expected": "148406000.00",
+   "unit": "INR",
+   "printed": "1,484.06",
+   "period": "3M-2026-06-30",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "Total Expenses 1,484.06 4,939.83 6,497.17 2,895.70",
+   "expected": "493983000.00",
+   "unit": "INR",
+   "printed": "4,939.83",
+   "period": "FY2026",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "Total Expenses 1,484.06 4,939.83 6,497.17 2,895.70",
+   "expected": "649717000.00",
+   "unit": "INR",
+   "printed": "6,497.17",
+   "period": "FY2025",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "Total Expenses 1,484.06 4,939.83 6,497.17 2,895.70",
+   "expected": "289570000.00",
+   "unit": "INR",
+   "printed": "2,895.70",
+   "period": "FY2024",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "d) Finance Costs 43.81 118.03 26.62 15.42",
+   "expected": "4381000.00",
+   "unit": "INR",
+   "printed": "43.81",
+   "period": "3M-2026-06-30",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "d) Finance Costs 43.81 118.03 26.62 15.42",
+   "expected": "11803000.00",
+   "unit": "INR",
+   "printed": "118.03",
+   "period": "FY2026",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "d) Finance Costs 43.81 118.03 26.62 15.42",
+   "expected": "2662000.00",
+   "unit": "INR",
+   "printed": "26.62",
+   "period": "FY2025",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "d) Finance Costs 43.81 118.03 26.62 15.42",
+   "expected": "1542000.00",
+   "unit": "INR",
+   "printed": "15.42",
+   "period": "FY2024",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "e) Depreciation and Amortization Expenses 47.16 188.90 75.08 52.03",
+   "expected": "4716000.00",
+   "unit": "INR",
+   "printed": "47.16",
+   "period": "3M-2026-06-30",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "e) Depreciation and Amortization Expenses 47.16 188.90 75.08 52.03",
+   "expected": "18890000.00",
+   "unit": "INR",
+   "printed": "188.90",
+   "period": "FY2026",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "e) Depreciation and Amortization Expenses 47.16 188.90 75.08 52.03",
+   "expected": "7508000.00",
+   "unit": "INR",
+   "printed": "75.08",
+   "period": "FY2025",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "e) Depreciation and Amortization Expenses 47.16 188.90 75.08 52.03",
+   "expected": "5203000.00",
+   "unit": "INR",
+   "printed": "52.03",
+   "period": "FY2024",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "VII. Profit Before Tax (V-VI) 332.83 1,763.82 1,247.06 667.65",
+   "expected": "33283000.00",
+   "unit": "INR",
+   "printed": "332.83",
+   "period": "3M-2026-06-30",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "VII. Profit Before Tax (V-VI) 332.83 1,763.82 1,247.06 667.65",
+   "expected": "176382000.00",
+   "unit": "INR",
+   "printed": "1,763.82",
+   "period": "FY2026",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "VII. Profit Before Tax (V-VI) 332.83 1,763.82 1,247.06 667.65",
+   "expected": "124706000.00",
+   "unit": "INR",
+   "printed": "1,247.06",
+   "period": "FY2025",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "VII. Profit Before Tax (V-VI) 332.83 1,763.82 1,247.06 667.65",
+   "expected": "66765000.00",
+   "unit": "INR",
+   "printed": "667.65",
+   "period": "FY2024",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "IX. Profit/(loss) for the year / period (VII-VIII) 246.46 1,308.38 920.01 490.63",
+   "expected": "24646000.00",
+   "unit": "INR",
+   "printed": "246.46",
+   "period": "3M-2026-06-30",
+   "note": "(All amounts in ₹ lakhs): value × 10^5; profit for the period before the minority share (attributable to owners: 245.12, 1,308.86, 920.01, 490.63)"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "IX. Profit/(loss) for the year / period (VII-VIII) 246.46 1,308.38 920.01 490.63",
+   "expected": "130838000.00",
+   "unit": "INR",
+   "printed": "1,308.38",
+   "period": "FY2026",
+   "note": "(All amounts in ₹ lakhs): value × 10^5; profit for the period before the minority share (attributable to owners: 245.12, 1,308.86, 920.01, 490.63)"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "IX. Profit/(loss) for the year / period (VII-VIII) 246.46 1,308.38 920.01 490.63",
+   "expected": "92001000.00",
+   "unit": "INR",
+   "printed": "920.01",
+   "period": "FY2025",
+   "note": "(All amounts in ₹ lakhs): value × 10^5; profit for the period before the minority share (attributable to owners: 245.12, 1,308.86, 920.01, 490.63)"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "IX. Profit/(loss) for the year / period (VII-VIII) 246.46 1,308.38 920.01 490.63",
+   "expected": "49063000.00",
+   "unit": "INR",
+   "printed": "490.63",
+   "period": "FY2024",
+   "note": "(All amounts in ₹ lakhs): value × 10^5; profit for the period before the minority share (attributable to owners: 245.12, 1,308.86, 920.01, 490.63)"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "Basic 1.65 8.82 6.20 5.51",
+   "expected": "1.65",
+   "unit": "INR/share",
+   "printed": "1.65",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "Basic 1.65 8.82 6.20 5.51",
+   "expected": "8.82",
+   "unit": "INR/share",
+   "printed": "8.82",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "Basic 1.65 8.82 6.20 5.51",
+   "expected": "6.20",
+   "unit": "INR/share",
+   "printed": "6.20",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "Basic 1.65 8.82 6.20 5.51",
+   "expected": "5.51",
+   "unit": "INR/share",
+   "printed": "5.51",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "Diluted 1.65 8.82 6.20 5.51",
+   "expected": "1.65",
+   "unit": "INR/share",
+   "printed": "1.65",
+   "period": "3M-2026-06-30"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "Diluted 1.65 8.82 6.20 5.51",
+   "expected": "8.82",
+   "unit": "INR/share",
+   "printed": "8.82",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "Diluted 1.65 8.82 6.20 5.51",
+   "expected": "6.20",
+   "unit": "INR/share",
+   "printed": "6.20",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 72,
+   "quote": "Diluted 1.65 8.82 6.20 5.51",
+   "expected": "5.51",
+   "unit": "INR/share",
+   "printed": "5.51",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "type": "absent",
+   "note": "no Total equity / shareholders' funds total row (only Share Capital and Reserves and Surplus; minority interest separate)"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "absent",
+   "note": "no Total equity / shareholders' funds total row (only Share Capital and Reserves and Surplus; minority interest separate)"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "absent",
+   "note": "no Total equity / shareholders' funds total row (only Share Capital and Reserves and Surplus; minority interest separate)"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "absent",
+   "note": "no Total equity / shareholders' funds total row (only Share Capital and Reserves and Surplus; minority interest separate)"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "c) Cash and Cash Equivalents 1,061.66 1,137.54 662.73 462.98",
+   "expected": "106166000.00",
+   "unit": "INR",
+   "printed": "1,061.66",
+   "period": "AT-2026-06-30",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "c) Cash and Cash Equivalents 1,061.66 1,137.54 662.73 462.98",
+   "expected": "113754000.00",
+   "unit": "INR",
+   "printed": "1,137.54",
+   "period": "FY2026",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "c) Cash and Cash Equivalents 1,061.66 1,137.54 662.73 462.98",
+   "expected": "66273000.00",
+   "unit": "INR",
+   "printed": "662.73",
+   "period": "FY2025",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "c) Cash and Cash Equivalents 1,061.66 1,137.54 662.73 462.98",
+   "expected": "46298000.00",
+   "unit": "INR",
+   "printed": "462.98",
+   "period": "FY2024",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@AT-2026-06-30",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "e) Other Current Assets 331.63 385.40 491.58 402.18 TOTAL 6,850.47 6,763.74 4,060.14 2,958.82",
+   "expected": "685047000.00",
+   "unit": "INR",
+   "printed": "6,850.47",
+   "period": "AT-2026-06-30",
+   "note": "(All amounts in ₹ lakhs): value × 10^5; the TOTAL row under II. ASSETS"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "e) Other Current Assets 331.63 385.40 491.58 402.18 TOTAL 6,850.47 6,763.74 4,060.14 2,958.82",
+   "expected": "676374000.00",
+   "unit": "INR",
+   "printed": "6,763.74",
+   "period": "FY2026",
+   "note": "(All amounts in ₹ lakhs): value × 10^5; the TOTAL row under II. ASSETS"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "e) Other Current Assets 331.63 385.40 491.58 402.18 TOTAL 6,850.47 6,763.74 4,060.14 2,958.82",
+   "expected": "406014000.00",
+   "unit": "INR",
+   "printed": "4,060.14",
+   "period": "FY2025",
+   "note": "(All amounts in ₹ lakhs): value × 10^5; the TOTAL row under II. ASSETS"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "e) Other Current Assets 331.63 385.40 491.58 402.18 TOTAL 6,850.47 6,763.74 4,060.14 2,958.82",
+   "expected": "295882000.00",
+   "unit": "INR",
+   "printed": "2,958.82",
+   "period": "FY2024",
+   "note": "(All amounts in ₹ lakhs): value × 10^5; the TOTAL row under II. ASSETS"
+  },
+  {
+   "field_id": "inventories@AT-2026-06-30",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "a) Inventories 1,222.48 1,246.73 271.49 513.72",
+   "expected": "122248000.00",
+   "unit": "INR",
+   "printed": "1,222.48",
+   "period": "AT-2026-06-30",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "a) Inventories 1,222.48 1,246.73 271.49 513.72",
+   "expected": "124673000.00",
+   "unit": "INR",
+   "printed": "1,246.73",
+   "period": "FY2026",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "a) Inventories 1,222.48 1,246.73 271.49 513.72",
+   "expected": "27149000.00",
+   "unit": "INR",
+   "printed": "271.49",
+   "period": "FY2025",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "a) Inventories 1,222.48 1,246.73 271.49 513.72",
+   "expected": "51372000.00",
+   "unit": "INR",
+   "printed": "513.72",
+   "period": "FY2024",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "b) Trade Receivables 598.85 284.23 1,829.70 850.48",
+   "expected": "59885000.00",
+   "unit": "INR",
+   "printed": "598.85",
+   "period": "AT-2026-06-30",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "b) Trade Receivables 598.85 284.23 1,829.70 850.48",
+   "expected": "28423000.00",
+   "unit": "INR",
+   "printed": "284.23",
+   "period": "FY2026",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "b) Trade Receivables 598.85 284.23 1,829.70 850.48",
+   "expected": "182970000.00",
+   "unit": "INR",
+   "printed": "1,829.70",
+   "period": "FY2025",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "b) Trade Receivables 598.85 284.23 1,829.70 850.48",
+   "expected": "85048000.00",
+   "unit": "INR",
+   "printed": "850.48",
+   "period": "FY2024",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "a) Long Term Borrowings 16.38 21.57 53.48 -",
+   "expected": "1638000.00",
+   "unit": "INR",
+   "printed": "16.38",
+   "period": "AT-2026-06-30",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "a) Long Term Borrowings 16.38 21.57 53.48 -",
+   "expected": "2157000.00",
+   "unit": "INR",
+   "printed": "21.57",
+   "period": "FY2026",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "a) Long Term Borrowings 16.38 21.57 53.48 -",
+   "expected": "5348000.00",
+   "unit": "INR",
+   "printed": "53.48",
+   "period": "FY2025",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "a) Long Term Borrowings 16.38 21.57 53.48 -",
+   "expected": "0.00",
+   "unit": "INR",
+   "printed": "-",
+   "period": "FY2024",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "a) Short Term Borrowings 1,585.57 1,544.51 582.94 456.13",
+   "expected": "158557000.00",
+   "unit": "INR",
+   "printed": "1,585.57",
+   "period": "AT-2026-06-30",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "a) Short Term Borrowings 1,585.57 1,544.51 582.94 456.13",
+   "expected": "154451000.00",
+   "unit": "INR",
+   "printed": "1,544.51",
+   "period": "FY2026",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "a) Short Term Borrowings 1,585.57 1,544.51 582.94 456.13",
+   "expected": "58294000.00",
+   "unit": "INR",
+   "printed": "582.94",
+   "period": "FY2025",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 71,
+   "quote": "a) Short Term Borrowings 1,585.57 1,544.51 582.94 456.13",
+   "expected": "45613000.00",
+   "unit": "INR",
+   "printed": "456.13",
+   "period": "FY2024",
+   "note": "(All amounts in ₹ lakhs): value × 10^5"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 117,
+   "quote": "March 31, 2024 59.56 1",
+   "expected": "59.56",
+   "unit": "%",
+   "printed": "59.56",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 117,
+   "quote": "March 31, 2025 43.62 2",
+   "expected": "43.62",
+   "unit": "%",
+   "printed": "43.62",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 117,
+   "quote": "March 31, 2026 40.60 3",
+   "expected": "40.60",
+   "unit": "%",
+   "printed": "40.60",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "type": "number",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 117,
+   "quote": "c) As on March 31, 2026 26.13",
+   "expected": "26.13",
+   "unit": "INR/share",
+   "printed": "26.13",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "REGISTRAR TO THE OFFER Name and Logo Contact Person Email & Contact No. MUFG INTIME INDIA PRIVATE LIMITED",
+   "expected_contains": [
+    "MUFG INTIME"
+   ]
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 1,
+   "quote": "proposed to be listed on the Emerge Platform of National Stock Exchange of India Limited",
+   "expected_contains": [
+    "Emerge"
+   ],
+   "note": "SME platform: NSE Emerge"
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 154,
+   "quote": "We are an engineering company engaged in the manufacture of precision-engineered metal components",
+   "expected_contains": [
+    "precision-engineered metal components"
+   ]
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "doc": "shreyas_fabtech_sme_RHP.pdf",
+   "page": 144,
+   "quote": "The metal fabricating industry is inherently capital intensive",
+   "expected_contains": [
+    "metal fabricating industry"
+   ],
+   "note": "free-text selection; the section has no single market-size sentence"
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "absent",
+   "note": "No credit rating of the company is stated."
+  }
+ ]
+}
