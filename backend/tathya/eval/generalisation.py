@@ -111,8 +111,13 @@ def first_run_snapshots() -> dict[str, Any]:
         gp = ROOT / "deals" / f.stem / "gold.json"
         if not gp.exists():
             continue
-        m = score(json.loads(f.read_text()), json.loads(gp.read_text()))["metrics"]["all"]
+        gold = json.loads(gp.read_text())
+        m = score(json.loads(f.read_text()), gold)["metrics"]["all"]
         per[f.stem] = {k: m[k] for k in tot} | {"precision": m["precision"], "recall": m["recall"]}
+        latest = ROOT / "var" / "deals" / f.stem / "runs" / "latest.json"  # today's deterministic run (main() reran it)
+        if latest.exists():
+            n = score(json.loads(latest.read_text()), gold)["metrics"]["all"]
+            per[f.stem]["now"] = {k: n[k] for k in ("precision", "recall", "correct_shown", "gold_with_value")}
         for k in tot:
             tot[k] += m[k]
     readme = (snap / "README.txt").read_text().splitlines()[0] if (snap / "README.txt").exists() else ""
@@ -160,9 +165,9 @@ def render(g: dict[str, Any]) -> list[str]:
     L += render_first_runs(g.get("first_run_snapshots") or {}, g["deals"])
     L += render_heldout(g.get("heldout"))
     c = g["calibration"]
-    L += ["", "Reading: the rule-based extractor is precise (almost every value it commits to is right) but its recall on "
-              "RHPs drafted differently is low; misses surface as NOT FOUND, never as guesses. Recall on new issuers "
-              "comes from the model gap fill, whose values always go to a reviewer.", "",
+    L += ["", "Reading: on RHPs it was not tuned on, the rule extractor commits to fewer values and gets about 1 in 17 "
+              "of them wrong (held-out, above); misses surface as NOT FOUND, never as estimates. Recall on new issuers "
+              "comes mostly from the model gap fill, whose values always go to a reviewer.", "",
           "## Confidence calibration (deterministic engine, all labelled RHPs pooled)", "",
           f"{c['predictions']} committed values, {c['wrong']} wrong; Brier score "
           f"{c['brier']:.4f}." if c["brier"] is not None else "no predictions", "",
@@ -183,13 +188,14 @@ def render_first_runs(fr: dict[str, Any], now: dict[str, Any]) -> list[str]:
          f"First run = the engine's frozen output on each RHP before any fix for it ({fr.get('engine', '')}; files in "
          "`eval/generalisation/first_runs/`), scored against today's gold. Now = the deterministic engine today, after "
          "fixes made on these same RHPs (dev: optimistic by construction).", "",
-         "| RHP | first run P | first run R | now (deterministic) |", "|---|---|---|---|"]
+         "| RHP | first run P | first run R | now P | now R |", "|---|---|---|---|---|"]
     for d, m in fr["per_deal"].items():
-        n = now.get(d)
+        n = m.get("now")
         L.append(f"| {d} | {_pct(m['precision'])} | {_pct(m['recall'])} ({m['correct_shown']}/{m['gold_with_value']}) | "
-                 + (f"{n['correct']}/{n['n']} ({n['accuracy']:.0%})" if n else "n/a") + " |")
+                 + (f"{_pct(n['precision'])} | {_pct(n['recall'])} ({n['correct_shown']}/{n['gold_with_value']})"
+                    if n else "n/a | n/a") + " |")
     p = fr["pooled"]
-    L.append(f"| **pooled** | **{_pct(p['precision'])}** | **{_pct(p['recall'])}** ({p['correct_shown']}/{p['gold_with_value']}) | |")
+    L.append(f"| **pooled** | **{_pct(p['precision'])}** | **{_pct(p['recall'])}** ({p['correct_shown']}/{p['gold_with_value']}) | | |")
     return L
 
 
@@ -199,8 +205,15 @@ def render_heldout(h: dict[str, Any] | None) -> list[str]:
         return L + ["Not yet scored. `eval/run_eval.py --set heldout --final` runs it once and records it in "
                     "`eval/heldout_log.json`."]
     res = h["results"]
-    L += [f"Scored {h['date']} by `eval/run_eval.py --set heldout --final` on {', '.join(h['deals'])}. Rules frozen "
-          "before any held-out page was reviewed; no change made in response to this run.", "",
+    log = splits.final_runs()
+    entry = log[-1] if log else {}
+    L += [f"Scored {h['date']} by `eval/run_eval.py --set heldout --final` on {', '.join(h['deals'])} at commit "
+          f"`{entry.get('commit', '?')}` (`eval/heldout_log.json`). Extraction rules were frozen at `dec8bdc`, before "
+          "any held-out page was reviewed; the changes since were made on dev evidence only (the two OCR precision "
+          "guards in `2bad719` came from the dev scan) or are plumbing (model list, Gemini request format).", ""]
+    if entry.get("rerun_reason"):
+        L += [f"Note recorded with the run: {entry['rerun_reason']}", ""]
+    L += [
           "| config | P (shown) | R | auto-verified P | auto-verified R | shown/gold | model calls | tokens in/out | "
           "USD at list price |", "|---|---|---|---|---|---|---|---|---|"]
     prices = json.loads((ROOT / "config" / "llm_prices.json").read_text())
@@ -224,6 +237,30 @@ def render_heldout(h: dict[str, Any] | None) -> list[str]:
                  f"{_pct(m['auto_recall'])} | {m['shown']}/{m['gold_with_value']} | "
                  + ("same run as + LLM" if reused else str(calls)) + f" | {tin:,}/{tout:,} | "
                  + ("same run" if reused else cost) + " |")
+    cp = ROOT / "eval" / "run_eval_heldout_corrected.json"
+    if cp.exists():
+        cr = json.loads(cp.read_text())
+        fixes = sorted({f for v in cr["corrections"].values() for c in v for f in c["fields"]})
+        L += ["", f"Re-scored against corrected gold (`eval/rescore_heldout.py`; same engine outputs from "
+                  f"`eval/heldout_runs/`, only gold changed): {len(fixes)} gold values corrected after the run "
+                  f"({', '.join(cr['corrections'])}: {', '.join(fixes)}; reasons in each gold.json).", "",
+              "| config | P (shown) | R | auto-verified P | auto-verified R | shown/gold |", "|---|---|---|---|---|---|"]
+        for mode, r in cr["results"].items():
+            m = r["pooled"]["all"]
+            L.append(f"| {label.get(mode, mode)} | {_pct(m['precision'])} | {_pct(m['recall'])} | "
+                     f"{_pct(m['auto_precision'])} | {_pct(m['auto_recall'])} | {m['shown']}/{m['gold_with_value']} |")
+        L += ["", "The **+ ranker** row as recorded let the ranker promote values the engine had sent to review "
+                  "(model-only values) to VERIFIED: a bug against the rule that model values always go to a reviewer. "
+                  "Fixed after the run (the ranker can now only keep or withdraw VERIFIED; test "
+                  "`test_ranker_never_promotes_a_value_the_engine_sent_to_review`); the re-scored row above applies "
+                  "the fix to the same engine outputs."]
+        res_c = cr["results"]
+    else:
+        res_c = res
+    wrong_auto = [(d, w) for d, s in res_c[list(res_c)[-1]]["per_deal"].items() for w in s["wrong"]
+                  if w["status"] == "verified"]
+    L += ["", f"Wrong values that were auto-verified ({label.get(list(res_c)[-1])}, corrected gold): "
+              f"**{len(wrong_auto)}**: " + "; ".join(f"{d} `{w['field_id']}`" for d, w in wrong_auto) + "."]
     L += ["", "| RHP | board | " + " | ".join(f"{label.get(m, m)} R" for m in res) + " | CPU s (rules) |",
           "|---|---|" + "---|" * len(res) + "---|"]
     first = next(iter(res.values()))["per_deal"]

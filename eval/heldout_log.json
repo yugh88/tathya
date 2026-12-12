@@ -1,0 +1,54 @@
+[
+ {
+  "date": "2026-12-12T13:21:49+00:00",
+  "commit": "973650c",
+  "heldout": [
+   "atomberg",
+   "icel",
+   "matangi",
+   "shyamdhani",
+   "swara",
+   "tmc",
+   "icel_scan"
+  ],
+  "rerun_reason": "First attempt the same day (commit 2bad719) was stopped during its +LLM pass before anything was recorded: every Gemini 3.x call returned HTTP 400 (thinkingBudget not accepted), so no model call succeeded. Fix 973650c changes only the request's thinking setting; no extraction rule, threshold or model changed. Its rules-only lines were identical to this run's.",
+  "results": {
+   "rules": {
+    "gold_with_value": 674,
+    "shown": 271,
+    "correct_shown": 250,
+    "auto": 271,
+    "correct_auto": 250,
+    "precision": 0.922509225092251,
+    "recall": 0.37091988130563797,
+    "f1": 0.5291005291005292,
+    "auto_precision": 0.922509225092251,
+    "auto_recall": 0.37091988130563797
+   },
+   "llm": {
+    "gold_with_value": 674,
+    "shown": 427,
+    "correct_shown": 332,
+    "auto": 267,
+    "correct_auto": 250,
+    "precision": 0.7775175644028103,
+    "recall": 0.49258160237388726,
+    "f1": 0.6030881017257039,
+    "auto_precision": 0.9363295880149812,
+    "auto_recall": 0.37091988130563797
+   },
+   "ranker": {
+    "gold_with_value": 674,
+    "shown": 427,
+    "correct_shown": 332,
+    "auto": 196,
+    "correct_auto": 182,
+    "precision": 0.7775175644028103,
+    "recall": 0.49258160237388726,
+    "f1": 0.6030881017257039,
+    "auto_precision": 0.9285714285714286,
+    "auto_recall": 0.27002967359050445
+   }
+  }
+ }
+]

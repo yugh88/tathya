@@ -1,0 +1,17 @@
+{
+ "_note": "Why the most frequent held-out fields stayed NOT FOUND after rules + LLM gap fill + ranker. Written 2026-12-12 by reading the held-out pages and the recorded runs (eval/heldout_runs/) AFTER the single final run; nothing here was used to change rules, thresholds or models. Shared causes: S = Shyamdhani P&L (page located correctly, rules miss the 'ANNEXURE 2: RESTATED FINANCIAL STATEMENT OF PROFIT AND LOSS' layout, and the model's reply for that page gave no rows: not diagnosed); I = ICEL, both the text RHP and its SYNTHETIC scan (the SME P&L and balance sheet start part-way down a page under the previous table: neither the rules nor the page locator find them; the scan is never sent to an external model); M = Matangi stub column (rules miss the 'STATEMENT OF PROFIT & LOSS' heading; the model read the page but returned no 30-06-2026 column, which sits beside 'Consolidated / Standalone' sub-headers); T = TMC balance sheet (the locator chose p159, a later table, instead of p96; the rules did not read the p96 layout).",
+ "total_income": "S (4 periods), I (3+3), M (stub), plus TMC's stub total income (not returned by the model).",
+ "dep_amort": "S (4), I (3+3), M (stub).",
+ "eps_basic": "S (4), I (3+3), M (stub).",
+ "eps_diluted": "S (4), I (3+3), M (stub).",
+ "finance_costs": "S (4), I (3+3), M (stub).",
+ "other_income": "S (4), I (3+3), M (stub).",
+ "pat": "S (4), I (3+3), M (stub).",
+ "pbt": "S (4), I (3+3), M (stub).",
+ "revenue_ops": "S (4), I (3+3), M (stub).",
+ "cash": "T (4), I (3+3), and Shyamdhani's stub column: the model labelled it AT-2025-09-30 while the printed header ('For the period ended on September 30, 2025') gives 6M-2025-09-30, so the value never matched the field.",
+ "inventories": "T (4), I (3+3), Shyamdhani stub period-id mismatch (as for cash).",
+ "lt_borrowings": "T (4), I (3+3), Shyamdhani stub period-id mismatch (as for cash).",
+ "st_borrowings": "T (4), I (3+3), Shyamdhani stub period-id mismatch (as for cash).",
+ "total_assets": "T (4), I (3+3), Shyamdhani stub period-id mismatch (as for cash)."
+}

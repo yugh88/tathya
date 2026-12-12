@@ -38,3 +38,16 @@ def test_risk_one_must_sit_under_internal_risks(monkeypatch):
 def test_no_model_file_means_bm25_only(tmp_path):
     from tathya.locate.embed import OnnxEmbedder
     assert OnnxEmbedder.available(tmp_path) is False
+
+
+def test_ranker_never_promotes_a_value_the_engine_sent_to_review(monkeypatch):
+    from tathya.rank import ranker as R
+    x = [0.0] * len(R.FEATURES)
+    x[R.FEATURES.index("bias")] = x[R.FEATURES.index("citation_ok")] = 1.0  # citation verified, no failed check
+    monkeypatch.setattr(R, "features", lambda run, fid, f: list(x))
+    model = {"coef": [10.0] + [0.0] * (len(R.FEATURES) - 1), "threshold": 0.5}  # every value scores ~1.0
+    fact = {"value": "1", "extractor": "llm:x", "agreement": "llm_only", "source": {"page": 1, "snippet": "1"}}
+    run = {"facts": {"a": {**fact, "validation_status": "needs_review"}, "b": {**fact, "validation_status": "verified"}}}
+    R.apply_ranker(run, model)
+    assert run["facts"]["a"]["validation_status"] == "needs_review"  # model value: stays with the reviewer
+    assert run["facts"]["b"]["validation_status"] == "verified"      # control: a verified value above threshold

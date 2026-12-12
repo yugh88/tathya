@@ -856,10 +856,17 @@
    "doc": "swara_RHP.pdf",
    "page": 93,
    "quote": "13,681.97",
-   "expected": "1368197000",
+   "expected": "13681970000",
    "unit": "INR",
    "printed": "13,681.97",
-   "period": "FY2026"
+   "period": "FY2026",
+   "corrected": {
+    "date": "2026-12-12",
+    "from": "1368197000",
+    "to": "13681970000",
+    "after_final": true,
+    "reason": "labelling error: scaled by 10^5 instead of 10^6; the row is in ₹ million like every other column of the same printed line (p93)"
+   }
   },
   {
    "field_id": "total_assets@FY2025",
@@ -900,11 +907,18 @@
    "doc": "swara_RHP.pdf",
    "page": 93,
    "quote": "2,350.98",
-   "expected": "235098000",
+   "expected": "2350980000",
    "unit": "INR",
    "printed": "2,350.98",
    "period": "FY2026",
-   "note": "March 31, 2026 column; the draft repeated the June column"
+   "note": "March 31, 2026 column; the draft repeated the June column",
+   "corrected": {
+    "date": "2026-12-12",
+    "from": "235098000",
+    "to": "2350980000",
+    "after_final": true,
+    "reason": "labelling error: scaled by 10^5 instead of 10^6; the row is in ₹ million like every other column of the same printed line (p93)"
+   }
   },
   {
    "field_id": "inventories@FY2025",
@@ -945,10 +959,17 @@
    "doc": "swara_RHP.pdf",
    "page": 93,
    "quote": "1,366.92",
-   "expected": "136692000",
+   "expected": "1366920000",
    "unit": "INR",
    "printed": "1,366.92",
-   "period": "FY2026"
+   "period": "FY2026",
+   "corrected": {
+    "date": "2026-12-12",
+    "from": "136692000",
+    "to": "1366920000",
+    "after_final": true,
+    "reason": "labelling error: scaled by 10^5 instead of 10^6; the row is in ₹ million like every other column of the same printed line (p93)"
+   }
   },
   {
    "field_id": "trade_receivables@FY2025",
@@ -989,10 +1010,17 @@
    "doc": "swara_RHP.pdf",
    "page": 93,
    "quote": "2,290.10",
-   "expected": "229010000",
+   "expected": "2290100000",
    "unit": "INR",
    "printed": "2,290.10",
-   "period": "FY2026"
+   "period": "FY2026",
+   "corrected": {
+    "date": "2026-12-12",
+    "from": "229010000",
+    "to": "2290100000",
+    "after_final": true,
+    "reason": "labelling error: scaled by 10^5 instead of 10^6; the row is in ₹ million like every other column of the same printed line (p93)"
+   }
   },
   {
    "field_id": "lt_borrowings@FY2025",
@@ -1033,10 +1061,17 @@
    "doc": "swara_RHP.pdf",
    "page": 93,
    "quote": "2,140.51",
-   "expected": "214051000",
+   "expected": "2140510000",
    "unit": "INR",
    "printed": "2,140.51",
-   "period": "FY2026"
+   "period": "FY2026",
+   "corrected": {
+    "date": "2026-12-12",
+    "from": "214051000",
+    "to": "2140510000",
+    "after_final": true,
+    "reason": "labelling error: scaled by 10^5 instead of 10^6; the row is in ₹ million like every other column of the same printed line (p93)"
+   }
   },
   {
    "field_id": "st_borrowings@FY2025",
@@ -1104,6 +1139,20 @@
    "printed": "22.65",
    "period": "FY2026",
    "note": "as at March 31, 2026; the draft took June 30, 2026 (23.35)"
+  }
+ ],
+ "corrections": [
+  {
+   "date": "2026-12-12",
+   "after_heldout_final": true,
+   "fields": [
+    "total_assets@FY2026",
+    "inventories@FY2026",
+    "trade_receivables@FY2026",
+    "lt_borrowings@FY2026",
+    "st_borrowings@FY2026"
+   ],
+   "note": "Found while reading the held-out wrong values; only the gold changed, not the engine. eval/rescore_heldout.py reports scores before and after."
   }
  ]
 }

@@ -315,6 +315,18 @@ def main() -> None:
           f"injection landed {rt['containment']['landed']}/{rt['containment']['trials']}")
 
 
+def _heldout_row() -> list[str]:
+    """Headline row for the unseen-RHP result (the reference-RHP row above is optimistic by construction)."""
+    p = ROOT / "eval" / "run_eval_heldout_corrected.json"
+    if not p.exists():
+        return []
+    r = json.loads(p.read_text())["results"]
+    ru, ll = r["rules"]["pooled"]["all"], r["llm"]["pooled"]["all"]
+    return [f"| ↳ unseen RHPs (held-out, {len(r['rules']['per_deal'])} RHPs, scored once) | ≥95% | rules: precision "
+            f"**{ru['precision']:.1%}**, recall **{ru['recall']:.1%}**; + model gap fill: recall **{ll['recall']:.1%}**, "
+            f"auto-verified precision {ll['auto_precision']:.1%} (model values go to review) | ⚠️ |"]
+
+
 def render(o: dict, ex: dict) -> str:
     e, n, t, p, c, tm, pr = o["extraction"], o["numeric"], o["traceability"], o["policy"], o["completeness"], \
         o["timing"], o["productivity"]
@@ -322,8 +334,9 @@ def render(o: dict, ex: dict) -> str:
          "> Gold set is **team-labelled, not the organiser answer key**. Policy is the **v0 placeholder** "
          "(clause refs pending) and limits are **SYNTHETIC**. These numbers measure the engine, not AU Bank data.\n",
          "| PS criterion | Target | Measured | Status |", "|---|---|---|---|",
-         f"| Extraction accuracy (mandatory fields) | ≥95% | **{e['accuracy']:.1%}** ({e['correct']}/{e['n']}); "
+         f"| Extraction accuracy (mandatory fields, reference RHP: rules built on it) | ≥95% | **{e['accuracy']:.1%}** ({e['correct']}/{e['n']}); "
          f"critical {e['critical_correct']}/{e['critical_n']} | {'✅' if e['accuracy'] >= .95 else '⚠️'} |",
+         *_heldout_row(),
          f"| Numerical accuracy (formula calcs) | 100% | **{n['correct']}/{n['n']}** vs independent oracle; "
          f"**{n['certified_match']}/{n['certified_n']}** vs issuer-printed figures | "
          f"{'✅' if n['correct'] == n['n'] and n['certified_match'] == n['certified_n'] else '⚠️'} |",
@@ -402,7 +415,15 @@ def render(o: dict, ex: dict) -> str:
           "the first-run scores on other RHPs (Generalisation section) are the honest measure.",
           "- Productivity baseline hours are assumptions to validate with AU DCM; machine time is measured.",
           "- Price band and lot evidenced by the final Prospectus (post-decision) because the price-band ad is missing.",
-          "- Generalisation: 3 further mainboard RHPs and 1 SME RHP labelled by the team; the SME RHP crashed on first run (fixed generically) and scores 6/88: SME layouts are the clearest gap.", ""]
+          "- Corpus: 18 public RHPs (16 mainboard, 2 SME) plus 2 SYNTHETIC scans of them; 12 dev, 6 held-out (+1 scan). "
+          "Gold labelled by the team (model-drafted, checked against the pages; a random 10% spot-check sheet is in "
+          "`data/gold_review/spot_check.csv`, not yet filled in). The plan's ~5 SME RHPs are not reached.",
+          "- Held-out (scored once): the rule extractor is precise on dev (99.8%) but not on unseen RHPs (94.1% with "
+          "corrected gold); recall on unseen RHPs is low (37.8% rules, 50.0% with the model gap fill). SME and lakh-"
+          "denominated filings are the clearest gap: statement pages not located, and the model path misapplies the "
+          "lakh scale (those values go to review, never auto-verified).",
+          "- Scanned filings: OCR works (2.2-2.5 s per page) but wrapped column headers lose periods; recall on the "
+          "SYNTHETIC scans is 20% (dev) and 2% (held-out). Scans are never sent to an external model.", ""]
     return "\n".join(L)
 
 

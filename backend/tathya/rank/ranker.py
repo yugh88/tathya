@@ -237,7 +237,10 @@ def apply_ranker(run: dict, model: dict | None = None) -> dict[str, int]:
         x = features(run, fid, f)
         p = predict(model, x)
         f["rank_p"] = round(p, 4)
-        ok = p >= model["threshold"] and x[FEATURES.index("citation_ok")] and not x[FEATURES.index("cons_fail")]
+        # the ranker can only keep or withdraw the engine's VERIFIED, never grant it: a value the engine sent to
+        # review (every model-extracted value, any conflict or failed check) stays with the reviewer
+        ok = (f["engine_status"] == "verified" and p >= model["threshold"] and x[FEATURES.index("citation_ok")]
+              and not x[FEATURES.index("cons_fail")])
         if ok:
             f["validation_status"] = "verified"
             c["auto"] += 1

@@ -22,6 +22,8 @@ LightGBM was tried as the prompt asked. It would replace the logistic model only
 ## Limitations
 
 - **Weak separation.** An AUC near 0.57 means the features barely tell right values from wrong ones. The ranker reaches 99% precision only by sending about two thirds of the values to a reviewer. That trade is deliberate: precision first, with human time as the cost.
-- **Only 31 wrong examples**, all from the rule extractor. The model-path features (`llm`, `llm_only`) had no training examples and carry weight 0, so model-extracted values are never auto-accepted by the ranker. They go to review in any case.
-- **Pooled threshold.** The threshold is chosen on the same out-of-fold scores it is reported on, so dev precision at the threshold is slightly optimistic. The held-out run (`eval/report.md`) is the honest number.
+- **Only 31 wrong examples**, all from the rule extractor. The model-path features (`llm`, `llm_only`) had no training examples and carry weight 0.
+- **Bug found by the held-out run, fixed.** As first written, `apply_ranker` could promote a value the engine had sent to review, including model-only values, to VERIFIED. In the held-out run it did so for wrongly scaled Matangi figures. The ranker can now only keep or withdraw the engine's VERIFIED, never grant it (`test_ranker_never_promotes_a_value_the_engine_sent_to_review`).
+- **Pooled threshold.** The threshold is chosen on the same out-of-fold scores it is reported on, so dev precision at the threshold is optimistic.
+- **Held-out, the target is missed.** On the 7 held-out RHPs (with the fix above and corrected gold, `eval/run_eval_heldout_corrected.json`), auto-verified precision is 97.8% at 20.2% auto-verified recall, against 95.5% / 37.8% without the ranker. It trades recall for precision as designed but does not reach 99% on unseen RHPs.
 - Not enabled by default in the pipeline. `eval/run_eval.py --modes ranker` scores it.

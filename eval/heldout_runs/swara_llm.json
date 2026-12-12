@@ -1,0 +1,7130 @@
+{
+ "run_id": "RUN-20261212T131949Z",
+ "started_at": "2026-12-12T13:20:22+00:00",
+ "seconds": 33.00304999999935,
+ "config": {
+  "deal": {
+   "id": "SWARA-2026",
+   "issuer": "Swara Baby Products Limited",
+   "board": "mainboard",
+   "as_of": "2026-12-01"
+  },
+  "policy": {
+   "file": "policies/ipo_equity_v0_placeholder.yaml"
+  },
+  "cme": {
+   "synthetic_file": "inputs/synthetic/cme_summary_SYNTHETIC.xlsx"
+  },
+  "templates": {
+   "ipo_working": "templates/ipo_working_template.xlsx",
+   "ic_note": "templates/ic_note_template.docx"
+  },
+  "retrieval": {
+   "embedder": "models/bge-small-tathya"
+  },
+  "llm": {
+   "provider": "env",
+   "max_calls_per_run": 40,
+   "second_read": false,
+   "gap_fill_calls": 8
+  }
+ },
+ "documents": [
+  {
+   "doc_id": "DOC-d7d13c265d",
+   "filename": "swara_RHP.pdf",
+   "doc_type": "rhp",
+   "version_date": null,
+   "source_owner": "SEBI (issuer filing)",
+   "confidentiality": "Public",
+   "sha256": "d7d13c265d9ba30c660edd70a00cde588b7f714f09c97c5b4f02471c430f36d6",
+   "ingested_at": "2026-12-12T13:19:49.913342Z",
+   "retrieved_at": "2026-12-12T08:59:25Z",
+   "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796010336388.pdf",
+   "pages": 580,
+   "hierarchy_rank": 1,
+   "synthetic": false,
+   "use": "primary",
+   "note": ""
+  }
+ ],
+ "rejected": [],
+ "facts": {
+  "anchor_bid_date": {
+   "field_id": "anchor_bid_date",
+   "field_name": "anchor investor bidding date as printed",
+   "group": "gap_fill",
+   "value": "TUESDAY, DECEMBER 1, 2026",
+   "raw_text": "TUESDAY, DECEMBER 1, 2026",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 2,
+    "printed_page": null,
+    "section": "LLM gap fill (cover)",
+    "bbox": [
+     45.5,
+     298.5,
+     92.3,
+     309.5
+    ],
+    "snippet": "ANCHOR INVESTOR BID/OFFER DATE TUESDAY, DECEMBER 1, 2026"
+   },
+   "confidence": 0.7,
+   "validation_status": "needs_review",
+   "criticality": "non_critical",
+   "extractor": "llm:gemini/gemini-3.5-flash-lite@extract-v1.a3c7f9ff",
+   "agreement": "llm_only",
+   "version": 1,
+   "note": "verbatim citation verified | single extractor (LLM); verbatim quote verified; reviewer to confirm"
+  },
+  "anchor_pct_of_qib": {
+   "field_id": "anchor_pct_of_qib",
+   "field_name": "Anchor share of QIB portion (max)",
+   "group": "issue",
+   "value": "60",
+   "raw_text": "60",
+   "unit": "%",
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 3,
+    "printed_page": null,
+    "section": null,
+    "bbox": [
+     494.1,
+     387.8,
+     582.6,
+     394.5
+    ],
+    "snippet": "allocate up to 60% of the QIB Portion to Anchor Investors"
+   },
+   "confidence": 0.93,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "anchor_price": {
+   "field_id": "anchor_price",
+   "field_name": "Anchor price",
+   "group": "anchor",
+   "value": null,
+   "raw_text": null,
+   "unit": null,
+   "period": null,
+   "source": null,
+   "confidence": 0.0,
+   "validation_status": "not_found",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": null,
+   "version": 1,
+   "note": "NOT FOUND in provided documents – not estimated"
+  },
+  "anchor_row_01": {
+   "field_id": "anchor_row_01",
+   "field_name": "Anchor row 01",
+   "group": "anchor",
+   "value": null,
+   "raw_text": null,
+   "unit": null,
+   "period": null,
+   "source": null,
+   "confidence": 0.0,
+   "validation_status": "not_found",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": null,
+   "version": 1,
+   "note": "NOT FOUND in provided documents – not estimated"
+  },
+  "anchor_shares": {
+   "field_id": "anchor_shares",
+   "field_name": "Anchor shares",
+   "group": "anchor",
+   "value": null,
+   "raw_text": null,
+   "unit": null,
+   "period": null,
+   "source": null,
+   "confidence": 0.0,
+   "validation_status": "not_found",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": null,
+   "version": 1,
+   "note": "NOT FOUND in provided documents – not estimated"
+  },
+  "bid_close_date": {
+   "field_id": "bid_close_date",
+   "field_name": "Bid/offer closing date",
+   "group": "issue",
+   "value": "FRIDAY, DECEMBER 4, 2026",
+   "raw_text": "FRIDAY, DECEMBER 4, 2026",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 2,
+    "printed_page": null,
+    "section": null,
+    "bbox": [
+     404.0,
+     298.5,
+     427.0,
+     309.5
+    ],
+    "snippet": "BID/ OFFER CLOSES ON FRIDAY, DECEMBER 4, 2026"
+   },
+   "confidence": 0.93,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "bid_open_date": {
+   "field_id": "bid_open_date",
+   "field_name": "Bid/offer opening date",
+   "group": "issue",
+   "value": "WEDNESDAY, DECEMBER 2, 2026",
+   "raw_text": "WEDNESDAY, DECEMBER 2, 2026",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 2,
+    "printed_page": null,
+    "section": null,
+    "bbox": [
+     210.5,
+     298.5,
+     306.3,
+     309.5
+    ],
+    "snippet": "BID/ OFFER OPENS ON WEDNESDAY, DECEMBER 2, 2026"
+   },
+   "confidence": 0.93,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "brlms": {
+   "field_id": "brlms",
+   "field_name": "Book running lead managers",
+   "group": "issue",
+   "value": "JM Financial Limited; Avendus Capital Private Limited",
+   "raw_text": "BOOK RUNNING LEAD MANAGERS NAME LOGO CONTACT PERSON TELEPHONE AND E-MAIL JM Financial Limited Prachee Dhuri Tel: +91 22 6630 3030 E-mail: swarababy.ipo@jmfl.com Avendus Capital Private Limited Sarthak Sawa / Sneha Roy Tel: +91 22 6648 0050 E-mail: swarababy.ipo@avendus.com REGISTRAR TO THE OFFER",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 2,
+    "printed_page": null,
+    "section": "Cover page – BRLMs",
+    "bbox": [
+     47.0,
+     161.4,
+     133.6,
+     172.5
+    ],
+    "snippet": "JM Financial Limited"
+   },
+   "confidence": 0.88,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "business_summary": {
+   "field_id": "business_summary",
+   "field_name": "Business summary",
+   "group": "issuer",
+   "value": "We are a specialized, independent manufacturer of disposable consumer hygiene products, across baby care, adult incontinence and feminine hygiene product categories, with a focus on research and development and quality. Our diversified product portfolio includes baby pant style diapers, baby tape style diapers, adult pant style diapers, adult tape style diapers, sanitary napkins and panty liners amongst a range of other products. We contract manufacture products for our customers for sale to their end consumers.",
+   "raw_text": "We are a specialized, independent manufacturer of disposable consumer hygiene products, across baby care, adult incontinence and feminine hygiene product categories, with a focus on research and development and quality. Our diversified product portfolio includes baby pant style diapers, baby tape style diapers, adult pant style diapers, adult tape style diapers, sanitary napkins and panty liners amongst a range of other products. We contract manufacture products for our customers for sale to their end consumers.",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 267,
+    "printed_page": "262",
+    "section": "Our Business – Overview",
+    "bbox": [
+     72.0,
+     96.0,
+     317.2,
+     107.1
+    ],
+    "snippet": "We are a specialized, independent manufacturer of disposable consumer hygiene products, across baby care, adult incontinence and feminine hygiene product categories, with a focus on research and development and quality. Our diversified product portfolio includes baby pant style diapers, baby tape style diapers, adult pant style diapers, adult tape style diapers, sanitary napkins and panty liners amongst a range of other products. We contract manufacture products for our customers for sale to their end consumers."
+   },
+   "confidence": 0.85,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "cash@AT-2026-06-30": {
+   "field_id": "cash@AT-2026-06-30",
+   "field_name": "Cash and bank balances",
+   "group": "financials",
+   "value": "18990000.00",
+   "raw_text": "18.99",
+   "unit": "INR",
+   "period": "AT-2026-06-30",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "(ii) Cash and cash equivalents",
+    "bbox": [
+     77.4,
+     320.5,
+     185.4,
+     330.4
+    ],
+    "snippet": "(ii) Cash and cash equivalents 18.99 12.73 0.10 0.47"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "cash@FY2024": {
+   "field_id": "cash@FY2024",
+   "field_name": "Cash and bank balances",
+   "group": "financials",
+   "value": "470000.00",
+   "raw_text": "0.47",
+   "unit": "INR",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "(ii) Cash and cash equivalents",
+    "bbox": [
+     77.4,
+     320.5,
+     185.4,
+     330.4
+    ],
+    "snippet": "(ii) Cash and cash equivalents 18.99 12.73 0.10 0.47"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "cash@FY2025": {
+   "field_id": "cash@FY2025",
+   "field_name": "Cash and bank balances",
+   "group": "financials",
+   "value": "100000.00",
+   "raw_text": "0.10",
+   "unit": "INR",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "(ii) Cash and cash equivalents",
+    "bbox": [
+     77.4,
+     320.5,
+     185.4,
+     330.4
+    ],
+    "snippet": "(ii) Cash and cash equivalents 18.99 12.73 0.10 0.47"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "cash@FY2026": {
+   "field_id": "cash@FY2026",
+   "field_name": "Cash and bank balances",
+   "group": "financials",
+   "value": "12730000.00",
+   "raw_text": "12.73",
+   "unit": "INR",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "(ii) Cash and cash equivalents",
+    "bbox": [
+     77.4,
+     320.5,
+     185.4,
+     330.4
+    ],
+    "snippet": "(ii) Cash and cash equivalents 18.99 12.73 0.10 0.47"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "cin": {
+   "field_id": "cin",
+   "field_name": "Corporate Identity Number",
+   "group": "issuer",
+   "value": "U36999MP2016PLC068986",
+   "raw_text": "U36999MP2016PLC068986",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 1,
+    "printed_page": null,
+    "section": "Cover page",
+    "bbox": [
+     155.1,
+     120.5,
+     441.0,
+     131.5
+    ],
+    "snippet": "CORPORATE IDENTITY NUMBER: U36999MP2016PLC068986"
+   },
+   "confidence": 0.93,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "company_name": {
+   "field_id": "company_name",
+   "field_name": "Issuer name",
+   "group": "issuer",
+   "value": "SWARA BABY PRODUCTS LIMITED",
+   "raw_text": "SWARA BABY PRODUCTS LIMITED",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 1,
+    "printed_page": null,
+    "section": "Cover page",
+    "bbox": [
+     212.1,
+     109.0,
+     389.1,
+     120.0
+    ],
+    "snippet": "SWARA BABY PRODUCTS LIMITED CORPORATE IDENTITY"
+   },
+   "confidence": 0.93,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "company_receives_proceeds": {
+   "field_id": "company_receives_proceeds",
+   "field_name": "Company receives proceeds",
+   "group": "objects",
+   "value": null,
+   "raw_text": null,
+   "unit": null,
+   "period": null,
+   "source": null,
+   "confidence": 0.0,
+   "validation_status": "not_found",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": null,
+   "version": 1,
+   "note": "NOT FOUND in provided documents – not estimated"
+  },
+  "dep_amort@3M-2026-06-30": {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "field_name": "Depreciation and amortisation",
+   "group": "financials",
+   "value": "156570000.00",
+   "raw_text": "156.57",
+   "unit": "INR",
+   "period": "3M-2026-06-30",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Depreciation and amortisation expenses",
+    "bbox": [
+     63.6,
+     296.7,
+     207.3,
+     306.7
+    ],
+    "snippet": "Depreciation and amortisation expenses 156.57 510.40 376.13 238.38"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "dep_amort@FY2024": {
+   "field_id": "dep_amort@FY2024",
+   "field_name": "Depreciation and amortisation",
+   "group": "financials",
+   "value": "238380000.00",
+   "raw_text": "238.38",
+   "unit": "INR",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Depreciation and amortisation expenses",
+    "bbox": [
+     63.6,
+     296.7,
+     207.3,
+     306.7
+    ],
+    "snippet": "Depreciation and amortisation expenses 156.57 510.40 376.13 238.38"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "dep_amort@FY2025": {
+   "field_id": "dep_amort@FY2025",
+   "field_name": "Depreciation and amortisation",
+   "group": "financials",
+   "value": "376130000.00",
+   "raw_text": "376.13",
+   "unit": "INR",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Depreciation and amortisation expenses",
+    "bbox": [
+     63.6,
+     296.7,
+     207.3,
+     306.7
+    ],
+    "snippet": "Depreciation and amortisation expenses 156.57 510.40 376.13 238.38"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "dep_amort@FY2026": {
+   "field_id": "dep_amort@FY2026",
+   "field_name": "Depreciation and amortisation",
+   "group": "financials",
+   "value": "510400000.00",
+   "raw_text": "510.40",
+   "unit": "INR",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Depreciation and amortisation expenses",
+    "bbox": [
+     63.6,
+     296.7,
+     207.3,
+     306.7
+    ],
+    "snippet": "Depreciation and amortisation expenses 156.57 510.40 376.13 238.38"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "employee_reservation_shares": {
+   "field_id": "employee_reservation_shares",
+   "field_name": "Employee reservation shares",
+   "group": "issue",
+   "value": null,
+   "raw_text": null,
+   "unit": null,
+   "period": null,
+   "source": null,
+   "confidence": 0.0,
+   "validation_status": "not_found",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": null,
+   "version": 1,
+   "note": "NOT FOUND in provided documents – not estimated"
+  },
+  "employee_trust_shares": {
+   "field_id": "employee_trust_shares",
+   "field_name": "Employee trust shares",
+   "group": "capital",
+   "value": null,
+   "raw_text": null,
+   "unit": null,
+   "period": null,
+   "source": null,
+   "confidence": 0.0,
+   "validation_status": "not_found",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": null,
+   "version": 1,
+   "note": "NOT FOUND in provided documents – not estimated"
+  },
+  "eps_basic@3M-2026-06-30": {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "field_name": "Basic EPS",
+   "group": "financials",
+   "value": "0.68",
+   "raw_text": "0.68",
+   "unit": "INR/share",
+   "period": "3M-2026-06-30",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "1) Basic (in ₹)",
+    "bbox": [
+     63.6,
+     491.6,
+     115.4,
+     501.6
+    ],
+    "snippet": "1) Basic (in ₹) 0.68 4.24 3.69 4.35"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "eps_basic@FY2024": {
+   "field_id": "eps_basic@FY2024",
+   "field_name": "Basic EPS",
+   "group": "financials",
+   "value": "4.35",
+   "raw_text": "4.35",
+   "unit": "INR/share",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "1) Basic (in ₹)",
+    "bbox": [
+     63.6,
+     491.6,
+     115.4,
+     501.6
+    ],
+    "snippet": "1) Basic (in ₹) 0.68 4.24 3.69 4.35"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "eps_basic@FY2025": {
+   "field_id": "eps_basic@FY2025",
+   "field_name": "Basic EPS",
+   "group": "financials",
+   "value": "3.69",
+   "raw_text": "3.69",
+   "unit": "INR/share",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "1) Basic (in ₹)",
+    "bbox": [
+     63.6,
+     491.6,
+     115.4,
+     501.6
+    ],
+    "snippet": "1) Basic (in ₹) 0.68 4.24 3.69 4.35"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "eps_basic@FY2026": {
+   "field_id": "eps_basic@FY2026",
+   "field_name": "Basic EPS",
+   "group": "financials",
+   "value": "4.24",
+   "raw_text": "4.24",
+   "unit": "INR/share",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "1) Basic (in ₹)",
+    "bbox": [
+     63.6,
+     491.6,
+     115.4,
+     501.6
+    ],
+    "snippet": "1) Basic (in ₹) 0.68 4.24 3.69 4.35"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "eps_diluted@3M-2026-06-30": {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "field_name": "Diluted EPS",
+   "group": "financials",
+   "value": "0.67",
+   "raw_text": "0.67",
+   "unit": "INR/share",
+   "period": "3M-2026-06-30",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "2) Diluted (in ₹)",
+    "bbox": [
+     63.6,
+     502.4,
+     122.5,
+     512.4
+    ],
+    "snippet": "2) Diluted (in ₹) 0.67 4.24 3.69 4.35"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "eps_diluted@FY2024": {
+   "field_id": "eps_diluted@FY2024",
+   "field_name": "Diluted EPS",
+   "group": "financials",
+   "value": "4.35",
+   "raw_text": "4.35",
+   "unit": "INR/share",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "2) Diluted (in ₹)",
+    "bbox": [
+     63.6,
+     502.4,
+     122.5,
+     512.4
+    ],
+    "snippet": "2) Diluted (in ₹) 0.67 4.24 3.69 4.35"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "eps_diluted@FY2025": {
+   "field_id": "eps_diluted@FY2025",
+   "field_name": "Diluted EPS",
+   "group": "financials",
+   "value": "3.69",
+   "raw_text": "3.69",
+   "unit": "INR/share",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "2) Diluted (in ₹)",
+    "bbox": [
+     63.6,
+     502.4,
+     122.5,
+     512.4
+    ],
+    "snippet": "2) Diluted (in ₹) 0.67 4.24 3.69 4.35"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "eps_diluted@FY2026": {
+   "field_id": "eps_diluted@FY2026",
+   "field_name": "Diluted EPS",
+   "group": "financials",
+   "value": "4.24",
+   "raw_text": "4.24",
+   "unit": "INR/share",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "2) Diluted (in ₹)",
+    "bbox": [
+     63.6,
+     502.4,
+     122.5,
+     512.4
+    ],
+    "snippet": "2) Diluted (in ₹) 0.67 4.24 3.69 4.35"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "face_value": {
+   "field_id": "face_value",
+   "field_name": "Face value per share",
+   "group": "issue",
+   "value": "2",
+   "raw_text": "2",
+   "unit": "INR/share",
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 1,
+    "printed_page": null,
+    "section": "Cover page",
+    "bbox": [
+     79.9,
+     312.5,
+     133.6,
+     323.6
+    ],
+    "snippet": "face value of ₹ 2 each"
+   },
+   "confidence": 0.93,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "finance_costs@3M-2026-06-30": {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "field_name": "Finance costs",
+   "group": "financials",
+   "value": "55730000.00",
+   "raw_text": "55.73",
+   "unit": "INR",
+   "period": "3M-2026-06-30",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Finance costs",
+    "bbox": [
+     63.6,
+     285.9,
+     112.4,
+     295.9
+    ],
+    "snippet": "Finance costs 55.73 197.10 230.57 110.78"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "finance_costs@FY2024": {
+   "field_id": "finance_costs@FY2024",
+   "field_name": "Finance costs",
+   "group": "financials",
+   "value": "110780000.00",
+   "raw_text": "110.78",
+   "unit": "INR",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Finance costs",
+    "bbox": [
+     63.6,
+     285.9,
+     112.4,
+     295.9
+    ],
+    "snippet": "Finance costs 55.73 197.10 230.57 110.78"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "finance_costs@FY2025": {
+   "field_id": "finance_costs@FY2025",
+   "field_name": "Finance costs",
+   "group": "financials",
+   "value": "230570000.00",
+   "raw_text": "230.57",
+   "unit": "INR",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Finance costs",
+    "bbox": [
+     63.6,
+     285.9,
+     112.4,
+     295.9
+    ],
+    "snippet": "Finance costs 55.73 197.10 230.57 110.78"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "finance_costs@FY2026": {
+   "field_id": "finance_costs@FY2026",
+   "field_name": "Finance costs",
+   "group": "financials",
+   "value": "197100000.00",
+   "raw_text": "197.10",
+   "unit": "INR",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Finance costs",
+    "bbox": [
+     63.6,
+     285.9,
+     112.4,
+     295.9
+    ],
+    "snippet": "Finance costs 55.73 197.10 230.57 110.78"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "fresh_issue_shares": {
+   "field_id": "fresh_issue_shares",
+   "field_name": "Fresh issue shares",
+   "group": "issue",
+   "value": null,
+   "raw_text": null,
+   "unit": null,
+   "period": null,
+   "source": null,
+   "confidence": 0.0,
+   "validation_status": "not_found",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": null,
+   "version": 1,
+   "note": "NOT FOUND in provided documents – not estimated"
+  },
+  "industry_summary": {
+   "field_id": "industry_summary",
+   "field_name": "Industry summary (market size/growth)",
+   "group": "issuer",
+   "value": "The overall Indian hygiene market grew at a CAGR of 10.4% during the period FY 2020-25 valued at INR 240.6 Bn in FY 2025.",
+   "raw_text": "The overall Indian hygiene market grew at a CAGR of 10.4% during the period FY 2020-25 valued at INR 240.6 Bn in FY 2025.",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 213,
+    "printed_page": "208",
+    "section": "Industry Overview",
+    "bbox": [
+     72.0,
+     165.5,
+     330.2,
+     176.5
+    ],
+    "snippet": "The overall Indian hygiene market grew at a CAGR of 10.4% during the period FY 2020-25 valued at INR 240.6 Bn in FY 2025."
+   },
+   "confidence": 0.8,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "inventories@AT-2026-06-30": {
+   "field_id": "inventories@AT-2026-06-30",
+   "field_name": "Inventories",
+   "group": "financials",
+   "value": "2904460000.00",
+   "raw_text": "2,904.46",
+   "unit": "INR",
+   "period": "AT-2026-06-30",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "Inventories",
+    "bbox": [
+     59.4,
+     288.0,
+     100.0,
+     297.9
+    ],
+    "snippet": "Inventories 2,904.46 2,350.98 2,234.74 1,795.85"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "inventories@FY2024": {
+   "field_id": "inventories@FY2024",
+   "field_name": "Inventories",
+   "group": "financials",
+   "value": "1795850000.00",
+   "raw_text": "1,795.85",
+   "unit": "INR",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "Inventories",
+    "bbox": [
+     59.4,
+     288.0,
+     100.0,
+     297.9
+    ],
+    "snippet": "Inventories 2,904.46 2,350.98 2,234.74 1,795.85"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "inventories@FY2025": {
+   "field_id": "inventories@FY2025",
+   "field_name": "Inventories",
+   "group": "financials",
+   "value": "2234740000.00",
+   "raw_text": "2,234.74",
+   "unit": "INR",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "Inventories",
+    "bbox": [
+     59.4,
+     288.0,
+     100.0,
+     297.9
+    ],
+    "snippet": "Inventories 2,904.46 2,350.98 2,234.74 1,795.85"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "inventories@FY2026": {
+   "field_id": "inventories@FY2026",
+   "field_name": "Inventories",
+   "group": "financials",
+   "value": "2350980000.00",
+   "raw_text": "2,350.98",
+   "unit": "INR",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "Inventories",
+    "bbox": [
+     59.4,
+     288.0,
+     100.0,
+     297.9
+    ],
+    "snippet": "Inventories 2,904.46 2,350.98 2,234.74 1,795.85"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "issue_type": {
+   "field_id": "issue_type",
+   "field_name": "Issue type",
+   "group": "issue",
+   "value": "100% Book Built Offer",
+   "raw_text": "100% Book Built Offer",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 1,
+    "printed_page": null,
+    "section": "Cover page",
+    "bbox": [
+     497.4,
+     51.3,
+     576.7,
+     60.2
+    ],
+    "snippet": "100% Book Built Offer"
+   },
+   "confidence": 0.93,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "issuer_rating": {
+   "field_id": "issuer_rating",
+   "field_name": "Issuer rating",
+   "group": "issuer",
+   "value": null,
+   "raw_text": null,
+   "unit": null,
+   "period": null,
+   "source": null,
+   "confidence": 0.0,
+   "validation_status": "not_found",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": null,
+   "version": 1,
+   "note": "NOT FOUND in provided documents – not estimated"
+  },
+  "listing_exchanges": {
+   "field_id": "listing_exchanges",
+   "field_name": "Proposed listing",
+   "group": "issue",
+   "value": "BSE Limited (\"BSE\") and National Stock Exchange of India Limited",
+   "raw_text": "BSE Limited (\"BSE\") and National Stock Exchange of India Limited",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 2,
+    "printed_page": null,
+    "section": null,
+    "bbox": [
+     344.1,
+     79.7,
+     427.8,
+     90.7
+    ],
+    "snippet": "proposed to be listed on the Stock Exchanges being BSE Limited (\"BSE\") and National Stock Exchange of India Limited"
+   },
+   "confidence": 0.93,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "lot_size": {
+   "field_id": "lot_size",
+   "field_name": "Lot size",
+   "group": "issue",
+   "value": null,
+   "raw_text": null,
+   "unit": null,
+   "period": null,
+   "source": null,
+   "confidence": 0.0,
+   "validation_status": "not_found",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": null,
+   "version": 1,
+   "note": "NOT FOUND in provided documents – not estimated"
+  },
+  "lt_borrowings@AT-2026-06-30": {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "field_name": "Long-term borrowings",
+   "group": "financials",
+   "value": "2261990000.00",
+   "raw_text": "2,261.99",
+   "unit": "INR",
+   "period": "AT-2026-06-30",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "(i) Borrowings",
+    "bbox": [
+     77.4,
+     504.9,
+     130.8,
+     514.9
+    ],
+    "snippet": "(i) Borrowings 2,261.99 2,290.10 1,612.96 1,395.19"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "lt_borrowings@FY2024": {
+   "field_id": "lt_borrowings@FY2024",
+   "field_name": "Long-term borrowings",
+   "group": "financials",
+   "value": "1395190000.00",
+   "raw_text": "1,395.19",
+   "unit": "INR",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "(i) Borrowings",
+    "bbox": [
+     77.4,
+     504.9,
+     130.8,
+     514.9
+    ],
+    "snippet": "(i) Borrowings 2,261.99 2,290.10 1,612.96 1,395.19"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "lt_borrowings@FY2025": {
+   "field_id": "lt_borrowings@FY2025",
+   "field_name": "Long-term borrowings",
+   "group": "financials",
+   "value": "1612960000.00",
+   "raw_text": "1,612.96",
+   "unit": "INR",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "(i) Borrowings",
+    "bbox": [
+     77.4,
+     504.9,
+     130.8,
+     514.9
+    ],
+    "snippet": "(i) Borrowings 2,261.99 2,290.10 1,612.96 1,395.19"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "lt_borrowings@FY2026": {
+   "field_id": "lt_borrowings@FY2026",
+   "field_name": "Long-term borrowings",
+   "group": "financials",
+   "value": "2290100000.00",
+   "raw_text": "2,290.10",
+   "unit": "INR",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "(i) Borrowings",
+    "bbox": [
+     77.4,
+     504.9,
+     130.8,
+     514.9
+    ],
+    "snippet": "(i) Borrowings 2,261.99 2,290.10 1,612.96 1,395.19"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "nav_per_share@FY2026": {
+   "field_id": "nav_per_share@FY2026",
+   "field_name": "Nav per share",
+   "group": "valuation",
+   "value": null,
+   "raw_text": null,
+   "unit": null,
+   "period": "FY2026",
+   "source": null,
+   "confidence": 0.0,
+   "validation_status": "not_found",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": null,
+   "version": 1,
+   "note": "NOT FOUND in provided documents – not estimated"
+  },
+  "nii_portion_pct": {
+   "field_id": "nii_portion_pct",
+   "field_name": "NII portion of net offer",
+   "group": "issue",
+   "value": "15",
+   "raw_text": "15",
+   "unit": "%",
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 3,
+    "printed_page": null,
+    "section": "Offer structure",
+    "bbox": [
+     193.6,
+     436.2,
+     367.6,
+     442.8
+    ],
+    "snippet": "not less than 15% of the Net Offer shall be available for allocation to NIIs"
+   },
+   "confidence": 0.93,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "objects_of_offer": {
+   "field_id": "objects_of_offer",
+   "field_name": "the objects of the offer/issue, copied as one verbatim passage",
+   "group": "gap_fill",
+   "value": "1. Part-financing the capital expenditure towards setting up of a new manufacturing facility of our Company at Pithampur, Madhya Pradesh, India (the \"Project\"); 2. Repayment/pre-payment, in full or in part, of certain outstanding borrowings availed by our Company; 3. Investment in our wholly-owned Subsidiaries, Solis Hygiene, Swara Hygiene and KAEHPL, for repayment/prepayment, in full or in part, of certain outstanding borrowings availed by them; and 4. Funding inorganic growth through unidentified acquisitions and other strategic initiatives and general corporate purposes.",
+   "raw_text": null,
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 140,
+    "printed_page": "135",
+    "section": "LLM gap fill (objects)",
+    "bbox": [
+     72.0,
+     382.7,
+     314.8,
+     393.8
+    ],
+    "snippet": "We propose to utilise the Net Proceeds towards funding the following objects (collectively, the \"Objects\"): 1. Part-financing the capital expenditure towards setting up of a new manufacturing facility of our Company at Pithampur, Madhya Pradesh, India (the \"Project\"); 2. Repayment/pre-payment, in full or in part, of certain outstanding borrowings availed by our Company; 3. Investment in our wholly-owned Subsidiaries, Solis Hygiene, Swara Hygiene and KAEHPL, for repayment/prepayment, in full or in part, of certain outstanding borrowings availed by them; and 4. Funding inorganic growth through u"
+   },
+   "confidence": 0.7,
+   "validation_status": "needs_review",
+   "criticality": "critical",
+   "extractor": "llm:gemini/gemini-3.5-flash-lite@extract-v1.a3c7f9ff",
+   "agreement": "llm_only",
+   "version": 1,
+   "note": "verbatim citation verified | single extractor (LLM); verbatim quote verified; reviewer to confirm"
+  },
+  "ofs_shares": {
+   "field_id": "ofs_shares",
+   "field_name": "Ofs shares",
+   "group": "issue",
+   "value": null,
+   "raw_text": null,
+   "unit": null,
+   "period": null,
+   "source": null,
+   "confidence": 0.0,
+   "validation_status": "not_found",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": null,
+   "version": 1,
+   "note": "NOT FOUND in provided documents – not estimated"
+  },
+  "other_income@3M-2026-06-30": {
+   "field_id": "other_income@3M-2026-06-30",
+   "field_name": "Other income",
+   "group": "financials",
+   "value": "119450000.00",
+   "raw_text": "119.45",
+   "unit": "INR",
+   "period": "3M-2026-06-30",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Other income",
+    "bbox": [
+     63.6,
+     177.9,
+     113.0,
+     187.8
+    ],
+    "snippet": "Other income 119.45 485.42 166.89 166.46"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "other_income@FY2024": {
+   "field_id": "other_income@FY2024",
+   "field_name": "Other income",
+   "group": "financials",
+   "value": "166460000.00",
+   "raw_text": "166.46",
+   "unit": "INR",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Other income",
+    "bbox": [
+     63.6,
+     177.9,
+     113.0,
+     187.8
+    ],
+    "snippet": "Other income 119.45 485.42 166.89 166.46"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "other_income@FY2025": {
+   "field_id": "other_income@FY2025",
+   "field_name": "Other income",
+   "group": "financials",
+   "value": "166890000.00",
+   "raw_text": "166.89",
+   "unit": "INR",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Other income",
+    "bbox": [
+     63.6,
+     177.9,
+     113.0,
+     187.8
+    ],
+    "snippet": "Other income 119.45 485.42 166.89 166.46"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "other_income@FY2026": {
+   "field_id": "other_income@FY2026",
+   "field_name": "Other income",
+   "group": "financials",
+   "value": "485420000.00",
+   "raw_text": "485.42",
+   "unit": "INR",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Other income",
+    "bbox": [
+     63.6,
+     177.9,
+     113.0,
+     187.8
+    ],
+    "snippet": "Other income 119.45 485.42 166.89 166.46"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "pat@3M-2026-06-30": {
+   "field_id": "pat@3M-2026-06-30",
+   "field_name": "Restated profit after tax",
+   "group": "financials",
+   "value": "166070000.00",
+   "raw_text": "166.07",
+   "unit": "INR",
+   "period": "3M-2026-06-30",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Profit for the year/period",
+    "bbox": [
+     54.6,
+     404.7,
+     151.9,
+     414.7
+    ],
+    "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "pat@FY2024": {
+   "field_id": "pat@FY2024",
+   "field_name": "Restated profit after tax",
+   "group": "financials",
+   "value": "939710000.00",
+   "raw_text": "939.71",
+   "unit": "INR",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Profit for the year/period",
+    "bbox": [
+     54.6,
+     404.7,
+     151.9,
+     414.7
+    ],
+    "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "pat@FY2025": {
+   "field_id": "pat@FY2025",
+   "field_name": "Restated profit after tax",
+   "group": "financials",
+   "value": "806730000.00",
+   "raw_text": "806.73",
+   "unit": "INR",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Profit for the year/period",
+    "bbox": [
+     54.6,
+     404.7,
+     151.9,
+     414.7
+    ],
+    "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "pat@FY2026": {
+   "field_id": "pat@FY2026",
+   "field_name": "Restated profit after tax",
+   "group": "financials",
+   "value": "955890000.00",
+   "raw_text": "955.89",
+   "unit": "INR",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Profit for the year/period",
+    "bbox": [
+     54.6,
+     404.7,
+     151.9,
+     414.7
+    ],
+    "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "pbt@3M-2026-06-30": {
+   "field_id": "pbt@3M-2026-06-30",
+   "field_name": "Restated profit before tax",
+   "group": "financials",
+   "value": "212710000.00",
+   "raw_text": "212.71",
+   "unit": "INR",
+   "period": "3M-2026-06-30",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Profit before tax",
+    "bbox": [
+     53.6,
+     329.4,
+     117.1,
+     339.3
+    ],
+    "snippet": "Profit before tax 212.71 1,220.20 1,020.49 1,186.73"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "pbt@FY2024": {
+   "field_id": "pbt@FY2024",
+   "field_name": "Restated profit before tax",
+   "group": "financials",
+   "value": "1186730000.00",
+   "raw_text": "1,186.73",
+   "unit": "INR",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Profit before tax",
+    "bbox": [
+     53.6,
+     329.4,
+     117.1,
+     339.3
+    ],
+    "snippet": "Profit before tax 212.71 1,220.20 1,020.49 1,186.73"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "pbt@FY2025": {
+   "field_id": "pbt@FY2025",
+   "field_name": "Restated profit before tax",
+   "group": "financials",
+   "value": "1020490000.00",
+   "raw_text": "1,020.49",
+   "unit": "INR",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Profit before tax",
+    "bbox": [
+     53.6,
+     329.4,
+     117.1,
+     339.3
+    ],
+    "snippet": "Profit before tax 212.71 1,220.20 1,020.49 1,186.73"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "pbt@FY2026": {
+   "field_id": "pbt@FY2026",
+   "field_name": "Restated profit before tax",
+   "group": "financials",
+   "value": "1220200000.00",
+   "raw_text": "1,220.20",
+   "unit": "INR",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Profit before tax",
+    "bbox": [
+     53.6,
+     329.4,
+     117.1,
+     339.3
+    ],
+    "snippet": "Profit before tax 212.71 1,220.20 1,020.49 1,186.73"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "peer_pe_avg": {
+   "field_id": "peer_pe_avg",
+   "field_name": "Peer pe avg",
+   "group": "valuation",
+   "value": null,
+   "raw_text": null,
+   "unit": null,
+   "period": null,
+   "source": null,
+   "confidence": 0.0,
+   "validation_status": "not_found",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": null,
+   "version": 1,
+   "note": "NOT FOUND in provided documents – not estimated"
+  },
+  "post_offer_shares": {
+   "field_id": "post_offer_shares",
+   "field_name": "Post offer shares",
+   "group": "capital",
+   "value": null,
+   "raw_text": null,
+   "unit": null,
+   "period": null,
+   "source": null,
+   "confidence": 0.0,
+   "validation_status": "not_found",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": null,
+   "version": 1,
+   "note": "NOT FOUND in provided documents – not estimated"
+  },
+  "pre_offer_shares": {
+   "field_id": "pre_offer_shares",
+   "field_name": "Paid-up equity shares before the offer",
+   "group": "capital",
+   "value": "244284747",
+   "raw_text": "244,284,747",
+   "unit": "shares",
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 113,
+    "printed_page": "108",
+    "section": "Capital Structure",
+    "bbox": [
+     206.1,
+     168.0,
+     412.4,
+     178.0
+    ],
+    "snippet": "PAID-UP SHARE CAPITAL BEFORE THE OFFER 244,284,747 Equity Shares"
+   },
+   "confidence": 0.93,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "price_band_high": {
+   "field_id": "price_band_high",
+   "field_name": "Price band high",
+   "group": "issue",
+   "value": null,
+   "raw_text": null,
+   "unit": null,
+   "period": null,
+   "source": null,
+   "confidence": 0.0,
+   "validation_status": "not_found",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": null,
+   "version": 1,
+   "note": "NOT FOUND in provided documents – not estimated"
+  },
+  "price_band_low": {
+   "field_id": "price_band_low",
+   "field_name": "Price band low",
+   "group": "issue",
+   "value": null,
+   "raw_text": null,
+   "unit": null,
+   "period": null,
+   "source": null,
+   "confidence": 0.0,
+   "validation_status": "not_found",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": null,
+   "version": 1,
+   "note": "NOT FOUND in provided documents – not estimated"
+  },
+  "promoter_group_pre_shares": {
+   "field_id": "promoter_group_pre_shares",
+   "field_name": "total equity shares held by promoters and promoter group before the offer/issue",
+   "group": "gap_fill",
+   "value": "244284747",
+   "raw_text": "244,284,747",
+   "unit": "shares",
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 133,
+    "printed_page": "128",
+    "section": "LLM gap fill (holding)",
+    "bbox": [
+     77.4,
+     715.2,
+     100.3,
+     725.2
+    ],
+    "snippet": "Total (A+B+C+D) 244,284,747 100.00"
+   },
+   "confidence": 0.7,
+   "validation_status": "needs_review",
+   "criticality": "critical",
+   "extractor": "llm:gemini/gemini-3.5-flash-lite@extract-v1.a3c7f9ff",
+   "agreement": "llm_only",
+   "version": 1,
+   "note": "verbatim citation verified | single extractor (LLM); verbatim quote verified; reviewer to confirm"
+  },
+  "promoter_ofs_row_01": {
+   "field_id": "promoter_ofs_row_01",
+   "field_name": "Promoter ofs row 01",
+   "group": "capital",
+   "value": null,
+   "raw_text": null,
+   "unit": null,
+   "period": null,
+   "source": null,
+   "confidence": 0.0,
+   "validation_status": "not_found",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": null,
+   "version": 1,
+   "note": "NOT FOUND in provided documents – not estimated"
+  },
+  "promoters": {
+   "field_id": "promoters",
+   "field_name": "Promoters",
+   "group": "issuer",
+   "value": "ALOK BIRLA, SANGITA BIRLA, UDIT ALOK BIRLA, BRAINBEES SOLUTIONS LIMITED AND ANADYA BON MERCHARI LLP",
+   "raw_text": "ALOK BIRLA, SANGITA BIRLA, UDIT ALOK BIRLA, BRAINBEES SOLUTIONS LIMITED AND ANADYA BON MERCHARI LLP",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 1,
+    "printed_page": null,
+    "section": "Cover page",
+    "bbox": [
+     32.2,
+     219.0,
+     501.9,
+     230.1
+    ],
+    "snippet": "OUR PROMOTERS: ALOK BIRLA, SANGITA BIRLA, UDIT ALOK BIRLA, BRAINBEES SOLUTIONS LIMITED AND ANADYA BON MERCHARI LLP DETAILS OF OFFER"
+   },
+   "confidence": 0.93,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "qib_portion_pct": {
+   "field_id": "qib_portion_pct",
+   "field_name": "QIB portion of net offer",
+   "group": "issue",
+   "value": "50",
+   "raw_text": "50",
+   "unit": "%",
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 3,
+    "printed_page": null,
+    "section": "Offer structure",
+    "bbox": [
+     65.2,
+     387.8,
+     248.3,
+     394.5
+    ],
+    "snippet": "not more than 50% of the Net Offer shall be available for allocation on a proportionate basis to QIBs"
+   },
+   "confidence": 0.93,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "registrar": {
+   "field_id": "registrar",
+   "field_name": "name of the registrar to the offer/issue",
+   "group": "gap_fill",
+   "value": "MUFG Intime India Private Limited",
+   "raw_text": "MUFG Intime India Private Limited",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 2,
+    "printed_page": null,
+    "section": "LLM gap fill (cover)",
+    "bbox": [
+     34.7,
+     240.0,
+     148.5,
+     251.1
+    ],
+    "snippet": "MUFG Intime India Private Limited (formerly Link Intime India Private Limited)"
+   },
+   "confidence": 0.7,
+   "validation_status": "needs_review",
+   "criticality": "non_critical",
+   "extractor": "llm:gemini/gemini-3.5-flash-lite@extract-v1.a3c7f9ff",
+   "agreement": "llm_only",
+   "version": 1,
+   "note": "verbatim citation verified | single extractor (LLM); verbatim quote verified; reviewer to confirm"
+  },
+  "revenue_ops@3M-2026-06-30": {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "field_name": "Revenue from operations",
+   "group": "financials",
+   "value": "3228840000.00",
+   "raw_text": "3,228.84",
+   "unit": "INR",
+   "period": "3M-2026-06-30",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Revenue from operations",
+    "bbox": [
+     63.6,
+     167.1,
+     154.7,
+     177.0
+    ],
+    "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "revenue_ops@FY2024": {
+   "field_id": "revenue_ops@FY2024",
+   "field_name": "Revenue from operations",
+   "group": "financials",
+   "value": "7499600000.00",
+   "raw_text": "7,499.60",
+   "unit": "INR",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Revenue from operations",
+    "bbox": [
+     63.6,
+     167.1,
+     154.7,
+     177.0
+    ],
+    "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "revenue_ops@FY2025": {
+   "field_id": "revenue_ops@FY2025",
+   "field_name": "Revenue from operations",
+   "group": "financials",
+   "value": "9429760000.00",
+   "raw_text": "9,429.76",
+   "unit": "INR",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Revenue from operations",
+    "bbox": [
+     63.6,
+     167.1,
+     154.7,
+     177.0
+    ],
+    "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "revenue_ops@FY2026": {
+   "field_id": "revenue_ops@FY2026",
+   "field_name": "Revenue from operations",
+   "group": "financials",
+   "value": "11639000000.00",
+   "raw_text": "11,639.00",
+   "unit": "INR",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Revenue from operations",
+    "bbox": [
+     63.6,
+     167.1,
+     154.7,
+     177.0
+    ],
+    "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "rii_portion_pct": {
+   "field_id": "rii_portion_pct",
+   "field_name": "Retail portion of net offer",
+   "group": "issue",
+   "value": "35",
+   "raw_text": "35",
+   "unit": "%",
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 3,
+    "printed_page": null,
+    "section": "Offer structure",
+    "bbox": [
+     122.0,
+     456.8,
+     293.8,
+     463.5
+    ],
+    "snippet": "not less than 35% of the Net Offer shall be available for allocation to RIIs"
+   },
+   "confidence": 0.93,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "risk_01": {
+   "field_id": "risk_01",
+   "field_name": "Risk factor #1",
+   "group": "risk",
+   "value": "We manufacture our products at four Manufacturing Facilities, all of which are located in the state of Madhya Pradesh, India, which exposes us to regional and other risks that could adversely affect our business, results of operations, financial condition, and cash flows.",
+   "raw_text": "We manufacture our products at four Manufacturing Facilities, all of which are located in the state of Madhya Pradesh, India, which exposes us to regional and other risks that could adversely affect our business, results of operations, financial condition, and cash flows.",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 29,
+    "printed_page": "24",
+    "section": "Risk Factors",
+    "bbox": [
+     99.0,
+     196.0,
+     320.4,
+     207.0
+    ],
+    "snippet": "We manufacture our products at four Manufacturing Facilities, all of which are located in the state of Madhya Pradesh, India, which exposes us to regional and o"
+   },
+   "confidence": 0.85,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "risk_02": {
+   "field_id": "risk_02",
+   "field_name": "Risk factor #2",
+   "group": "risk",
+   "value": "Revenue from our top 10 customers comprises a significant portion of our revenue from operations (72.",
+   "raw_text": "Revenue from our top 10 customers comprises a significant portion of our revenue from operations (72.",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 29,
+    "printed_page": "24",
+    "section": "Risk Factors",
+    "bbox": [
+     99.0,
+     519.0,
+     325.8,
+     530.0
+    ],
+    "snippet": "Revenue from our top 10 customers comprises a significant portion of our revenue from operations (72."
+   },
+   "confidence": 0.85,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "risk_03": {
+   "field_id": "risk_03",
+   "field_name": "Risk factor #3",
+   "group": "risk",
+   "value": "We propose to utilize a significant portion of the Net Proceeds towards funding our capital expenditure requirements.",
+   "raw_text": "We propose to utilize a significant portion of the Net Proceeds towards funding our capital expenditure requirements.",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 31,
+    "printed_page": "26",
+    "section": "Risk Factors",
+    "bbox": [
+     99.0,
+     590.5,
+     297.5,
+     601.5
+    ],
+    "snippet": "We propose to utilize a significant portion of the Net Proceeds towards funding our capital expenditure requirements."
+   },
+   "confidence": 0.85,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "risk_04": {
+   "field_id": "risk_04",
+   "field_name": "Risk factor #4",
+   "group": "risk",
+   "value": "We incur significant capital expenditure and may require additional capital and financing to support our operations and growth initiatives.",
+   "raw_text": "We incur significant capital expenditure and may require additional capital and financing to support our operations and growth initiatives.",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 33,
+    "printed_page": "28",
+    "section": "Risk Factors",
+    "bbox": [
+     99.0,
+     188.4,
+     314.1,
+     199.5
+    ],
+    "snippet": "We incur significant capital expenditure and may require additional capital and financing to support our operations and growth initiatives."
+   },
+   "confidence": 0.85,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "risk_05": {
+   "field_id": "risk_05",
+   "field_name": "Risk factor #5",
+   "group": "risk",
+   "value": "Purchases from our top ten suppliers comprise a significant portion of our total purchases of raw material, traded goods and packing material (62.",
+   "raw_text": "Purchases from our top ten suppliers comprise a significant portion of our total purchases of raw material, traded goods and packing material (62.",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 34,
+    "printed_page": "29",
+    "section": "Risk Factors",
+    "bbox": [
+     99.0,
+     289.9,
+     320.6,
+     300.9
+    ],
+    "snippet": "Purchases from our top ten suppliers comprise a significant portion of our total purchases of raw material, traded goods and packing material (62."
+   },
+   "confidence": 0.85,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "risk_06": {
+   "field_id": "risk_06",
+   "field_name": "Risk factor #6",
+   "group": "risk",
+   "value": "Our Promoter, Alok Birla's name reflected in the large Wilful Defaulter list published by TransUnion CIBIL from 2011 till 2014, in relation to wilful default of a loan availed by Sriniwas Synthetic Packers Private Limited, in his capacity as a 'guarantor'.",
+   "raw_text": "Our Promoter, Alok Birla's name reflected in the large Wilful Defaulter list published by TransUnion CIBIL from 2011 till 2014, in relation to wilful default of a loan availed by Sriniwas Synthetic Packers Private Limited, in his capacity as a 'guarantor'.",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 36,
+    "printed_page": "31",
+    "section": "Risk Factors",
+    "bbox": null,
+    "snippet": "Our Promoter, Alok Birla's name reflected in the large Wilful Defaulter list published by TransUnion CIBIL from 2011 till 2014, in relation to wilful default of"
+   },
+   "confidence": 0.85,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "risk_07": {
+   "field_id": "risk_07",
+   "field_name": "Risk factor #7",
+   "group": "risk",
+   "value": "There are pending litigation against our Company, Subsidiaries, Directors and Promoters.",
+   "raw_text": "There are pending litigation against our Company, Subsidiaries, Directors and Promoters.",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 38,
+    "printed_page": "33",
+    "section": "Risk Factors",
+    "bbox": [
+     99.0,
+     407.2,
+     308.3,
+     418.3
+    ],
+    "snippet": "There are pending litigation against our Company, Subsidiaries, Directors and Promoters."
+   },
+   "confidence": 0.85,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "risk_08": {
+   "field_id": "risk_08",
+   "field_name": "Risk factor #8",
+   "group": "risk",
+   "value": "If we are unable to maintain or improve the existing levels of capacity utilization at our Manufacturing Facilities, our margins and profitability may be adversely affected.",
+   "raw_text": "If we are unable to maintain or improve the existing levels of capacity utilization at our Manufacturing Facilities, our margins and profitability may be adversely affected.",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 39,
+    "printed_page": "34",
+    "section": "Risk Factors",
+    "bbox": [
+     99.0,
+     642.2,
+     303.0,
+     653.3
+    ],
+    "snippet": "If we are unable to maintain or improve the existing levels of capacity utilization at our Manufacturing Facilities, our margins and profitability may be advers"
+   },
+   "confidence": 0.85,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "risk_09": {
+   "field_id": "risk_09",
+   "field_name": "Risk factor #9",
+   "group": "risk",
+   "value": "We may utilize a portion of the Net Proceeds to undertake inorganic growth through acquisitions for which the target has not been identified.",
+   "raw_text": "We may utilize a portion of the Net Proceeds to undertake inorganic growth through acquisitions for which the target has not been identified.",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 40,
+    "printed_page": "35",
+    "section": "Risk Factors",
+    "bbox": [
+     99.0,
+     464.0,
+     312.9,
+     475.0
+    ],
+    "snippet": "We may utilize a portion of the Net Proceeds to undertake inorganic growth through acquisitions for which the target has not been identified."
+   },
+   "confidence": 0.85,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "risk_10": {
+   "field_id": "risk_10",
+   "field_name": "Risk factor #10",
+   "group": "risk",
+   "value": "Our inability to effectively execute our business plan and growth strategies could adversely affect our business, results of operations, financial condition and cash flows.",
+   "raw_text": "Our inability to effectively execute our business plan and growth strategies could adversely affect our business, results of operations, financial condition and cash flows.",
+   "unit": null,
+   "period": null,
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 41,
+    "printed_page": "36",
+    "section": "Risk Factors",
+    "bbox": [
+     99.0,
+     357.5,
+     297.8,
+     368.6
+    ],
+    "snippet": "Our inability to effectively execute our business plan and growth strategies could adversely affect our business, results of operations, financial condition and"
+   },
+   "confidence": 0.85,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "ronw_reported@FY2024": {
+   "field_id": "ronw_reported@FY2024",
+   "field_name": "RoNW (as reported, certified)",
+   "group": "financials",
+   "value": "29.43",
+   "raw_text": "29.43",
+   "unit": "%",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 175,
+    "printed_page": "170",
+    "section": "Basis for Offer Price – RoNW",
+    "bbox": [
+     90.0,
+     582.3,
+     181.9,
+     593.3
+    ],
+    "snippet": "March 31, 2024 29.43 1"
+   },
+   "confidence": 0.9,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "ronw_reported@FY2025": {
+   "field_id": "ronw_reported@FY2025",
+   "field_name": "RoNW (as reported, certified)",
+   "group": "financials",
+   "value": "20.17",
+   "raw_text": "20.17",
+   "unit": "%",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 175,
+    "printed_page": "170",
+    "section": "Basis for Offer Price – RoNW",
+    "bbox": [
+     90.0,
+     582.3,
+     181.9,
+     593.3
+    ],
+    "snippet": "March 31, 2025 20.17 2"
+   },
+   "confidence": 0.9,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "ronw_reported@FY2026": {
+   "field_id": "ronw_reported@FY2026",
+   "field_name": "RoNW (as reported, certified)",
+   "group": "financials",
+   "value": "17.28",
+   "raw_text": "17.28",
+   "unit": "%",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 175,
+    "printed_page": "170",
+    "section": "Basis for Offer Price – RoNW",
+    "bbox": [
+     90.0,
+     582.3,
+     181.9,
+     593.3
+    ],
+    "snippet": "March 31, 2026 17.28 3"
+   },
+   "confidence": 0.9,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "verbatim citation verified"
+  },
+  "st_borrowings@AT-2026-06-30": {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "field_name": "Short-term borrowings",
+   "group": "financials",
+   "value": "2176380000.00",
+   "raw_text": "2,176.38",
+   "unit": "INR",
+   "period": "AT-2026-06-30",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "(i) Borrowings",
+    "bbox": [
+     77.4,
+     504.9,
+     130.8,
+     514.9
+    ],
+    "snippet": "(i) Borrowings 2,176.38 2,140.51 1,935.28 1,205.57"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "st_borrowings@FY2024": {
+   "field_id": "st_borrowings@FY2024",
+   "field_name": "Short-term borrowings",
+   "group": "financials",
+   "value": "1205570000.00",
+   "raw_text": "1,205.57",
+   "unit": "INR",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "(i) Borrowings",
+    "bbox": [
+     77.4,
+     504.9,
+     130.8,
+     514.9
+    ],
+    "snippet": "(i) Borrowings 2,176.38 2,140.51 1,935.28 1,205.57"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "st_borrowings@FY2025": {
+   "field_id": "st_borrowings@FY2025",
+   "field_name": "Short-term borrowings",
+   "group": "financials",
+   "value": "1935280000.00",
+   "raw_text": "1,935.28",
+   "unit": "INR",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "(i) Borrowings",
+    "bbox": [
+     77.4,
+     504.9,
+     130.8,
+     514.9
+    ],
+    "snippet": "(i) Borrowings 2,176.38 2,140.51 1,935.28 1,205.57"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "st_borrowings@FY2026": {
+   "field_id": "st_borrowings@FY2026",
+   "field_name": "Short-term borrowings",
+   "group": "financials",
+   "value": "2140510000.00",
+   "raw_text": "2,140.51",
+   "unit": "INR",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "(i) Borrowings",
+    "bbox": [
+     77.4,
+     504.9,
+     130.8,
+     514.9
+    ],
+    "snippet": "(i) Borrowings 2,176.38 2,140.51 1,935.28 1,205.57"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "total_assets@AT-2026-06-30": {
+   "field_id": "total_assets@AT-2026-06-30",
+   "field_name": "Total assets",
+   "group": "financials",
+   "value": "14371540000.00",
+   "raw_text": "14,371.54",
+   "unit": "INR",
+   "period": "AT-2026-06-30",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "TOTAL ASSETS",
+    "bbox": [
+     59.4,
+     396.4,
+     126.7,
+     406.4
+    ],
+    "snippet": "TOTAL ASSETS 14,371.54 13,681.97 10,023.13 7,801.46"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "total_assets@FY2024": {
+   "field_id": "total_assets@FY2024",
+   "field_name": "Total assets",
+   "group": "financials",
+   "value": "7801460000.00",
+   "raw_text": "7,801.46",
+   "unit": "INR",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "TOTAL ASSETS",
+    "bbox": [
+     59.4,
+     396.4,
+     126.7,
+     406.4
+    ],
+    "snippet": "TOTAL ASSETS 14,371.54 13,681.97 10,023.13 7,801.46"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "total_assets@FY2025": {
+   "field_id": "total_assets@FY2025",
+   "field_name": "Total assets",
+   "group": "financials",
+   "value": "10023130000.00",
+   "raw_text": "10,023.13",
+   "unit": "INR",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "TOTAL ASSETS",
+    "bbox": [
+     59.4,
+     396.4,
+     126.7,
+     406.4
+    ],
+    "snippet": "TOTAL ASSETS 14,371.54 13,681.97 10,023.13 7,801.46"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "total_assets@FY2026": {
+   "field_id": "total_assets@FY2026",
+   "field_name": "Total assets",
+   "group": "financials",
+   "value": "13681970000.00",
+   "raw_text": "13,681.97",
+   "unit": "INR",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "TOTAL ASSETS",
+    "bbox": [
+     59.4,
+     396.4,
+     126.7,
+     406.4
+    ],
+    "snippet": "TOTAL ASSETS 14,371.54 13,681.97 10,023.13 7,801.46"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "total_equity@AT-2026-06-30": {
+   "field_id": "total_equity@AT-2026-06-30",
+   "field_name": "Total equity (net worth per statement)",
+   "group": "financials",
+   "value": "5704740000.00",
+   "raw_text": "5,704.74",
+   "unit": "INR",
+   "period": "AT-2026-06-30",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "Total equity",
+    "bbox": [
+     59.4,
+     461.5,
+     106.2,
+     471.5
+    ],
+    "snippet": "Total equity 5,704.74 5,532.15 3,999.22 3,193.56"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "total_equity@FY2024": {
+   "field_id": "total_equity@FY2024",
+   "field_name": "Total equity (net worth per statement)",
+   "group": "financials",
+   "value": "3193560000.00",
+   "raw_text": "3,193.56",
+   "unit": "INR",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "Total equity",
+    "bbox": [
+     59.4,
+     461.5,
+     106.2,
+     471.5
+    ],
+    "snippet": "Total equity 5,704.74 5,532.15 3,999.22 3,193.56"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "total_equity@FY2025": {
+   "field_id": "total_equity@FY2025",
+   "field_name": "Total equity (net worth per statement)",
+   "group": "financials",
+   "value": "3999220000.00",
+   "raw_text": "3,999.22",
+   "unit": "INR",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "Total equity",
+    "bbox": [
+     59.4,
+     461.5,
+     106.2,
+     471.5
+    ],
+    "snippet": "Total equity 5,704.74 5,532.15 3,999.22 3,193.56"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "total_equity@FY2026": {
+   "field_id": "total_equity@FY2026",
+   "field_name": "Total equity (net worth per statement)",
+   "group": "financials",
+   "value": "5532150000.00",
+   "raw_text": "5,532.15",
+   "unit": "INR",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "Total equity",
+    "bbox": [
+     59.4,
+     461.5,
+     106.2,
+     471.5
+    ],
+    "snippet": "Total equity 5,704.74 5,532.15 3,999.22 3,193.56"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "total_expenses@3M-2026-06-30": {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "field_name": "Total expenses",
+   "group": "financials",
+   "value": "3135580000.00",
+   "raw_text": "3,135.58",
+   "unit": "INR",
+   "period": "3M-2026-06-30",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Total expenses",
+    "bbox": [
+     53.6,
+     318.4,
+     109.9,
+     328.4
+    ],
+    "snippet": "Total expenses 3,135.58 10,904.22 8,576.16 6,479.33"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "total_expenses@FY2024": {
+   "field_id": "total_expenses@FY2024",
+   "field_name": "Total expenses",
+   "group": "financials",
+   "value": "6479330000.00",
+   "raw_text": "6,479.33",
+   "unit": "INR",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Total expenses",
+    "bbox": [
+     53.6,
+     318.4,
+     109.9,
+     328.4
+    ],
+    "snippet": "Total expenses 3,135.58 10,904.22 8,576.16 6,479.33"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "total_expenses@FY2025": {
+   "field_id": "total_expenses@FY2025",
+   "field_name": "Total expenses",
+   "group": "financials",
+   "value": "8576160000.00",
+   "raw_text": "8,576.16",
+   "unit": "INR",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Total expenses",
+    "bbox": [
+     53.6,
+     318.4,
+     109.9,
+     328.4
+    ],
+    "snippet": "Total expenses 3,135.58 10,904.22 8,576.16 6,479.33"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "total_expenses@FY2026": {
+   "field_id": "total_expenses@FY2026",
+   "field_name": "Total expenses",
+   "group": "financials",
+   "value": "10904220000.00",
+   "raw_text": "10,904.22",
+   "unit": "INR",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Total expenses",
+    "bbox": [
+     53.6,
+     318.4,
+     109.9,
+     328.4
+    ],
+    "snippet": "Total expenses 3,135.58 10,904.22 8,576.16 6,479.33"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "total_income@3M-2026-06-30": {
+   "field_id": "total_income@3M-2026-06-30",
+   "field_name": "Total income",
+   "group": "financials",
+   "value": "3348290000.00",
+   "raw_text": "3,348.29",
+   "unit": "INR",
+   "period": "3M-2026-06-30",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Total income",
+    "bbox": [
+     53.6,
+     188.8,
+     103.9,
+     198.8
+    ],
+    "snippet": "Total income 3,348.29 12,124.42 9,596.65 7,666.06"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "total_income@FY2024": {
+   "field_id": "total_income@FY2024",
+   "field_name": "Total income",
+   "group": "financials",
+   "value": "7666060000.00",
+   "raw_text": "7,666.06",
+   "unit": "INR",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Total income",
+    "bbox": [
+     53.6,
+     188.8,
+     103.9,
+     198.8
+    ],
+    "snippet": "Total income 3,348.29 12,124.42 9,596.65 7,666.06"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "total_income@FY2025": {
+   "field_id": "total_income@FY2025",
+   "field_name": "Total income",
+   "group": "financials",
+   "value": "9596650000.00",
+   "raw_text": "9,596.65",
+   "unit": "INR",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Total income",
+    "bbox": [
+     53.6,
+     188.8,
+     103.9,
+     198.8
+    ],
+    "snippet": "Total income 3,348.29 12,124.42 9,596.65 7,666.06"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "total_income@FY2026": {
+   "field_id": "total_income@FY2026",
+   "field_name": "Total income",
+   "group": "financials",
+   "value": "12124420000.00",
+   "raw_text": "12,124.42",
+   "unit": "INR",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 94,
+    "printed_page": "89",
+    "section": "Total income",
+    "bbox": [
+     53.6,
+     188.8,
+     103.9,
+     198.8
+    ],
+    "snippet": "Total income 3,348.29 12,124.42 9,596.65 7,666.06"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "trade_receivables@AT-2026-06-30": {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "field_name": "Trade receivables",
+   "group": "financials",
+   "value": "1190820000.00",
+   "raw_text": "1,190.82",
+   "unit": "INR",
+   "period": "AT-2026-06-30",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "(i) Trade receivables",
+    "bbox": [
+     77.4,
+     309.7,
+     151.9,
+     319.6
+    ],
+    "snippet": "(i) Trade receivables 1,190.82 1,366.92 1,049.10 557.14"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "trade_receivables@FY2024": {
+   "field_id": "trade_receivables@FY2024",
+   "field_name": "Trade receivables",
+   "group": "financials",
+   "value": "557140000.00",
+   "raw_text": "557.14",
+   "unit": "INR",
+   "period": "FY2024",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "(i) Trade receivables",
+    "bbox": [
+     77.4,
+     309.7,
+     151.9,
+     319.6
+    ],
+    "snippet": "(i) Trade receivables 1,190.82 1,366.92 1,049.10 557.14"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "trade_receivables@FY2025": {
+   "field_id": "trade_receivables@FY2025",
+   "field_name": "Trade receivables",
+   "group": "financials",
+   "value": "1049100000.00",
+   "raw_text": "1,049.10",
+   "unit": "INR",
+   "period": "FY2025",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "(i) Trade receivables",
+    "bbox": [
+     77.4,
+     309.7,
+     151.9,
+     319.6
+    ],
+    "snippet": "(i) Trade receivables 1,190.82 1,366.92 1,049.10 557.14"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  },
+  "trade_receivables@FY2026": {
+   "field_id": "trade_receivables@FY2026",
+   "field_name": "Trade receivables",
+   "group": "financials",
+   "value": "1366920000.00",
+   "raw_text": "1,366.92",
+   "unit": "INR",
+   "period": "FY2026",
+   "source": {
+    "doc_id": "DOC-d7d13c265d",
+    "file": "swara_RHP.pdf",
+    "page": 93,
+    "printed_page": "88",
+    "section": "(i) Trade receivables",
+    "bbox": [
+     77.4,
+     309.7,
+     151.9,
+     319.6
+    ],
+    "snippet": "(i) Trade receivables 1,190.82 1,366.92 1,049.10 557.14"
+   },
+   "confidence": 0.95,
+   "validation_status": "verified",
+   "criticality": "non_critical",
+   "extractor": "deterministic",
+   "agreement": "single_source",
+   "version": 1,
+   "note": "scale: ₹ million | verbatim citation verified"
+  }
+ },
+ "metrics": [
+  {
+   "metric_id": "ebitda@FY2024",
+   "metric": "EBITDA FY2024",
+   "result": "1369430000.00",
+   "display": "₹136.94 cr",
+   "formula": "PBT + Finance costs + D&A − Other income (RHP KPI definition: before finance costs and D&A, excluding other income)",
+   "inputs": [
+    {
+     "name": "PBT",
+     "field_id": "pbt@FY2024",
+     "value": "1186730000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit before tax",
+      "bbox": [
+       53.6,
+       329.4,
+       117.1,
+       339.3
+      ],
+      "snippet": "Profit before tax 212.71 1,220.20 1,020.49 1,186.73"
+     }
+    },
+    {
+     "name": "Finance costs",
+     "field_id": "finance_costs@FY2024",
+     "value": "110780000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Finance costs",
+      "bbox": [
+       63.6,
+       285.9,
+       112.4,
+       295.9
+      ],
+      "snippet": "Finance costs 55.73 197.10 230.57 110.78"
+     }
+    },
+    {
+     "name": "D&A",
+     "field_id": "dep_amort@FY2024",
+     "value": "238380000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Depreciation and amortisation expenses",
+      "bbox": [
+       63.6,
+       296.7,
+       207.3,
+       306.7
+      ],
+      "snippet": "Depreciation and amortisation expenses 156.57 510.40 376.13 238.38"
+     }
+    },
+    {
+     "name": "Other income",
+     "field_id": "other_income@FY2024",
+     "value": "166460000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Other income",
+      "bbox": [
+       63.6,
+       177.9,
+       113.0,
+       187.8
+      ],
+      "snippet": "Other income 119.45 485.42 166.89 166.46"
+     }
+    }
+   ],
+   "period": "FY2024",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "ebit@FY2024",
+   "metric": "EBIT FY2024",
+   "result": "1297510000.00",
+   "display": "₹129.75 cr",
+   "formula": "PBT + Finance costs",
+   "inputs": [
+    {
+     "name": "PBT",
+     "field_id": "pbt@FY2024",
+     "value": "1186730000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit before tax",
+      "bbox": [
+       53.6,
+       329.4,
+       117.1,
+       339.3
+      ],
+      "snippet": "Profit before tax 212.71 1,220.20 1,020.49 1,186.73"
+     }
+    },
+    {
+     "name": "Finance costs",
+     "field_id": "finance_costs@FY2024",
+     "value": "110780000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Finance costs",
+      "bbox": [
+       63.6,
+       285.9,
+       112.4,
+       295.9
+      ],
+      "snippet": "Finance costs 55.73 197.10 230.57 110.78"
+     }
+    }
+   ],
+   "period": "FY2024",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "ebitda_margin@FY2024",
+   "metric": "EBITDA margin FY2024",
+   "result": "18.26004053549522641207531068323644",
+   "display": "18.26%",
+   "formula": "EBITDA / Revenue × 100",
+   "inputs": [
+    {
+     "name": "EBITDA",
+     "field_id": "ebitda@FY2024",
+     "value": "1369430000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": null
+    },
+    {
+     "name": "Revenue",
+     "field_id": "revenue_ops@FY2024",
+     "value": "7499600000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    }
+   ],
+   "period": "FY2024",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "pat_margin@FY2024",
+   "metric": "PAT margin FY2024",
+   "result": "12.53013494053016160861912635340551",
+   "display": "12.53%",
+   "formula": "PAT / Revenue × 100",
+   "inputs": [
+    {
+     "name": "PAT",
+     "field_id": "pat@FY2024",
+     "value": "939710000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit for the year/period",
+      "bbox": [
+       54.6,
+       404.7,
+       151.9,
+       414.7
+      ],
+      "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+     }
+    },
+    {
+     "name": "Revenue",
+     "field_id": "revenue_ops@FY2024",
+     "value": "7499600000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    }
+   ],
+   "period": "FY2024",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "interest_cover@FY2024",
+   "metric": "Interest coverage FY2024",
+   "result": "11.71249322982487813684780646326052",
+   "display": "11.71x",
+   "formula": "EBIT / Finance costs",
+   "inputs": [
+    {
+     "name": "EBIT",
+     "field_id": "ebit@FY2024",
+     "value": "1297510000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": null
+    },
+    {
+     "name": "Finance costs",
+     "field_id": "finance_costs@FY2024",
+     "value": "110780000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Finance costs",
+      "bbox": [
+       63.6,
+       285.9,
+       112.4,
+       295.9
+      ],
+      "snippet": "Finance costs 55.73 197.10 230.57 110.78"
+     }
+    }
+   ],
+   "period": "FY2024",
+   "unit": "x",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "borrowings@FY2024",
+   "metric": "Total borrowings FY2024",
+   "result": "2600760000.00",
+   "display": "₹260.08 cr",
+   "formula": "Long-term + Short-term borrowings",
+   "inputs": [
+    {
+     "name": "LT borrowings",
+     "field_id": "lt_borrowings@FY2024",
+     "value": "1395190000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "(i) Borrowings",
+      "bbox": [
+       77.4,
+       504.9,
+       130.8,
+       514.9
+      ],
+      "snippet": "(i) Borrowings 2,261.99 2,290.10 1,612.96 1,395.19"
+     }
+    },
+    {
+     "name": "ST borrowings",
+     "field_id": "st_borrowings@FY2024",
+     "value": "1205570000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "(i) Borrowings",
+      "bbox": [
+       77.4,
+       504.9,
+       130.8,
+       514.9
+      ],
+      "snippet": "(i) Borrowings 2,176.38 2,140.51 1,935.28 1,205.57"
+     }
+    }
+   ],
+   "period": "FY2024",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "de_ratio@FY2024",
+   "metric": "Debt / Equity FY2024",
+   "result": "0.8143764325705482283094728140382520",
+   "display": "0.81x",
+   "formula": "Total borrowings / Total equity",
+   "inputs": [
+    {
+     "name": "Total borrowings",
+     "field_id": "borrowings@FY2024",
+     "value": "2600760000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": null
+    },
+    {
+     "name": "Total equity",
+     "field_id": "total_equity@FY2024",
+     "value": "3193560000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "Total equity",
+      "bbox": [
+       59.4,
+       461.5,
+       106.2,
+       471.5
+      ],
+      "snippet": "Total equity 5,704.74 5,532.15 3,999.22 3,193.56"
+     }
+    }
+   ],
+   "period": "FY2024",
+   "unit": "x",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "net_debt@FY2024",
+   "metric": "Net debt FY2024",
+   "result": "2600290000.00",
+   "display": "₹260.03 cr",
+   "formula": "Total borrowings − Cash and bank balances",
+   "inputs": [
+    {
+     "name": "Total borrowings",
+     "field_id": "borrowings@FY2024",
+     "value": "2600760000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": null
+    },
+    {
+     "name": "Cash and bank balances",
+     "field_id": "cash@FY2024",
+     "value": "470000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "(ii) Cash and cash equivalents",
+      "bbox": [
+       77.4,
+       320.5,
+       185.4,
+       330.4
+      ],
+      "snippet": "(ii) Cash and cash equivalents 18.99 12.73 0.10 0.47"
+     }
+    }
+   ],
+   "period": "FY2024",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "cap_employed@FY2024",
+   "metric": "Capital employed FY2024",
+   "result": "5794320000.00",
+   "display": "₹579.43 cr",
+   "formula": "Total equity + Total borrowings (closing)",
+   "inputs": [
+    {
+     "name": "Total equity",
+     "field_id": "total_equity@FY2024",
+     "value": "3193560000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "Total equity",
+      "bbox": [
+       59.4,
+       461.5,
+       106.2,
+       471.5
+      ],
+      "snippet": "Total equity 5,704.74 5,532.15 3,999.22 3,193.56"
+     }
+    },
+    {
+     "name": "Total borrowings",
+     "field_id": "borrowings@FY2024",
+     "value": "2600760000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": null
+    }
+   ],
+   "period": "FY2024",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "roce@FY2024",
+   "metric": "RoCE FY2024",
+   "result": "22.39279156139115547639757555675213",
+   "display": "22.39%",
+   "formula": "EBIT / Capital employed × 100",
+   "inputs": [
+    {
+     "name": "EBIT",
+     "field_id": "ebit@FY2024",
+     "value": "1297510000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": null
+    },
+    {
+     "name": "Capital employed",
+     "field_id": "cap_employed@FY2024",
+     "value": "5794320000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": null
+    }
+   ],
+   "period": "FY2024",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "receivable_days@FY2024",
+   "metric": "Receivable days FY2024",
+   "result": "27.11559283161768627660141874233292",
+   "display": "27 days",
+   "formula": "Trade receivables / Revenue × 365",
+   "inputs": [
+    {
+     "name": "Trade receivables",
+     "field_id": "trade_receivables@FY2024",
+     "value": "557140000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "(i) Trade receivables",
+      "bbox": [
+       77.4,
+       309.7,
+       151.9,
+       319.6
+      ],
+      "snippet": "(i) Trade receivables 1,190.82 1,366.92 1,049.10 557.14"
+     }
+    },
+    {
+     "name": "Revenue",
+     "field_id": "revenue_ops@FY2024",
+     "value": "7499600000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    },
+    {
+     "name": "Days in year",
+     "field_id": null,
+     "value": "365",
+     "unit": "days",
+     "period": "FY2024",
+     "source": null
+    }
+   ],
+   "period": "FY2024",
+   "unit": "days",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "inventory_days@FY2024",
+   "metric": "Inventory days (on revenue) FY2024",
+   "result": "87.40269481038988746066456877700143",
+   "display": "87 days",
+   "formula": "Inventories / Revenue × 365 (revenue basis; COGS not extracted)",
+   "inputs": [
+    {
+     "name": "Inventories",
+     "field_id": "inventories@FY2024",
+     "value": "1795850000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "Inventories",
+      "bbox": [
+       59.4,
+       288.0,
+       100.0,
+       297.9
+      ],
+      "snippet": "Inventories 2,904.46 2,350.98 2,234.74 1,795.85"
+     }
+    },
+    {
+     "name": "Revenue",
+     "field_id": "revenue_ops@FY2024",
+     "value": "7499600000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    },
+    {
+     "name": "Days in year",
+     "field_id": null,
+     "value": "365",
+     "unit": "days",
+     "period": "FY2024",
+     "source": null
+    }
+   ],
+   "period": "FY2024",
+   "unit": "days",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "ebitda@FY2025",
+   "metric": "EBITDA FY2025",
+   "result": "1460300000.00",
+   "display": "₹146.03 cr",
+   "formula": "PBT + Finance costs + D&A − Other income (RHP KPI definition: before finance costs and D&A, excluding other income)",
+   "inputs": [
+    {
+     "name": "PBT",
+     "field_id": "pbt@FY2025",
+     "value": "1020490000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit before tax",
+      "bbox": [
+       53.6,
+       329.4,
+       117.1,
+       339.3
+      ],
+      "snippet": "Profit before tax 212.71 1,220.20 1,020.49 1,186.73"
+     }
+    },
+    {
+     "name": "Finance costs",
+     "field_id": "finance_costs@FY2025",
+     "value": "230570000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Finance costs",
+      "bbox": [
+       63.6,
+       285.9,
+       112.4,
+       295.9
+      ],
+      "snippet": "Finance costs 55.73 197.10 230.57 110.78"
+     }
+    },
+    {
+     "name": "D&A",
+     "field_id": "dep_amort@FY2025",
+     "value": "376130000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Depreciation and amortisation expenses",
+      "bbox": [
+       63.6,
+       296.7,
+       207.3,
+       306.7
+      ],
+      "snippet": "Depreciation and amortisation expenses 156.57 510.40 376.13 238.38"
+     }
+    },
+    {
+     "name": "Other income",
+     "field_id": "other_income@FY2025",
+     "value": "166890000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Other income",
+      "bbox": [
+       63.6,
+       177.9,
+       113.0,
+       187.8
+      ],
+      "snippet": "Other income 119.45 485.42 166.89 166.46"
+     }
+    }
+   ],
+   "period": "FY2025",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "ebit@FY2025",
+   "metric": "EBIT FY2025",
+   "result": "1251060000.00",
+   "display": "₹125.11 cr",
+   "formula": "PBT + Finance costs",
+   "inputs": [
+    {
+     "name": "PBT",
+     "field_id": "pbt@FY2025",
+     "value": "1020490000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit before tax",
+      "bbox": [
+       53.6,
+       329.4,
+       117.1,
+       339.3
+      ],
+      "snippet": "Profit before tax 212.71 1,220.20 1,020.49 1,186.73"
+     }
+    },
+    {
+     "name": "Finance costs",
+     "field_id": "finance_costs@FY2025",
+     "value": "230570000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Finance costs",
+      "bbox": [
+       63.6,
+       285.9,
+       112.4,
+       295.9
+      ],
+      "snippet": "Finance costs 55.73 197.10 230.57 110.78"
+     }
+    }
+   ],
+   "period": "FY2025",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "ebitda_margin@FY2025",
+   "metric": "EBITDA margin FY2025",
+   "result": "15.48607811863716573910682774535089",
+   "display": "15.49%",
+   "formula": "EBITDA / Revenue × 100",
+   "inputs": [
+    {
+     "name": "EBITDA",
+     "field_id": "ebitda@FY2025",
+     "value": "1460300000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": null
+    },
+    {
+     "name": "Revenue",
+     "field_id": "revenue_ops@FY2025",
+     "value": "9429760000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    }
+   ],
+   "period": "FY2025",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "pat_margin@FY2025",
+   "metric": "PAT margin FY2025",
+   "result": "8.555148805483914754988462060540247",
+   "display": "8.56%",
+   "formula": "PAT / Revenue × 100",
+   "inputs": [
+    {
+     "name": "PAT",
+     "field_id": "pat@FY2025",
+     "value": "806730000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit for the year/period",
+      "bbox": [
+       54.6,
+       404.7,
+       151.9,
+       414.7
+      ],
+      "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+     }
+    },
+    {
+     "name": "Revenue",
+     "field_id": "revenue_ops@FY2025",
+     "value": "9429760000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    }
+   ],
+   "period": "FY2025",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "interest_cover@FY2025",
+   "metric": "Interest coverage FY2025",
+   "result": "5.425944398664180075465151580864813",
+   "display": "5.43x",
+   "formula": "EBIT / Finance costs",
+   "inputs": [
+    {
+     "name": "EBIT",
+     "field_id": "ebit@FY2025",
+     "value": "1251060000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": null
+    },
+    {
+     "name": "Finance costs",
+     "field_id": "finance_costs@FY2025",
+     "value": "230570000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Finance costs",
+      "bbox": [
+       63.6,
+       285.9,
+       112.4,
+       295.9
+      ],
+      "snippet": "Finance costs 55.73 197.10 230.57 110.78"
+     }
+    }
+   ],
+   "period": "FY2025",
+   "unit": "x",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "borrowings@FY2025",
+   "metric": "Total borrowings FY2025",
+   "result": "3548240000.00",
+   "display": "₹354.82 cr",
+   "formula": "Long-term + Short-term borrowings",
+   "inputs": [
+    {
+     "name": "LT borrowings",
+     "field_id": "lt_borrowings@FY2025",
+     "value": "1612960000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "(i) Borrowings",
+      "bbox": [
+       77.4,
+       504.9,
+       130.8,
+       514.9
+      ],
+      "snippet": "(i) Borrowings 2,261.99 2,290.10 1,612.96 1,395.19"
+     }
+    },
+    {
+     "name": "ST borrowings",
+     "field_id": "st_borrowings@FY2025",
+     "value": "1935280000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "(i) Borrowings",
+      "bbox": [
+       77.4,
+       504.9,
+       130.8,
+       514.9
+      ],
+      "snippet": "(i) Borrowings 2,176.38 2,140.51 1,935.28 1,205.57"
+     }
+    }
+   ],
+   "period": "FY2025",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "de_ratio@FY2025",
+   "metric": "Debt / Equity FY2025",
+   "result": "0.8872330104370352218682643115407504",
+   "display": "0.89x",
+   "formula": "Total borrowings / Total equity",
+   "inputs": [
+    {
+     "name": "Total borrowings",
+     "field_id": "borrowings@FY2025",
+     "value": "3548240000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": null
+    },
+    {
+     "name": "Total equity",
+     "field_id": "total_equity@FY2025",
+     "value": "3999220000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "Total equity",
+      "bbox": [
+       59.4,
+       461.5,
+       106.2,
+       471.5
+      ],
+      "snippet": "Total equity 5,704.74 5,532.15 3,999.22 3,193.56"
+     }
+    }
+   ],
+   "period": "FY2025",
+   "unit": "x",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "net_debt@FY2025",
+   "metric": "Net debt FY2025",
+   "result": "3548140000.00",
+   "display": "₹354.81 cr",
+   "formula": "Total borrowings − Cash and bank balances",
+   "inputs": [
+    {
+     "name": "Total borrowings",
+     "field_id": "borrowings@FY2025",
+     "value": "3548240000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": null
+    },
+    {
+     "name": "Cash and bank balances",
+     "field_id": "cash@FY2025",
+     "value": "100000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "(ii) Cash and cash equivalents",
+      "bbox": [
+       77.4,
+       320.5,
+       185.4,
+       330.4
+      ],
+      "snippet": "(ii) Cash and cash equivalents 18.99 12.73 0.10 0.47"
+     }
+    }
+   ],
+   "period": "FY2025",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "cap_employed@FY2025",
+   "metric": "Capital employed FY2025",
+   "result": "7547460000.00",
+   "display": "₹754.75 cr",
+   "formula": "Total equity + Total borrowings (closing)",
+   "inputs": [
+    {
+     "name": "Total equity",
+     "field_id": "total_equity@FY2025",
+     "value": "3999220000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "Total equity",
+      "bbox": [
+       59.4,
+       461.5,
+       106.2,
+       471.5
+      ],
+      "snippet": "Total equity 5,704.74 5,532.15 3,999.22 3,193.56"
+     }
+    },
+    {
+     "name": "Total borrowings",
+     "field_id": "borrowings@FY2025",
+     "value": "3548240000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": null
+    }
+   ],
+   "period": "FY2025",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "roce@FY2025",
+   "metric": "RoCE FY2025",
+   "result": "16.57590765635061331891788760722150",
+   "display": "16.58%",
+   "formula": "EBIT / Capital employed × 100",
+   "inputs": [
+    {
+     "name": "EBIT",
+     "field_id": "ebit@FY2025",
+     "value": "1251060000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": null
+    },
+    {
+     "name": "Capital employed",
+     "field_id": "cap_employed@FY2025",
+     "value": "7547460000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": null
+    }
+   ],
+   "period": "FY2025",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "receivable_days@FY2025",
+   "metric": "Receivable days FY2025",
+   "result": "40.60776732387674765847699199131262",
+   "display": "41 days",
+   "formula": "Trade receivables / Revenue × 365",
+   "inputs": [
+    {
+     "name": "Trade receivables",
+     "field_id": "trade_receivables@FY2025",
+     "value": "1049100000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "(i) Trade receivables",
+      "bbox": [
+       77.4,
+       309.7,
+       151.9,
+       319.6
+      ],
+      "snippet": "(i) Trade receivables 1,190.82 1,366.92 1,049.10 557.14"
+     }
+    },
+    {
+     "name": "Revenue",
+     "field_id": "revenue_ops@FY2025",
+     "value": "9429760000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    },
+    {
+     "name": "Days in year",
+     "field_id": null,
+     "value": "365",
+     "unit": "days",
+     "period": "FY2025",
+     "source": null
+    }
+   ],
+   "period": "FY2025",
+   "unit": "days",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "inventory_days@FY2025",
+   "metric": "Inventory days (on revenue) FY2025",
+   "result": "86.50062143681281389982353739649790",
+   "display": "87 days",
+   "formula": "Inventories / Revenue × 365 (revenue basis; COGS not extracted)",
+   "inputs": [
+    {
+     "name": "Inventories",
+     "field_id": "inventories@FY2025",
+     "value": "2234740000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "Inventories",
+      "bbox": [
+       59.4,
+       288.0,
+       100.0,
+       297.9
+      ],
+      "snippet": "Inventories 2,904.46 2,350.98 2,234.74 1,795.85"
+     }
+    },
+    {
+     "name": "Revenue",
+     "field_id": "revenue_ops@FY2025",
+     "value": "9429760000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    },
+    {
+     "name": "Days in year",
+     "field_id": null,
+     "value": "365",
+     "unit": "days",
+     "period": "FY2025",
+     "source": null
+    }
+   ],
+   "period": "FY2025",
+   "unit": "days",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "avg_equity@FY2025",
+   "metric": "Average equity FY2025",
+   "result": "3596390000.00",
+   "display": "₹359.64 cr",
+   "formula": "(Equity_t + Equity_t−1) / 2",
+   "inputs": [
+    {
+     "name": "Total equity",
+     "field_id": "total_equity@FY2025",
+     "value": "3999220000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "Total equity",
+      "bbox": [
+       59.4,
+       461.5,
+       106.2,
+       471.5
+      ],
+      "snippet": "Total equity 5,704.74 5,532.15 3,999.22 3,193.56"
+     }
+    },
+    {
+     "name": "Total equity (prior)",
+     "field_id": "total_equity@FY2024",
+     "value": "3193560000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "Total equity",
+      "bbox": [
+       59.4,
+       461.5,
+       106.2,
+       471.5
+      ],
+      "snippet": "Total equity 5,704.74 5,532.15 3,999.22 3,193.56"
+     }
+    }
+   ],
+   "period": "FY2025",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "roe@FY2025",
+   "metric": "RoE FY2025",
+   "result": "22.43166063747257666715790000528308",
+   "display": "22.43%",
+   "formula": "PAT / Average equity × 100",
+   "inputs": [
+    {
+     "name": "PAT",
+     "field_id": "pat@FY2025",
+     "value": "806730000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit for the year/period",
+      "bbox": [
+       54.6,
+       404.7,
+       151.9,
+       414.7
+      ],
+      "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+     }
+    },
+    {
+     "name": "Average equity",
+     "field_id": "avg_equity@FY2025",
+     "value": "3596390000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": null
+    }
+   ],
+   "period": "FY2025",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "revenue_ops_growth@FY2025",
+   "metric": "Revenue growth FY2025",
+   "result": "25.73683929809589844791722225185343",
+   "display": "25.74%",
+   "formula": "(Revenue FY2025 − Revenue FY2024) / |Revenue FY2024| × 100",
+   "inputs": [
+    {
+     "name": "Revenue FY2025",
+     "field_id": "revenue_ops@FY2025",
+     "value": "9429760000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    },
+    {
+     "name": "Revenue FY2024",
+     "field_id": "revenue_ops@FY2024",
+     "value": "7499600000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    }
+   ],
+   "period": "FY2025",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "pat_growth@FY2025",
+   "metric": "PAT growth FY2025",
+   "result": "-14.15117429845377829330325313128518",
+   "display": "-14.15%",
+   "formula": "(PAT FY2025 − PAT FY2024) / |PAT FY2024| × 100",
+   "inputs": [
+    {
+     "name": "PAT FY2025",
+     "field_id": "pat@FY2025",
+     "value": "806730000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit for the year/period",
+      "bbox": [
+       54.6,
+       404.7,
+       151.9,
+       414.7
+      ],
+      "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+     }
+    },
+    {
+     "name": "PAT FY2024",
+     "field_id": "pat@FY2024",
+     "value": "939710000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit for the year/period",
+      "bbox": [
+       54.6,
+       404.7,
+       151.9,
+       414.7
+      ],
+      "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+     }
+    }
+   ],
+   "period": "FY2025",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "ebitda_growth@FY2025",
+   "metric": "EBITDA growth FY2025",
+   "result": "6.635607515535660822385956200755059",
+   "display": "6.64%",
+   "formula": "(EBITDA FY2025 − EBITDA FY2024) / |EBITDA FY2024| × 100",
+   "inputs": [
+    {
+     "name": "EBITDA FY2025",
+     "field_id": "ebitda@FY2025",
+     "value": "1460300000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": null
+    },
+    {
+     "name": "EBITDA FY2024",
+     "field_id": "ebitda@FY2024",
+     "value": "1369430000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": null
+    }
+   ],
+   "period": "FY2025",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "ebitda@FY2026",
+   "metric": "EBITDA FY2026",
+   "result": "1442280000.00",
+   "display": "₹144.23 cr",
+   "formula": "PBT + Finance costs + D&A − Other income (RHP KPI definition: before finance costs and D&A, excluding other income)",
+   "inputs": [
+    {
+     "name": "PBT",
+     "field_id": "pbt@FY2026",
+     "value": "1220200000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit before tax",
+      "bbox": [
+       53.6,
+       329.4,
+       117.1,
+       339.3
+      ],
+      "snippet": "Profit before tax 212.71 1,220.20 1,020.49 1,186.73"
+     }
+    },
+    {
+     "name": "Finance costs",
+     "field_id": "finance_costs@FY2026",
+     "value": "197100000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Finance costs",
+      "bbox": [
+       63.6,
+       285.9,
+       112.4,
+       295.9
+      ],
+      "snippet": "Finance costs 55.73 197.10 230.57 110.78"
+     }
+    },
+    {
+     "name": "D&A",
+     "field_id": "dep_amort@FY2026",
+     "value": "510400000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Depreciation and amortisation expenses",
+      "bbox": [
+       63.6,
+       296.7,
+       207.3,
+       306.7
+      ],
+      "snippet": "Depreciation and amortisation expenses 156.57 510.40 376.13 238.38"
+     }
+    },
+    {
+     "name": "Other income",
+     "field_id": "other_income@FY2026",
+     "value": "485420000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Other income",
+      "bbox": [
+       63.6,
+       177.9,
+       113.0,
+       187.8
+      ],
+      "snippet": "Other income 119.45 485.42 166.89 166.46"
+     }
+    }
+   ],
+   "period": "FY2026",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "ebit@FY2026",
+   "metric": "EBIT FY2026",
+   "result": "1417300000.00",
+   "display": "₹141.73 cr",
+   "formula": "PBT + Finance costs",
+   "inputs": [
+    {
+     "name": "PBT",
+     "field_id": "pbt@FY2026",
+     "value": "1220200000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit before tax",
+      "bbox": [
+       53.6,
+       329.4,
+       117.1,
+       339.3
+      ],
+      "snippet": "Profit before tax 212.71 1,220.20 1,020.49 1,186.73"
+     }
+    },
+    {
+     "name": "Finance costs",
+     "field_id": "finance_costs@FY2026",
+     "value": "197100000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Finance costs",
+      "bbox": [
+       63.6,
+       285.9,
+       112.4,
+       295.9
+      ],
+      "snippet": "Finance costs 55.73 197.10 230.57 110.78"
+     }
+    }
+   ],
+   "period": "FY2026",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "ebitda_margin@FY2026",
+   "metric": "EBITDA margin FY2026",
+   "result": "12.39178623593092190050691640175273",
+   "display": "12.39%",
+   "formula": "EBITDA / Revenue × 100",
+   "inputs": [
+    {
+     "name": "EBITDA",
+     "field_id": "ebitda@FY2026",
+     "value": "1442280000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": null
+    },
+    {
+     "name": "Revenue",
+     "field_id": "revenue_ops@FY2026",
+     "value": "11639000000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    }
+   ],
+   "period": "FY2026",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "pat_margin@FY2026",
+   "metric": "PAT margin FY2026",
+   "result": "8.212818970701950339376235071741559",
+   "display": "8.21%",
+   "formula": "PAT / Revenue × 100",
+   "inputs": [
+    {
+     "name": "PAT",
+     "field_id": "pat@FY2026",
+     "value": "955890000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit for the year/period",
+      "bbox": [
+       54.6,
+       404.7,
+       151.9,
+       414.7
+      ],
+      "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+     }
+    },
+    {
+     "name": "Revenue",
+     "field_id": "revenue_ops@FY2026",
+     "value": "11639000000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    }
+   ],
+   "period": "FY2026",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "interest_cover@FY2026",
+   "metric": "Interest coverage FY2026",
+   "result": "7.190766108574327752409944190766109",
+   "display": "7.19x",
+   "formula": "EBIT / Finance costs",
+   "inputs": [
+    {
+     "name": "EBIT",
+     "field_id": "ebit@FY2026",
+     "value": "1417300000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": null
+    },
+    {
+     "name": "Finance costs",
+     "field_id": "finance_costs@FY2026",
+     "value": "197100000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Finance costs",
+      "bbox": [
+       63.6,
+       285.9,
+       112.4,
+       295.9
+      ],
+      "snippet": "Finance costs 55.73 197.10 230.57 110.78"
+     }
+    }
+   ],
+   "period": "FY2026",
+   "unit": "x",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "borrowings@FY2026",
+   "metric": "Total borrowings FY2026",
+   "result": "4430610000.00",
+   "display": "₹443.06 cr",
+   "formula": "Long-term + Short-term borrowings",
+   "inputs": [
+    {
+     "name": "LT borrowings",
+     "field_id": "lt_borrowings@FY2026",
+     "value": "2290100000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "(i) Borrowings",
+      "bbox": [
+       77.4,
+       504.9,
+       130.8,
+       514.9
+      ],
+      "snippet": "(i) Borrowings 2,261.99 2,290.10 1,612.96 1,395.19"
+     }
+    },
+    {
+     "name": "ST borrowings",
+     "field_id": "st_borrowings@FY2026",
+     "value": "2140510000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "(i) Borrowings",
+      "bbox": [
+       77.4,
+       504.9,
+       130.8,
+       514.9
+      ],
+      "snippet": "(i) Borrowings 2,176.38 2,140.51 1,935.28 1,205.57"
+     }
+    }
+   ],
+   "period": "FY2026",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "de_ratio@FY2026",
+   "metric": "Debt / Equity FY2026",
+   "result": "0.8008839239716927415200238605243893",
+   "display": "0.80x",
+   "formula": "Total borrowings / Total equity",
+   "inputs": [
+    {
+     "name": "Total borrowings",
+     "field_id": "borrowings@FY2026",
+     "value": "4430610000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": null
+    },
+    {
+     "name": "Total equity",
+     "field_id": "total_equity@FY2026",
+     "value": "5532150000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "Total equity",
+      "bbox": [
+       59.4,
+       461.5,
+       106.2,
+       471.5
+      ],
+      "snippet": "Total equity 5,704.74 5,532.15 3,999.22 3,193.56"
+     }
+    }
+   ],
+   "period": "FY2026",
+   "unit": "x",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "net_debt@FY2026",
+   "metric": "Net debt FY2026",
+   "result": "4417880000.00",
+   "display": "₹441.79 cr",
+   "formula": "Total borrowings − Cash and bank balances",
+   "inputs": [
+    {
+     "name": "Total borrowings",
+     "field_id": "borrowings@FY2026",
+     "value": "4430610000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": null
+    },
+    {
+     "name": "Cash and bank balances",
+     "field_id": "cash@FY2026",
+     "value": "12730000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "(ii) Cash and cash equivalents",
+      "bbox": [
+       77.4,
+       320.5,
+       185.4,
+       330.4
+      ],
+      "snippet": "(ii) Cash and cash equivalents 18.99 12.73 0.10 0.47"
+     }
+    }
+   ],
+   "period": "FY2026",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "cap_employed@FY2026",
+   "metric": "Capital employed FY2026",
+   "result": "9962760000.00",
+   "display": "₹996.28 cr",
+   "formula": "Total equity + Total borrowings (closing)",
+   "inputs": [
+    {
+     "name": "Total equity",
+     "field_id": "total_equity@FY2026",
+     "value": "5532150000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "Total equity",
+      "bbox": [
+       59.4,
+       461.5,
+       106.2,
+       471.5
+      ],
+      "snippet": "Total equity 5,704.74 5,532.15 3,999.22 3,193.56"
+     }
+    },
+    {
+     "name": "Total borrowings",
+     "field_id": "borrowings@FY2026",
+     "value": "4430610000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": null
+    }
+   ],
+   "period": "FY2026",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "roce@FY2026",
+   "metric": "RoCE FY2026",
+   "result": "14.22597754036030176376827304883386",
+   "display": "14.23%",
+   "formula": "EBIT / Capital employed × 100",
+   "inputs": [
+    {
+     "name": "EBIT",
+     "field_id": "ebit@FY2026",
+     "value": "1417300000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": null
+    },
+    {
+     "name": "Capital employed",
+     "field_id": "cap_employed@FY2026",
+     "value": "9962760000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": null
+    }
+   ],
+   "period": "FY2026",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "receivable_days@FY2026",
+   "metric": "Receivable days FY2026",
+   "result": "42.86672394535613025173984019245640",
+   "display": "43 days",
+   "formula": "Trade receivables / Revenue × 365",
+   "inputs": [
+    {
+     "name": "Trade receivables",
+     "field_id": "trade_receivables@FY2026",
+     "value": "1366920000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "(i) Trade receivables",
+      "bbox": [
+       77.4,
+       309.7,
+       151.9,
+       319.6
+      ],
+      "snippet": "(i) Trade receivables 1,190.82 1,366.92 1,049.10 557.14"
+     }
+    },
+    {
+     "name": "Revenue",
+     "field_id": "revenue_ops@FY2026",
+     "value": "11639000000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    },
+    {
+     "name": "Days in year",
+     "field_id": null,
+     "value": "365",
+     "unit": "days",
+     "period": "FY2026",
+     "source": null
+    }
+   ],
+   "period": "FY2026",
+   "unit": "days",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "inventory_days@FY2026",
+   "metric": "Inventory days (on revenue) FY2026",
+   "result": "73.72692671191683134289887447375204",
+   "display": "74 days",
+   "formula": "Inventories / Revenue × 365 (revenue basis; COGS not extracted)",
+   "inputs": [
+    {
+     "name": "Inventories",
+     "field_id": "inventories@FY2026",
+     "value": "2350980000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "Inventories",
+      "bbox": [
+       59.4,
+       288.0,
+       100.0,
+       297.9
+      ],
+      "snippet": "Inventories 2,904.46 2,350.98 2,234.74 1,795.85"
+     }
+    },
+    {
+     "name": "Revenue",
+     "field_id": "revenue_ops@FY2026",
+     "value": "11639000000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    },
+    {
+     "name": "Days in year",
+     "field_id": null,
+     "value": "365",
+     "unit": "days",
+     "period": "FY2026",
+     "source": null
+    }
+   ],
+   "period": "FY2026",
+   "unit": "days",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "avg_equity@FY2026",
+   "metric": "Average equity FY2026",
+   "result": "4765685000.00",
+   "display": "₹476.57 cr",
+   "formula": "(Equity_t + Equity_t−1) / 2",
+   "inputs": [
+    {
+     "name": "Total equity",
+     "field_id": "total_equity@FY2026",
+     "value": "5532150000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "Total equity",
+      "bbox": [
+       59.4,
+       461.5,
+       106.2,
+       471.5
+      ],
+      "snippet": "Total equity 5,704.74 5,532.15 3,999.22 3,193.56"
+     }
+    },
+    {
+     "name": "Total equity (prior)",
+     "field_id": "total_equity@FY2025",
+     "value": "3999220000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 93,
+      "printed_page": "88",
+      "section": "Total equity",
+      "bbox": [
+       59.4,
+       461.5,
+       106.2,
+       471.5
+      ],
+      "snippet": "Total equity 5,704.74 5,532.15 3,999.22 3,193.56"
+     }
+    }
+   ],
+   "period": "FY2026",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "roe@FY2026",
+   "metric": "RoE FY2026",
+   "result": "20.05776714155467681980659653334201",
+   "display": "20.06%",
+   "formula": "PAT / Average equity × 100",
+   "inputs": [
+    {
+     "name": "PAT",
+     "field_id": "pat@FY2026",
+     "value": "955890000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit for the year/period",
+      "bbox": [
+       54.6,
+       404.7,
+       151.9,
+       414.7
+      ],
+      "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+     }
+    },
+    {
+     "name": "Average equity",
+     "field_id": "avg_equity@FY2026",
+     "value": "4765685000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": null
+    }
+   ],
+   "period": "FY2026",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "revenue_ops_growth@FY2026",
+   "metric": "Revenue growth FY2026",
+   "result": "23.42837993755938645310166960771006",
+   "display": "23.43%",
+   "formula": "(Revenue FY2026 − Revenue FY2025) / |Revenue FY2025| × 100",
+   "inputs": [
+    {
+     "name": "Revenue FY2026",
+     "field_id": "revenue_ops@FY2026",
+     "value": "11639000000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    },
+    {
+     "name": "Revenue FY2025",
+     "field_id": "revenue_ops@FY2025",
+     "value": "9429760000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    }
+   ],
+   "period": "FY2026",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "pat_growth@FY2026",
+   "metric": "PAT growth FY2026",
+   "result": "18.48945743929195641664497415492172",
+   "display": "18.49%",
+   "formula": "(PAT FY2026 − PAT FY2025) / |PAT FY2025| × 100",
+   "inputs": [
+    {
+     "name": "PAT FY2026",
+     "field_id": "pat@FY2026",
+     "value": "955890000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit for the year/period",
+      "bbox": [
+       54.6,
+       404.7,
+       151.9,
+       414.7
+      ],
+      "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+     }
+    },
+    {
+     "name": "PAT FY2025",
+     "field_id": "pat@FY2025",
+     "value": "806730000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit for the year/period",
+      "bbox": [
+       54.6,
+       404.7,
+       151.9,
+       414.7
+      ],
+      "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+     }
+    }
+   ],
+   "period": "FY2026",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "ebitda_growth@FY2026",
+   "metric": "EBITDA growth FY2026",
+   "result": "-1.233993015133876600698486612339930",
+   "display": "-1.23%",
+   "formula": "(EBITDA FY2026 − EBITDA FY2025) / |EBITDA FY2025| × 100",
+   "inputs": [
+    {
+     "name": "EBITDA FY2026",
+     "field_id": "ebitda@FY2026",
+     "value": "1442280000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": null
+    },
+    {
+     "name": "EBITDA FY2025",
+     "field_id": "ebitda@FY2025",
+     "value": "1460300000.00",
+     "unit": "INR",
+     "period": "FY2025",
+     "source": null
+    }
+   ],
+   "period": "FY2026",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "revenue_cagr",
+   "metric": "Revenue CAGR FY2024→FY2026",
+   "result": "24.57726266471433605999834640833490",
+   "display": "24.58%",
+   "formula": "((Revenue FY2026 / Revenue FY2024) ^ (1/2) − 1) × 100",
+   "inputs": [
+    {
+     "name": "Revenue FY2026",
+     "field_id": "revenue_ops@FY2026",
+     "value": "11639000000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    },
+    {
+     "name": "Revenue FY2024",
+     "field_id": "revenue_ops@FY2024",
+     "value": "7499600000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    }
+   ],
+   "period": "FY2024→FY2026",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "pat_cagr",
+   "metric": "PAT CAGR FY2024→FY2026",
+   "result": "0.857229682242187138997754001018700",
+   "display": "0.86%",
+   "formula": "((PAT FY2026 / PAT FY2024) ^ (1/2) − 1) × 100",
+   "inputs": [
+    {
+     "name": "PAT FY2026",
+     "field_id": "pat@FY2026",
+     "value": "955890000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit for the year/period",
+      "bbox": [
+       54.6,
+       404.7,
+       151.9,
+       414.7
+      ],
+      "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+     }
+    },
+    {
+     "name": "PAT FY2024",
+     "field_id": "pat@FY2024",
+     "value": "939710000.00",
+     "unit": "INR",
+     "period": "FY2024",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit for the year/period",
+      "bbox": [
+       54.6,
+       404.7,
+       151.9,
+       414.7
+      ],
+      "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+     }
+    }
+   ],
+   "period": "FY2024→FY2026",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "pat_margin@3M-2026-06-30",
+   "metric": "PAT margin 3M-2026-06-30 (not annualised)",
+   "result": "5.143333209449833376692558318157605",
+   "display": "5.14%",
+   "formula": "PAT (stub) / Revenue (stub) × 100",
+   "inputs": [
+    {
+     "name": "PAT (stub)",
+     "field_id": "pat@3M-2026-06-30",
+     "value": "166070000.00",
+     "unit": "INR",
+     "period": "3M-2026-06-30",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit for the year/period",
+      "bbox": [
+       54.6,
+       404.7,
+       151.9,
+       414.7
+      ],
+      "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+     }
+    },
+    {
+     "name": "Revenue (stub)",
+     "field_id": "revenue_ops@3M-2026-06-30",
+     "value": "3228840000.00",
+     "unit": "INR",
+     "period": "3M-2026-06-30",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Revenue from operations",
+      "bbox": [
+       63.6,
+       167.1,
+       154.7,
+       177.0
+      ],
+      "snippet": "Revenue from operations 3,228.84 11,639.00 9,429.76 7,499.60"
+     }
+    }
+   ],
+   "period": "3M-2026-06-30",
+   "unit": "%",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "pat_stub_vs_fy",
+   "metric": "PAT 3M-2026-06-30 vs FY2026",
+   "result": null,
+   "display": "n/m (non_comparable_period)",
+   "formula": "(PAT (stub) − PAT FY2026) / |PAT FY2026| × 100",
+   "inputs": [
+    {
+     "name": "PAT (stub)",
+     "field_id": "pat@3M-2026-06-30",
+     "value": "166070000.00",
+     "unit": "INR",
+     "period": "3M-2026-06-30",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit for the year/period",
+      "bbox": [
+       54.6,
+       404.7,
+       151.9,
+       414.7
+      ],
+      "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+     }
+    },
+    {
+     "name": "PAT FY2026",
+     "field_id": "pat@FY2026",
+     "value": "955890000.00",
+     "unit": "INR",
+     "period": "FY2026",
+     "source": {
+      "doc_id": "DOC-d7d13c265d",
+      "file": "swara_RHP.pdf",
+      "page": 94,
+      "printed_page": "89",
+      "section": "Profit for the year/period",
+      "bbox": [
+       54.6,
+       404.7,
+       151.9,
+       414.7
+      ],
+      "snippet": "Profit for the year/period 166.07 955.89 806.73 939.71"
+     }
+    }
+   ],
+   "period": "3M-2026-06-30",
+   "unit": "%",
+   "exception_status": "non_comparable_period",
+   "note": "3M-2026-06-30 (3m) vs FY2026 (12m); not annualised"
+  },
+  {
+   "metric_id": "mcap_low",
+   "metric": "Post-issue market cap @ low band",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "Price × Post-offer shares",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "INR",
+   "exception_status": "missing_input",
+   "note": "missing input(s): px, post"
+  },
+  {
+   "metric_id": "issue_size_low",
+   "metric": "Issue size @ low band",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "Price × (OFS + Fresh)",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "INR",
+   "exception_status": "missing_input",
+   "note": "missing input(s): px, ofs, fresh"
+  },
+  {
+   "metric_id": "pe_low",
+   "metric": "P/E @ low band (diluted FY2026)",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "Price / Diluted EPS",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "x",
+   "exception_status": "missing_input",
+   "note": "missing input(s): px"
+  },
+  {
+   "metric_id": "ps_low",
+   "metric": "Market cap / Revenue @ low band",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "Mcap / Revenue",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "x",
+   "exception_status": "missing_input",
+   "note": "missing input(s): mc"
+  },
+  {
+   "metric_id": "ev_ebitda_low",
+   "metric": "EV/EBITDA @ low band",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "(Mcap + Debt − Cash) / EBITDA",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "x",
+   "exception_status": "missing_input",
+   "note": "missing input(s): mc"
+  },
+  {
+   "metric_id": "pb_low",
+   "metric": "P/B @ low band",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "Price / NAV per share",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "x",
+   "exception_status": "missing_input",
+   "note": "missing input(s): px, nav"
+  },
+  {
+   "metric_id": "mcap_high",
+   "metric": "Post-issue market cap @ high band",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "Price × Post-offer shares",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "INR",
+   "exception_status": "missing_input",
+   "note": "missing input(s): px, post"
+  },
+  {
+   "metric_id": "issue_size_high",
+   "metric": "Issue size @ high band",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "Price × (OFS + Fresh)",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "INR",
+   "exception_status": "missing_input",
+   "note": "missing input(s): px, ofs, fresh"
+  },
+  {
+   "metric_id": "pe_high",
+   "metric": "P/E @ high band (diluted FY2026)",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "Price / Diluted EPS",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "x",
+   "exception_status": "missing_input",
+   "note": "missing input(s): px"
+  },
+  {
+   "metric_id": "ps_high",
+   "metric": "Market cap / Revenue @ high band",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "Mcap / Revenue",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "x",
+   "exception_status": "missing_input",
+   "note": "missing input(s): mc"
+  },
+  {
+   "metric_id": "ev_ebitda_high",
+   "metric": "EV/EBITDA @ high band",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "(Mcap + Debt − Cash) / EBITDA",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "x",
+   "exception_status": "missing_input",
+   "note": "missing input(s): mc"
+  },
+  {
+   "metric_id": "pb_high",
+   "metric": "P/B @ high band",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "Price / NAV per share",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "x",
+   "exception_status": "missing_input",
+   "note": "missing input(s): px, nav"
+  },
+  {
+   "metric_id": "pe_vs_peers",
+   "metric": "P/E premium/(discount) vs peer average",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "(P/E@cap / Peer avg P/E − 1) × 100",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "%",
+   "exception_status": "missing_input",
+   "note": "missing input(s): pe_hi, peer"
+  },
+  {
+   "metric_id": "ofs_pct",
+   "metric": "OFS share of offer",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "OFS / (OFS + Fresh) × 100",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "%",
+   "exception_status": "missing_input",
+   "note": "missing input(s): ofs, tot"
+  },
+  {
+   "metric_id": "lot_value_high",
+   "metric": "Minimum application value @ cap",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "Lot × Cap price",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "INR",
+   "exception_status": "missing_input",
+   "note": "missing input(s): lot, hi"
+  },
+  {
+   "metric_id": "promoter_post_shares",
+   "metric": "Promoter & group shares post-offer",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "Pre − Promoter OFS",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "shares",
+   "exception_status": "missing_input",
+   "note": "missing input(s): pofs"
+  },
+  {
+   "metric_id": "anchor_amount",
+   "metric": "Anchor book size",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "Anchor shares × Anchor price",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "INR",
+   "exception_status": "missing_input",
+   "note": "missing input(s): ash, apx"
+  },
+  {
+   "metric_id": "anchor_pct_offer",
+   "metric": "Anchor share of total offer",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "Anchor / Offer shares × 100",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "%",
+   "exception_status": "missing_input",
+   "note": "missing input(s): ash, tot"
+  },
+  {
+   "metric_id": "anchor_pct_qib",
+   "metric": "Anchor share of QIB portion",
+   "result": null,
+   "display": "n/m (missing_input)",
+   "formula": "Anchor / ((Offer − Employee) × QIB%) × 100",
+   "inputs": [],
+   "period": "OFFER",
+   "unit": "%",
+   "exception_status": "missing_input",
+   "note": "missing input(s): ash, emp, tot"
+  },
+  {
+   "metric_id": "industry_group_exposure_after",
+   "metric": "Industry/group exposure after allotment",
+   "result": "480000000",
+   "display": "₹48.00 cr",
+   "formula": "Existing exposure + Proposed application",
+   "inputs": [
+    {
+     "name": "Existing exposure (SYNTHETIC)",
+     "field_id": null,
+     "value": "280000000",
+     "unit": "INR",
+     "period": "OFFER",
+     "source": null
+    },
+    {
+     "name": "Proposed application amount (SYNTHETIC)",
+     "field_id": null,
+     "value": "200000000",
+     "unit": "INR",
+     "period": "OFFER",
+     "source": null
+    }
+   ],
+   "period": "OFFER",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "issuer_exposure_after",
+   "metric": "Issuer exposure after allotment",
+   "result": "200000000",
+   "display": "₹20.00 cr",
+   "formula": "Existing exposure + Proposed application",
+   "inputs": [
+    {
+     "name": "Existing exposure (SYNTHETIC)",
+     "field_id": null,
+     "value": "0",
+     "unit": "INR",
+     "period": "OFFER",
+     "source": null
+    },
+    {
+     "name": "Proposed application amount (SYNTHETIC)",
+     "field_id": null,
+     "value": "200000000",
+     "unit": "INR",
+     "period": "OFFER",
+     "source": null
+    }
+   ],
+   "period": "OFFER",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "annual_ipo_utilised_after",
+   "metric": "Annual IPO utilisation after",
+   "result": "2050000000",
+   "display": "₹205.00 cr",
+   "formula": "Existing exposure + Proposed application",
+   "inputs": [
+    {
+     "name": "Existing exposure (SYNTHETIC)",
+     "field_id": null,
+     "value": "1850000000",
+     "unit": "INR",
+     "period": "OFFER",
+     "source": null
+    },
+    {
+     "name": "Proposed application amount (SYNTHETIC)",
+     "field_id": null,
+     "value": "200000000",
+     "unit": "INR",
+     "period": "OFFER",
+     "source": null
+    }
+   ],
+   "period": "OFFER",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  },
+  {
+   "metric_id": "cme_utilised_after",
+   "metric": "CME utilisation after",
+   "result": "10400000000",
+   "display": "₹1,040.00 cr",
+   "formula": "Existing exposure + Proposed application",
+   "inputs": [
+    {
+     "name": "Existing exposure (SYNTHETIC)",
+     "field_id": null,
+     "value": "10200000000",
+     "unit": "INR",
+     "period": "OFFER",
+     "source": null
+    },
+    {
+     "name": "Proposed application amount (SYNTHETIC)",
+     "field_id": null,
+     "value": "200000000",
+     "unit": "INR",
+     "period": "OFFER",
+     "source": null
+    }
+   ],
+   "period": "OFFER",
+   "unit": "INR",
+   "exception_status": "ok",
+   "note": ""
+  }
+ ],
+ "policy": {
+  "version": "v0-placeholder",
+  "status": "placeholder",
+  "conclusion": "BLOCKED",
+  "blocked": true,
+  "block_reasons": [
+   "Policy version 'v0-placeholder' is placeholder (source: PENDING – policy extract not received). Automated conclusion blocked."
+  ],
+  "tests": [
+   {
+    "rule_id": "R1_RATING",
+    "rule": "Issuer rating at least BBB− with Stable outlook",
+    "policy_clause": "PENDING – policy extract not received",
+    "policy_version": "v0-placeholder",
+    "threshold": "≥ BBB- with Stable/Positive outlook",
+    "actual": "not available",
+    "status": "MANUAL_REVIEW",
+    "reason": "Equity IPO issuers are frequently unrated; no public rating rationale located. Reviewer must confirm rating or the policy's treatment of unrated issuers.",
+    "inputs": {
+     "issuer_rating": null,
+     "issuer_rating_outlook": null,
+     "_uncertain": false
+    },
+    "utilisation": null,
+    "headroom": null,
+    "synthetic_inputs": false,
+    "reviewer_note": ""
+   },
+   {
+    "rule_id": "R2_MCAP",
+    "rule": "Post-issue market capitalisation at least ₹2,000 crore",
+    "policy_clause": "PENDING – policy extract not received",
+    "policy_version": "v0-placeholder",
+    "threshold": "≥ ₹2,000.00 cr",
+    "actual": "not available",
+    "status": "MANUAL_REVIEW",
+    "reason": "missing input(s): mcap_post_issue_lower",
+    "inputs": {
+     "mcap_post_issue_lower": null,
+     "_uncertain": false
+    },
+    "utilisation": null,
+    "headroom": null,
+    "synthetic_inputs": false,
+    "reviewer_note": ""
+   },
+   {
+    "rule_id": "R3_PROFIT_3Y",
+    "rule": "Profit after tax in each of the preceding three financial years",
+    "policy_clause": "PENDING – policy extract not received",
+    "policy_version": "v0-placeholder",
+    "threshold": "PAT > 0 in each of 3 preceding FYs",
+    "actual": "FY2026: ₹95.59 cr, FY2025: ₹80.67 cr, FY2024: ₹93.97 cr",
+    "status": "PASS",
+    "reason": "profit in each of the preceding three financial years",
+    "inputs": {
+     "pat_fy_minus_1": "FY2026: ₹95.59 cr",
+     "pat_fy_minus_2": "FY2025: ₹80.67 cr",
+     "pat_fy_minus_3": "FY2024: ₹93.97 cr",
+     "_uncertain": false
+    },
+    "utilisation": null,
+    "headroom": null,
+    "synthetic_inputs": false,
+    "reviewer_note": ""
+   },
+   {
+    "rule_id": "R4_FREE_FLOAT",
+    "rule": "Post-issue free float at least 10%",
+    "policy_clause": "PENDING – policy extract not received",
+    "policy_version": "v0-placeholder",
+    "threshold": "≥ 10.00%",
+    "actual": "not available",
+    "status": "MANUAL_REVIEW",
+    "reason": "missing input(s): free_float_post_pct",
+    "inputs": {
+     "free_float_post_pct": null,
+     "_uncertain": false
+    },
+    "utilisation": null,
+    "headroom": null,
+    "synthetic_inputs": false,
+    "reviewer_note": ""
+   },
+   {
+    "rule_id": "R5_BANK_HOLDING",
+    "rule": "Bank's holding below 1% of post-issue paid-up capital",
+    "policy_clause": "PENDING – policy extract not received",
+    "policy_version": "v0-placeholder",
+    "threshold": "< 1.00%",
+    "actual": "not available",
+    "status": "MANUAL_REVIEW",
+    "reason": "missing input(s): bank_holding_post_pct",
+    "inputs": {
+     "bank_holding_post_pct": null,
+     "_uncertain": false
+    },
+    "utilisation": null,
+    "headroom": null,
+    "synthetic_inputs": false,
+    "reviewer_note": ""
+   },
+   {
+    "rule_id": "R6_GROUP_CONC",
+    "rule": "Industry / group allotment concentration at most ₹50 crore",
+    "policy_clause": "PENDING – policy extract not received",
+    "policy_version": "v0-placeholder",
+    "threshold": "≤ ₹50.00 cr",
+    "actual": "₹48.00 cr",
+    "status": "PASS",
+    "reason": "₹48.00 cr meets ≤ ₹50.00 cr",
+    "inputs": {
+     "industry_group_exposure_after": "₹48.00 cr",
+     "_uncertain": false
+    },
+    "utilisation": "0.96",
+    "headroom": "20000000",
+    "synthetic_inputs": true,
+    "reviewer_note": ""
+   },
+   {
+    "rule_id": "R7_STOP_LOSS",
+    "rule": "Stop-loss at 5% below acquisition price (monitoring trigger)",
+    "policy_clause": "PENDING – policy extract not received",
+    "policy_version": "v0-placeholder",
+    "threshold": "5",
+    "actual": "not available",
+    "status": "MANUAL_REVIEW",
+    "reason": "missing input(s): acquisition_price",
+    "inputs": {
+     "acquisition_price": null,
+     "_uncertain": false
+    },
+    "utilisation": null,
+    "headroom": null,
+    "synthetic_inputs": false,
+    "reviewer_note": ""
+   },
+   {
+    "rule_id": "L1_ISSUER_LIMIT",
+    "rule": "Single-issuer equity exposure within issuer limit",
+    "policy_clause": "PENDING – CME summary / policy extract not received",
+    "policy_version": "v0-placeholder",
+    "threshold": "≤ ₹25.00 cr",
+    "actual": "₹20.00 cr of ₹25.00 cr (80.0% used)",
+    "status": "PASS",
+    "reason": "headroom ₹5.00 cr",
+    "inputs": {
+     "issuer_exposure_after": "₹20.00 cr",
+     "issuer_limit": "250000000",
+     "_uncertain": false
+    },
+    "utilisation": "0.8",
+    "headroom": "50000000",
+    "synthetic_inputs": true,
+    "reviewer_note": ""
+   },
+   {
+    "rule_id": "L2_ANNUAL_IPO_LIMIT",
+    "rule": "Annual IPO investment within annual limit",
+    "policy_clause": "PENDING – CME summary / policy extract not received",
+    "policy_version": "v0-placeholder",
+    "threshold": "≤ ₹300.00 cr",
+    "actual": "₹205.00 cr of ₹300.00 cr (68.3% used)",
+    "status": "PASS",
+    "reason": "headroom ₹95.00 cr",
+    "inputs": {
+     "annual_ipo_utilised_after": "₹205.00 cr",
+     "annual_ipo_limit": "3000000000",
+     "_uncertain": false
+    },
+    "utilisation": "0.6833333333333333333333333333333333",
+    "headroom": "950000000",
+    "synthetic_inputs": true,
+    "reviewer_note": ""
+   },
+   {
+    "rule_id": "L3_CME_LIMIT",
+    "rule": "Aggregate capital market exposure within CME limit",
+    "policy_clause": "PENDING – CME summary / policy extract not received",
+    "policy_version": "v0-placeholder",
+    "threshold": "≤ ₹1,500.00 cr",
+    "actual": "₹1,040.00 cr of ₹1,500.00 cr (69.3% used)",
+    "status": "PASS",
+    "reason": "headroom ₹460.00 cr",
+    "inputs": {
+     "cme_utilised_after": "₹1,040.00 cr",
+     "cme_limit": "15000000000",
+     "_uncertain": false
+    },
+    "utilisation": "0.6933333333333333333333333333333333",
+    "headroom": "4600000000",
+    "synthetic_inputs": true,
+    "reviewer_note": ""
+   }
+  ]
+ },
+ "exceptions": [
+  {
+   "exc_id": "EXC-001",
+   "type": "missing_field",
+   "severity": "critical",
+   "subject": "price_band_low",
+   "message": "Mandatory field 'price_band_low' not found (critical). No value fabricated.",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-002",
+   "type": "missing_field",
+   "severity": "critical",
+   "subject": "price_band_high",
+   "message": "Mandatory field 'price_band_high' not found (critical). No value fabricated.",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-003",
+   "type": "missing_field",
+   "severity": "critical",
+   "subject": "lot_size",
+   "message": "Mandatory field 'lot_size' not found (critical). No value fabricated.",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-004",
+   "type": "missing_field",
+   "severity": "critical",
+   "subject": "ofs_shares",
+   "message": "Mandatory field 'ofs_shares' not found (critical). No value fabricated.",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-005",
+   "type": "missing_field",
+   "severity": "critical",
+   "subject": "fresh_issue_shares",
+   "message": "Mandatory field 'fresh_issue_shares' not found (critical). No value fabricated.",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-006",
+   "type": "missing_field",
+   "severity": "low",
+   "subject": "employee_reservation_shares",
+   "message": "Mandatory field 'employee_reservation_shares' not found (non-critical). No value fabricated.",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-007",
+   "type": "missing_field",
+   "severity": "critical",
+   "subject": "post_offer_shares",
+   "message": "Mandatory field 'post_offer_shares' not found (critical). No value fabricated.",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-008",
+   "type": "missing_field",
+   "severity": "critical",
+   "subject": "promoter_ofs_row_01",
+   "message": "Mandatory field 'promoter_ofs_row_01' not found (critical). No value fabricated.",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-009",
+   "type": "missing_field",
+   "severity": "low",
+   "subject": "employee_trust_shares",
+   "message": "Mandatory field 'employee_trust_shares' not found (non-critical). No value fabricated.",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-010",
+   "type": "missing_field",
+   "severity": "critical",
+   "subject": "peer_pe_avg",
+   "message": "Mandatory field 'peer_pe_avg' not found (critical). No value fabricated.",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-011",
+   "type": "missing_field",
+   "severity": "low",
+   "subject": "nav_per_share@FY2026",
+   "message": "Mandatory field 'nav_per_share@FY2026' not found (non-critical). No value fabricated.",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-012",
+   "type": "missing_field",
+   "severity": "critical",
+   "subject": "company_receives_proceeds",
+   "message": "Mandatory field 'company_receives_proceeds' not found (critical). No value fabricated.",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-013",
+   "type": "missing_field",
+   "severity": "critical",
+   "subject": "anchor_shares",
+   "message": "Mandatory field 'anchor_shares' not found (critical). No value fabricated.",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-014",
+   "type": "missing_field",
+   "severity": "critical",
+   "subject": "anchor_price",
+   "message": "Mandatory field 'anchor_price' not found (critical). No value fabricated.",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-015",
+   "type": "missing_field",
+   "severity": "low",
+   "subject": "anchor_row_01",
+   "message": "Mandatory field 'anchor_row_01' not found (non-critical). No value fabricated.",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-016",
+   "type": "missing_field",
+   "severity": "low",
+   "subject": "issuer_rating",
+   "message": "Mandatory field 'issuer_rating' not found (non-critical). No value fabricated.",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-017",
+   "type": "unsupported_calculation",
+   "severity": "medium",
+   "subject": "pat_stub_vs_fy",
+   "message": "PAT 3M-2026-06-30 vs FY2026: non_comparable_period. 3M-2026-06-30 (3m) vs FY2026 (12m); not annualised",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-018",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "mcap_low",
+   "message": "Post-issue market cap @ low band: missing_input. missing input(s): px, post",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-019",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "issue_size_low",
+   "message": "Issue size @ low band: missing_input. missing input(s): px, ofs, fresh",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-020",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "pe_low",
+   "message": "P/E @ low band (diluted FY2026): missing_input. missing input(s): px",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-021",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "ps_low",
+   "message": "Market cap / Revenue @ low band: missing_input. missing input(s): mc",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-022",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "ev_ebitda_low",
+   "message": "EV/EBITDA @ low band: missing_input. missing input(s): mc",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-023",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "pb_low",
+   "message": "P/B @ low band: missing_input. missing input(s): px, nav",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-024",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "mcap_high",
+   "message": "Post-issue market cap @ high band: missing_input. missing input(s): px, post",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-025",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "issue_size_high",
+   "message": "Issue size @ high band: missing_input. missing input(s): px, ofs, fresh",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-026",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "pe_high",
+   "message": "P/E @ high band (diluted FY2026): missing_input. missing input(s): px",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-027",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "ps_high",
+   "message": "Market cap / Revenue @ high band: missing_input. missing input(s): mc",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-028",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "ev_ebitda_high",
+   "message": "EV/EBITDA @ high band: missing_input. missing input(s): mc",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-029",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "pb_high",
+   "message": "P/B @ high band: missing_input. missing input(s): px, nav",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-030",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "pe_vs_peers",
+   "message": "P/E premium/(discount) vs peer average: missing_input. missing input(s): pe_hi, peer",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-031",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "ofs_pct",
+   "message": "OFS share of offer: missing_input. missing input(s): ofs, tot",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-032",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "lot_value_high",
+   "message": "Minimum application value @ cap: missing_input. missing input(s): lot, hi",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-033",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "promoter_post_shares",
+   "message": "Promoter & group shares post-offer: missing_input. missing input(s): pofs",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-034",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "anchor_amount",
+   "message": "Anchor book size: missing_input. missing input(s): ash, apx",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-035",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "anchor_pct_offer",
+   "message": "Anchor share of total offer: missing_input. missing input(s): ash, tot",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-036",
+   "type": "unsupported_calculation",
+   "severity": "low",
+   "subject": "anchor_pct_qib",
+   "message": "Anchor share of QIB portion: missing_input. missing input(s): ash, emp, tot",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-037",
+   "type": "unsupported_calculation",
+   "severity": "medium",
+   "subject": "roe@FY2025",
+   "message": "Computed RoE FY2025 22.43 ≠ issuer-printed 20.17 (swara_RHP.pdf p.175 (folio 170)). Check definition (e.g. average vs closing equity).",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-038",
+   "type": "unsupported_calculation",
+   "severity": "medium",
+   "subject": "roe@FY2026",
+   "message": "Computed RoE FY2026 20.06 ≠ issuer-printed 17.28 (swara_RHP.pdf p.175 (folio 170)). Check definition (e.g. average vs closing equity).",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  },
+  {
+   "exc_id": "EXC-039",
+   "type": "policy_uncertain",
+   "severity": "critical",
+   "subject": "policy",
+   "message": "Policy version 'v0-placeholder' is placeholder (source: PENDING – policy extract not received). Automated conclusion blocked.",
+   "candidates": [],
+   "status": "open",
+   "resolution": null
+  }
+ ],
+ "proposal": {
+  "application_amount": "200000000",
+  "industry_existing": "280000000",
+  "industry_limit": "500000000",
+  "issuer_existing": "0",
+  "issuer_limit": "250000000",
+  "annual_ipo_utilised": "1850000000",
+  "annual_ipo_limit": "3000000000",
+  "cme_utilised": "10200000000",
+  "cme_limit": "15000000000",
+  "synthetic": true,
+  "source": "cme_summary_SYNTHETIC.xlsx"
+ },
+ "cross_checks": [
+  {
+   "metric": "roe@FY2025",
+   "computed": "22.43",
+   "certified_field": "ronw_reported@FY2025",
+   "certified": "20.17",
+   "source": "swara_RHP.pdf p.175 (folio 170)",
+   "match": false
+  },
+  {
+   "metric": "roe@FY2026",
+   "computed": "20.06",
+   "certified_field": "ronw_reported@FY2026",
+   "certified": "17.28",
+   "source": "swara_RHP.pdf p.175 (folio 170)",
+   "match": false
+  }
+ ],
+ "consistency": [
+  {
+   "id": "C1",
+   "description": "pre-offer shares + fresh-issue shares = post-offer shares",
+   "fields": [
+    "pre_offer_shares",
+    "fresh_issue_shares",
+    "post_offer_shares"
+   ],
+   "status": "n/a",
+   "detail": ""
+  },
+  {
+   "id": "C2",
+   "description": "OFS shares ≤ pre-offer shares",
+   "fields": [
+    "ofs_shares",
+    "pre_offer_shares"
+   ],
+   "status": "n/a",
+   "detail": ""
+  },
+  {
+   "id": "C3",
+   "description": "promoter-group shares ≤ pre-offer shares",
+   "fields": [
+    "promoter_group_pre_shares",
+    "pre_offer_shares"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "C4",
+   "description": "price band floor ≤ cap ≤ 1.2 × floor",
+   "fields": [
+    "price_band_low",
+    "price_band_high"
+   ],
+   "status": "n/a",
+   "detail": ""
+  },
+  {
+   "id": "C5",
+   "description": "QIB % + NII % + retail % = 100",
+   "fields": [
+    "qib_portion_pct",
+    "nii_portion_pct",
+    "rii_portion_pct"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "C6",
+   "description": "anchor date < bid open ≤ bid close (window ≤ 10 days)",
+   "fields": [
+    "anchor_bid_date",
+    "bid_open_date",
+    "bid_close_date"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "C7",
+   "description": "face value is ₹1, 2, 5 or 10",
+   "fields": [
+    "face_value"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "C8@3M-2026-06-30",
+   "description": "revenue + other income = total income (3M-2026-06-30)",
+   "fields": [
+    "revenue_ops@3M-2026-06-30",
+    "other_income@3M-2026-06-30",
+    "total_income@3M-2026-06-30"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "C8@FY2024",
+   "description": "revenue + other income = total income (FY2024)",
+   "fields": [
+    "revenue_ops@FY2024",
+    "other_income@FY2024",
+    "total_income@FY2024"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "C8@FY2025",
+   "description": "revenue + other income = total income (FY2025)",
+   "fields": [
+    "revenue_ops@FY2025",
+    "other_income@FY2025",
+    "total_income@FY2025"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "C8@FY2026",
+   "description": "revenue + other income = total income (FY2026)",
+   "fields": [
+    "revenue_ops@FY2026",
+    "other_income@FY2026",
+    "total_income@FY2026"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "C9@3M-2026-06-30",
+   "description": "profit and basic EPS have the same sign (3M-2026-06-30)",
+   "fields": [
+    "pat@3M-2026-06-30",
+    "eps_basic@3M-2026-06-30"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "C10@3M-2026-06-30",
+   "description": "|diluted EPS| ≤ |basic EPS| (3M-2026-06-30)",
+   "fields": [
+    "eps_basic@3M-2026-06-30",
+    "eps_diluted@3M-2026-06-30"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "C9@FY2024",
+   "description": "profit and basic EPS have the same sign (FY2024)",
+   "fields": [
+    "pat@FY2024",
+    "eps_basic@FY2024"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "C10@FY2024",
+   "description": "|diluted EPS| ≤ |basic EPS| (FY2024)",
+   "fields": [
+    "eps_basic@FY2024",
+    "eps_diluted@FY2024"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "C9@FY2025",
+   "description": "profit and basic EPS have the same sign (FY2025)",
+   "fields": [
+    "pat@FY2025",
+    "eps_basic@FY2025"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "C10@FY2025",
+   "description": "|diluted EPS| ≤ |basic EPS| (FY2025)",
+   "fields": [
+    "eps_basic@FY2025",
+    "eps_diluted@FY2025"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "C9@FY2026",
+   "description": "profit and basic EPS have the same sign (FY2026)",
+   "fields": [
+    "pat@FY2026",
+    "eps_basic@FY2026"
+   ],
+   "status": "pass",
+   "detail": ""
+  },
+  {
+   "id": "C10@FY2026",
+   "description": "|diluted EPS| ≤ |basic EPS| (FY2026)",
+   "fields": [
+    "eps_basic@FY2026",
+    "eps_diluted@FY2026"
+   ],
+   "status": "pass",
+   "detail": ""
+  }
+ ],
+ "llm": {
+  "enabled": true,
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "second_read": false,
+  "fallback": null,
+  "calls": 0,
+  "agree": 0,
+  "disagree": 0,
+  "rejected": 0,
+  "filled": 0,
+  "gap_fill": {
+   "calls": 4,
+   "requested": 8,
+   "returned": 4,
+   "rejected": 0,
+   "input_tokens": 11450,
+   "output_tokens": 555,
+   "usd": null,
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "models_used": {
+    "gemini-3.5-flash-lite": 4
+   },
+   "errors": [],
+   "tokens_by_model": {
+    "gemini-3.5-flash-lite": [
+     11450,
+     555
+    ]
+   },
+   "merge": {
+    "agree": 0,
+    "disagree": 0,
+    "rejected": 0,
+    "filled": 4
+   }
+  }
+ },
+ "per_doc_counts": {
+  "swara_RHP.pdf": 97
+ }
+}
