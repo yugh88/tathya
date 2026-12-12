@@ -1,0 +1,6 @@
+# Corpus deal (see data/splits.json for its split). Overrides the `deal` block of config/tathya.yaml.
+deal:
+  id: SWARA-2026
+  issuer: Swara Baby Products Limited
+  board: mainboard
+  as_of: "2026-12-01"   # anchor bidding day as printed on the RHP cover, before bid open (02-Dec)

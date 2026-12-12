@@ -1,0 +1,20 @@
+deal: socialworth
+split: dev
+board: mainboard
+labelled_by: "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)"
+reviewed_by: "Claude Code: values that matched the rules engine accepted after reading the page line; every disagreement or gap decided against the page text (overrides below)"
+reviewed_on: "2026-12-12"
+accept_located: true
+overrides:
+  promoters: {expected_contains: ["IDENTIFIABLE PROMOTER"], page: 1, quote_find: "IDENTIFIABLE PROMOTER", why: "No identifiable promoter (cover)"}
+  fresh_issue_shares: {absent: "Fresh issue stated only as an amount (up to ₹7,500 million); share count [●]. 37,340,400 in the draft is the OFS."}
+  qib_portion_pct: {expected: "50", page: 3, quote_find: "not more than 50% of the Net Offer", why: "cover p3"}
+  promoter_ofs_row_01: {absent: "No identifiable promoter."}
+  promoter_group_pre_shares: {absent: "No identifiable promoter."}
+  post_offer_shares: {absent: "[●] (depends on the offer price)."}
+  objects_of_offer: {expected_contains: ["Investment in our Material Subsidiary"], page: 163, quote_find: "Investment in our Material Subsidiary, ESPL", why: "Objects of the Offer, fresh issue item 1"}
+  company_receives_proceeds: {expected_contains: ["Yes"], page: 1, quote_find: "up to ₹7,500", why: "Fresh issue up to ₹7,500 million"}
+  risk_03: {expected_contains: ["Our ability to acquire customers in a cost-effective manner"], page: 32, quote_find: "Our ability to acquire customers in a cost-effective manner", why: "risk factor 3 (bold numbered headings 1 p29, 2 p30, 3 p32); the draft took a sub-paragraph"}
+  price_band_low: {absent: "[●] in the RHP"}
+  price_band_high: {absent: "[●] in the RHP"}
+  lot_size: {absent: "[●] in the RHP"}

@@ -1,0 +1,79 @@
+"""Dev / held-out split (data/splits.json) and the guard that keeps tuning off the held-out set.
+
+Rules enforced here, not by convention:
+  * anything that learns or tunes (ranker training, threshold choice, rule debugging tools) must call
+    assert_dev(deal) and gets HeldOutError for a held-out deal;
+  * the held-out set is scored by one final run, recorded in eval/heldout_log.json with date and commit. A second
+    final run is refused unless a reason is given, and the reason is recorded next to the first result.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import pathlib
+import subprocess
+from functools import lru_cache
+from typing import Any
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+SPLITS = ROOT / "data" / "splits.json"
+LOG = ROOT / "eval" / "heldout_log.json"
+
+
+class HeldOutError(RuntimeError):
+    pass
+
+
+@lru_cache(maxsize=1)
+def splits() -> dict[str, Any]:
+    return json.loads(SPLITS.read_text())
+
+
+def heldout() -> list[str]:
+    return list(splits()["heldout"])
+
+
+def dev() -> list[str]:
+    return list(splits()["dev"])
+
+
+def board(deal: str) -> str:
+    return splits()["board"].get(deal, "mainboard")
+
+
+def assert_dev(deal: str, purpose: str) -> None:
+    """Call before using a deal to tune, train or debug. Held-out deals are refused."""
+    if deal in heldout():
+        raise HeldOutError(f"'{deal}' is in the LOCKED held-out set (data/splits.json); refusing to use it for "
+                           f"{purpose}. Held-out deals are scored once, by eval/run_eval.py --final-heldout.")
+
+
+def assert_dev_all(deals: list[str], purpose: str) -> None:
+    for d in deals:
+        assert_dev(d, purpose)
+
+
+def _commit() -> str:
+    try:
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True,
+                              check=True).stdout.strip()
+    except Exception:  # noqa: BLE001
+        return "unknown"
+
+
+def final_runs() -> list[dict[str, Any]]:
+    return json.loads(LOG.read_text()) if LOG.exists() else []
+
+
+def record_final(results: dict[str, Any], rerun_reason: str | None = None) -> dict[str, Any]:
+    """Record a final held-out scoring. Refuses a second one without a stated reason."""
+    runs = final_runs()
+    if runs and not rerun_reason:
+        raise HeldOutError("The held-out set was already scored on "
+                           f"{runs[0]['date']} (commit {runs[0]['commit']}). Re-scoring after seeing it would make it "
+                           "a dev set; pass a reason (e.g. 'crash fix only, no tuning') to record a re-run.")
+    entry = {"date": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"), "commit": _commit(),
+             "heldout": heldout(), "rerun_reason": rerun_reason, "results": results}
+    LOG.parent.mkdir(parents=True, exist_ok=True)
+    LOG.write_text(json.dumps(runs + [entry], indent=1))
+    return entry

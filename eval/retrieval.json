@@ -1,0 +1,72 @@
+[
+ {
+  "date": "2026-12-12",
+  "retriever": "bm25",
+  "deals": [
+   "crystal",
+   "encube",
+   "tonbo"
+  ],
+  "n": 325,
+  "recall@1": 0.726,
+  "recall@3": 0.957,
+  "recall@5": 0.963,
+  "per_deal": {
+   "crystal": {
+    "n": 100,
+    "recall@3": 0.98
+   },
+   "encube": {
+    "n": 116,
+    "recall@3": 0.974
+   },
+   "tonbo": {
+    "n": 109,
+    "recall@3": 0.917
+   }
+  },
+  "top_misses@3": [
+   [
+    "risk_03",
+    3
+   ],
+   [
+    "promoter_group_pre_shares",
+    2
+   ],
+   [
+    "risk_02",
+    2
+   ],
+   [
+    "pre_offer_shares",
+    1
+   ],
+   [
+    "ofs_shares",
+    1
+   ],
+   [
+    "promoter_group_pre_pct",
+    1
+   ],
+   [
+    "public_pre_pct",
+    1
+   ],
+   [
+    "employee_trust_shares",
+    1
+   ],
+   [
+    "anchor_pct_of_qib",
+    1
+   ],
+   [
+    "company_receives_proceeds",
+    1
+   ]
+  ],
+  "cpu_seconds": 3.0
+ }
+]

@@ -113,13 +113,92 @@ def test_injection_text_is_flagged():
 
 
 def test_provider_stubs_fail_closed_and_values_carry_provenance(monkeypatch):
-    """Bedrock / OpenAI-compatible hub / Ollama are stubs: selecting one falls back to deterministic, never errors out."""
+    """Bedrock / Ollama / Anthropic are stubs: selecting one falls back to deterministic, never errors out."""
     from tathya.llm.gateway import PROMPT_VERSION, PROVIDERS, GatewayError, ModelGateway
 
-    assert {p for p, (st, _) in PROVIDERS.items() if st == "stub"} >= {"bedrock", "openai", "ollama"}
-    assert [p for p, (st, _) in PROVIDERS.items() if st == "active"] == ["gemini"]
-    for p in ("bedrock", "openai", "ollama"):
+    assert {p for p, (st, _) in PROVIDERS.items() if st == "stub"} >= {"bedrock", "ollama", "anthropic"}
+    assert {p for p, (st, _) in PROVIDERS.items() if st == "active"} == {"gemini", "openai", "mlx"}
+    for p in ("bedrock", "ollama"):
         gw = ModelGateway(provider=p, model="m")
         with pytest.raises(GatewayError, match="stub"):
             gw.extract_json([], "x")
         assert gw.tag == f"llm:{p}/m@{PROMPT_VERSION}"
+
+
+class _Resp:
+    def __init__(self, payload):
+        self._b = __import__("json").dumps(payload).encode()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def read(self):
+        return self._b
+
+
+def test_openai_without_key_fails_closed_and_key_never_leaks(monkeypatch):
+    import urllib.error
+
+    from tathya.llm.gateway import GatewayError, ModelGateway
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("TATHYA_SSM_OPENAI_API_KEY", raising=False)
+    with pytest.raises(GatewayError, match="OPENAI_API_KEY not set"):
+        ModelGateway(provider="openai").extract_json([], "x")
+
+    secret = "sk-test-SECRET-123"
+    monkeypatch.setenv("OPENAI_API_KEY", secret)
+
+    def boom(req, timeout=0):
+        raise urllib.error.HTTPError(req.full_url, 401, f"bad key {secret}", {"Authorization": secret}, None)
+    monkeypatch.setattr("urllib.request.urlopen", boom)
+    gw = ModelGateway(provider="openai")
+    with pytest.raises(GatewayError) as ei:
+        gw.extract_json([], "x")
+    assert secret not in str(ei.value) and all(secret not in e for e in gw.usage.errors)
+
+
+def test_openai_reply_parsed_tokens_counted_and_chain_falls_back(monkeypatch):
+    import json as _json
+    import urllib.error
+
+    from tathya.llm.gateway import ModelGateway
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    monkeypatch.setenv("TATHYA_PRICE_IN_PER_M", "1.0")
+    monkeypatch.setenv("TATHYA_PRICE_OUT_PER_M", "2.0")
+    seen = {}
+
+    def ok(req, timeout=0):
+        seen["body"] = _json.loads(req.data)
+        return _Resp({"choices": [{"message": {"content": '```json\n{"face_value": {"value": "10"}}\n```'}}],
+                      "usage": {"prompt_tokens": 1000, "completion_tokens": 500}})
+    monkeypatch.setattr("urllib.request.urlopen", ok)
+    gw = ModelGateway(provider="openai", model="gpt-x")
+    assert gw.extract_json([], "p", schema={"type": "object"}) == {"face_value": {"value": "10"}}
+    assert seen["body"]["temperature"] == 0 and seen["body"]["response_format"]["type"] == "json_schema"
+    assert (gw.usage.input_tokens, gw.usage.output_tokens) == (1000, 500)
+    assert gw.usage.usd == pytest.approx(0.002)
+
+    # chain: openai fails hard (401) -> gemini answers; the record says which provider produced the value
+    monkeypatch.setenv("GEMINI_API_KEY", "g-test")
+
+    def route(req, timeout=0):
+        if "openai" in req.full_url:
+            raise urllib.error.HTTPError(req.full_url, 401, "x", {}, None)
+        return _Resp({"candidates": [{"content": {"parts": [{"text": '{"a": 1}'}]}}],
+                      "usageMetadata": {"promptTokenCount": 7, "candidatesTokenCount": 3}})
+    monkeypatch.setattr("urllib.request.urlopen", route)
+    gw = ModelGateway(provider="openai,gemini", min_interval=0)
+    assert gw.extract_json([], "p") == {"a": 1}
+    assert gw.provider == "gemini" and gw.usage.calls == 2 and gw.usage.errors == ["HTTP 401"]
+
+
+def test_parse_json_reply_tolerates_prose_but_not_garbage():
+    from tathya.llm.gateway import parse_json_reply
+    assert parse_json_reply('Here you go: {"x": 1} done') == {"x": 1}
+    with pytest.raises(ValueError):
+        parse_json_reply("no json here")
+    with pytest.raises(ValueError):
+        parse_json_reply("[1, 2]")

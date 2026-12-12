@@ -244,7 +244,31 @@ GAP_FIELDS: dict[str, tuple[str, str, str, str | None, bool]] = {
 }
 
 
+_LOCATOR_FIELD = {"capital": "pre_offer_shares", "holding": "promoter_group_pre_shares", "basis": "peer_pe_avg",
+                  "objects": "objects_of_offer", "industry": "industry_summary"}
+
+
 def _locate(doc: Doc, locator: str) -> list[int]:
+    """Pages to show the model: the SEBI section map + section-scoped BM25 first, the older fixed-window regexes
+    only as a fallback (they assume page ranges typical of one drafting style)."""
+    try:
+        if locator in ("pl", "bs"):
+            from tathya.extract.deterministic import _generic_statement_page
+            p = _generic_statement_page(doc, locator)
+            if p:
+                return [p]
+        elif locator in _LOCATOR_FIELD:
+            from tathya.locate.retrieve import Retriever
+            top = [p for p, s in Retriever(doc.pages, doc.sections).top_pages(_LOCATOR_FIELD[locator], k=2, widen=False)
+                   if s > 0]
+            if top:
+                return top
+    except Exception as e:  # noqa: BLE001 - locating is best effort; the regex fallback below still runs
+        doc.errors.append(f"locate {locator}: {type(e).__name__}")
+    return _locate_regex(doc, locator)
+
+
+def _locate_regex(doc: Doc, locator: str) -> list[int]:
     n = len(doc.pages)
     f = lambda rx, a=1, b=n, k=1: doc.find_pages(rx, start=a, end=min(b, n))[:k]  # noqa: E731
     if locator == "cover":

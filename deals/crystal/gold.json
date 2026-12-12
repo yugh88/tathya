@@ -17,7 +17,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "CRYSTAL CROP PROTECTION LIMITED CORPORATE IDENTITY NUMBER: U72100GJ1994PLC097033 REGISTERED",
+   "quote_page": 1
   },
   {
    "field_id": "cin",
@@ -26,7 +28,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "CROP PROTECTION LIMITED CORPORATE IDENTITY NUMBER: U72100GJ1994PLC097033 REGISTERED OFFICE CORPORATE OFFICE CONTACT",
+   "quote_page": 1
   },
   {
    "field_id": "promoters",
@@ -37,7 +41,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "investor@crystalcrop.com www.crystalcropprotection.com PROMOTERS OF OUR COMPANY: NAND KISHORE AGGARWAL, ANKUR AGGARWAL, KOMAL AGGARWAL",
+   "quote_page": 1
   },
   {
    "field_id": "issue_type",
@@ -46,7 +52,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": 3
+   "page": 3,
+   "quote": "Offer is being made through the Book Building Process in accordance with",
+   "quote_page": 3
   },
   {
    "field_id": "face_value",
@@ -55,7 +63,9 @@
    "unit": "INR/share",
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 1,
-   "period": null
+   "period": null,
+   "quote": "PROTECTION LIMITED CORPORATE IDENTITY NUMBER: U72100GJ1994PLC097033 REGISTERED OFFICE CORPORATE OFFICE",
+   "quote_page": 1
   },
   {
    "field_id": "ofs_shares",
@@ -64,7 +74,9 @@
    "unit": "shares",
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 1,
-   "period": null
+   "period": null,
+   "quote": "to ₹ 3,550.03 million Up to 3,702,694 Equity Shares of face value",
+   "quote_page": 1
   },
   {
    "field_id": "promoter_ofs_row_01",
@@ -73,7 +85,9 @@
    "unit": "shares",
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 1,
-   "period": null
+   "period": null,
+   "quote": "to ₹ 3,550.03 million Up to 3,702,694 Equity Shares of face value",
+   "quote_page": 1
   },
   {
    "field_id": "fresh_issue_shares",
@@ -87,7 +101,9 @@
    "unit": "shares",
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 102,
-   "period": null
+   "period": null,
+   "quote": "date of this Red Herring Prospectus) 150,116,700 Equity Shares of face value",
+   "quote_page": 102
   },
   {
    "field_id": "post_offer_shares",
@@ -101,7 +117,9 @@
    "unit": "shares",
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 146,
-   "period": null
+   "period": null,
+   "quote": "[●] [●] Total (A + B) 127,463,651 84.92 [●] [●] *Subject to",
+   "quote_page": 146
   },
   {
    "field_id": "qib_portion_pct",
@@ -110,7 +128,9 @@
    "unit": "%",
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 3,
-   "period": null
+   "period": null,
+   "quote": "COMPANY AGGREGATING UP TO ₹ 3,550.03 MILLION (THE \"FRESH ISSUE\")",
+   "quote_page": 3
   },
   {
    "field_id": "nii_portion_pct",
@@ -119,7 +139,9 @@
    "unit": "%",
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 3,
-   "period": null
+   "period": null,
+   "quote": "Offer Price. Further, not less than 15% of the Net Offer",
+   "quote_page": 3
   },
   {
    "field_id": "rii_portion_pct",
@@ -128,7 +150,9 @@
    "unit": "%",
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 3,
-   "period": null
+   "period": null,
+   "quote": "Offer Price. Further, not less than 35% of the Net Offer",
+   "quote_page": 3
   },
   {
    "field_id": "listing_exchanges",
@@ -138,7 +162,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "listed on the Stock Exchanges, being BSE Limited (\"BSE\") and National Stock",
+   "quote_page": 2
   },
   {
    "field_id": "brlms",
@@ -149,7 +175,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "LOGOS CONTACT PERSON(S) TELEPHONE AND E-MAIL IIFL Capital Services Limited Jesica Thakkar/ Pawan Kumar Jain",
+   "quote_page": 2
   },
   {
    "field_id": "registrar",
@@ -158,7 +186,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "REGISTRAR CONTACT PERSON TELEPHONE AND E-MAIL MUFG Intime India Private Limited (Formerly Link Intime",
+   "quote_page": 2
   },
   {
    "field_id": "anchor_bid_date",
@@ -167,7 +197,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "to the Bid/Offer Opening Date i.e., November 17, 2026. # UPI mandate end",
+   "quote_page": 2
   },
   {
    "field_id": "bid_open_date",
@@ -176,7 +208,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "2026 BID/ OFFER OPENS ON WEDNESDAY, NOVEMBER 18, 2026 BID/ OFFER CLOSES ON* FRIDAY,",
+   "quote_page": 2
   },
   {
    "field_id": "bid_close_date",
@@ -185,7 +219,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "2026 BID/ OFFER CLOSES ON* FRIDAY, NOVEMBER 20, 2026",
+   "quote_page": 2
   },
   {
    "field_id": "revenue_ops@3M-2026-06-30",
@@ -195,7 +231,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "3M-2026-06-30",
-   "printed": "11,971.49"
+   "printed": "11,971.49",
+   "quote": "31, 2024 Income Revenue from operations 11,971.49 31,519.68 26,905.10 22,299.27 Other income",
+   "quote_page": 106
   },
   {
    "field_id": "revenue_ops@FY2026",
@@ -205,7 +243,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2026",
-   "printed": "31,519.68"
+   "printed": "31,519.68",
+   "quote": "2024 Income Revenue from operations 11,971.49 31,519.68 26,905.10 22,299.27 Other income 120.62",
+   "quote_page": 106
   },
   {
    "field_id": "revenue_ops@FY2025",
@@ -215,7 +255,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2025",
-   "printed": "26,905.10"
+   "printed": "26,905.10",
+   "quote": "Income Revenue from operations 11,971.49 31,519.68 26,905.10 22,299.27 Other income 120.62 290.11",
+   "quote_page": 106
   },
   {
    "field_id": "revenue_ops@FY2024",
@@ -225,7 +267,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2024",
-   "printed": "22,299.27"
+   "printed": "22,299.27",
+   "quote": "Revenue from operations 11,971.49 31,519.68 26,905.10 22,299.27 Other income 120.62 290.11 414.26",
+   "quote_page": 106
   },
   {
    "field_id": "other_income@3M-2026-06-30",
@@ -235,7 +279,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "3M-2026-06-30",
-   "printed": "120.62"
+   "printed": "120.62",
+   "quote": "11,971.49 31,519.68 26,905.10 22,299.27 Other income 120.62 290.11 414.26 417.86 Total income",
+   "quote_page": 106
   },
   {
    "field_id": "other_income@FY2026",
@@ -245,7 +291,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2026",
-   "printed": "290.11"
+   "printed": "290.11",
+   "quote": "31,519.68 26,905.10 22,299.27 Other income 120.62 290.11 414.26 417.86 Total income 12,092.11",
+   "quote_page": 106
   },
   {
    "field_id": "other_income@FY2025",
@@ -255,7 +303,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2025",
-   "printed": "414.26"
+   "printed": "414.26",
+   "quote": "26,905.10 22,299.27 Other income 120.62 290.11 414.26 417.86 Total income 12,092.11 31,809.79",
+   "quote_page": 106
   },
   {
    "field_id": "other_income@FY2024",
@@ -265,7 +315,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2024",
-   "printed": "417.86"
+   "printed": "417.86",
+   "quote": "22,299.27 Other income 120.62 290.11 414.26 417.86 Total income 12,092.11 31,809.79 27,319.36",
+   "quote_page": 106
   },
   {
    "field_id": "total_income@3M-2026-06-30",
@@ -275,7 +327,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "3M-2026-06-30",
-   "printed": "12,092.11"
+   "printed": "12,092.11",
+   "quote": "120.62 290.11 414.26 417.86 Total income 12,092.11 31,809.79 27,319.36 22,717.13 Expenses Cost",
+   "quote_page": 106
   },
   {
    "field_id": "total_income@FY2026",
@@ -285,7 +339,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2026",
-   "printed": "31,809.79"
+   "printed": "31,809.79",
+   "quote": "290.11 414.26 417.86 Total income 12,092.11 31,809.79 27,319.36 22,717.13 Expenses Cost of",
+   "quote_page": 106
   },
   {
    "field_id": "total_income@FY2025",
@@ -295,7 +351,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2025",
-   "printed": "27,319.36"
+   "printed": "27,319.36",
+   "quote": "414.26 417.86 Total income 12,092.11 31,809.79 27,319.36 22,717.13 Expenses Cost of materials",
+   "quote_page": 106
   },
   {
    "field_id": "total_income@FY2024",
@@ -305,7 +363,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2024",
-   "printed": "22,717.13"
+   "printed": "22,717.13",
+   "quote": "417.86 Total income 12,092.11 31,809.79 27,319.36 22,717.13 Expenses Cost of materials consumed",
+   "quote_page": 106
   },
   {
    "field_id": "finance_costs@3M-2026-06-30",
@@ -315,7 +375,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "3M-2026-06-30",
-   "printed": "206.37"
+   "printed": "206.37",
+   "quote": "832.24 2,915.95 2,221.87 1,715.83 Finance costs 206.37 891.60 617.94 490.39 Depreciation and",
+   "quote_page": 106
   },
   {
    "field_id": "finance_costs@FY2026",
@@ -325,7 +387,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2026",
-   "printed": "891.60"
+   "printed": "891.60",
+   "quote": "2,915.95 2,221.87 1,715.83 Finance costs 206.37 891.60 617.94 490.39 Depreciation and amortisation",
+   "quote_page": 106
   },
   {
    "field_id": "finance_costs@FY2025",
@@ -335,7 +399,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2025",
-   "printed": "617.94"
+   "printed": "617.94",
+   "quote": "2,221.87 1,715.83 Finance costs 206.37 891.60 617.94 490.39 Depreciation and amortisation expense",
+   "quote_page": 106
   },
   {
    "field_id": "finance_costs@FY2024",
@@ -345,7 +411,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2024",
-   "printed": "490.39"
+   "printed": "490.39",
+   "quote": "1,715.83 Finance costs 206.37 891.60 617.94 490.39 Depreciation and amortisation expense 508.02",
+   "quote_page": 106
   },
   {
    "field_id": "dep_amort@3M-2026-06-30",
@@ -355,7 +423,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "3M-2026-06-30",
-   "printed": "508.02"
+   "printed": "508.02",
+   "quote": "617.94 490.39 Depreciation and amortisation expense 508.02 1,983.51 1,271.31 955.92 Impairment of",
+   "quote_page": 106
   },
   {
    "field_id": "dep_amort@FY2026",
@@ -365,7 +435,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2026",
-   "printed": "1,983.51"
+   "printed": "1,983.51",
+   "quote": "490.39 Depreciation and amortisation expense 508.02 1,983.51 1,271.31 955.92 Impairment of non-financial",
+   "quote_page": 106
   },
   {
    "field_id": "dep_amort@FY2025",
@@ -375,7 +447,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2025",
-   "printed": "1,271.31"
+   "printed": "1,271.31",
+   "quote": "Depreciation and amortisation expense 508.02 1,983.51 1,271.31 955.92 Impairment of non-financial assets",
+   "quote_page": 106
   },
   {
    "field_id": "dep_amort@FY2024",
@@ -385,7 +459,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2024",
-   "printed": "955.92"
+   "printed": "955.92",
+   "quote": "and amortisation expense 508.02 1,983.51 1,271.31 955.92 Impairment of non-financial assets -",
+   "quote_page": 106
   },
   {
    "field_id": "total_expenses@3M-2026-06-30",
@@ -395,7 +471,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "3M-2026-06-30",
-   "printed": "10,268.12"
+   "printed": "10,268.12",
+   "quote": "1,322.62 4,652.43 3,851.08 3,127.96 Total expenses 10,268.12 29,832.50 25,643.32 21,654.97 Profit before",
+   "quote_page": 106
   },
   {
    "field_id": "total_expenses@FY2026",
@@ -405,7 +483,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2026",
-   "printed": "29,832.50"
+   "printed": "29,832.50",
+   "quote": "4,652.43 3,851.08 3,127.96 Total expenses 10,268.12 29,832.50 25,643.32 21,654.97 Profit before exceptional",
+   "quote_page": 106
   },
   {
    "field_id": "total_expenses@FY2025",
@@ -415,7 +495,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2025",
-   "printed": "25,643.32"
+   "printed": "25,643.32",
+   "quote": "3,851.08 3,127.96 Total expenses 10,268.12 29,832.50 25,643.32 21,654.97 Profit before exceptional item,",
+   "quote_page": 106
   },
   {
    "field_id": "total_expenses@FY2024",
@@ -425,7 +507,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2024",
-   "printed": "21,654.97"
+   "printed": "21,654.97",
+   "quote": "3,127.96 Total expenses 10,268.12 29,832.50 25,643.32 21,654.97 Profit before exceptional item, share",
+   "quote_page": 106
   },
   {
    "field_id": "pbt@3M-2026-06-30",
@@ -435,7 +519,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "3M-2026-06-30",
-   "printed": "1,822.97"
+   "printed": "1,822.97",
+   "quote": "41.38 - - Profit before tax 1,822.97 1,933.91 1,674.06 1,062.16 Tax expense",
+   "quote_page": 106
   },
   {
    "field_id": "pbt@FY2026",
@@ -445,7 +531,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2026",
-   "printed": "1,933.91"
+   "printed": "1,933.91",
+   "quote": "- - Profit before tax 1,822.97 1,933.91 1,674.06 1,062.16 Tax expense Current",
+   "quote_page": 106
   },
   {
    "field_id": "pbt@FY2025",
@@ -455,7 +543,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2025",
-   "printed": "1,674.06"
+   "printed": "1,674.06",
+   "quote": "- Profit before tax 1,822.97 1,933.91 1,674.06 1,062.16 Tax expense Current tax",
+   "quote_page": 106
   },
   {
    "field_id": "pbt@FY2024",
@@ -465,7 +555,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2024",
-   "printed": "1,062.16"
+   "printed": "1,062.16",
+   "quote": "associate and tax 1,823.99 1,977.29 1,676.04 1,062.16 Share of loss of associate",
+   "quote_page": 106
   },
   {
    "field_id": "pat@3M-2026-06-30",
@@ -475,7 +567,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "3M-2026-06-30",
-   "printed": "1,357.83"
+   "printed": "1,357.83",
+   "quote": "(57.71) Profit for the period/ year 1,357.83 1,449.14 1,183.92 872.37 Other comprehensive",
+   "quote_page": 106
   },
   {
    "field_id": "pat@FY2026",
@@ -485,7 +579,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2026",
-   "printed": "1,449.14"
+   "printed": "1,449.14",
+   "quote": "Profit for the period/ year 1,357.83 1,449.14 1,183.92 872.37 Other comprehensive income",
+   "quote_page": 106
   },
   {
    "field_id": "pat@FY2025",
@@ -495,7 +591,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2025",
-   "printed": "1,183.92"
+   "printed": "1,183.92",
+   "quote": "for the period/ year 1,357.83 1,449.14 1,183.92 872.37 Other comprehensive income /",
+   "quote_page": 106
   },
   {
    "field_id": "pat@FY2024",
@@ -505,7 +603,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 106,
    "period": "FY2024",
-   "printed": "872.37"
+   "printed": "872.37",
+   "quote": "the period/ year 1,357.83 1,449.14 1,183.92 872.37 Other comprehensive income / (loss)",
+   "quote_page": 106
   },
   {
    "field_id": "eps_basic@3M-2026-06-30",
@@ -515,7 +615,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 107,
    "period": "3M-2026-06-30",
-   "printed": "10.66"
+   "printed": "10.66",
+   "quote": "10 each) - Basic (in ₹) 10.66 11.43 9.37 7.02 - Diluted",
+   "quote_page": 107
   },
   {
    "field_id": "eps_basic@FY2026",
@@ -525,7 +627,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 107,
    "period": "FY2026",
-   "printed": "11.43"
+   "printed": "11.43",
+   "quote": "each) - Basic (in ₹) 10.66 11.43 9.37 7.02 - Diluted (in",
+   "quote_page": 107
   },
   {
    "field_id": "eps_basic@FY2025",
@@ -535,7 +639,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 107,
    "period": "FY2025",
-   "printed": "9.37"
+   "printed": "9.37",
+   "quote": "- Basic (in ₹) 10.66 11.43 9.37 7.02 - Diluted (in ₹)",
+   "quote_page": 107
   },
   {
    "field_id": "eps_basic@FY2024",
@@ -545,7 +651,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 107,
    "period": "FY2024",
-   "printed": "7.02"
+   "printed": "7.02",
+   "quote": "Basic (in ₹) 10.66 11.43 9.37 7.02 - Diluted (in ₹) 9.72",
+   "quote_page": 107
   },
   {
    "field_id": "eps_diluted@3M-2026-06-30",
@@ -555,7 +663,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 107,
    "period": "3M-2026-06-30",
-   "printed": "9.72"
+   "printed": "9.72",
+   "quote": "9.37 7.02 - Diluted (in ₹) 9.72 11.06 9.37 7.02",
+   "quote_page": 107
   },
   {
    "field_id": "eps_diluted@FY2026",
@@ -565,7 +675,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 107,
    "period": "FY2026",
-   "printed": "11.06"
+   "printed": "11.06",
+   "quote": "7.02 - Diluted (in ₹) 9.72 11.06 9.37 7.02",
+   "quote_page": 107
   },
   {
    "field_id": "eps_diluted@FY2025",
@@ -575,7 +687,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 107,
    "period": "FY2025",
-   "printed": "9.37"
+   "printed": "9.37",
+   "quote": "- Basic (in ₹) 10.66 11.43 9.37 7.02 - Diluted (in ₹)",
+   "quote_page": 107
   },
   {
    "field_id": "eps_diluted@FY2024",
@@ -585,7 +699,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 107,
    "period": "FY2024",
-   "printed": "7.02"
+   "printed": "7.02",
+   "quote": "Basic (in ₹) 10.66 11.43 9.37 7.02 - Diluted (in ₹) 9.72",
+   "quote_page": 107
   },
   {
    "field_id": "total_equity@AT-2026-06-30",
@@ -595,7 +711,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "AT-2026-06-30",
-   "printed": "19,644.07"
+   "printed": "19,644.07",
+   "quote": "104.57 105.66 131.14 169.57 Total equity 19,644.07 18,256.78 14,243.59 13,246.98 Liabilities Non-current",
+   "quote_page": 104
   },
   {
    "field_id": "total_equity@FY2026",
@@ -605,7 +723,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2026",
-   "printed": "18,256.78"
+   "printed": "18,256.78",
+   "quote": "105.66 131.14 169.57 Total equity 19,644.07 18,256.78 14,243.59 13,246.98 Liabilities Non-current liabilities",
+   "quote_page": 104
   },
   {
    "field_id": "total_equity@FY2025",
@@ -615,7 +735,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2025",
-   "printed": "14,243.59"
+   "printed": "14,243.59",
+   "quote": "131.14 169.57 Total equity 19,644.07 18,256.78 14,243.59 13,246.98 Liabilities Non-current liabilities Financial",
+   "quote_page": 104
   },
   {
    "field_id": "total_equity@FY2024",
@@ -625,7 +747,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2024",
-   "printed": "13,246.98"
+   "printed": "13,246.98",
+   "quote": "169.57 Total equity 19,644.07 18,256.78 14,243.59 13,246.98 Liabilities Non-current liabilities Financial liabilities",
+   "quote_page": 104
   },
   {
    "field_id": "cash@AT-2026-06-30",
@@ -635,7 +759,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "AT-2026-06-30",
-   "printed": "1,411.42"
+   "printed": "1,411.42",
+   "quote": "5,795.17 iii) Cash and cash equivalents 1,411.42 749.78 243.05 296.91 iv) Bank",
+   "quote_page": 104
   },
   {
    "field_id": "cash@FY2026",
@@ -645,7 +771,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2026",
-   "printed": "749.78"
+   "printed": "749.78",
+   "quote": "iii) Cash and cash equivalents 1,411.42 749.78 243.05 296.91 iv) Bank balances",
+   "quote_page": 104
   },
   {
    "field_id": "cash@FY2025",
@@ -655,7 +783,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2025",
-   "printed": "243.05"
+   "printed": "243.05",
+   "quote": "Cash and cash equivalents 1,411.42 749.78 243.05 296.91 iv) Bank balances other",
+   "quote_page": 104
   },
   {
    "field_id": "cash@FY2024",
@@ -665,7 +795,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2024",
-   "printed": "296.91"
+   "printed": "296.91",
+   "quote": "and cash equivalents 1,411.42 749.78 243.05 296.91 iv) Bank balances other than",
+   "quote_page": 104
   },
   {
    "field_id": "total_assets@AT-2026-06-30",
@@ -675,7 +807,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "AT-2026-06-30",
-   "printed": "44,982.71"
+   "printed": "44,982.71",
+   "quote": "30,622.49 24,845.26 21,086.73 17,871.96 Total assets 44,982.71 39,272.44 35,384.25 25,419.21 EQUITY AND",
+   "quote_page": 104
   },
   {
    "field_id": "total_assets@FY2026",
@@ -685,7 +819,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2026",
-   "printed": "39,272.44"
+   "printed": "39,272.44",
+   "quote": "24,845.26 21,086.73 17,871.96 Total assets 44,982.71 39,272.44 35,384.25 25,419.21 EQUITY AND LIABILITIES",
+   "quote_page": 104
   },
   {
    "field_id": "total_assets@FY2025",
@@ -695,7 +831,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2025",
-   "printed": "35,384.25"
+   "printed": "35,384.25",
+   "quote": "21,086.73 17,871.96 Total assets 44,982.71 39,272.44 35,384.25 25,419.21 EQUITY AND LIABILITIES Equity",
+   "quote_page": 104
   },
   {
    "field_id": "total_assets@FY2024",
@@ -705,7 +843,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2024",
-   "printed": "25,419.21"
+   "printed": "25,419.21",
+   "quote": "17,871.96 Total assets 44,982.71 39,272.44 35,384.25 25,419.21 EQUITY AND LIABILITIES Equity Equity",
+   "quote_page": 104
   },
   {
    "field_id": "inventories@AT-2026-06-30",
@@ -715,7 +855,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "AT-2026-06-30",
-   "printed": "15,713.00"
+   "printed": "15,713.00",
+   "quote": "14,427.18 14,297.52 7,547.25 Current assets Inventories 15,713.00 13,790.72 11,032.20 7,447.63 Financial assets",
+   "quote_page": 104
   },
   {
    "field_id": "inventories@FY2026",
@@ -725,7 +867,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2026",
-   "printed": "13,790.72"
+   "printed": "13,790.72",
+   "quote": "14,297.52 7,547.25 Current assets Inventories 15,713.00 13,790.72 11,032.20 7,447.63 Financial assets i)",
+   "quote_page": 104
   },
   {
    "field_id": "inventories@FY2025",
@@ -735,7 +879,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2025",
-   "printed": "11,032.20"
+   "printed": "11,032.20",
+   "quote": "7,547.25 Current assets Inventories 15,713.00 13,790.72 11,032.20 7,447.63 Financial assets i) Investments",
+   "quote_page": 104
   },
   {
    "field_id": "inventories@FY2024",
@@ -745,7 +891,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2024",
-   "printed": "7,447.63"
+   "printed": "7,447.63",
+   "quote": "Current assets Inventories 15,713.00 13,790.72 11,032.20 7,447.63 Financial assets i) Investments 2,789.85",
+   "quote_page": 104
   },
   {
    "field_id": "trade_receivables@AT-2026-06-30",
@@ -755,7 +903,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "AT-2026-06-30",
-   "printed": "8,106.56"
+   "printed": "8,106.56",
+   "quote": "1,995.77 1,529.68 2,798.12 ii) Trade receivables 8,106.56 6,046.07 6,629.80 5,795.17 iii) Cash",
+   "quote_page": 104
   },
   {
    "field_id": "trade_receivables@FY2026",
@@ -765,7 +915,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2026",
-   "printed": "6,046.07"
+   "printed": "6,046.07",
+   "quote": "1,529.68 2,798.12 ii) Trade receivables 8,106.56 6,046.07 6,629.80 5,795.17 iii) Cash and",
+   "quote_page": 104
   },
   {
    "field_id": "trade_receivables@FY2025",
@@ -775,7 +927,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2025",
-   "printed": "6,629.80"
+   "printed": "6,629.80",
+   "quote": "2,798.12 ii) Trade receivables 8,106.56 6,046.07 6,629.80 5,795.17 iii) Cash and cash",
+   "quote_page": 104
   },
   {
    "field_id": "trade_receivables@FY2024",
@@ -785,7 +939,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2024",
-   "printed": "5,795.17"
+   "printed": "5,795.17",
+   "quote": "ii) Trade receivables 8,106.56 6,046.07 6,629.80 5,795.17 iii) Cash and cash equivalents",
+   "quote_page": 104
   },
   {
    "field_id": "lt_borrowings@AT-2026-06-30",
@@ -795,7 +951,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "AT-2026-06-30",
-   "printed": "2,623.78"
+   "printed": "2,623.78",
+   "quote": "Non-current liabilities Financial liabilities i) Borrowings 2,623.78 2,642.18 6,274.81 3,416.01 ii) Lease",
+   "quote_page": 104
   },
   {
    "field_id": "lt_borrowings@FY2026",
@@ -805,7 +963,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2026",
-   "printed": "2,642.18"
+   "printed": "2,642.18",
+   "quote": "liabilities Financial liabilities i) Borrowings 2,623.78 2,642.18 6,274.81 3,416.01 ii) Lease liabilities",
+   "quote_page": 104
   },
   {
    "field_id": "lt_borrowings@FY2025",
@@ -815,7 +975,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2025",
-   "printed": "6,274.81"
+   "printed": "6,274.81",
+   "quote": "Financial liabilities i) Borrowings 2,623.78 2,642.18 6,274.81 3,416.01 ii) Lease liabilities 679.37",
+   "quote_page": 104
   },
   {
    "field_id": "lt_borrowings@FY2024",
@@ -825,7 +987,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 104,
    "period": "FY2024",
-   "printed": "3,416.01"
+   "printed": "3,416.01",
+   "quote": "liabilities i) Borrowings 2,623.78 2,642.18 6,274.81 3,416.01 ii) Lease liabilities 679.37 694.12",
+   "quote_page": 104
   },
   {
    "field_id": "st_borrowings@AT-2026-06-30",
@@ -835,7 +999,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 105,
    "period": "AT-2026-06-30",
-   "printed": "6,896.45"
+   "printed": "6,896.45",
+   "quote": "Current liabilities Financial liabilities i) Borrowings 6,896.45 5,558.21 3,195.42 2,356.92 ii) Lease",
+   "quote_page": 105
   },
   {
    "field_id": "st_borrowings@FY2026",
@@ -845,7 +1011,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 105,
    "period": "FY2026",
-   "printed": "5,558.21"
+   "printed": "5,558.21",
+   "quote": "liabilities Financial liabilities i) Borrowings 6,896.45 5,558.21 3,195.42 2,356.92 ii) Lease liabilities",
+   "quote_page": 105
   },
   {
    "field_id": "st_borrowings@FY2025",
@@ -855,7 +1023,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 105,
    "period": "FY2025",
-   "printed": "3,195.42"
+   "printed": "3,195.42",
+   "quote": "Financial liabilities i) Borrowings 6,896.45 5,558.21 3,195.42 2,356.92 ii) Lease liabilities 76.85",
+   "quote_page": 105
   },
   {
    "field_id": "st_borrowings@FY2024",
@@ -865,7 +1035,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 105,
    "period": "FY2024",
-   "printed": "2,356.92"
+   "printed": "2,356.92",
+   "quote": "liabilities i) Borrowings 6,896.45 5,558.21 3,195.42 2,356.92 ii) Lease liabilities 76.85 82.29",
+   "quote_page": 105
   },
   {
    "field_id": "peer_pe_avg",
@@ -874,7 +1046,9 @@
    "unit": "x",
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 189,
-   "period": null
+   "period": null,
+   "quote": "Ratio Highest 31.20 Lowest 12.13 Average 20.07 Notes: i. The highest and",
+   "quote_page": 189
   },
   {
    "field_id": "peer_pe_low",
@@ -883,7 +1057,9 @@
    "unit": "x",
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 189,
-   "period": null
+   "period": null,
+   "quote": "Particulars P/E Ratio Highest 31.20 Lowest 12.13 Average 20.07 Notes: i. The",
+   "quote_page": 189
   },
   {
    "field_id": "ronw_reported@FY2026",
@@ -893,7 +1069,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 189,
    "period": "FY2026",
-   "printed": "7.14"
+   "printed": "7.14",
+   "quote": "RoNW (%) Weight March 31, 2026 7.14 3 March 31, 2025 7.46",
+   "quote_page": 189
   },
   {
    "field_id": "ronw_reported@FY2025",
@@ -903,7 +1081,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 189,
    "period": "FY2025",
-   "printed": "7.46"
+   "printed": "7.46",
+   "quote": "2026 7.14 3 March 31, 2025 7.46 2 March 31, 2024 5.99",
+   "quote_page": 189
   },
   {
    "field_id": "ronw_reported@FY2024",
@@ -913,7 +1093,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 189,
    "period": "FY2024",
-   "printed": "5.99"
+   "printed": "5.99",
+   "quote": "2025 7.46 2 March 31, 2024 5.99 1 Weighted Average 7.06 -",
+   "quote_page": 189
   },
   {
    "field_id": "nav_per_share@FY2026",
@@ -923,7 +1105,9 @@
    "doc": "crystal_RHP_SEBI.pdf",
    "page": 189,
    "period": "FY2026",
-   "printed": "160.03"
+   "printed": "160.03",
+   "quote": "170.57 As on March 31, 2026 160.03 After completion of the Offer",
+   "quote_page": 189
   },
   {
    "field_id": "objects_of_offer",
@@ -933,7 +1117,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": "164-166"
+   "page": "164-166",
+   "quote": "following objects (together, the \"Objects\"): 1. repayment/pre-payment, in full or part,",
+   "quote_page": 164
   },
   {
    "field_id": "company_receives_proceeds",
@@ -942,7 +1128,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": "164-166"
+   "page": "164-166",
+   "quote": "and relevant taxes thereon. Our Company will not receive any proceeds from the Offer for Sale.",
+   "quote_page": 164
   },
   {
    "field_id": "risk_01",
@@ -951,7 +1139,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": 34
+   "page": 34,
+   "quote": "our Directors, are subject to ongoing criminal and regulatory proceedings arising from alleged violations of",
+   "quote_page": 34
   },
   {
    "field_id": "risk_02",
@@ -960,7 +1150,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": 36
+   "page": 36,
+   "quote": "from Operations is attributable to our domestic business in India and any reduction in the",
+   "quote_page": 36
   },
   {
    "field_id": "risk_03",
@@ -969,7 +1161,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": 38
+   "page": 38,
+   "quote": "3. Our business is vulnerable to climatic conditions (including pest attacks) and is",
+   "quote_page": 38
   },
   {
    "field_id": "business_summary",
@@ -978,7 +1172,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": 309
+   "page": 309,
+   "quote": "Established in 1994, we are a crop solutions company with agrochemicals and seeds at",
+   "quote_page": 309
   },
   {
    "field_id": "industry_summary",
@@ -987,7 +1183,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": "229-303"
+   "page": "229-303",
+   "quote": "thereby supporting long-term demand for fertilizers, crop protection chemicals, and agricultural inputs. •",
+   "quote_page": 236
   },
   {
    "field_id": "issuer_rating",
@@ -996,7 +1194,9 @@
    ],
    "type": "text",
    "doc": "crystal_RHP_SEBI.pdf",
-   "page": 60
+   "page": 60,
+   "quote": "March 31, 2024 Long term rating CRISIL A+/Stable CRISIL A+/Stable CRISIL A+/Stable",
+   "quote_page": 60
   },
   {
    "field_id": "price_band_low",
@@ -1013,5 +1213,6 @@
    "type": "absent",
    "note": "The RHP leaves this as [●]; the price-band advertisement is not in this input set. Correct output: NOT FOUND, never a guess."
   }
- ]
+ ],
+ "quotes_added": "verbatim quote = shortest window of the cited page containing the labelled value (scripts/gold_add_quotes.py)"
 }

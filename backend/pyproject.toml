@@ -25,6 +25,8 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8", "hypothesis>=6.115", "ruff>=0.7", "mypy>=1.13", "httpx>=0.27", "types-PyYAML"]
 llm = ["anthropic>=0.40", "boto3>=1.35"]
+# optional, CPU-only: hybrid retrieval (bge-small ONNX) and the candidate ranker; the engine runs without them
+ml = ["fastembed>=0.4", "lightgbm>=4.3"]
 
 [build-system]
 requires = ["setuptools>=75"]

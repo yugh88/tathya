@@ -1,0 +1,6 @@
+# Corpus deal (see data/splits.json for its split). Overrides the `deal` block of config/tathya.yaml.
+deal:
+  id: SHYAMDHANI-2025
+  issuer: Shyam Dhani Industries Limited
+  board: sme
+  as_of: "2025-12-19"   # anchor bidding day as printed on the RHP cover, before bid open (22-Dec-2025)

@@ -20,7 +20,9 @@
    ],
    "type": "text",
    "doc": "icel_RHP_NSE.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "and 32 of Companies Act, 2013 IC ELECTRICALS COMPANY LIMITED (\"Formerly known as \"IC Electricals",
+   "quote_page": 1
   },
   {
    "field_id": "cin",
@@ -29,7 +31,9 @@
    ],
    "type": "text",
    "doc": "icel_RHP_NSE.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "\"IC Electricals Company Private Limited\") CIN: U31909DL2005PLC139412 REGISTERED OFFICE CORPORATE OFFICE CONTACT",
+   "quote_page": 1
   },
   {
    "field_id": "promoters",
@@ -38,7 +42,9 @@
    ],
    "type": "text",
    "doc": "icel_RHP_NSE.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "OF PROMOTER(S) OF THE COMPANY MR. SUNIL KUMAR VERMA, MRS. RENU VERMA, MS.",
+   "quote_page": 1
   },
   {
    "field_id": "issue_type",
@@ -47,7 +53,9 @@
    ],
    "type": "text",
    "doc": "icel_RHP_NSE.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "Prospectus Date: June 26, 2026 100% Book Building Offer Please read Section",
+   "quote_page": 1
   },
   {
    "field_id": "face_value",
@@ -56,7 +64,9 @@
    "unit": "INR/share",
    "doc": "icel_RHP_NSE.pdf",
    "page": 1,
-   "period": null
+   "period": null,
+   "quote": "Herring Prospectus Date: June 26, 2026 100% Book Building Offer Please",
+   "quote_page": 1
   },
   {
    "field_id": "ofs_shares",
@@ -65,7 +75,9 @@
    "unit": "shares",
    "doc": "icel_RHP_NSE.pdf",
    "page": 1,
-   "period": null
+   "period": null,
+   "quote": "Herring Prospectus Date: June 26, 2026 100% Book Building Offer",
+   "quote_page": 1
   },
   {
    "field_id": "fresh_issue_shares",
@@ -75,7 +87,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 1,
    "period": null,
-   "printed": "48,39,600"
+   "printed": "48,39,600",
+   "quote": "SIZE ELIGIBILITY Fresh Issue Up to 48,39,600 Equity Shares of face value",
+   "quote_page": 1
   },
   {
    "field_id": "promoter_ofs_row_01",
@@ -91,7 +105,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 110,
    "period": null,
-   "printed": "1,34,22,000"
+   "printed": "1,34,22,000",
+   "quote": "Paid-Up Share Capital before the Issue 1,34,22,000 Equity Shares of Rs.10/- each",
+   "quote_page": 110
   },
   {
    "field_id": "post_offer_shares",
@@ -102,7 +118,9 @@
    "page": 110,
    "period": null,
    "printed": "1,82,61,600",
-   "note": "Fixed share count, so the post-issue figure is stated even though the price is [●]."
+   "note": "Fixed share count, so the post-issue figure is stated even though the price is [●].",
+   "quote": "Paid-up Share Capital after the Issue* 1,82,61,600 Equity Shares of Rs. 10/-",
+   "quote_page": 110
   },
   {
    "field_id": "promoter_group_pre_shares",
@@ -112,7 +130,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 118,
    "period": null,
-   "printed": "1,11,29,100"
+   "printed": "1,11,29,100",
+   "quote": "(A) Promoters and Promoter Group 10 1,11,29,100 - - 1,11,29,100 82.92% 1,11,29,100",
+   "quote_page": 118
   },
   {
    "field_id": "qib_portion_pct",
@@ -122,7 +142,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 2,
    "period": null,
-   "note": "SME: not more than 50% of the Net Issue to QIBs."
+   "note": "SME: not more than 50% of the Net Issue to QIBs.",
+   "quote": "-110025, India, Tel: +91 11 49050732/49050733 Tel: 011-41613270/3271; Fax: N.A.;",
+   "quote_page": 2
   },
   {
    "field_id": "nii_portion_pct",
@@ -131,7 +153,9 @@
    "unit": "%",
    "doc": "icel_RHP_NSE.pdf",
    "page": 2,
-   "period": null
+   "period": null,
+   "quote": "of the company is situated at 156 DSIDC Okhla INDL Area",
+   "quote_page": 2
   },
   {
    "field_id": "rii_portion_pct",
@@ -141,7 +165,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 2,
    "period": null,
-   "note": "Called 'Individual Investors who applies for minimum application size'."
+   "note": "Called 'Individual Investors who applies for minimum application size'.",
+   "quote": "Non-Institutional Investors and not less than 35.00% of the Net Offer",
+   "quote_page": 2
   },
   {
    "field_id": "listing_exchanges",
@@ -151,7 +177,9 @@
    ],
    "type": "text",
    "doc": "icel_RHP_NSE.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "proposed to be listed on the Emerge Platform of National Stock Exchange",
+   "quote_page": 1
   },
   {
    "field_id": "brlms",
@@ -160,7 +188,9 @@
    ],
    "type": "text",
    "doc": "icel_RHP_NSE.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "THE ISSUE REGISTRAR TO THE ISSUE NEXGEN FINANCIAL SOLUTIONS PRIVATE LIMITED SKYLINE FINANCIAL SERVICES",
+   "quote_page": 1
   },
   {
    "field_id": "registrar",
@@ -169,7 +199,9 @@
    ],
    "type": "text",
    "doc": "icel_RHP_NSE.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "ISSUE NEXGEN FINANCIAL SOLUTIONS PRIVATE LIMITED SKYLINE FINANCIAL SERVICES PRIVATE LIMITED Address: 709, Madhuban",
+   "quote_page": 1
   },
   {
    "field_id": "anchor_bid_date",
@@ -178,7 +210,9 @@
    ],
    "type": "text",
    "doc": "icel_RHP_NSE.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "PERIOD Anchor Bid opens on(1) : July 02, 2026* Bid/ Issue open on:",
+   "quote_page": 1
   },
   {
    "field_id": "bid_open_date",
@@ -187,7 +221,9 @@
    ],
    "type": "text",
    "doc": "icel_RHP_NSE.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "02, 2026* Bid/ Issue open on: July 03, 2026 Bid/ Issue Closes on(2)(3) :",
+   "quote_page": 1
   },
   {
    "field_id": "bid_close_date",
@@ -196,7 +232,9 @@
    ],
    "type": "text",
    "doc": "icel_RHP_NSE.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "2026 Bid/ Issue Closes on(2)(3) : July 07, 2026 *Subject to Finalization of Basis",
+   "quote_page": 1
   },
   {
    "field_id": "revenue_ops@FY2026",
@@ -206,7 +244,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2026",
-   "printed": "14,304.15"
+   "printed": "14,304.15",
+   "quote": "23-24 I. Revenue from operations 19 14,304.15 12,188.59 9,924.92 II. Other income",
+   "quote_page": 87
   },
   {
    "field_id": "revenue_ops@FY2025",
@@ -216,7 +256,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2025",
-   "printed": "12,188.59"
+   "printed": "12,188.59",
+   "quote": "I. Revenue from operations 19 14,304.15 12,188.59 9,924.92 II. Other income 20",
+   "quote_page": 87
   },
   {
    "field_id": "revenue_ops@FY2024",
@@ -226,7 +268,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2024",
-   "printed": "9,924.92"
+   "printed": "9,924.92",
+   "quote": "Revenue from operations 19 14,304.15 12,188.59 9,924.92 II. Other income 20 77.02",
+   "quote_page": 87
   },
   {
    "field_id": "other_income@FY2026",
@@ -236,7 +280,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2026",
-   "printed": "77.02"
+   "printed": "77.02",
+   "quote": "12,188.59 9,924.92 II. Other income 20 77.02 50.29 49.94 III. Total Income",
+   "quote_page": 87
   },
   {
    "field_id": "other_income@FY2025",
@@ -246,7 +292,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2025",
-   "printed": "50.29"
+   "printed": "50.29",
+   "quote": "9,924.92 II. Other income 20 77.02 50.29 49.94 III. Total Income 14,381.17",
+   "quote_page": 87
   },
   {
    "field_id": "other_income@FY2024",
@@ -256,7 +304,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2024",
-   "printed": "49.94"
+   "printed": "49.94",
+   "quote": "II. Other income 20 77.02 50.29 49.94 III. Total Income 14,381.17 12,238.88",
+   "quote_page": 87
   },
   {
    "field_id": "total_income@FY2026",
@@ -266,7 +316,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2026",
-   "printed": "14,381.17"
+   "printed": "14,381.17",
+   "quote": "77.02 50.29 49.94 III. Total Income 14,381.17 12,238.88 9,974.85 Expenses: Consumption of",
+   "quote_page": 87
   },
   {
    "field_id": "total_income@FY2025",
@@ -276,7 +328,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2025",
-   "printed": "12,238.88"
+   "printed": "12,238.88",
+   "quote": "50.29 49.94 III. Total Income 14,381.17 12,238.88 9,974.85 Expenses: Consumption of Material",
+   "quote_page": 87
   },
   {
    "field_id": "total_income@FY2024",
@@ -286,7 +340,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2024",
-   "printed": "9,974.85"
+   "printed": "9,974.85",
+   "quote": "49.94 III. Total Income 14,381.17 12,238.88 9,974.85 Expenses: Consumption of Material 21",
+   "quote_page": 87
   },
   {
    "field_id": "finance_costs@FY2026",
@@ -296,7 +352,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2026",
-   "printed": "808.06"
+   "printed": "808.06",
+   "quote": "1,227.68 991.31 1,001.94 Finance costs 25 808.06 696.12 697.26 Depreciation and amortization",
+   "quote_page": 87
   },
   {
    "field_id": "finance_costs@FY2025",
@@ -306,7 +364,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2025",
-   "printed": "696.12"
+   "printed": "696.12",
+   "quote": "991.31 1,001.94 Finance costs 25 808.06 696.12 697.26 Depreciation and amortization expenses",
+   "quote_page": 87
   },
   {
    "field_id": "finance_costs@FY2024",
@@ -316,7 +376,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2024",
-   "printed": "697.26"
+   "printed": "697.26",
+   "quote": "1,001.94 Finance costs 25 808.06 696.12 697.26 Depreciation and amortization expenses 10",
+   "quote_page": 87
   },
   {
    "field_id": "dep_amort@FY2026",
@@ -326,7 +388,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2026",
-   "printed": "77.97"
+   "printed": "77.97",
+   "quote": "697.26 Depreciation and amortization expenses 10 77.97 46.78 45.48 Other expenses 26",
+   "quote_page": 87
   },
   {
    "field_id": "dep_amort@FY2025",
@@ -336,7 +400,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2025",
-   "printed": "46.78"
+   "printed": "46.78",
+   "quote": "Depreciation and amortization expenses 10 77.97 46.78 45.48 Other expenses 26 884.17",
+   "quote_page": 87
   },
   {
    "field_id": "dep_amort@FY2024",
@@ -346,7 +412,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2024",
-   "printed": "45.48"
+   "printed": "45.48",
+   "quote": "and amortization expenses 10 77.97 46.78 45.48 Other expenses 26 884.17 631.72",
+   "quote_page": 87
   },
   {
    "field_id": "total_expenses@FY2026",
@@ -356,7 +424,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2026",
-   "printed": "12,488.49"
+   "printed": "12,488.49",
+   "quote": "884.17 631.72 641.87 IV. Total expenses 12,488.49 10,974.68 9,372.04 V. Profit before",
+   "quote_page": 87
   },
   {
    "field_id": "total_expenses@FY2025",
@@ -366,7 +436,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2025",
-   "printed": "10,974.68"
+   "printed": "10,974.68",
+   "quote": "631.72 641.87 IV. Total expenses 12,488.49 10,974.68 9,372.04 V. Profit before exceptional",
+   "quote_page": 87
   },
   {
    "field_id": "total_expenses@FY2024",
@@ -376,7 +448,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2024",
-   "printed": "9,372.04"
+   "printed": "9,372.04",
+   "quote": "641.87 IV. Total expenses 12,488.49 10,974.68 9,372.04 V. Profit before exceptional and",
+   "quote_page": 87
   },
   {
    "field_id": "pbt@FY2026",
@@ -386,7 +460,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2026",
-   "printed": "1,892.68"
+   "printed": "1,892.68",
+   "quote": "and extraordinary items and tax (III-IV) 1,892.68 1,264.20 602.81 VI. Exceptional items",
+   "quote_page": 87
   },
   {
    "field_id": "pbt@FY2025",
@@ -396,7 +472,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2025",
-   "printed": "1,264.20"
+   "printed": "1,264.20",
+   "quote": "extraordinary items and tax (III-IV) 1,892.68 1,264.20 602.81 VI. Exceptional items -",
+   "quote_page": 87
   },
   {
    "field_id": "pbt@FY2024",
@@ -406,7 +484,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2024",
-   "printed": "602.81"
+   "printed": "602.81",
+   "quote": "items and tax (III-IV) 1,892.68 1,264.20 602.81 VI. Exceptional items - -",
+   "quote_page": 87
   },
   {
    "field_id": "pat@FY2026",
@@ -416,7 +496,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2026",
-   "printed": "1,409.90"
+   "printed": "1,409.90",
+   "quote": "year (Before adjusting of minority interest) 1,409.90 941.49 462.26 Adjustment of minority",
+   "quote_page": 87
   },
   {
    "field_id": "pat@FY2025",
@@ -426,7 +508,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2025",
-   "printed": "941.49"
+   "printed": "941.49",
+   "quote": "(Before adjusting of minority interest) 1,409.90 941.49 462.26 Adjustment of minority Interest",
+   "quote_page": 87
   },
   {
    "field_id": "pat@FY2024",
@@ -436,7 +520,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2024",
-   "printed": "462.26"
+   "printed": "462.26",
+   "quote": "adjusting of minority interest) 1,409.90 941.49 462.26 Adjustment of minority Interest 2.28",
+   "quote_page": 87
   },
   {
    "field_id": "eps_basic@FY2026",
@@ -446,7 +532,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2026",
-   "printed": "10.49"
+   "printed": "10.49",
+   "quote": "Earning Per Share (in Rs.) 27 10.49 7.28 3.92 Diluted Earning Per",
+   "quote_page": 87
   },
   {
    "field_id": "eps_basic@FY2025",
@@ -456,7 +544,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2025",
-   "printed": "7.28"
+   "printed": "7.28",
+   "quote": "Per Share (in Rs.) 27 10.49 7.28 3.92 Diluted Earning Per Share",
+   "quote_page": 87
   },
   {
    "field_id": "eps_basic@FY2024",
@@ -466,7 +556,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2024",
-   "printed": "3.92"
+   "printed": "3.92",
+   "quote": "Share (in Rs.) 27 10.49 7.28 3.92 Diluted Earning Per Share (in",
+   "quote_page": 87
   },
   {
    "field_id": "eps_diluted@FY2026",
@@ -476,7 +568,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2026",
-   "printed": "10.49"
+   "printed": "10.49",
+   "quote": "Earning Per Share (in Rs.) 27 10.49 7.28 3.92 Diluted Earning Per",
+   "quote_page": 87
   },
   {
    "field_id": "eps_diluted@FY2025",
@@ -486,7 +580,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2025",
-   "printed": "7.28"
+   "printed": "7.28",
+   "quote": "Per Share (in Rs.) 27 10.49 7.28 3.92 Diluted Earning Per Share",
+   "quote_page": 87
   },
   {
    "field_id": "eps_diluted@FY2024",
@@ -496,7 +592,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 87,
    "period": "FY2024",
-   "printed": "3.92"
+   "printed": "3.92",
+   "quote": "Share (in Rs.) 27 10.49 7.28 3.92 Diluted Earning Per Share (in",
+   "quote_page": 87
   },
   {
    "field_id": "total_equity@FY2026",
@@ -506,7 +604,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2026",
-   "printed": "6,361.81"
+   "printed": "6,361.81",
+   "quote": "and surplus 3 5,019.61 3,611.98 2,710.63 6,361.81 4,954.18 3,095.63 Minority Interest 36.73",
+   "quote_page": 86
   },
   {
    "field_id": "total_equity@FY2025",
@@ -516,7 +616,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2025",
-   "printed": "4,954.18"
+   "printed": "4,954.18",
+   "quote": "surplus 3 5,019.61 3,611.98 2,710.63 6,361.81 4,954.18 3,095.63 Minority Interest 36.73 34.47",
+   "quote_page": 86
   },
   {
    "field_id": "total_equity@FY2024",
@@ -526,7 +628,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2024",
-   "printed": "3,095.63"
+   "printed": "3,095.63",
+   "quote": "3 5,019.61 3,611.98 2,710.63 6,361.81 4,954.18 3,095.63 Minority Interest 36.73 34.47 30.03",
+   "quote_page": 86
   },
   {
    "field_id": "cash@FY2026",
@@ -536,7 +640,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2026",
-   "printed": "39.94"
+   "printed": "39.94",
+   "quote": "3,575.10 Cash and cash equivalents 16 39.94 53.70 22.38",
+   "quote_page": 86
   },
   {
    "field_id": "cash@FY2025",
@@ -546,7 +652,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2025",
-   "printed": "53.70"
+   "printed": "53.70",
+   "quote": "Cash and cash equivalents 16 39.94 53.70 22.38",
+   "quote_page": 86
   },
   {
    "field_id": "cash@FY2024",
@@ -556,7 +664,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2024",
-   "printed": "22.38"
+   "printed": "22.38",
+   "quote": "and cash equivalents 16 39.94 53.70 22.38",
+   "quote_page": 86
   },
   {
    "field_id": "total_assets@FY2026",
@@ -566,7 +676,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2026",
-   "printed": "19,344.45"
+   "printed": "19,344.45",
+   "quote": "318.10 162.39 12,626.82 10,743.26 10,889.97 TOTAL 19,344.45 16,004.21 14,389.14 ASSETS Non-current assets",
+   "quote_page": 86
   },
   {
    "field_id": "total_assets@FY2025",
@@ -576,7 +688,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2025",
-   "printed": "16,004.21"
+   "printed": "16,004.21",
+   "quote": "162.39 12,626.82 10,743.26 10,889.97 TOTAL 19,344.45 16,004.21 14,389.14 ASSETS Non-current assets Property,",
+   "quote_page": 86
   },
   {
    "field_id": "total_assets@FY2024",
@@ -586,7 +700,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2024",
-   "printed": "14,389.14"
+   "printed": "14,389.14",
+   "quote": "12,626.82 10,743.26 10,889.97 TOTAL 19,344.45 16,004.21 14,389.14 ASSETS Non-current assets Property, Plant",
+   "quote_page": 86
   },
   {
    "field_id": "inventories@FY2026",
@@ -596,7 +712,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2026",
-   "printed": "9,770.90"
+   "printed": "9,770.90",
+   "quote": "investments - - - Inventories 14 9,770.90 8,559.67 7,561.50 Trade receivables 15",
+   "quote_page": 86
   },
   {
    "field_id": "inventories@FY2025",
@@ -606,7 +724,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2025",
-   "printed": "8,559.67"
+   "printed": "8,559.67",
+   "quote": "- - - Inventories 14 9,770.90 8,559.67 7,561.50 Trade receivables 15 3,545.58",
+   "quote_page": 86
   },
   {
    "field_id": "inventories@FY2024",
@@ -616,7 +736,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2024",
-   "printed": "7,561.50"
+   "printed": "7,561.50",
+   "quote": "- - Inventories 14 9,770.90 8,559.67 7,561.50 Trade receivables 15 3,545.58 2,767.08",
+   "quote_page": 86
   },
   {
    "field_id": "trade_receivables@FY2026",
@@ -626,7 +748,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2026",
-   "printed": "3,545.58"
+   "printed": "3,545.58",
+   "quote": "9,770.90 8,559.67 7,561.50 Trade receivables 15 3,545.58 2,767.08 3,575.10 Cash and cash",
+   "quote_page": 86
   },
   {
    "field_id": "trade_receivables@FY2025",
@@ -636,7 +760,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2025",
-   "printed": "2,767.08"
+   "printed": "2,767.08",
+   "quote": "8,559.67 7,561.50 Trade receivables 15 3,545.58 2,767.08 3,575.10 Cash and cash equivalents",
+   "quote_page": 86
   },
   {
    "field_id": "trade_receivables@FY2024",
@@ -646,7 +772,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2024",
-   "printed": "3,575.10"
+   "printed": "3,575.10",
+   "quote": "7,561.50 Trade receivables 15 3,545.58 2,767.08 3,575.10 Cash and cash equivalents 16",
+   "quote_page": 86
   },
   {
    "field_id": "lt_borrowings@FY2026",
@@ -656,7 +784,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2026",
-   "printed": "230.73"
+   "printed": "230.73",
+   "quote": "30.03 Non-current liabilities Long-term borrowings 4 230.73 191.67 300.70 Deferred tax liabilities",
+   "quote_page": 86
   },
   {
    "field_id": "lt_borrowings@FY2025",
@@ -666,7 +796,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2025",
-   "printed": "191.67"
+   "printed": "191.67",
+   "quote": "Non-current liabilities Long-term borrowings 4 230.73 191.67 300.70 Deferred tax liabilities (Net)",
+   "quote_page": 86
   },
   {
    "field_id": "lt_borrowings@FY2024",
@@ -676,7 +808,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2024",
-   "printed": "300.70"
+   "printed": "300.70",
+   "quote": "liabilities Long-term borrowings 4 230.73 191.67 300.70 Deferred tax liabilities (Net) -",
+   "quote_page": 86
   },
   {
    "field_id": "st_borrowings@FY2026",
@@ -686,7 +820,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2026",
-   "printed": "7,311.72"
+   "printed": "7,311.72",
+   "quote": "373.51 Current liabilities Short-term borrowings 6 7,311.72 5,387.27 4,480.43 Trade payables 7",
+   "quote_page": 86
   },
   {
    "field_id": "st_borrowings@FY2025",
@@ -696,7 +832,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2025",
-   "printed": "5,387.27"
+   "printed": "5,387.27",
+   "quote": "Current liabilities Short-term borrowings 6 7,311.72 5,387.27 4,480.43 Trade payables 7 a)",
+   "quote_page": 86
   },
   {
    "field_id": "st_borrowings@FY2024",
@@ -706,7 +844,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 86,
    "period": "FY2024",
-   "printed": "4,480.43"
+   "printed": "4,480.43",
+   "quote": "liabilities Short-term borrowings 6 7,311.72 5,387.27 4,480.43 Trade payables 7 a) -",
+   "quote_page": 86
   },
   {
    "field_id": "peer_pe_avg",
@@ -716,7 +856,9 @@
    "doc": "icel_RHP_NSE.pdf",
    "page": 141,
    "period": null,
-   "note": "Industry P/E: one peer (Hind Rectifiers); highest = lowest = average."
+   "note": "Industry P/E: one peer (Hind Rectifiers); highest = lowest = average.",
+   "quote": "as restated [●] Industry P/E Highest 99.50 Lowest 99.50 Average 99.50 4.",
+   "quote_page": 141
   },
   {
    "field_id": "peer_pe_low",
@@ -725,7 +867,9 @@
    "unit": "x",
    "doc": "icel_RHP_NSE.pdf",
    "page": 141,
-   "period": null
+   "period": null,
+   "quote": "as restated [●] Industry P/E Highest 99.50 Lowest 99.50 Average 99.50 4.",
+   "quote_page": 141
   },
   {
    "field_id": "ronw_reported@FY2026",
@@ -736,7 +880,9 @@
    "page": 141,
    "period": "FY2026",
    "printed": "24.88",
-   "note": "Consolidated basis (the statements used are consolidated)."
+   "note": "Consolidated basis (the statements used are consolidated).",
+   "quote": "on Net Worth (%) Weight 2025-26 24.88% 3 2024-25 23.28% 2",
+   "quote_page": 141
   },
   {
    "field_id": "ronw_reported@FY2025",
@@ -747,7 +893,9 @@
    "page": 141,
    "period": "FY2025",
    "printed": "23.28",
-   "note": "Consolidated basis (the statements used are consolidated)."
+   "note": "Consolidated basis (the statements used are consolidated).",
+   "quote": "(%) Weight 2025-26 24.88% 3 2024-25 23.28% 2 2023-24 15.79% 1",
+   "quote_page": 141
   },
   {
    "field_id": "ronw_reported@FY2024",
@@ -758,7 +906,9 @@
    "page": 141,
    "period": "FY2024",
    "printed": "15.79",
-   "note": "Consolidated basis (the statements used are consolidated)."
+   "note": "Consolidated basis (the statements used are consolidated).",
+   "quote": "24.88% 3 2024-25 23.28% 2 2023-24 15.79% 1 Weighted Average RONW",
+   "quote_page": 141
   },
   {
    "field_id": "nav_per_share@FY2026",
@@ -769,7 +919,9 @@
    "page": 142,
    "period": "FY2026",
    "printed": "47.40",
-   "note": "Consolidated NAV."
+   "note": "Consolidated NAV.",
+   "quote": "Asset Value (NAV) in Rs. 2025-26 47.40 2024-25 36.91 2023-24 80.41 NAV",
+   "quote_page": 142
   },
   {
    "field_id": "objects_of_offer",
@@ -779,7 +931,9 @@
    ],
    "type": "text",
    "doc": "icel_RHP_NSE.pdf",
-   "page": 130
+   "page": 130,
+   "quote": "Issue are: - 1. Funding the working capital requirements of our Company. 2.",
+   "quote_page": 130
   },
   {
    "field_id": "company_receives_proceeds",
@@ -788,7 +942,9 @@
    ],
    "type": "text",
    "doc": "icel_RHP_NSE.pdf",
-   "page": 130
+   "page": 130,
+   "quote": "expenditure. We intend to utilize the proceeds of the Fresh Issue, in the manner set",
+   "quote_page": 130
   },
   {
    "field_id": "risk_01",
@@ -797,7 +953,9 @@
    ],
    "type": "text",
    "doc": "icel_RHP_NSE.pdf",
-   "page": 26
+   "page": 26,
+   "quote": "dependent on contracts awarded by the Ministry of Railways and its affiliated entities, and",
+   "quote_page": 26
   },
   {
    "field_id": "risk_02",
@@ -806,7 +964,9 @@
    ],
    "type": "text",
    "doc": "icel_RHP_NSE.pdf",
-   "page": 27
+   "page": 27,
+   "quote": "2. Our Company operates in a competitive industry, and increasing competition may",
+   "quote_page": 27
   },
   {
    "field_id": "risk_03",
@@ -815,7 +975,9 @@
    ],
    "type": "text",
    "doc": "icel_RHP_NSE.pdf",
-   "page": 27
+   "page": 27,
+   "quote": "3. Risk of the Company Being Blacklisted by Government Authorities A significant",
+   "quote_page": 27
   },
   {
    "field_id": "business_summary",
@@ -824,7 +986,9 @@
    ],
    "type": "text",
    "doc": "icel_RHP_NSE.pdf",
-   "page": 210
+   "page": 210,
+   "quote": "in the business of manufacturing of electronic equipment for Railways Application. Our company provide advanced",
+   "quote_page": 210
   },
   {
    "field_id": "industry_summary",
@@ -834,7 +998,9 @@
    "type": "text",
    "doc": "icel_RHP_NSE.pdf",
    "page": "154-209",
-   "note": "The D&B chapter gives no market size or CAGR; it describes Indian Railways electrification, rolling-stock production and capex."
+   "note": "The D&B chapter gives no market size or CAGR; it describes Indian Railways electrification, rolling-stock production and capex.",
+   "quote": "on Electrical & Electronic Components (Railways)\" dated January 29, 2026",
+   "quote_page": 154
   },
   {
    "field_id": "issuer_rating",
@@ -860,5 +1026,6 @@
    "type": "absent",
    "note": "[●] in the RHP; price-band advertisement not in this input set."
   }
- ]
+ ],
+ "quotes_added": "verbatim quote = shortest window of the cited page containing the labelled value (scripts/gold_add_quotes.py)"
 }

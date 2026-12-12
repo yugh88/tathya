@@ -13,7 +13,9 @@
    ],
    "type": "text",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "Act, 2013 100% Book Built Offer TONBO IMAGING INDIA LIMITED CORPORATE IDENTITY NUMBER: U26700KA2003PLC033043 REGISTERED",
+   "quote_page": 1
   },
   {
    "field_id": "cin",
@@ -22,7 +24,9 @@
    ],
    "type": "text",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "IMAGING INDIA LIMITED CORPORATE IDENTITY NUMBER: U26700KA2003PLC033043 REGISTERED OFFICE CORPORATE OFFICE CONTACT",
+   "quote_page": 1
   },
   {
    "field_id": "promoters",
@@ -33,7 +37,9 @@
    ],
    "type": "text",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "compliance@tonboimaging. com www.tonboimaging. com OUR PROMOTERS: ANKIT KUMAR, ARVIND KONDANGI LAKSHMIKUMAR AND",
+   "quote_page": 1
   },
   {
    "field_id": "issue_type",
@@ -42,7 +48,9 @@
    ],
    "type": "text",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "of the Companies Act, 2013 100% Book Built Offer TONBO IMAGING INDIA LIMITED",
+   "quote_page": 1
   },
   {
    "field_id": "face_value",
@@ -51,7 +59,9 @@
    "unit": "INR/share",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 1,
-   "period": null
+   "period": null,
+   "quote": "RED HERRING PROSPECTUS Dated October 10, 2026 Please read Section 32",
+   "quote_page": 1
   },
   {
    "field_id": "ofs_shares",
@@ -60,7 +70,9 @@
    "unit": "shares",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 111,
-   "period": null
+   "period": null,
+   "quote": "OFFER(2) 1. Offer for Sale of 12,174,046 Equity Shares of face value",
+   "quote_page": 111
   },
   {
    "field_id": "fresh_issue_shares",
@@ -69,7 +81,9 @@
    "unit": "shares",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 1,
-   "period": null
+   "period": null,
+   "quote": "RED HERRING PROSPECTUS Dated October 10, 2026 Please read Section",
+   "quote_page": 1
   },
   {
    "field_id": "pre_offer_shares",
@@ -78,7 +92,9 @@
    "unit": "shares",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 111,
-   "period": null
+   "period": null,
+   "quote": "SHARE CAPITAL BEFORE THE OFFER 1. 57,282,100 Equity Shares of face value",
+   "quote_page": 111
   },
   {
    "field_id": "post_offer_shares",
@@ -87,7 +103,9 @@
    "unit": "shares",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 111,
-   "period": null
+   "period": null,
+   "quote": "SHARE CAPITAL BEFORE THE OFFER 1. 57,282,100 Equity Shares of face value",
+   "quote_page": 111
   },
   {
    "field_id": "employee_reservation_shares",
@@ -96,7 +114,9 @@
    "unit": "shares",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 111,
-   "period": null
+   "period": null,
+   "quote": "Employee Reservation Portion of up to 14,000 Equity Shares of face value",
+   "quote_page": 111
   },
   {
    "field_id": "promoter_ofs_row_01",
@@ -105,7 +125,9 @@
    "unit": "shares",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 1,
-   "period": null
+   "period": null,
+   "quote": "Lakshmikumar Promoter Selling Shareholder Up to 1,150,000 Equity Shares of face value",
+   "quote_page": 1
   },
   {
    "field_id": "promoter_ofs_row_02",
@@ -114,7 +136,9 @@
    "unit": "shares",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 1,
-   "period": null
+   "period": null,
+   "quote": "Kumar Promoter Selling Shareholder Up to 580,000 Equity Shares of face value",
+   "quote_page": 1
   },
   {
    "field_id": "promoter_ofs_row_03",
@@ -123,7 +147,9 @@
    "unit": "shares",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 1,
-   "period": null
+   "period": null,
+   "quote": "D'Souza Promoter Selling Shareholder Up to 230,000 Equity Shares of face value",
+   "quote_page": 1
   },
   {
    "field_id": "promoter_ofs_row_04",
@@ -132,7 +158,9 @@
    "unit": "shares",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 1,
-   "period": null
+   "period": null,
+   "quote": "Promoter Group Selling Shareholder Up to 339,700 Equity Shares of face value",
+   "quote_page": 1
   },
   {
    "field_id": "promoter_group_pre_shares",
@@ -141,7 +169,9 @@
    "unit": "shares",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 129,
-   "period": null
+   "period": null,
+   "quote": "(A) Promoters and Promoter Group 4 1,06,42,300 - - 1,06,42,300 18.57 1,06,42,30",
+   "quote_page": 129
   },
   {
    "field_id": "promoter_group_pre_pct",
@@ -150,7 +180,9 @@
    "unit": "%",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 129,
-   "period": null
+   "period": null,
+   "quote": "Group 4 1,06,42,300 - - 1,06,42,300 18.57 1,06,42,30 0 - 1,06,42,30 0",
+   "quote_page": 129
   },
   {
    "field_id": "public_pre_pct",
@@ -159,7 +191,9 @@
    "unit": "%",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 129,
-   "period": null
+   "period": null,
+   "quote": "Public 167 4,47,35,100 - - 4,47,35,100 78.10 4,47,35,10 0 - 4,47,35,10 0",
+   "quote_page": 129
   },
   {
    "field_id": "employee_trust_shares",
@@ -168,7 +202,9 @@
    "unit": "shares",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 129,
-   "period": null
+   "period": null,
+   "quote": "Shares held by Employee Trusts 1 19,04,700 - - 19,04,700 3.33 19,04,700",
+   "quote_page": 129
   },
   {
    "field_id": "qib_portion_pct",
@@ -177,7 +213,9 @@
    "unit": "%",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 3,
-   "period": null
+   "period": null,
+   "quote": "FOR SALE\") OF UP TO 1,150,000 EQUITY SHARES OF FACE",
+   "quote_page": 3
   },
   {
    "field_id": "nii_portion_pct",
@@ -186,7 +224,9 @@
    "unit": "%",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 3,
-   "period": null
+   "period": null,
+   "quote": "the Board of Directors dated August 15, 2025, and a Shareholders'",
+   "quote_page": 3
   },
   {
    "field_id": "rii_portion_pct",
@@ -195,7 +235,9 @@
    "unit": "%",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 3,
-   "period": null
+   "period": null,
+   "quote": "Karnataka, India Corporate Office: No. 235, 18th Main, 6th Block,",
+   "quote_page": 3
   },
   {
    "field_id": "anchor_pct_of_qib",
@@ -204,7 +246,9 @@
    "unit": "%",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 3,
-   "period": null
+   "period": null,
+   "quote": "Extension, Chikkayellappa Industrial Layout, Bengaluru 560 034, Karnataka, India Corporate Office:",
+   "quote_page": 3
   },
   {
    "field_id": "listing_exchanges",
@@ -214,7 +258,9 @@
    ],
    "type": "text",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "listed on the Stock Exchanges, being BSE Limited (\"BSE\") and National Stock",
+   "quote_page": 2
   },
   {
    "field_id": "brlms",
@@ -224,7 +270,9 @@
    ],
    "type": "text",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "MANAGERS CONTACT PERSON(S) TELEPHONE AND E-MAIL JM Financial Limited Prachee Dhuri Tel: +91 22",
+   "quote_page": 2
   },
   {
    "field_id": "registrar",
@@ -233,7 +281,9 @@
    ],
    "type": "text",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "REGISTRAR CONTACT PERSON TELEPHONE AND E-MAIL KFin Technologies Limited Williams R Tel: +91 40",
+   "quote_page": 2
   },
   {
    "field_id": "anchor_bid_date",
@@ -242,7 +292,9 @@
    ],
    "type": "text",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "PERIOD ANCHOR INVESTOR BIDDING DATE Wednesday, October 14, 2026 BID/OFFER OPENS ON Thursday, October",
+   "quote_page": 2
   },
   {
    "field_id": "bid_open_date",
@@ -251,7 +303,9 @@
    ],
    "type": "text",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "14, 2026 BID/OFFER OPENS ON Thursday, October 15, 2026 BID/OFFER CLOSES ON(1) Monday, October",
+   "quote_page": 2
   },
   {
    "field_id": "bid_close_date",
@@ -260,7 +314,9 @@
    ],
    "type": "text",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "15, 2026 BID/OFFER CLOSES ON(1) Monday, October 19, 2026 (1) UPI mandate end time",
+   "quote_page": 2
   },
   {
    "field_id": "revenue_ops@3M-2026-06-30",
@@ -269,7 +325,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "3M-2026-06-30"
+   "period": "3M-2026-06-30",
+   "quote": "2026 2025 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income",
+   "quote_page": 94
   },
   {
    "field_id": "revenue_ops@FY2026",
@@ -278,7 +336,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "2025 2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16",
+   "quote_page": 94
   },
   {
    "field_id": "revenue_ops@FY2025",
@@ -287,7 +347,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "2024 Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91",
+   "quote_page": 94
   },
   {
    "field_id": "revenue_ops@FY2024",
@@ -296,7 +358,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "Revenue from Operations 360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10",
+   "quote_page": 94
   },
   {
    "field_id": "other_income@3M-2026-06-30",
@@ -305,7 +369,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "3M-2026-06-30"
+   "period": "3M-2026-06-30",
+   "quote": "360.08 3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07 Total Income",
+   "quote_page": 94
   },
   {
    "field_id": "other_income@FY2026",
@@ -314,7 +380,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "3,626.48 4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07 Total Income 373.24",
+   "quote_page": 94
   },
   {
    "field_id": "other_income@FY2025",
@@ -323,7 +391,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "4,690.80 4,281.89 Other Income 13.16 72.91 53.10 37.07 Total Income 373.24 3,699.39",
+   "quote_page": 94
   },
   {
    "field_id": "other_income@FY2024",
@@ -332,7 +402,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "4,281.89 Other Income 13.16 72.91 53.10 37.07 Total Income 373.24 3,699.39 4,743.90",
+   "quote_page": 94
   },
   {
    "field_id": "total_income@3M-2026-06-30",
@@ -341,7 +413,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "3M-2026-06-30"
+   "period": "3M-2026-06-30",
+   "quote": "13.16 72.91 53.10 37.07 Total Income 373.24 3,699.39 4,743.90 4,318.96 Expenses Cost",
+   "quote_page": 94
   },
   {
    "field_id": "total_income@FY2026",
@@ -350,7 +424,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "72.91 53.10 37.07 Total Income 373.24 3,699.39 4,743.90 4,318.96 Expenses Cost of",
+   "quote_page": 94
   },
   {
    "field_id": "total_income@FY2025",
@@ -359,7 +435,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "53.10 37.07 Total Income 373.24 3,699.39 4,743.90 4,318.96 Expenses Cost of Materials",
+   "quote_page": 94
   },
   {
    "field_id": "total_income@FY2024",
@@ -368,7 +446,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "37.07 Total Income 373.24 3,699.39 4,743.90 4,318.96 Expenses Cost of Materials Consumed",
+   "quote_page": 94
   },
   {
    "field_id": "finance_costs@3M-2026-06-30",
@@ -377,7 +457,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "3M-2026-06-30"
+   "period": "3M-2026-06-30",
+   "quote": "155.94 495.83 444.35 130.55 Finance Costs 36.36 106.16 177.42 76.81 Depreciation and",
+   "quote_page": 94
   },
   {
    "field_id": "finance_costs@FY2026",
@@ -386,7 +468,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "495.83 444.35 130.55 Finance Costs 36.36 106.16 177.42 76.81 Depreciation and Amortisation",
+   "quote_page": 94
   },
   {
    "field_id": "finance_costs@FY2025",
@@ -395,7 +479,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "444.35 130.55 Finance Costs 36.36 106.16 177.42 76.81 Depreciation and Amortisation Expenses",
+   "quote_page": 94
   },
   {
    "field_id": "finance_costs@FY2024",
@@ -404,7 +490,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "130.55 Finance Costs 36.36 106.16 177.42 76.81 Depreciation and Amortisation Expenses 83.91",
+   "quote_page": 94
   },
   {
    "field_id": "dep_amort@3M-2026-06-30",
@@ -413,7 +501,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "3M-2026-06-30"
+   "period": "3M-2026-06-30",
+   "quote": "177.42 76.81 Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95 Other expenses",
+   "quote_page": 94
   },
   {
    "field_id": "dep_amort@FY2026",
@@ -422,7 +512,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "76.81 Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95 Other expenses 110.22",
+   "quote_page": 94
   },
   {
    "field_id": "dep_amort@FY2025",
@@ -431,7 +523,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "Depreciation and Amortisation Expenses 83.91 313.35 265.91 133.95 Other expenses 110.22 309.24",
+   "quote_page": 94
   },
   {
    "field_id": "dep_amort@FY2024",
@@ -440,7 +534,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "and Amortisation Expenses 83.91 313.35 265.91 133.95 Other expenses 110.22 309.24 809.70",
+   "quote_page": 94
   },
   {
    "field_id": "total_expenses@3M-2026-06-30",
@@ -449,7 +545,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "3M-2026-06-30"
+   "period": "3M-2026-06-30",
+   "quote": "110.22 309.24 809.70 828.80 Total expenses 610.72 2,999.80 3,743.49 3,369.41 Profit /",
+   "quote_page": 94
   },
   {
    "field_id": "total_expenses@FY2026",
@@ -458,7 +556,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "309.24 809.70 828.80 Total expenses 610.72 2,999.80 3,743.49 3,369.41 Profit / (Loss)",
+   "quote_page": 94
   },
   {
    "field_id": "total_expenses@FY2025",
@@ -467,7 +567,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "809.70 828.80 Total expenses 610.72 2,999.80 3,743.49 3,369.41 Profit / (Loss) before",
+   "quote_page": 94
   },
   {
    "field_id": "total_expenses@FY2024",
@@ -476,7 +578,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "828.80 Total expenses 610.72 2,999.80 3,743.49 3,369.41 Profit / (Loss) before exceptional",
+   "quote_page": 94
   },
   {
    "field_id": "pbt@3M-2026-06-30",
@@ -485,7 +589,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "3M-2026-06-30"
+   "period": "3M-2026-06-30",
+   "quote": "exceptional and extraordinary items and tax (237.48) 699.59 1,000.41 949.55 Exceptional items",
+   "quote_page": 94
   },
   {
    "field_id": "pbt@FY2026",
@@ -494,7 +600,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "and extraordinary items and tax (237.48) 699.59 1,000.41 949.55 Exceptional items -",
+   "quote_page": 94
   },
   {
    "field_id": "pbt@FY2025",
@@ -503,7 +611,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "Restated Profit before tax (237.48) 699.59 992.65 945.50 Tax expense Current tax",
+   "quote_page": 94
   },
   {
    "field_id": "pbt@FY2024",
@@ -512,7 +622,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "Profit before tax (237.48) 699.59 992.65 945.50 Tax expense Current tax -",
+   "quote_page": 94
   },
   {
    "field_id": "pat@3M-2026-06-30",
@@ -521,7 +633,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "3M-2026-06-30"
+   "period": "3M-2026-06-30",
+   "quote": "for the year, net of Tax (177.37) 508.80 727.57 685.43 Other Comprehensive",
+   "quote_page": 94
   },
   {
    "field_id": "pat@FY2026",
@@ -530,7 +644,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "the year, net of Tax (177.37) 508.80 727.57 685.43 Other Comprehensive Income",
+   "quote_page": 94
   },
   {
    "field_id": "pat@FY2025",
@@ -539,7 +655,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "year, net of Tax (177.37) 508.80 727.57 685.43 Other Comprehensive Income (i)",
+   "quote_page": 94
   },
   {
    "field_id": "pat@FY2024",
@@ -548,7 +666,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "net of Tax (177.37) 508.80 727.57 685.43 Other Comprehensive Income (i) Items",
+   "quote_page": 94
   },
   {
    "field_id": "eps_basic@3M-2026-06-30",
@@ -557,7 +677,9 @@
    "unit": "INR/share",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "3M-2026-06-30"
+   "period": "3M-2026-06-30",
+   "quote": "of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61 Diluted earnings",
+   "quote_page": 94
   },
   {
    "field_id": "eps_basic@FY2026",
@@ -566,7 +688,9 @@
    "unit": "INR/share",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61 Diluted earnings per",
+   "quote_page": 94
   },
   {
    "field_id": "eps_basic@FY2025",
@@ -575,7 +699,9 @@
    "unit": "INR/share",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "2 each) (in ₹) (3.20) 9.19 13.38 62.61 Diluted earnings per share",
+   "quote_page": 94
   },
   {
    "field_id": "eps_basic@FY2024",
@@ -584,7 +710,9 @@
    "unit": "INR/share",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "each) (in ₹) (3.20) 9.19 13.38 62.61 Diluted earnings per share (face",
+   "quote_page": 94
   },
   {
    "field_id": "eps_diluted@3M-2026-06-30",
@@ -593,7 +721,9 @@
    "unit": "INR/share",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "3M-2026-06-30"
+   "period": "3M-2026-06-30",
+   "quote": "of ₹ 2 each) (in ₹) (3.20) 9.19 13.38 62.61 Diluted earnings",
+   "quote_page": 94
   },
   {
    "field_id": "eps_diluted@FY2026",
@@ -602,7 +732,9 @@
    "unit": "INR/share",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "₹ 2 each) (in ₹) (3.20) 8.88 12.70 13.63",
+   "quote_page": 94
   },
   {
    "field_id": "eps_diluted@FY2025",
@@ -611,7 +743,9 @@
    "unit": "INR/share",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "2 each) (in ₹) (3.20) 8.88 12.70 13.63",
+   "quote_page": 94
   },
   {
    "field_id": "eps_diluted@FY2024",
@@ -620,7 +754,9 @@
    "unit": "INR/share",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 94,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "each) (in ₹) (3.20) 8.88 12.70 13.63",
+   "quote_page": 94
   },
   {
    "field_id": "total_equity@AT-2026-06-30",
@@ -629,7 +765,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "AT-2026-06-30"
+   "period": "AT-2026-06-30",
+   "quote": "- - - 608.44 Total Equity 5,385.37 5,531.59 4,901.38 2,301.30 Liabilities Non-Current",
+   "quote_page": 92
   },
   {
    "field_id": "total_equity@FY2026",
@@ -638,7 +776,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "- - 608.44 Total Equity 5,385.37 5,531.59 4,901.38 2,301.30 Liabilities Non-Current liabilities",
+   "quote_page": 92
   },
   {
    "field_id": "total_equity@FY2025",
@@ -647,7 +787,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "- 608.44 Total Equity 5,385.37 5,531.59 4,901.38 2,301.30 Liabilities Non-Current liabilities -Financial",
+   "quote_page": 92
   },
   {
    "field_id": "total_equity@FY2024",
@@ -656,7 +798,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "608.44 Total Equity 5,385.37 5,531.59 4,901.38 2,301.30 Liabilities Non-Current liabilities -Financial Liabilities",
+   "quote_page": 92
   },
   {
    "field_id": "cash@AT-2026-06-30",
@@ -665,7 +809,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "AT-2026-06-30"
+   "period": "AT-2026-06-30",
+   "quote": "2,103.12 936.43 -Cash and Bank Balances 71.40 161.79 1,009.72 856.74 -Other Bank",
+   "quote_page": 92
   },
   {
    "field_id": "cash@FY2026",
@@ -674,7 +820,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "936.43 -Cash and Bank Balances 71.40 161.79 1,009.72 856.74 -Other Bank Balances",
+   "quote_page": 92
   },
   {
    "field_id": "cash@FY2025",
@@ -683,7 +831,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "-Cash and Bank Balances 71.40 161.79 1,009.72 856.74 -Other Bank Balances 216.34",
+   "quote_page": 92
   },
   {
    "field_id": "cash@FY2024",
@@ -692,7 +842,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "and Bank Balances 71.40 161.79 1,009.72 856.74 -Other Bank Balances 216.34 224.53",
+   "quote_page": 92
   },
   {
    "field_id": "total_assets@AT-2026-06-30",
@@ -701,7 +853,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "AT-2026-06-30"
+   "period": "AT-2026-06-30",
+   "quote": "5,059.51 5,115.52 4,457.95 3,631.21 Total Assets 7,828.65 7,824.98 7,263.58 5,746.81 EQUITY AND",
+   "quote_page": 92
   },
   {
    "field_id": "total_assets@FY2026",
@@ -710,7 +864,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "5,115.52 4,457.95 3,631.21 Total Assets 7,828.65 7,824.98 7,263.58 5,746.81 EQUITY AND LIABILITIES",
+   "quote_page": 92
   },
   {
    "field_id": "total_assets@FY2025",
@@ -719,7 +875,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "4,457.95 3,631.21 Total Assets 7,828.65 7,824.98 7,263.58 5,746.81 EQUITY AND LIABILITIES Equity",
+   "quote_page": 92
   },
   {
    "field_id": "total_assets@FY2024",
@@ -728,7 +886,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "3,631.21 Total Assets 7,828.65 7,824.98 7,263.58 5,746.81 EQUITY AND LIABILITIES Equity -Equity",
+   "quote_page": 92
   },
   {
    "field_id": "inventories@AT-2026-06-30",
@@ -737,7 +897,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "AT-2026-06-30"
+   "period": "AT-2026-06-30",
+   "quote": "2,709.46 2,805.63 2,115.60 Current assets Inventories 3,196.33 2,194.85 1,111.44 1,116.86 Financial Assets",
+   "quote_page": 92
   },
   {
    "field_id": "inventories@FY2026",
@@ -746,7 +908,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "2,805.63 2,115.60 Current assets Inventories 3,196.33 2,194.85 1,111.44 1,116.86 Financial Assets -Trade",
+   "quote_page": 92
   },
   {
    "field_id": "inventories@FY2025",
@@ -755,7 +919,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "2,115.60 Current assets Inventories 3,196.33 2,194.85 1,111.44 1,116.86 Financial Assets -Trade Receivables",
+   "quote_page": 92
   },
   {
    "field_id": "inventories@FY2024",
@@ -764,7 +930,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "Current assets Inventories 3,196.33 2,194.85 1,111.44 1,116.86 Financial Assets -Trade Receivables 968.53",
+   "quote_page": 92
   },
   {
    "field_id": "trade_receivables@AT-2026-06-30",
@@ -773,7 +941,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "AT-2026-06-30"
+   "period": "AT-2026-06-30",
+   "quote": "1,111.44 1,116.86 Financial Assets -Trade Receivables 968.53 2,116.63 2,103.12 936.43 -Cash and",
+   "quote_page": 92
   },
   {
    "field_id": "trade_receivables@FY2026",
@@ -782,7 +952,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "1,116.86 Financial Assets -Trade Receivables 968.53 2,116.63 2,103.12 936.43 -Cash and Bank",
+   "quote_page": 92
   },
   {
    "field_id": "trade_receivables@FY2025",
@@ -791,7 +963,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "Financial Assets -Trade Receivables 968.53 2,116.63 2,103.12 936.43 -Cash and Bank Balances",
+   "quote_page": 92
   },
   {
    "field_id": "trade_receivables@FY2024",
@@ -800,7 +974,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "Assets -Trade Receivables 968.53 2,116.63 2,103.12 936.43 -Cash and Bank Balances 71.40",
+   "quote_page": 92
   },
   {
    "field_id": "lt_borrowings@AT-2026-06-30",
@@ -809,7 +985,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "AT-2026-06-30"
+   "period": "AT-2026-06-30",
+   "quote": "million) Particulars As at June 30, 2026 As at March",
+   "quote_page": 92
   },
   {
    "field_id": "lt_borrowings@FY2026",
@@ -818,7 +996,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "million) Particulars As at June 30, 2026 As at March",
+   "quote_page": 92
   },
   {
    "field_id": "lt_borrowings@FY2025",
@@ -827,7 +1007,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "million) Particulars As at June 30, 2026 As at March",
+   "quote_page": 92
   },
   {
    "field_id": "lt_borrowings@FY2024",
@@ -836,7 +1018,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "-Long Term Borrowings - - - 152.72 -Long Term Lease Liabilities 63.54",
+   "quote_page": 92
   },
   {
    "field_id": "st_borrowings@AT-2026-06-30",
@@ -845,7 +1029,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "AT-2026-06-30"
+   "period": "AT-2026-06-30",
+   "quote": "liabilities Financial Liabilities -Short Term Borrowings 1,297.16 1,160.64 781.35 810.86 -Short Term",
+   "quote_page": 92
   },
   {
    "field_id": "st_borrowings@FY2026",
@@ -854,7 +1040,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "Financial Liabilities -Short Term Borrowings 1,297.16 1,160.64 781.35 810.86 -Short Term Lease",
+   "quote_page": 92
   },
   {
    "field_id": "st_borrowings@FY2025",
@@ -863,7 +1051,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "Liabilities -Short Term Borrowings 1,297.16 1,160.64 781.35 810.86 -Short Term Lease Liabilities",
+   "quote_page": 92
   },
   {
    "field_id": "st_borrowings@FY2024",
@@ -872,7 +1062,9 @@
    "unit": "INR",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 92,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "-Short Term Borrowings 1,297.16 1,160.64 781.35 810.86 -Short Term Lease Liabilities 19.09",
+   "quote_page": 92
   },
   {
    "field_id": "peer_pe_avg",
@@ -881,7 +1073,9 @@
    "unit": "x",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 145,
-   "period": null
+   "period": null,
+   "quote": "Particulars P/E Ratio# Lowest 45.70 Average 81.62 #As certified by Kalyanasundaram and",
+   "quote_page": 145
   },
   {
    "field_id": "peer_pe_low",
@@ -890,7 +1084,9 @@
    "unit": "x",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 145,
-   "period": null
+   "period": null,
+   "quote": "140 Particulars P/E Ratio# Lowest 45.70 Average 81.62 #As certified by",
+   "quote_page": 145
   },
   {
    "field_id": "ronw_reported@FY2026",
@@ -899,7 +1095,9 @@
    "unit": "%",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 145,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "2026 (3.25)* - March 31, 2026 9.75 3 March 31, 2025 20.20",
+   "quote_page": 145
   },
   {
    "field_id": "ronw_reported@FY2025",
@@ -908,7 +1106,9 @@
    "unit": "%",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 145,
-   "period": "FY2025"
+   "period": "FY2025",
+   "quote": "2026 9.75 3 March 31, 2025 20.20 2 March 31, 2024 52.72",
+   "quote_page": 145
   },
   {
    "field_id": "ronw_reported@FY2024",
@@ -917,7 +1117,9 @@
    "unit": "%",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 145,
-   "period": "FY2024"
+   "period": "FY2024",
+   "quote": "2025 20.20 2 March 31, 2024 52.72 1 Weighted Average 20.40 #As",
+   "quote_page": 145
   },
   {
    "field_id": "nav_per_share@FY2026",
@@ -926,7 +1128,9 @@
    "unit": "INR/share",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
    "page": 145,
-   "period": "FY2026"
+   "period": "FY2026",
+   "quote": "94.01 As on March 31, 2026 96.57 After the completion of the",
+   "quote_page": 145
   },
   {
    "field_id": "objects_of_offer",
@@ -935,7 +1139,9 @@
    ],
    "type": "text",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
-   "page": 139
+   "page": 139,
+   "quote": "the Offer are to achieve the benefits of listing the Equity Shares of face",
+   "quote_page": 139
   },
   {
    "field_id": "company_receives_proceeds",
@@ -944,7 +1150,9 @@
    ],
    "type": "text",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
-   "page": 108
+   "page": 108,
+   "quote": "by the Selling Shareholders, our Company will not receive any proceeds from the Offer. Accordingly, no",
+   "quote_page": 108
   },
   {
    "field_id": "risk_01",
@@ -953,7 +1161,9 @@
    ],
    "type": "text",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
-   "page": 27
+   "page": 27,
+   "quote": "22 Internal Risk Factors 1. Our business is cyclical in nature on account of",
+   "quote_page": 27
   },
   {
    "field_id": "risk_02",
@@ -962,7 +1172,9 @@
    ],
    "type": "text",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
-   "page": 28
+   "page": 28,
+   "quote": "or innovation. 2. While we are not dependent on a single customer and we typically have short",
+   "quote_page": 28
   },
   {
    "field_id": "risk_03",
@@ -971,7 +1183,9 @@
    ],
    "type": "text",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
-   "page": 30
+   "page": 30,
+   "quote": "condition, and results of operations. 3. Our top ten suppliers contributed to a significant portion",
+   "quote_page": 30
   },
   {
    "field_id": "business_summary",
@@ -980,7 +1194,9 @@
    ],
    "type": "text",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
-   "page": 251
+   "page": 251,
+   "quote": "246 Overview We are a global defence electronics original equipment manufacturer (\"OEM\"). We design, develop and",
+   "quote_page": 251
   },
   {
    "field_id": "industry_summary",
@@ -989,7 +1205,9 @@
    ],
    "type": "text",
    "doc": "tonbo_RHP_2026-10-10_SEBI.pdf",
-   "page": "165-249"
+   "page": "165-249",
+   "quote": "titled \"Assessment of Global and Indian Defence Electronics and Technology Industry\" dated October",
+   "quote_page": 165
   },
   {
    "field_id": "issuer_rating",
@@ -1003,7 +1221,9 @@
    "unit": "INR/share",
    "doc": "tonbo_Prospectus_final_issuer.pdf",
    "page": 12,
-   "period": null
+   "period": null,
+   "quote": "from the Floor Price of ₹665 per Equity Share of face",
+   "quote_page": 12
   },
   {
    "field_id": "price_band_high",
@@ -1012,7 +1232,9 @@
    "unit": "INR/share",
    "doc": "tonbo_Prospectus_final_issuer.pdf",
    "page": 12,
-   "period": null
+   "period": null,
+   "quote": "cash at a price of ₹700 per Equity Share aggregating to",
+   "quote_page": 12
   },
   {
    "field_id": "lot_size",
@@ -1021,7 +1243,9 @@
    "unit": "shares",
    "doc": "tonbo_Prospectus_final_issuer.pdf",
    "page": 9,
-   "period": null
+   "period": null,
+   "quote": "as the context requires Bid Lot 21 Equity Shares of face value",
+   "quote_page": 9
   },
   {
    "field_id": "pe_floor_certified",
@@ -1030,7 +1254,9 @@
    "unit": "x",
    "doc": "tonbo_Prospectus_final_issuer.pdf",
    "page": 143,
-   "period": null
+   "period": null,
+   "quote": "on diluted EPS for Fiscal 2026 74.89 78.83 (c) Industry Peer Group",
+   "quote_page": 143
   },
   {
    "field_id": "pe_cap_certified",
@@ -1039,7 +1265,9 @@
    "unit": "x",
    "doc": "tonbo_Prospectus_final_issuer.pdf",
    "page": 143,
-   "period": null
+   "period": null,
+   "quote": "diluted EPS for Fiscal 2026 74.89 78.83 (c) Industry Peer Group P/E",
+   "quote_page": 143
   },
   {
    "field_id": "mcap_to_revenue_certified",
@@ -1048,7 +1276,9 @@
    "unit": "x",
    "doc": "tonbo_Prospectus_final_issuer.pdf",
    "page": 83,
-   "period": null
+   "period": null,
+   "quote": "to Revenue For Fiscal 2026 78.83 11.06 The determination of the Price",
+   "quote_page": 83
   },
   {
    "field_id": "anchor_shares",
@@ -1057,7 +1287,9 @@
    "unit": "shares",
    "doc": "tonbo_anchor_intimation_letter_BSE.pdf",
    "page": 1,
-   "period": null
+   "period": null,
+   "quote": "\"BRLMs\"), has finalized the allocation of 36,48,013 Equity Shares in aggregate, to",
+   "quote_page": 1
   },
   {
    "field_id": "anchor_price",
@@ -1066,7 +1298,9 @@
    "unit": "INR/share",
    "doc": "tonbo_anchor_intimation_letter_BSE.pdf",
    "page": 1,
-   "period": null
+   "period": null,
+   "quote": "CIN: U26700KA2003PLC033043 www.tonboimaging.com Tonbo Imaging India",
+   "quote_page": 1
   },
   {
    "field_id": "anchor_mf_shares_stated",
@@ -1075,7 +1309,9 @@
    "unit": "shares",
    "doc": "tonbo_anchor_intimation_letter_BSE.pdf",
    "page": 4,
-   "period": null
+   "period": null,
+   "quote": "Equity Shares to the Anchor Investors, 21,05,565 Equity Shares (i.e. 57.72% of",
+   "quote_page": 4
   },
   {
    "field_id": "anchor_mf_pct_stated",
@@ -1084,7 +1320,9 @@
    "unit": "%",
    "doc": "tonbo_anchor_intimation_letter_BSE.pdf",
    "page": 4,
-   "period": null
+   "period": null,
+   "quote": "Anchor Investors, 21,05,565 Equity Shares (i.e. 57.72% of the total allocation",
+   "quote_page": 4
   },
   {
    "field_id": "anchor_mf_count_stated",
@@ -1093,7 +1331,9 @@
    "unit": "count",
    "doc": "tonbo_anchor_intimation_letter_BSE.pdf",
    "page": 4,
-   "period": null
+   "period": null,
+   "quote": "to Anchor Investors) were allocated to 12 domestic Mutual Funds applied through",
+   "quote_page": 4
   },
   {
    "field_id": "anchor_mf_schemes_stated",
@@ -1102,7 +1342,9 @@
    "unit": "count",
    "doc": "tonbo_anchor_intimation_letter_BSE.pdf",
    "page": 4,
-   "period": null
+   "period": null,
+   "quote": "LIFE INSURANCE LIMITED A/C - ULIF01425/03/08LIFEDYNOPP104 - DYNAMIC OPPORTUNITIES FUND",
+   "quote_page": 4
   },
   {
    "field_id": "anchor_row_01",
@@ -1111,7 +1353,9 @@
    "unit": "shares",
    "doc": "tonbo_anchor_intimation_letter_BSE.pdf",
    "page": 1,
-   "period": null
+   "period": null,
+   "quote": "Price (₹) 1. SBI INFRASTRUCTURE FUND 2,49,690 6.84% 700.00 17,47,83,000.00 2. ICICI",
+   "quote_page": 1
   },
   {
    "field_id": "anchor_row_43",
@@ -1120,7 +1364,9 @@
    "unit": "shares",
    "doc": "tonbo_anchor_intimation_letter_BSE.pdf",
    "page": 4,
-   "period": null
+   "period": null,
+   "quote": "INVESTORS FUND - ALLIANZ INDIA EQUITY 71,461 1.96% 700.00 5,00,22,700.00 TOTAL 36,48,013",
+   "quote_page": 4
   },
   {
    "field_id": "peer_pe_row_01",
@@ -1157,5 +1403,6 @@
    "page": 146,
    "note": "RHP Basis for Offer Price (f) peer table, P/E column (printed p.141)"
   }
- ]
+ ],
+ "quotes_added": "verbatim quote = shortest window of the cited page containing the labelled value (scripts/gold_add_quotes.py)"
 }

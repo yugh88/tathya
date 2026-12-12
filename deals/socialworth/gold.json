@@ -1,0 +1,731 @@
+{
+ "case": "socialworth_RHP.pdf (mainboard)",
+ "labelled_by": "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)",
+ "reviewed_by": "Claude Code: values that matched the rules engine accepted after reading the page line; every disagreement or gap decided against the page text (overrides below)",
+ "labelled_on": "2026-12-12",
+ "status": "corpus gold: critical mandatory fields; team-reviewed, not an organiser answer key",
+ "split": "dev",
+ "rhp_sha256": "5948bb3a8bcc99a980f40fb7165b1d4cedc40886659e5e31c76679a49b5046fb",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending: random 10% hand check by the team",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "doc": "socialworth_RHP.pdf",
+   "page": 1,
+   "quote": "SOCIAL WORTH TECHNOLOGIES LIMITED",
+   "expected_contains": [
+    "SOCIAL WORTH TECHNOLOGIES LIMITED"
+   ]
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "doc": "socialworth_RHP.pdf",
+   "page": 1,
+   "quote": "Corporate Identity Number: U72200PN2015PLC157014",
+   "expected_contains": [
+    "U72200PN2015PLC157014"
+   ]
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "doc": "socialworth_RHP.pdf",
+   "page": 1,
+   "quote": "OUR COMPANY DOES NOT HAVE AN IDENTIFIABLE PROMOTER.",
+   "expected_contains": [
+    "IDENTIFIABLE PROMOTER"
+   ],
+   "note": "No identifiable promoter (cover)"
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "doc": "socialworth_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Built Offer",
+   "expected_contains": [
+    "Book Built"
+   ]
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 1,
+   "quote": "of ₹5 each",
+   "expected": "5",
+   "unit": "INR/share",
+   "printed": "5"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "absent",
+   "note": "Fresh issue stated only as an amount (up to ₹7,500 million); share count [●]. 37,340,400 in the draft is the OFS."
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 1,
+   "quote": "Up to 37,340,400",
+   "expected": "37340400",
+   "unit": "shares",
+   "printed": "37340400"
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "doc": "socialworth_RHP.pdf",
+   "page": 2,
+   "quote": "elephone and e-mail kotak mahindra capital company limited ganesh rane tel: +91 22 4336 0000 e-mail: fibe.ipo@kotak.com axis capital limited sagar jatakiya/ devika kanani tel: +91 22 4325 2183 e-mail: fibe.ipo@axiscap.in dam capital advisors limited aanchal wagle / rishi kakkad t",
+   "expected_contains": [
+    "Kotak Mahindra Capital Company Limited",
+    "Axis Capital Limited",
+    "DAM Capital Advisors Limited",
+    "JM Financial Limited"
+   ]
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "doc": "socialworth_RHP.pdf",
+   "page": 3,
+   "quote": " opens on thursday, december 10, 2026 bid/ offer closes on monday, december 14, 2026 (1) (1) the upi mandate end time and date shall be at 5:00 p.m. on bid/offer closing date.",
+   "expected_contains": [
+    "December 10, 2026"
+   ]
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "doc": "socialworth_RHP.pdf",
+   "page": 3,
+   "quote": "r closes on monday, december 14, 2026 (1) (1) the upi mandate end time and date shall be at 5:00 p.m. on bid/offer closing date.",
+   "expected_contains": [
+    "December 14, 2026"
+   ]
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 3,
+   "quote": "wherein in terms of Regulation 32(1) of the SEBI ICDR Regulations, not more than 50% of the Net Offer shall be available for allocation on a proportionate basis to Qualified Institutional Buyers (“QIBs”, and such portion, the “QIB Portion”) provided",
+   "expected": "50",
+   "unit": "%",
+   "note": "cover p3"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "absent",
+   "note": "No identifiable promoter."
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 162,
+   "quote": "338,011,908",
+   "expected": "338011908",
+   "unit": "shares",
+   "printed": "338,011,908"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "absent",
+   "note": "[●] (depends on the offer price)."
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "absent",
+   "note": "No identifiable promoter."
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 173,
+   "quote": "36.61",
+   "expected": "36.61",
+   "unit": "x",
+   "printed": "36.61"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "doc": "socialworth_RHP.pdf",
+   "page": 163,
+   "quote": "Investment in our Material Subsidiary, ESPL for augmenting its capital base, to meet its onward lending requirement;",
+   "expected_contains": [
+    "Investment in our Material Subsidiary"
+   ],
+   "note": "Objects of the Offer, fresh issue item 1"
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "doc": "socialworth_RHP.pdf",
+   "page": 1,
+   "quote": "up to ₹7,500",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "Fresh issue up to ₹7,500 million"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "doc": "socialworth_RHP.pdf",
+   "page": 29,
+   "quote": "ring prospectus. 1. our business is dependent on the performance of our portfolio, and any deterioration in asset quality may adversely affect our business, results of operations, financial condition and cash flows. unsecured loans constituted 98.73%, 99.68%, 99.39%, 99.83% and 1",
+   "expected_contains": [
+    "Our business is dependent on the"
+   ]
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "doc": "socialworth_RHP.pdf",
+   "page": 30,
+   "quote": "Our business and revenue from operations are significantly dependent on the lending activities of our Material",
+   "expected_contains": [
+    "Our business and revenue from operations"
+   ]
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "doc": "socialworth_RHP.pdf",
+   "page": 32,
+   "quote": "Our ability to acquire customers in a cost-effective manner depends, in part, on the continued availability and",
+   "expected_contains": [
+    "Our ability to acquire customers in a cost-effective manner"
+   ],
+   "note": "risk factor 3 (bold numbered headings 1 p29, 2 p30, 3 p32); the draft took a sub-paragraph"
+  },
+  {
+   "field_id": "revenue_ops@6M-2026-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "11,015.39",
+   "expected": "11015390000.00",
+   "unit": "INR",
+   "printed": "11,015.39",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "revenue_ops@6M-2025-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "6,985.79",
+   "expected": "6985790000.00",
+   "unit": "INR",
+   "printed": "6,985.79",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "15,845.48",
+   "expected": "15845480000.00",
+   "unit": "INR",
+   "printed": "15,845.48",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "12,089.40",
+   "expected": "12089400000.00",
+   "unit": "INR",
+   "printed": "12,089.40",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "7,718.63",
+   "expected": "7718630000.00",
+   "unit": "INR",
+   "printed": "7,718.63",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pat@6M-2026-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "2,245.89",
+   "expected": "2245890000.00",
+   "unit": "INR",
+   "printed": "2,245.89",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "pat@6M-2025-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "1,258.34",
+   "expected": "1258340000.00",
+   "unit": "INR",
+   "printed": "1,258.34",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "2,574.65",
+   "expected": "2574650000.00",
+   "unit": "INR",
+   "printed": "2,574.65",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "1,137.32",
+   "expected": "1137320000.00",
+   "unit": "INR",
+   "printed": "1,137.32",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "1,012.48",
+   "expected": "1012480000.00",
+   "unit": "INR",
+   "printed": "1,012.48",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pbt@6M-2026-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "3,006.44",
+   "expected": "3006440000.00",
+   "unit": "INR",
+   "printed": "3,006.44",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "pbt@6M-2025-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "1,650.02",
+   "expected": "1650020000.00",
+   "unit": "INR",
+   "printed": "1,650.02",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "3,529.89",
+   "expected": "3529890000.00",
+   "unit": "INR",
+   "printed": "3,529.89",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "1,565.51",
+   "expected": "1565510000.00",
+   "unit": "INR",
+   "printed": "1,565.51",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "1,356.18",
+   "expected": "1356180000.00",
+   "unit": "INR",
+   "printed": "1,356.18",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "finance_costs@6M-2026-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "2,167.75",
+   "expected": "2167750000.00",
+   "unit": "INR",
+   "printed": "2,167.75",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "finance_costs@6M-2025-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "1,213.55",
+   "expected": "1213550000.00",
+   "unit": "INR",
+   "printed": "1,213.55",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "2,882.76",
+   "expected": "2882760000.00",
+   "unit": "INR",
+   "printed": "2,882.76",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "1,937.13",
+   "expected": "1937130000.00",
+   "unit": "INR",
+   "printed": "1,937.13",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "1,244.25",
+   "expected": "1244250000.00",
+   "unit": "INR",
+   "printed": "1,244.25",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "dep_amort@6M-2026-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "39.31",
+   "expected": "39310000.00",
+   "unit": "INR",
+   "printed": "39.31",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "dep_amort@6M-2025-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "30.68",
+   "expected": "30680000.00",
+   "unit": "INR",
+   "printed": "30.68",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "65.10",
+   "expected": "65100000.00",
+   "unit": "INR",
+   "printed": "65.10",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "68.21",
+   "expected": "68210000.00",
+   "unit": "INR",
+   "printed": "68.21",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "58.49",
+   "expected": "58490000.00",
+   "unit": "INR",
+   "printed": "58.49",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_basic@6M-2026-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "6.88",
+   "expected": "6.88",
+   "unit": "INR/share",
+   "printed": "6.88",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "eps_basic@6M-2025-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "4.19",
+   "expected": "4.19",
+   "unit": "INR/share",
+   "printed": "4.19",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "8.60",
+   "expected": "8.6",
+   "unit": "INR/share",
+   "printed": "8.60",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "3.87",
+   "expected": "3.87",
+   "unit": "INR/share",
+   "printed": "3.87",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "3.86",
+   "expected": "3.86",
+   "unit": "INR/share",
+   "printed": "3.86",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_diluted@6M-2026-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "6.85",
+   "expected": "6.85",
+   "unit": "INR/share",
+   "printed": "6.85",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "eps_diluted@6M-2025-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "3.98",
+   "expected": "3.98",
+   "unit": "INR/share",
+   "printed": "3.98",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "8.05",
+   "expected": "8.05",
+   "unit": "INR/share",
+   "printed": "8.05",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "3.67",
+   "expected": "3.67",
+   "unit": "INR/share",
+   "printed": "3.67",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 86,
+   "quote": "3.65",
+   "expected": "3.65",
+   "unit": "INR/share",
+   "printed": "3.65",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_equity@AT-2026-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 85,
+   "quote": "25,239.85",
+   "expected": "25239850000.00",
+   "unit": "INR",
+   "printed": "25,239.85",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "total_equity@AT-2025-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 85,
+   "quote": "18,348.37",
+   "expected": "18348370000.00",
+   "unit": "INR",
+   "printed": "18,348.37",
+   "period": "AT-2025-09-30"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 85,
+   "quote": "21,858.11",
+   "expected": "21858110000.00",
+   "unit": "INR",
+   "printed": "21,858.11",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 85,
+   "quote": "17,059.57",
+   "expected": "17059570000.00",
+   "unit": "INR",
+   "printed": "17,059.57",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 85,
+   "quote": "10,383.64",
+   "expected": "10383640000.00",
+   "unit": "INR",
+   "printed": "10,383.64",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "cash@AT-2026-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 85,
+   "quote": "2,644.61",
+   "expected": "2644610000.00",
+   "unit": "INR",
+   "printed": "2,644.61",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "cash@AT-2025-09-30",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 85,
+   "quote": "2,743.13",
+   "expected": "2743130000.00",
+   "unit": "INR",
+   "printed": "2,743.13",
+   "period": "AT-2025-09-30"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 85,
+   "quote": "4,352.64",
+   "expected": "4352640000.00",
+   "unit": "INR",
+   "printed": "4,352.64",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 85,
+   "quote": "1,854.06",
+   "expected": "1854060000.00",
+   "unit": "INR",
+   "printed": "1,854.06",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "socialworth_RHP.pdf",
+   "page": 85,
+   "quote": "992.74",
+   "expected": "992740000.00",
+   "unit": "INR",
+   "printed": "992.74",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  }
+ ]
+}

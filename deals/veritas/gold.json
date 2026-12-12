@@ -1,0 +1,729 @@
+{
+ "case": "veritas_RHP.pdf (mainboard)",
+ "labelled_by": "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)",
+ "reviewed_by": "Claude Code: values that matched the rules engine accepted after reading the page line; every disagreement or gap decided against the page text (overrides below)",
+ "labelled_on": "2026-12-12",
+ "status": "corpus gold: critical mandatory fields; team-reviewed, not an organiser answer key",
+ "split": "dev",
+ "rhp_sha256": "621fb7a183d60673649ae79480f5d5c11232b4156366eeace015290a138525ac",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending: random 10% hand check by the team",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "doc": "veritas_RHP.pdf",
+   "page": 1,
+   "quote": "VERITAS FINANCE LIMITED",
+   "expected_contains": [
+    "VERITAS FINANCE LIMITED"
+   ]
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "doc": "veritas_RHP.pdf",
+   "page": 1,
+   "quote": "CORPORATE IDENTITY NUMBER: U65923TN2015PLC100328",
+   "expected_contains": [
+    "U65923TN2015PLC100328"
+   ]
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "doc": "veritas_RHP.pdf",
+   "page": 1,
+   "quote": "IDENTIFIABLE PROMOTER",
+   "expected_contains": [
+    "IDENTIFIABLE PROMOTER"
+   ],
+   "note": "Professionally managed; no identifiable promoter (cover)"
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "doc": "veritas_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Built Offer",
+   "expected_contains": [
+    "Book Built"
+   ]
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 1,
+   "quote": "of ₹10 each",
+   "expected": "10",
+   "unit": "INR/share",
+   "printed": "10"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "absent",
+   "note": "Fresh issue stated only as an amount (up to ₹9,000.00 million); share count [●]."
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 1,
+   "quote": "8,078,966",
+   "expected": "8078966",
+   "unit": "shares",
+   "printed": "8078966"
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "doc": "veritas_RHP.pdf",
+   "page": 2,
+   "quote": "elephone and e-mail icici securities limited ramesh vaswana / shri subramanyam tel: +91 22 6807 7100 e-mail: veritasfinance.ipo@icicisecurities.com iifl capital services limited nishita mody/pawan kumar jain tel: +91 22 4646 4728 e-mail: veritas.ipo@iiflcap.com jm financial limit",
+   "expected_contains": [
+    "ICICI Securities Limited",
+    "IIFL Capital Services Limited",
+    "JM Financial Limited",
+    "SBI Capital Markets Limited"
+   ]
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "doc": "veritas_RHP.pdf",
+   "page": 2,
+   "quote": "opens on wednesday, december 9, 2026 bid/offer closes on friday, december 11, 2026* * the upi mandate end time and date shall be at 5:00 p.m. on bid/offer closing date.",
+   "expected_contains": [
+    "December 9, 2026"
+   ]
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "doc": "veritas_RHP.pdf",
+   "page": 2,
+   "quote": "r closes on friday, december 11, 2026* * the upi mandate end time and date shall be at 5:00 p.m. on bid/offer closing date.",
+   "expected_contains": [
+    "December 11, 2026"
+   ]
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 3,
+   "quote": "wherein, not more than 50% of the Offer shall be available for allocation on a proportionate basis to Qualified Institutional Buyers (“QIBs”, and such portion, the “QIB Portion”) provided that our Company, in consultation with the BRLMs, may allocate",
+   "expected": "50",
+   "unit": "%",
+   "printed": "50"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "absent",
+   "note": "No identifiable promoter: all four selling shareholders are investor or individual sellers."
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 114,
+   "quote": "131,284,209",
+   "expected": "131284209",
+   "unit": "shares",
+   "printed": "131,284,209"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "absent",
+   "note": "[●] (depends on the offer price). 133,196,793 on p114 is the fully diluted count, not post-offer."
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "absent",
+   "note": "No identifiable promoter, so no promoter-group holding."
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 138,
+   "quote": "15.54",
+   "expected": "15.54",
+   "unit": "x",
+   "printed": "15.54"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "doc": "veritas_RHP.pdf",
+   "page": 131,
+   "quote": "Augmenting our capital base to meet future business requirements of our Company towards onward lending",
+   "expected_contains": [
+    "augmenting our capital base to meet"
+   ]
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "doc": "veritas_RHP.pdf",
+   "page": 1,
+   "quote": "9,000.00",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "Fresh issue up to ₹9,000.00 million"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "doc": "veritas_RHP.pdf",
+   "page": 27,
+   "quote": "Our business involves exposure to high credit risk, first-time borrowers in under-served households and businesses in",
+   "expected_contains": [
+    "Our business involves exposure to high"
+   ]
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "doc": "veritas_RHP.pdf",
+   "page": 28,
+   "quote": "Non-payment or defaults by our borrowers may lead to increased levels of Gross Carrying Amount – Loans – Stage",
+   "expected_contains": [
+    "Non-payment or defaults by our borrowers"
+   ]
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "doc": "veritas_RHP.pdf",
+   "page": 29,
+   "quote": "We require substantial funds for our business (our total borrowings as of September 30, 2026 were ₹89,089.69",
+   "expected_contains": [
+    "We require substantial funds for our"
+   ]
+  },
+  {
+   "field_id": "revenue_ops@6M-2026-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "10,939.30",
+   "expected": "10939300000.00",
+   "unit": "INR",
+   "printed": "10,939.30",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "revenue_ops@6M-2025-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "8,687.99",
+   "expected": "8687990000.00",
+   "unit": "INR",
+   "printed": "8,687.99",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "18,442.11",
+   "expected": "18442110000.00",
+   "unit": "INR",
+   "printed": "18,442.11",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "15,506.79",
+   "expected": "15506790000.00",
+   "unit": "INR",
+   "printed": "15,506.79",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "11,112.03",
+   "expected": "11112030000.00",
+   "unit": "INR",
+   "printed": "11,112.03",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pat@6M-2026-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "2,091.81",
+   "expected": "2091810000.00",
+   "unit": "INR",
+   "printed": "2,091.81",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "pat@6M-2025-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "1,293.05",
+   "expected": "1293050000.00",
+   "unit": "INR",
+   "printed": "1,293.05",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "3,303.95",
+   "expected": "3303950000.00",
+   "unit": "INR",
+   "printed": "3,303.95",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "2,951.12",
+   "expected": "2951120000.00",
+   "unit": "INR",
+   "printed": "2,951.12",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "2,450.52",
+   "expected": "2450520000.00",
+   "unit": "INR",
+   "printed": "2,450.52",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pbt@6M-2026-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "2,791.82",
+   "expected": "2791820000.00",
+   "unit": "INR",
+   "printed": "2,791.82",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "pbt@6M-2025-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "1,700.33",
+   "expected": "1700330000.00",
+   "unit": "INR",
+   "printed": "1,700.33",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "4,360.83",
+   "expected": "4360830000.00",
+   "unit": "INR",
+   "printed": "4,360.83",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "3,883.24",
+   "expected": "3883240000.00",
+   "unit": "INR",
+   "printed": "3,883.24",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "3,229.64",
+   "expected": "3229640000.00",
+   "unit": "INR",
+   "printed": "3,229.64",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "finance_costs@6M-2026-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "3,532.77",
+   "expected": "3532770000.00",
+   "unit": "INR",
+   "printed": "3,532.77",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "finance_costs@6M-2025-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "2,784.65",
+   "expected": "2784650000.00",
+   "unit": "INR",
+   "printed": "2,784.65",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "5,801.41",
+   "expected": "5801410000.00",
+   "unit": "INR",
+   "printed": "5,801.41",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "4,830.92",
+   "expected": "4830920000.00",
+   "unit": "INR",
+   "printed": "4,830.92",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "3,144.16",
+   "expected": "3144160000.00",
+   "unit": "INR",
+   "printed": "3,144.16",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "dep_amort@6M-2026-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "149.93",
+   "expected": "149930000.00",
+   "unit": "INR",
+   "printed": "149.93",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "dep_amort@6M-2025-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "150.32",
+   "expected": "150320000.00",
+   "unit": "INR",
+   "printed": "150.32",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "302.23",
+   "expected": "302230000.00",
+   "unit": "INR",
+   "printed": "302.23",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "288.94",
+   "expected": "288940000.00",
+   "unit": "INR",
+   "printed": "288.94",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "235.63",
+   "expected": "235630000.00",
+   "unit": "INR",
+   "printed": "235.63",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_basic@6M-2026-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "15.93",
+   "expected": "15.93",
+   "unit": "INR/share",
+   "printed": "15.93",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "eps_basic@6M-2025-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "9.85",
+   "expected": "9.85",
+   "unit": "INR/share",
+   "printed": "9.85",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "25.17",
+   "expected": "25.17",
+   "unit": "INR/share",
+   "printed": "25.17",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "22.44",
+   "expected": "22.44",
+   "unit": "INR/share",
+   "printed": "22.44",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "19.04",
+   "expected": "19.04",
+   "unit": "INR/share",
+   "printed": "19.04",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_diluted@6M-2026-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "15.85",
+   "expected": "15.85",
+   "unit": "INR/share",
+   "printed": "15.85",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "eps_diluted@6M-2025-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "9.77",
+   "expected": "9.77",
+   "unit": "INR/share",
+   "printed": "9.77",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "24.99",
+   "expected": "24.99",
+   "unit": "INR/share",
+   "printed": "24.99",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "22.25",
+   "expected": "22.25",
+   "unit": "INR/share",
+   "printed": "22.25",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 78,
+   "quote": "18.86",
+   "expected": "18.86",
+   "unit": "INR/share",
+   "printed": "18.86",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_equity@AT-2026-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 77,
+   "quote": "33,367.08",
+   "expected": "33367080000.00",
+   "unit": "INR",
+   "printed": "33,367.08",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "total_equity@AT-2025-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 77,
+   "quote": "29,211.49",
+   "expected": "29211490000.00",
+   "unit": "INR",
+   "printed": "29,211.49",
+   "period": "AT-2025-09-30"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 77,
+   "quote": "31,268.78",
+   "expected": "31268780000.00",
+   "unit": "INR",
+   "printed": "31,268.78",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 77,
+   "quote": "27,831.75",
+   "expected": "27831750000.00",
+   "unit": "INR",
+   "printed": "27,831.75",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 77,
+   "quote": "23,295.54",
+   "expected": "23295540000.00",
+   "unit": "INR",
+   "printed": "23,295.54",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "cash@AT-2026-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 77,
+   "quote": "9,526.26",
+   "expected": "9526260000.00",
+   "unit": "INR",
+   "printed": "9,526.26",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "cash@AT-2025-09-30",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 77,
+   "quote": "8,909.51",
+   "expected": "8909510000.00",
+   "unit": "INR",
+   "printed": "8,909.51",
+   "period": "AT-2025-09-30"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 77,
+   "quote": "8,193.03",
+   "expected": "8193030000.00",
+   "unit": "INR",
+   "printed": "8,193.03",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 77,
+   "quote": "5,382.19",
+   "expected": "5382190000.00",
+   "unit": "INR",
+   "printed": "5,382.19",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "veritas_RHP.pdf",
+   "page": 77,
+   "quote": "4,774.49",
+   "expected": "4774490000.00",
+   "unit": "INR",
+   "printed": "4,774.49",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  }
+ ]
+}

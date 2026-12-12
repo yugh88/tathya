@@ -1,0 +1,732 @@
+{
+ "case": "svatantra_RHP.pdf (mainboard)",
+ "labelled_by": "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)",
+ "reviewed_by": "Claude Code: values that matched the rules engine accepted after reading the page line; every disagreement or gap decided against the page text (overrides below)",
+ "labelled_on": "2026-12-12",
+ "status": "corpus gold: critical mandatory fields; team-reviewed, not an organiser answer key",
+ "split": "dev",
+ "rhp_sha256": "807e83f79f1bb01443a46f17becc2fa6bcad0b3a52d1ac6d72ee0e64281ee710",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending: random 10% hand check by the team",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "doc": "svatantra_RHP.pdf",
+   "page": 1,
+   "quote": "SVATANTRA MICROFIN LIMITED",
+   "expected_contains": [
+    "SVATANTRA MICROFIN LIMITED"
+   ]
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "doc": "svatantra_RHP.pdf",
+   "page": 1,
+   "quote": "CORPORATE IDENTITY NUMBER: U74120MH2012PLC227069",
+   "expected_contains": [
+    "U74120MH2012PLC227069"
+   ]
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "doc": "svatantra_RHP.pdf",
+   "page": 1,
+   "quote": " of our company are ananyashree birla and antimatter media private limited details of the offer type fresh issue size offer for sale size total offer size^ eligibility and share reservations fresh issue and offer for sale [●] equity shares of face value of ₹10 each aggregating up",
+   "expected_contains": [
+    "ANANYASHREE BIRLA AND ANTIMATTER MEDIA PRIVATE LIMITED"
+   ]
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "doc": "svatantra_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Built Offer",
+   "expected_contains": [
+    "Book Built"
+   ]
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 1,
+   "quote": "face value of ₹10",
+   "expected": "10",
+   "unit": "INR/share",
+   "printed": "10"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "absent",
+   "note": "Fresh issue stated only as an amount (up to ₹13,650.00 million); share count [●]."
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "absent",
+   "note": "Offer for sale stated only as amounts (up to ₹7,500.00 million in all); share counts [●]."
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "doc": "svatantra_RHP.pdf",
+   "page": 2,
+   "quote": "elephone and e-mail axis capital limited gaurav goyal tel.: +91 22 4325 2183 e-mail: svatantra.ipo@axiscap.in avendus capital private limited sarthak sawa / nikhil bhola tel.: +91 22 6648 0050 e-mail: svatantra.ipo@avendus.com iifl capital services limited gaurav mittal/ pawan ku",
+   "expected_contains": [
+    "Axis Capital Limited",
+    "Avendus Capital Private Limited",
+    "IIFL Capital Services Limited",
+    "Kotak Mahindra Capital Company Limited",
+    "SBI Capital Markets Limited"
+   ]
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "doc": "svatantra_RHP.pdf",
+   "page": 3,
+   "quote": "opens on wednesday, december 16, 2026 bid/ offer closes on friday, december 18, 2026(1) (1) the upi mandate end time and date shall be at 5:00 p.m. on bid/offer closing date.",
+   "expected_contains": [
+    "December 16, 2026"
+   ]
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "doc": "svatantra_RHP.pdf",
+   "page": 3,
+   "quote": "r closes on friday, december 18, 2026(1) (1) the upi mandate end time and date shall be at 5:00 p.m. on bid/offer closing date.",
+   "expected_contains": [
+    "December 18, 2026"
+   ]
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 3,
+   "quote": "wherein in terms of Regulation 32(1) of the SEBI ICDR Regulations, not more than 50% of the Net Offer shall be available for allocation on a proportionate basis to Qualified Institutional Buyers (“QIBs”, and such portion, the “QIB Portion”) provided that",
+   "expected": "50",
+   "unit": "%",
+   "note": "cover p3"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "absent",
+   "note": "All four selling shareholders are investor selling shareholders; no promoter sells."
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 99,
+   "quote": "803,076,694 equity shares of face value of ₹10 each",
+   "expected": "803076694",
+   "unit": "shares",
+   "printed": "803,076,694",
+   "note": "draft took the ₹ capital column (8,030,766,940)"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "absent",
+   "note": "[●] (depends on the offer price)."
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 109,
+   "quote": "485,142, 420 60.41",
+   "expected": "485142420",
+   "unit": "shares",
+   "printed": "485,142,420",
+   "note": "Shareholding pattern (A) Promoter and Promoter Group; the text layer splits the number across cells. 800,976,694 in the draft is the total of 1%+ shareholders, not the promoter group."
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 131,
+   "quote": "14.52",
+   "expected": "14.52",
+   "unit": "x",
+   "printed": "14.52"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "doc": "svatantra_RHP.pdf",
+   "page": 124,
+   "quote": "t proceeds from the fresh issue towards augmenting our company's tier i capital base to meet our future capital requirements including onwar",
+   "expected_contains": [
+    "augmenting our Company’s Tier I capital"
+   ]
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "doc": "svatantra_RHP.pdf",
+   "page": 1,
+   "quote": "up to ₹13,650.00",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "Fresh issue up to ₹13,650.00 million"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "doc": "svatantra_RHP.pdf",
+   "page": 29,
+   "quote": "We derive a significant portion of our revenue from operations from our microfinance business. The microfinance",
+   "expected_contains": [
+    "We derive a significant portion of"
+   ]
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "doc": "svatantra_RHP.pdf",
+   "page": 31,
+   "quote": "Also see “- An increase in the level of our non-performing assets (“NPAs”) or provisions may adversely affect our business,",
+   "expected_contains": [
+    "An increase in the level of"
+   ]
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "doc": "svatantra_RHP.pdf",
+   "page": 32,
+   "quote": "Our business is vulnerable to changes in interest rates. In the six months ended September 30, 2026 and 2025 and in",
+   "expected_contains": [
+    "Our business is vulnerable to changes in interest rates"
+   ],
+   "note": "risk factor 3 (bold heading order 1 p29, 2 p31, 3 p32)"
+  },
+  {
+   "field_id": "revenue_ops@6M-2026-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "27,749.12",
+   "expected": "27749120000.00",
+   "unit": "INR",
+   "printed": "27,749.12",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "revenue_ops@6M-2025-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "17,942.09",
+   "expected": "17942090000.00",
+   "unit": "INR",
+   "printed": "17,942.09",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "41,209.11",
+   "expected": "41209110000.00",
+   "unit": "INR",
+   "printed": "41,209.11",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "34,410.23",
+   "expected": "34410230000.00",
+   "unit": "INR",
+   "printed": "34,410.23",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "24,292.26",
+   "expected": "24292260000.00",
+   "unit": "INR",
+   "printed": "24,292.26",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pat@6M-2026-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "6,953.06",
+   "expected": "6953060000.00",
+   "unit": "INR",
+   "printed": "6,953.06",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "pat@6M-2025-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "1,586.01",
+   "expected": "1586010000.00",
+   "unit": "INR",
+   "printed": "1,586.01",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "6,493.99",
+   "expected": "6493990000.00",
+   "unit": "INR",
+   "printed": "6,493.99",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "4,453.82",
+   "expected": "4453820000.00",
+   "unit": "INR",
+   "printed": "4,453.82",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "3,451.38",
+   "expected": "3451380000.00",
+   "unit": "INR",
+   "printed": "3,451.38",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "pbt@6M-2026-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "8,941.44",
+   "expected": "8941440000.00",
+   "unit": "INR",
+   "printed": "8,941.44",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "pbt@6M-2025-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "2,088.19",
+   "expected": "2088190000.00",
+   "unit": "INR",
+   "printed": "2,088.19",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "8,543.26",
+   "expected": "8543260000.00",
+   "unit": "INR",
+   "printed": "8,543.26",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "5,851.56",
+   "expected": "5851560000.00",
+   "unit": "INR",
+   "printed": "5,851.56",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "4,530.40",
+   "expected": "4530400000.00",
+   "unit": "INR",
+   "printed": "4,530.40",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "finance_costs@6M-2026-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "7,850.43",
+   "expected": "7850430000.00",
+   "unit": "INR",
+   "printed": "7,850.43",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "finance_costs@6M-2025-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "5,762.89",
+   "expected": "5762890000.00",
+   "unit": "INR",
+   "printed": "5,762.89",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "12,460.36",
+   "expected": "12460360000.00",
+   "unit": "INR",
+   "printed": "12,460.36",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "12,406.27",
+   "expected": "12406270000.00",
+   "unit": "INR",
+   "printed": "12,406.27",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "9,670.73",
+   "expected": "9670730000.00",
+   "unit": "INR",
+   "printed": "9,670.73",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "dep_amort@6M-2026-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "190.98",
+   "expected": "190980000.00",
+   "unit": "INR",
+   "printed": "190.98",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "dep_amort@6M-2025-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "154.05",
+   "expected": "154050000.00",
+   "unit": "INR",
+   "printed": "154.05",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "322.63",
+   "expected": "322630000.00",
+   "unit": "INR",
+   "printed": "322.63",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "268.66",
+   "expected": "268660000.00",
+   "unit": "INR",
+   "printed": "268.66",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "161.92",
+   "expected": "161920000.00",
+   "unit": "INR",
+   "printed": "161.92",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_basic@6M-2026-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "8.66",
+   "expected": "8.66",
+   "unit": "INR/share",
+   "printed": "8.66",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "eps_basic@6M-2025-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "2.24",
+   "expected": "2.24",
+   "unit": "INR/share",
+   "printed": "2.24",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "9.17",
+   "expected": "9.17",
+   "unit": "INR/share",
+   "printed": "9.17",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "8.18",
+   "expected": "8.18",
+   "unit": "INR/share",
+   "printed": "8.18",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 82,
+   "quote": "7.21",
+   "expected": "7.21",
+   "unit": "INR/share",
+   "printed": "7.21",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "eps_diluted@6M-2026-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 83,
+   "quote": "8.54",
+   "expected": "8.54",
+   "unit": "INR/share",
+   "printed": "8.54",
+   "period": "6M-2026-09-30"
+  },
+  {
+   "field_id": "eps_diluted@6M-2025-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 83,
+   "quote": "2.23",
+   "expected": "2.23",
+   "unit": "INR/share",
+   "printed": "2.23",
+   "period": "6M-2025-09-30"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 83,
+   "quote": "9.13",
+   "expected": "9.13",
+   "unit": "INR/share",
+   "printed": "9.13",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 83,
+   "quote": "8.15",
+   "expected": "8.15",
+   "unit": "INR/share",
+   "printed": "8.15",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 83,
+   "quote": "7.17",
+   "expected": "7.17",
+   "unit": "INR/share",
+   "printed": "7.17",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "total_equity@AT-2026-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 81,
+   "quote": "54,586.25",
+   "expected": "54586250000.00",
+   "unit": "INR",
+   "printed": "54,586.25",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "total_equity@AT-2025-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 81,
+   "quote": "37,295.51",
+   "expected": "37295510000.00",
+   "unit": "INR",
+   "printed": "37,295.51",
+   "period": "AT-2025-09-30"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 81,
+   "quote": "47,380.07",
+   "expected": "47380070000.00",
+   "unit": "INR",
+   "printed": "47,380.07",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 81,
+   "quote": "35,697.19 23,698.06",
+   "expected": "35697190000.00",
+   "unit": "INR",
+   "printed": "35,697.19",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 81,
+   "quote": "35,697.19 23,698.06",
+   "expected": "23698060000.00",
+   "unit": "INR",
+   "printed": "23,698.06",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "cash@AT-2026-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 80,
+   "quote": "5,082.63",
+   "expected": "5082630000.00",
+   "unit": "INR",
+   "printed": "5,082.63",
+   "period": "AT-2026-09-30"
+  },
+  {
+   "field_id": "cash@AT-2025-09-30",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 80,
+   "quote": "5,779.72",
+   "expected": "5779720000.00",
+   "unit": "INR",
+   "printed": "5,779.72",
+   "period": "AT-2025-09-30"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 80,
+   "quote": "21,451.46",
+   "expected": "21451460000.00",
+   "unit": "INR",
+   "printed": "21,451.46",
+   "period": "FY2026"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 80,
+   "quote": "7,289.60 14,419.53",
+   "expected": "7289600000.00",
+   "unit": "INR",
+   "printed": "7,289.60",
+   "period": "FY2025"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "svatantra_RHP.pdf",
+   "page": 80,
+   "quote": "7,289.60 14,419.53",
+   "expected": "14419530000.00",
+   "unit": "INR",
+   "printed": "14,419.53",
+   "period": "FY2024"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  }
+ ]
+}

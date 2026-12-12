@@ -1,0 +1,20 @@
+deal: svatantra
+split: dev
+board: mainboard
+labelled_by: "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)"
+reviewed_by: "Claude Code: values that matched the rules engine accepted after reading the page line; every disagreement or gap decided against the page text (overrides below)"
+reviewed_on: "2026-12-12"
+accept_located: true
+overrides:
+  fresh_issue_shares: {absent: "Fresh issue stated only as an amount (up to ₹13,650.00 million); share count [●]."}
+  ofs_shares: {absent: "Offer for sale stated only as amounts (up to ₹7,500.00 million in all); share counts [●]."}
+  qib_portion_pct: {expected: "50", page: 3, quote_find: "not more than 50% of the Net Offer", why: "cover p3"}
+  promoter_ofs_row_01: {absent: "All four selling shareholders are investor selling shareholders; no promoter sells."}
+  pre_offer_shares: {expected: "803076694", page: 99, printed: "803,076,694", quote_find: "803,076,694 equity shares", why: "draft took the ₹ capital column (8,030,766,940)"}
+  post_offer_shares: {absent: "[●] (depends on the offer price)."}
+  promoter_group_pre_shares: {expected: "485142420", page: 109, printed: "485,142,420", quote: "485,142, 420 60.41", why: "Shareholding pattern (A) Promoter and Promoter Group; the text layer splits the number across cells. 800,976,694 in the draft is the total of 1%+ shareholders, not the promoter group."}
+  company_receives_proceeds: {expected_contains: ["Yes"], page: 1, quote_find: "13,650.00", why: "Fresh issue up to ₹13,650.00 million"}
+  risk_03: {expected_contains: ["Our business is vulnerable to changes in interest rates"], page: 32, quote_find: "Our business is vulnerable to changes in interest", why: "risk factor 3 (bold heading order 1 p29, 2 p31, 3 p32)"}
+  price_band_low: {absent: "[●] in the RHP"}
+  price_band_high: {absent: "[●] in the RHP"}
+  lot_size: {absent: "[●] in the RHP"}

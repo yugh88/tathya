@@ -81,6 +81,7 @@ class RunResult:
     proposal: Proposal
     config: dict[str, Any]
     cross_checks: list[dict] = field(default_factory=list)
+    consistency: list[dict] = field(default_factory=list)
     llm_stats: dict[str, Any] = field(default_factory=dict)
     per_doc_counts: dict[str, int] = field(default_factory=dict)
 
@@ -316,6 +317,18 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
                              status=ValidationStatus.NOT_FOUND, note="NOT FOUND in provided documents – not estimated")
             book.add(ExceptionType.MISSING, Severity.CRITICAL if crit else Severity.LOW, fid,
                      f"Mandatory field '{fid}' not found ({'critical' if crit else 'non-critical'}). No value fabricated.")
+    from tathya.validate.consistency import FAIL, apply_checks, run_checks
+
+    consistency = run_checks(facts)
+    for fid, ids in apply_checks(facts, consistency).items():  # an identity failed: review, never pick a winner
+        f = facts[fid]
+        if f.validation_status == ValidationStatus.VERIFIED:
+            f.validation_status = ValidationStatus.NEEDS_REVIEW
+        f.note = (f.note + f" | consistency check {', '.join(ids)} failed: sent to manual review").strip(" |")
+    for c in consistency:
+        if c.status == FAIL:
+            book.add(ExceptionType.LOW_CONFIDENCE, Severity.MEDIUM, ", ".join(c.fields),
+                     f"Consistency check {c.id} failed ({c.description}): {c.detail}. Fields sent to manual review.")
     for fid, f in facts.items():
         if f.validation_status == ValidationStatus.VERIFIED and f.confidence < 0.7:
             book.add(ExceptionType.LOW_CONFIDENCE, Severity.MEDIUM, fid, f"Low confidence {f.confidence:.2f}")
@@ -339,6 +352,8 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
                         "policy": pol.conclusion}, reason="deterministic pipeline", version=1)
     res = RunResult(run_id, dt.datetime.now(dt.UTC).isoformat(timespec="seconds"), time.perf_counter() - t0, docs,
                     rejected, facts, ms, pol, book, proposal, cfg, checks, llm_stats, counts)
+    res.consistency = [{"id": c.id, "description": c.description, "fields": c.fields, "status": c.status,
+                        "detail": c.detail} for c in consistency]
     save_run(res, var / "runs")
     return res
 
@@ -366,7 +381,8 @@ def save_run(res: RunResult, out: pathlib.Path) -> pathlib.Path:
                    "tests": [t.model_dump(mode="json") for t in res.policy.tests]},
         "exceptions": [e.model_dump(mode="json") for e in res.exceptions.items],
         "proposal": {k: (str(v) if isinstance(v, Decimal) else v) for k, v in res.proposal.__dict__.items()},
-        "cross_checks": res.cross_checks, "llm": res.llm_stats, "per_doc_counts": res.per_doc_counts,
+        "cross_checks": res.cross_checks, "consistency": res.consistency,
+        "llm": res.llm_stats, "per_doc_counts": res.per_doc_counts,
     }
     p = out / f"{res.run_id}.json"
     p.write_text(json.dumps(payload, indent=1, default=_jsonable, ensure_ascii=False))

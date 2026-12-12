@@ -1,0 +1,103 @@
+# Field specification shared by retrieval, the model gap fill and gold labelling.
+# sections: where the field usually sits (learned from DEV gold pages only: Tonbo, Crystal, Encube; see
+#   data/splits.json). "cover" = PDF pages 1-3. Retrieval searches these first and widens only if nothing is found.
+# query: words that appear near the value in SEBI-format RHPs (BM25 + embedding query text).
+# in_rhp: false when an RHP normally prints a placeholder ([●]) and the value comes from a later document
+#   (price-band ad, prospectus, anchor letter). Gold marks these "absent" for an RHP-only run.
+# critical: part of the mandatory set scored by the rubric (pipeline.MANDATORY, critical=True).
+# Periods: "@{P}" fields are labelled for every period in the restated statements (latest 3 fiscals + stub).
+
+fields:
+  company_name: {type: text, sections: [cover], critical: true,
+                 query: "name of the company limited corporate identity number registered office", desc: "Legal name of the issuer"}
+  cin: {type: text, sections: [cover], critical: true, query: "corporate identity number CIN", desc: "Corporate Identity Number"}
+  promoters: {type: text, sections: [cover, promoters], critical: true, query: "our promoters promoter of our company",
+              desc: "Names of the promoters"}
+  issue_type: {type: text, sections: [cover, the_offer], critical: true,
+               query: "initial public offering fresh issue offer for sale book built", desc: "Fresh issue / OFS / both"}
+  face_value: {type: number, unit: "₹ per share", sections: [cover], critical: true,
+               query: "face value of ₹ each equity shares", desc: "Face value per equity share in ₹"}
+  fresh_issue_shares: {type: number, unit: shares, sections: [cover, the_offer], critical: true,
+                       query: "fresh issue of up to equity shares aggregating", desc: "Number of shares in the fresh issue (or ₹ amount if only an amount is stated)"}
+  ofs_shares: {type: number, unit: shares, sections: [cover, the_offer, capital_structure], critical: true,
+               query: "offer for sale of up to equity shares by the selling shareholders", desc: "Total shares offered for sale"}
+  pre_offer_shares: {type: number, unit: shares, sections: [capital_structure, the_offer], critical: true,
+                     query: "equity shares outstanding prior to the offer issued subscribed and paid-up capital before", desc: "Shares outstanding before the offer"}
+  post_offer_shares: {type: number, unit: shares, sections: [capital_structure, the_offer], critical: true,
+                      query: "equity shares outstanding after the offer issued subscribed paid-up capital after", desc: "Shares outstanding after the offer"}
+  promoter_group_pre_shares: {type: number, unit: shares, sections: [capital_structure], critical: true,
+                              query: "shareholding of promoters and promoter group pre-offer number of equity shares", desc: "Promoter + promoter group shares before the offer"}
+  promoter_ofs_row_01: {type: text, sections: [cover, the_offer], critical: true,
+                        query: "name of the selling shareholder type number of equity shares offered weighted average cost of acquisition",
+                        desc: "First selling shareholder row: name and shares offered"}
+  brlms: {type: text, sections: [cover], critical: true, query: "book running lead managers", desc: "Book running lead manager names"}
+  registrar: {type: text, sections: [cover], critical: false, query: "registrar to the offer", desc: "Registrar to the offer"}
+  bid_open_date: {type: date, sections: [cover], critical: true, query: "bid/offer opens on", desc: "Bid/offer opening date"}
+  bid_close_date: {type: date, sections: [cover], critical: true, query: "bid/offer closes on", desc: "Bid/offer closing date"}
+  anchor_bid_date: {type: date, sections: [cover], critical: false, query: "anchor investor bidding date", desc: "Anchor investor bid date"}
+  listing_exchanges: {type: text, sections: [cover], critical: false, query: "proposed to be listed on BSE NSE", desc: "Stock exchanges"}
+  qib_portion_pct: {type: number, unit: "%", sections: [cover, offer_structure], critical: true,
+                    query: "not more than 50% of the offer qualified institutional buyers", desc: "QIB portion % of the offer"}
+  nii_portion_pct: {type: number, unit: "%", sections: [cover, offer_structure], critical: false,
+                    query: "not less than 15% non-institutional", desc: "NII portion %"}
+  rii_portion_pct: {type: number, unit: "%", sections: [cover, offer_structure], critical: false,
+                    query: "not less than 35% retail individual", desc: "Retail portion %"}
+  # restated financials, one value per period
+  revenue_ops: {type: number, unit: statement, sections: [summary_financials, restated_financials], critical: true, per_period: true,
+                query: "revenue from operations restated statement of profit and loss", desc: "Revenue from operations"}
+  pat: {type: number, unit: statement, sections: [summary_financials, restated_financials], critical: true, per_period: true,
+        query: "restated profit for the year period after tax", desc: "Profit after tax"}
+  pbt: {type: number, unit: statement, sections: [summary_financials, restated_financials], critical: true, per_period: true,
+        query: "restated profit before tax", desc: "Profit before tax"}
+  finance_costs: {type: number, unit: statement, sections: [summary_financials, restated_financials], critical: true, per_period: true,
+                  query: "finance costs", desc: "Finance costs"}
+  dep_amort: {type: number, unit: statement, sections: [summary_financials, restated_financials], critical: true, per_period: true,
+              query: "depreciation and amortisation expense", desc: "Depreciation and amortisation"}
+  eps_basic: {type: number, unit: "₹", sections: [summary_financials, restated_financials], critical: true, per_period: true,
+              query: "earnings per equity share basic", desc: "Basic EPS (₹)"}
+  eps_diluted: {type: number, unit: "₹", sections: [summary_financials, restated_financials], critical: true, per_period: true,
+                query: "earnings per equity share diluted", desc: "Diluted EPS (₹)"}
+  total_equity: {type: number, unit: statement, sections: [summary_financials, restated_financials], critical: true, per_period: true,
+                 query: "total equity restated statement of assets and liabilities", desc: "Total equity"}
+  cash: {type: number, unit: statement, sections: [summary_financials, restated_financials], critical: true, per_period: true,
+         query: "cash and cash equivalents", desc: "Cash and cash equivalents"}
+  other_income: {type: number, unit: statement, sections: [summary_financials, restated_financials], critical: false, per_period: true,
+                 query: "other income", desc: "Other income"}
+  total_income: {type: number, unit: statement, sections: [summary_financials, restated_financials], critical: false, per_period: true,
+                 query: "total income", desc: "Total income"}
+  total_expenses: {type: number, unit: statement, sections: [summary_financials, restated_financials], critical: false, per_period: true,
+                   query: "total expenses", desc: "Total expenses"}
+  total_assets: {type: number, unit: statement, sections: [summary_financials, restated_financials], critical: false, per_period: true,
+                 query: "total assets", desc: "Total assets"}
+  inventories: {type: number, unit: statement, sections: [summary_financials, restated_financials], critical: false, per_period: true,
+                query: "inventories", desc: "Inventories"}
+  trade_receivables: {type: number, unit: statement, sections: [summary_financials, restated_financials], critical: false, per_period: true,
+                      query: "trade receivables", desc: "Trade receivables"}
+  lt_borrowings: {type: number, unit: statement, sections: [summary_financials, restated_financials], critical: false, per_period: true,
+                  query: "non-current borrowings", desc: "Non-current borrowings"}
+  st_borrowings: {type: number, unit: statement, sections: [summary_financials, restated_financials], critical: false, per_period: true,
+                  query: "current borrowings", desc: "Current borrowings"}
+  peer_pe_avg: {type: number, unit: x, sections: [basis_price], critical: true,
+                query: "industry peer group P/E ratio average", desc: "Industry/peer P/E average stated in Basis for Offer Price"}
+  peer_pe_low: {type: number, unit: x, sections: [basis_price], critical: false, query: "peer P/E lowest", desc: "Peer P/E lowest"}
+  nav_per_share: {type: number, unit: "₹", sections: [basis_price], critical: false, per_period: latest,
+                  query: "net asset value per equity share", desc: "NAV per share"}
+  ronw_reported: {type: number, unit: "%", sections: [basis_price], critical: false, per_period: true,
+                  query: "return on net worth RoNW", desc: "Return on net worth %"}
+  objects_of_offer: {type: text, sections: [objects], critical: true, query: "objects of the offer net proceeds utilisation",
+                     desc: "Stated uses of the net proceeds"}
+  company_receives_proceeds: {type: text, sections: [objects, risk_factors, general_information], critical: true,
+                              query: "our company will not receive any proceeds from the offer for sale",
+                              desc: "Whether the company receives OFS proceeds (verbatim statement)"}
+  risk_01: {type: text, sections: [risk_factors], critical: true, query: "risk factors internal risks", desc: "First listed risk factor (heading)"}
+  risk_02: {type: text, sections: [risk_factors], critical: true, query: "risk factors internal risks", desc: "Second listed risk factor (heading)"}
+  risk_03: {type: text, sections: [risk_factors], critical: true, query: "risk factors internal risks", desc: "Third listed risk factor (heading)"}
+  business_summary: {type: text, sections: [business], critical: false, query: "overview we are", desc: "Business overview"}
+  industry_summary: {type: text, sections: [industry], critical: false, query: "industry overview market size", desc: "Industry summary"}
+  issuer_rating: {type: text, sections: [risk_factors, business], critical: false, query: "credit rating", desc: "Credit rating"}
+  # usually NOT printed in an RHP (filled later); gold = absent for RHP-only runs unless the RHP states it
+  price_band_low: {type: number, unit: "₹", sections: [cover], critical: true, in_rhp: false, query: "price band floor price", desc: "Floor price"}
+  price_band_high: {type: number, unit: "₹", sections: [cover], critical: true, in_rhp: false, query: "price band cap price", desc: "Cap price"}
+  lot_size: {type: number, unit: shares, sections: [cover], critical: true, in_rhp: false, query: "minimum bid lot", desc: "Minimum bid lot"}
+  anchor_shares: {type: number, unit: shares, sections: [], critical: true, in_rhp: false, query: "anchor investors allocated", desc: "Anchor allocation (anchor letter)"}
+  anchor_price: {type: number, unit: "₹", sections: [], critical: true, in_rhp: false, query: "anchor investor allocation price", desc: "Anchor price (anchor letter)"}

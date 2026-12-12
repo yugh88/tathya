@@ -1,0 +1,17 @@
+deal: veritas
+split: dev
+board: mainboard
+labelled_by: "Draft by local Qwen2.5-7B-Instruct (4-bit, MLX) from section-scoped pages; every value then located verbatim on its page by code (the model's own quote is not trusted)"
+reviewed_by: "Claude Code: values that matched the rules engine accepted after reading the page line; every disagreement or gap decided against the page text (overrides below)"
+reviewed_on: "2026-12-12"
+accept_located: true
+overrides:
+  promoters: {expected_contains: ["IDENTIFIABLE PROMOTER"], page: 1, quote_find: "IDENTIFIABLE PROMOTER", why: "Professionally managed; no identifiable promoter (cover)"}
+  fresh_issue_shares: {absent: "Fresh issue stated only as an amount (up to ₹9,000.00 million); share count [●]."}
+  promoter_ofs_row_01: {absent: "No identifiable promoter: all four selling shareholders are investor or individual sellers."}
+  promoter_group_pre_shares: {absent: "No identifiable promoter, so no promoter-group holding."}
+  post_offer_shares: {absent: "[●] (depends on the offer price). 133,196,793 on p114 is the fully diluted count, not post-offer."}
+  price_band_low: {absent: "[●] in the RHP"}
+  price_band_high: {absent: "[●] in the RHP"}
+  lot_size: {absent: "[●] in the RHP"}
+  company_receives_proceeds: {expected_contains: ["Yes"], page: 1, quote_find: "9,000.00", why: "Fresh issue up to ₹9,000.00 million"}

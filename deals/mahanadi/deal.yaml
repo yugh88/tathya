@@ -1,0 +1,6 @@
+# Corpus deal (see data/splits.json for its split). Overrides the `deal` block of config/tathya.yaml.
+deal:
+  id: MAHANADI-2026
+  issuer: Mahanadi Coalfields Limited
+  board: mainboard
+  as_of: "2026-11-18"   # anchor bidding day as printed on the RHP cover, before bid open (19-Nov)

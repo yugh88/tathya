@@ -31,6 +31,16 @@ class Doc:
             self._pdf = pymupdf.open(self.path)
         return self._pdf
 
+    _sections: object | None = None
+
+    @property
+    def sections(self):  # noqa: ANN201 - tathya.locate.sections.SectionIndex (imported lazily: no cycle)
+        """SEBI section ranges (TOC + headings), built once per document."""
+        if self._sections is None:
+            from tathya.locate.sections import build_index
+            self._sections = build_index(self.pages)
+        return self._sections
+
     def page(self, n: int) -> Page:
         if not 1 <= n <= len(self.pages):  # never wrap around: pages[-k] would silently cite the wrong page
             raise IndexError(f"page {n} outside 1..{len(self.pages)} of {self.record.filename}")

@@ -17,7 +17,9 @@
    ],
    "type": "text",
    "doc": "encube_RHP_SEBI.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "Act, 2013 100% Book Built Offer ENCUBE ETHICALS LIMITED Corporate Identity Number: U24230MH1995PLC092485 REGISTERED",
+   "quote_page": 1
   },
   {
    "field_id": "cin",
@@ -26,7 +28,9 @@
    ],
    "type": "text",
    "doc": "encube_RHP_SEBI.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "ENCUBE ETHICALS LIMITED Corporate Identity Number: U24230MH1995PLC092485 REGISTERED AND CORPORATE OFFICE CONTACT",
+   "quote_page": 1
   },
   {
    "field_id": "promoters",
@@ -35,7 +39,9 @@
    ],
    "type": "text",
    "doc": "encube_RHP_SEBI.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "THE PROMOTER OF OUR COMPANY IS MEHUL MADHUSUDAN SHAH DETAILS OF THE OFFER TO",
+   "quote_page": 1
   },
   {
    "field_id": "issue_type",
@@ -44,7 +50,9 @@
    ],
    "type": "text",
    "doc": "encube_RHP_SEBI.pdf",
-   "page": 1
+   "page": 1,
+   "quote": "of the Companies Act, 2013 100% Book Built Offer ENCUBE ETHICALS LIMITED",
+   "quote_page": 1
   },
   {
    "field_id": "face_value",
@@ -53,7 +61,9 @@
    "unit": "INR/share",
    "doc": "encube_RHP_SEBI.pdf",
    "page": 1,
-   "period": null
+   "period": null,
+   "quote": "32 of the Companies Act, 2013 100% Book Built Offer",
+   "quote_page": 1
   },
   {
    "field_id": "fresh_issue_shares",
@@ -62,7 +72,9 @@
    "unit": "shares",
    "doc": "encube_RHP_SEBI.pdf",
    "page": 1,
-   "period": null
+   "period": null,
+   "quote": "HERRING PROSPECTUS Dated: November 28, 2026 Please read Section 32",
+   "quote_page": 1
   },
   {
    "field_id": "ofs_shares",
@@ -81,7 +93,9 @@
    "unit": "shares",
    "doc": "encube_RHP_SEBI.pdf",
    "page": 108,
-   "period": null
+   "period": null,
+   "quote": "PAID-UP SHARE CAPITAL BEFORE THE OFFER 304,926,240 Equity Shares of face value",
+   "quote_page": 108
   },
   {
    "field_id": "post_offer_shares",
@@ -90,7 +104,9 @@
    "unit": "shares",
    "doc": "encube_RHP_SEBI.pdf",
    "page": 108,
-   "period": null
+   "period": null,
+   "quote": "PAID-UP SHARE CAPITAL BEFORE THE OFFER 304,926,240 Equity Shares of face value",
+   "quote_page": 108
   },
   {
    "field_id": "promoter_group_pre_shares",
@@ -99,7 +115,9 @@
    "unit": "shares",
    "doc": "encube_RHP_SEBI.pdf",
    "page": 122,
-   "period": null
+   "period": null,
+   "quote": "59,391,300 19.48 [●] [●] Total (A+B) 245,867,400 80.63 [●] [●] # Calculated",
+   "quote_page": 122
   },
   {
    "field_id": "qib_portion_pct",
@@ -108,7 +126,9 @@
    "unit": "%",
    "doc": "encube_RHP_SEBI.pdf",
    "page": 3,
-   "period": null
+   "period": null,
+   "quote": "ICDR Regulations wherein not more than 50% of the Net Offer",
+   "quote_page": 3
   },
   {
    "field_id": "nii_portion_pct",
@@ -117,7 +137,9 @@
    "unit": "%",
    "doc": "encube_RHP_SEBI.pdf",
    "page": 3,
-   "period": null
+   "period": null,
+   "quote": "to QIBs. Further, not less than 15% of the Net Offer",
+   "quote_page": 3
   },
   {
    "field_id": "rii_portion_pct",
@@ -126,7 +148,9 @@
    "unit": "%",
    "doc": "encube_RHP_SEBI.pdf",
    "page": 3,
-   "period": null
+   "period": null,
+   "quote": "Offer Price and not less than 35% of the Net Offer",
+   "quote_page": 3
   },
   {
    "field_id": "listing_exchanges",
@@ -136,7 +160,9 @@
    ],
    "type": "text",
    "doc": "encube_RHP_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "listed on the Stock Exchanges being BSE Limited (\"BSE\") and National Stock",
+   "quote_page": 2
   },
   {
    "field_id": "brlms",
@@ -147,7 +173,9 @@
    ],
    "type": "text",
    "doc": "encube_RHP_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "BRLM CONTACT PERSON TELEPHONE AND E-MAIL JM Financial Limited Prachee Dhuri Telephone: +91 22",
+   "quote_page": 2
   },
   {
    "field_id": "registrar",
@@ -156,7 +184,9 @@
    ],
    "type": "text",
    "doc": "encube_RHP_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "REGISTRAR CONTACT PERSON TELEPHONE AND E-MAIL MUFG Intime India Private Limited (Formerly Link Intime",
+   "quote_page": 2
   },
   {
    "field_id": "anchor_bid_date",
@@ -165,7 +195,9 @@
    ],
    "type": "text",
    "doc": "encube_RHP_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "OFFER OPENS AND CLOSES ON WEDNESDAY, DECEMBER 02, 2026 BID/ OFFER OPENS ON THURSDAY,",
+   "quote_page": 2
   },
   {
    "field_id": "bid_open_date",
@@ -174,7 +206,9 @@
    ],
    "type": "text",
    "doc": "encube_RHP_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "2026 BID/ OFFER OPENS ON THURSDAY, DECEMBER 03, 2026 BID/ OFFER CLOSES ON(1) MONDAY,",
+   "quote_page": 2
   },
   {
    "field_id": "bid_close_date",
@@ -183,7 +217,9 @@
    ],
    "type": "text",
    "doc": "encube_RHP_SEBI.pdf",
-   "page": 2
+   "page": 2,
+   "quote": "2026 BID/ OFFER CLOSES ON(1) MONDAY, DECEMBER 07, 2026 (1) The UPI mandate end",
+   "quote_page": 2
   },
   {
    "field_id": "revenue_ops@6M-2026-09-30",
@@ -193,7 +229,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2026-09-30",
-   "printed": "10,645"
+   "printed": "10,645",
+   "quote": "March 31, 2024 Revenue from operations 10,645 8,519 18,487 13,448 10,859 Other",
+   "quote_page": 94
   },
   {
    "field_id": "revenue_ops@6M-2025-09-30",
@@ -203,7 +241,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2025-09-30",
-   "printed": "8,519"
+   "printed": "8,519",
+   "quote": "31, 2024 Revenue from operations 10,645 8,519 18,487 13,448 10,859 Other income",
+   "quote_page": 94
   },
   {
    "field_id": "revenue_ops@FY2026",
@@ -213,7 +253,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2026",
-   "printed": "18,487"
+   "printed": "18,487",
+   "quote": "2024 Revenue from operations 10,645 8,519 18,487 13,448 10,859 Other income 274",
+   "quote_page": 94
   },
   {
    "field_id": "revenue_ops@FY2025",
@@ -223,7 +265,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2025",
-   "printed": "13,448"
+   "printed": "13,448",
+   "quote": "Revenue from operations 10,645 8,519 18,487 13,448 10,859 Other income 274 330",
+   "quote_page": 94
   },
   {
    "field_id": "revenue_ops@FY2024",
@@ -233,7 +277,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2024",
-   "printed": "10,859"
+   "printed": "10,859",
+   "quote": "from operations 10,645 8,519 18,487 13,448 10,859 Other income 274 330 631",
+   "quote_page": 94
   },
   {
    "field_id": "other_income@6M-2026-09-30",
@@ -243,7 +289,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2026-09-30",
-   "printed": "274"
+   "printed": "274",
+   "quote": "8,519 18,487 13,448 10,859 Other income 274 330 631 242 123 Total",
+   "quote_page": 94
   },
   {
    "field_id": "other_income@6M-2025-09-30",
@@ -253,7 +301,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2025-09-30",
-   "printed": "330"
+   "printed": "330",
+   "quote": "18,487 13,448 10,859 Other income 274 330 631 242 123 Total income",
+   "quote_page": 94
   },
   {
    "field_id": "other_income@FY2026",
@@ -263,7 +313,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2026",
-   "printed": "631"
+   "printed": "631",
+   "quote": "13,448 10,859 Other income 274 330 631 242 123 Total income 10,919",
+   "quote_page": 94
   },
   {
    "field_id": "other_income@FY2025",
@@ -273,7 +325,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2025",
-   "printed": "242"
+   "printed": "242",
+   "quote": "10,859 Other income 274 330 631 242 123 Total income 10,919 8,849",
+   "quote_page": 94
   },
   {
    "field_id": "other_income@FY2024",
@@ -283,7 +337,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2024",
-   "printed": "123"
+   "printed": "123",
+   "quote": "Other income 274 330 631 242 123 Total income 10,919 8,849 19,118",
+   "quote_page": 94
   },
   {
    "field_id": "total_income@6M-2026-09-30",
@@ -293,7 +349,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2026-09-30",
-   "printed": "10,919"
+   "printed": "10,919",
+   "quote": "330 631 242 123 Total income 10,919 8,849 19,118 13,690 10,982 Expenses",
+   "quote_page": 94
   },
   {
    "field_id": "total_income@6M-2025-09-30",
@@ -303,7 +361,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2025-09-30",
-   "printed": "8,849"
+   "printed": "8,849",
+   "quote": "631 242 123 Total income 10,919 8,849 19,118 13,690 10,982 Expenses Cost",
+   "quote_page": 94
   },
   {
    "field_id": "total_income@FY2026",
@@ -313,7 +373,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2026",
-   "printed": "19,118"
+   "printed": "19,118",
+   "quote": "242 123 Total income 10,919 8,849 19,118 13,690 10,982 Expenses Cost of",
+   "quote_page": 94
   },
   {
    "field_id": "total_income@FY2025",
@@ -323,7 +385,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2025",
-   "printed": "13,690"
+   "printed": "13,690",
+   "quote": "123 Total income 10,919 8,849 19,118 13,690 10,982 Expenses Cost of materials",
+   "quote_page": 94
   },
   {
    "field_id": "total_income@FY2024",
@@ -333,7 +397,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2024",
-   "printed": "10,982"
+   "printed": "10,982",
+   "quote": "Total income 10,919 8,849 19,118 13,690 10,982 Expenses Cost of materials consumed",
+   "quote_page": 94
   },
   {
    "field_id": "finance_costs@6M-2026-09-30",
@@ -343,7 +409,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2026-09-30",
-   "printed": "82"
+   "printed": "82",
+   "quote": "income 10,919 8,849 19,118 13,690 10,982 Expenses Cost of materials consumed",
+   "quote_page": 94
   },
   {
    "field_id": "finance_costs@6M-2025-09-30",
@@ -353,7 +421,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2025-09-30",
-   "printed": "88"
+   "printed": "88",
+   "quote": "1,750 1,435 1,207 Finance costs 82 88 174 191 172 Depreciation and",
+   "quote_page": 94
   },
   {
    "field_id": "finance_costs@FY2026",
@@ -363,7 +433,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2026",
-   "printed": "174"
+   "printed": "174",
+   "quote": "1,435 1,207 Finance costs 82 88 174 191 172 Depreciation and amortisation",
+   "quote_page": 94
   },
   {
    "field_id": "finance_costs@FY2025",
@@ -373,7 +445,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2025",
-   "printed": "191"
+   "printed": "191",
+   "quote": "1,207 Finance costs 82 88 174 191 172 Depreciation and amortisation expenses",
+   "quote_page": 94
   },
   {
    "field_id": "finance_costs@FY2024",
@@ -383,7 +457,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2024",
-   "printed": "172"
+   "printed": "172",
+   "quote": "Finance costs 82 88 174 191 172 Depreciation and amortisation expenses 673",
+   "quote_page": 94
   },
   {
    "field_id": "dep_amort@6M-2026-09-30",
@@ -393,7 +469,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2026-09-30",
-   "printed": "673"
+   "printed": "673",
+   "quote": "191 172 Depreciation and amortisation expenses 673 563 1,187 1,021 816 Impairment",
+   "quote_page": 94
   },
   {
    "field_id": "dep_amort@6M-2025-09-30",
@@ -403,7 +481,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2025-09-30",
-   "printed": "563"
+   "printed": "563",
+   "quote": "172 Depreciation and amortisation expenses 673 563 1,187 1,021 816 Impairment charges",
+   "quote_page": 94
   },
   {
    "field_id": "dep_amort@FY2026",
@@ -413,7 +493,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2026",
-   "printed": "1,187"
+   "printed": "1,187",
+   "quote": "Depreciation and amortisation expenses 673 563 1,187 1,021 816 Impairment charges -",
+   "quote_page": 94
   },
   {
    "field_id": "dep_amort@FY2025",
@@ -423,7 +505,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2025",
-   "printed": "1,021"
+   "printed": "1,021",
+   "quote": "and amortisation expenses 673 563 1,187 1,021 816 Impairment charges - -",
+   "quote_page": 94
   },
   {
    "field_id": "dep_amort@FY2024",
@@ -433,7 +517,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2024",
-   "printed": "816"
+   "printed": "816",
+   "quote": "amortisation expenses 673 563 1,187 1,021 816 Impairment charges - - 1",
+   "quote_page": 94
   },
   {
    "field_id": "total_expenses@6M-2026-09-30",
@@ -443,7 +529,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2026-09-30",
-   "printed": "7,292"
+   "printed": "7,292",
+   "quote": "2,317 4,640 3,469 2,989 Total expenses 7,292 6,334 13,222 10,339 8,761 Restated",
+   "quote_page": 94
   },
   {
    "field_id": "total_expenses@6M-2025-09-30",
@@ -453,7 +541,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2025-09-30",
-   "printed": "6,334"
+   "printed": "6,334",
+   "quote": "4,640 3,469 2,989 Total expenses 7,292 6,334 13,222 10,339 8,761 Restated Profit",
+   "quote_page": 94
   },
   {
    "field_id": "total_expenses@FY2026",
@@ -463,7 +553,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2026",
-   "printed": "13,222"
+   "printed": "13,222",
+   "quote": "3,469 2,989 Total expenses 7,292 6,334 13,222 10,339 8,761 Restated Profit before",
+   "quote_page": 94
   },
   {
    "field_id": "total_expenses@FY2025",
@@ -473,7 +565,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2025",
-   "printed": "10,339"
+   "printed": "10,339",
+   "quote": "2,989 Total expenses 7,292 6,334 13,222 10,339 8,761 Restated Profit before Tax",
+   "quote_page": 94
   },
   {
    "field_id": "total_expenses@FY2024",
@@ -483,7 +577,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2024",
-   "printed": "8,761"
+   "printed": "8,761",
+   "quote": "Total expenses 7,292 6,334 13,222 10,339 8,761 Restated Profit before Tax &",
+   "quote_page": 94
   },
   {
    "field_id": "pbt@6M-2026-09-30",
@@ -493,7 +589,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2026-09-30",
-   "printed": "3,624"
+   "printed": "3,624",
+   "quote": "profit before tax and exceptional items 3,624 2,511 5,902 3,346 2,218 Exceptional",
+   "quote_page": 94
   },
   {
    "field_id": "pbt@6M-2025-09-30",
@@ -503,7 +601,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2025-09-30",
-   "printed": "2,511"
+   "printed": "2,511",
+   "quote": "before tax and exceptional items 3,624 2,511 5,902 3,346 2,218 Exceptional items",
+   "quote_page": 94
   },
   {
    "field_id": "pbt@FY2026",
@@ -513,7 +613,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2026",
-   "printed": "5,902"
+   "printed": "5,902",
+   "quote": "tax and exceptional items 3,624 2,511 5,902 3,346 2,218 Exceptional items -",
+   "quote_page": 94
   },
   {
    "field_id": "pbt@FY2025",
@@ -523,7 +625,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2025",
-   "printed": "3,342"
+   "printed": "3,342",
+   "quote": "profit before tax 3,624 2,511 5,902 3,342 2,081 Tax expense Current tax",
+   "quote_page": 94
   },
   {
    "field_id": "pbt@FY2024",
@@ -533,7 +637,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2024",
-   "printed": "2,081"
+   "printed": "2,081",
+   "quote": "before tax 3,624 2,511 5,902 3,342 2,081 Tax expense Current tax 836",
+   "quote_page": 94
   },
   {
    "field_id": "pat@6M-2026-09-30",
@@ -543,7 +649,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2026-09-30",
-   "printed": "2,803"
+   "printed": "2,803",
+   "quote": "Restated profit for the year (A) 2,803 1,831 4,367 2,496 1,561 Restated",
+   "quote_page": 94
   },
   {
    "field_id": "pat@6M-2025-09-30",
@@ -553,7 +661,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2025-09-30",
-   "printed": "1,831"
+   "printed": "1,831",
+   "quote": "profit for the year (A) 2,803 1,831 4,367 2,496 1,561 Restated other",
+   "quote_page": 94
   },
   {
    "field_id": "pat@FY2026",
@@ -563,7 +673,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2026",
-   "printed": "4,367"
+   "printed": "4,367",
+   "quote": "for the year (A) 2,803 1,831 4,367 2,496 1,561 Restated other comprehensive",
+   "quote_page": 94
   },
   {
    "field_id": "pat@FY2025",
@@ -573,7 +685,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2025",
-   "printed": "2,496"
+   "printed": "2,496",
+   "quote": "the year (A) 2,803 1,831 4,367 2,496 1,561 Restated other comprehensive income",
+   "quote_page": 94
   },
   {
    "field_id": "pat@FY2024",
@@ -583,7 +697,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2024",
-   "printed": "1,561"
+   "printed": "1,561",
+   "quote": "year (A) 2,803 1,831 4,367 2,496 1,561 Restated other comprehensive income Items",
+   "quote_page": 94
   },
   {
    "field_id": "eps_basic@6M-2026-09-30",
@@ -593,7 +709,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2026-09-30",
-   "printed": "9.23"
+   "printed": "9.23",
+   "quote": "value of ₹1 each) Basic (₹) 9.23 6.03 14.38 8.23 5.14 Diluted",
+   "quote_page": 94
   },
   {
    "field_id": "eps_basic@6M-2025-09-30",
@@ -603,7 +721,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2025-09-30",
-   "printed": "6.03"
+   "printed": "6.03",
+   "quote": "of ₹1 each) Basic (₹) 9.23 6.03 14.38 8.23 5.14 Diluted (₹)",
+   "quote_page": 94
   },
   {
    "field_id": "eps_basic@FY2026",
@@ -613,7 +733,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2026",
-   "printed": "14.38"
+   "printed": "14.38",
+   "quote": "₹1 each) Basic (₹) 9.23 6.03 14.38 8.23 5.14 Diluted (₹) 9.21",
+   "quote_page": 94
   },
   {
    "field_id": "eps_basic@FY2025",
@@ -623,7 +745,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2025",
-   "printed": "8.23"
+   "printed": "8.23",
+   "quote": "each) Basic (₹) 9.23 6.03 14.38 8.23 5.14 Diluted (₹) 9.21 6.01",
+   "quote_page": 94
   },
   {
    "field_id": "eps_basic@FY2024",
@@ -633,7 +757,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2024",
-   "printed": "5.14"
+   "printed": "5.14",
+   "quote": "Basic (₹) 9.23 6.03 14.38 8.23 5.14 Diluted (₹) 9.21 6.01 14.36",
+   "quote_page": 94
   },
   {
    "field_id": "eps_diluted@6M-2026-09-30",
@@ -643,7 +769,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2026-09-30",
-   "printed": "9.21"
+   "printed": "9.21",
+   "quote": "6.03 14.38 8.23 5.14 Diluted (₹) 9.21 6.01 14.36 8.21 5.13",
+   "quote_page": 94
   },
   {
    "field_id": "eps_diluted@6M-2025-09-30",
@@ -653,7 +781,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "6M-2025-09-30",
-   "printed": "6.01"
+   "printed": "6.01",
+   "quote": "14.38 8.23 5.14 Diluted (₹) 9.21 6.01 14.36 8.21 5.13",
+   "quote_page": 94
   },
   {
    "field_id": "eps_diluted@FY2026",
@@ -663,7 +793,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2026",
-   "printed": "14.36"
+   "printed": "14.36",
+   "quote": "8.23 5.14 Diluted (₹) 9.21 6.01 14.36 8.21 5.13",
+   "quote_page": 94
   },
   {
    "field_id": "eps_diluted@FY2025",
@@ -673,7 +805,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2025",
-   "printed": "8.21"
+   "printed": "8.21",
+   "quote": "5.14 Diluted (₹) 9.21 6.01 14.36 8.21 5.13",
+   "quote_page": 94
   },
   {
    "field_id": "eps_diluted@FY2024",
@@ -683,7 +817,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 94,
    "period": "FY2024",
-   "printed": "5.13"
+   "printed": "5.13",
+   "quote": "Diluted (₹) 9.21 6.01 14.36 8.21 5.13",
+   "quote_page": 94
   },
   {
    "field_id": "total_equity@AT-2026-09-30",
@@ -693,7 +829,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "AT-2026-09-30",
-   "printed": "21,784"
+   "printed": "21,784",
+   "quote": "(22) (29) (23) (22) Total Equity 21,784 16,693 19,123 14,929 12,412 LIABILITIES",
+   "quote_page": 93
   },
   {
    "field_id": "total_equity@AT-2025-09-30",
@@ -703,7 +841,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "AT-2025-09-30",
-   "printed": "16,693"
+   "printed": "16,693",
+   "quote": "(29) (23) (22) Total Equity 21,784 16,693 19,123 14,929 12,412 LIABILITIES Non-Current",
+   "quote_page": 93
   },
   {
    "field_id": "total_equity@FY2026",
@@ -713,7 +853,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2026",
-   "printed": "19,123"
+   "printed": "19,123",
+   "quote": "(23) (22) Total Equity 21,784 16,693 19,123 14,929 12,412 LIABILITIES Non-Current liabilities",
+   "quote_page": 93
   },
   {
    "field_id": "total_equity@FY2025",
@@ -723,7 +865,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2025",
-   "printed": "14,929"
+   "printed": "14,929",
+   "quote": "(22) Total Equity 21,784 16,693 19,123 14,929 12,412 LIABILITIES Non-Current liabilities Financial",
+   "quote_page": 93
   },
   {
    "field_id": "total_equity@FY2024",
@@ -733,7 +877,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2024",
-   "printed": "12,412"
+   "printed": "12,412",
+   "quote": "Total Equity 21,784 16,693 19,123 14,929 12,412 LIABILITIES Non-Current liabilities Financial Liabilities",
+   "quote_page": 93
   },
   {
    "field_id": "cash@AT-2026-09-30",
@@ -743,7 +889,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "AT-2026-09-30",
-   "printed": "404"
+   "printed": "404",
+   "quote": "4,300 (iii) Cash and cash equivalents 404 586 541 465 381 (iv)",
+   "quote_page": 93
   },
   {
    "field_id": "cash@AT-2025-09-30",
@@ -753,7 +901,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "AT-2025-09-30",
-   "printed": "586"
+   "printed": "586",
+   "quote": "(iii) Cash and cash equivalents 404 586 541 465 381 (iv) Bank",
+   "quote_page": 93
   },
   {
    "field_id": "cash@FY2026",
@@ -763,7 +913,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2026",
-   "printed": "541"
+   "printed": "541",
+   "quote": "Cash and cash equivalents 404 586 541 465 381 (iv) Bank balances",
+   "quote_page": 93
   },
   {
    "field_id": "cash@FY2025",
@@ -773,7 +925,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2025",
-   "printed": "465"
+   "printed": "465",
+   "quote": "and cash equivalents 404 586 541 465 381 (iv) Bank balances other",
+   "quote_page": 93
   },
   {
    "field_id": "cash@FY2024",
@@ -783,7 +937,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2024",
-   "printed": "381"
+   "printed": "381",
+   "quote": "2,526 Financial assets (i) Investments 1,381 1,668 2,981 2,177 920 (ii)",
+   "quote_page": 93
   },
   {
    "field_id": "total_assets@AT-2026-09-30",
@@ -793,7 +949,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "AT-2026-09-30",
-   "printed": "31,079"
+   "printed": "31,079",
+   "quote": "14,085 16,545 12,844 9,072 Total assets 31,079 24,481 27,921 23,001 18,718 EQUITY",
+   "quote_page": 93
   },
   {
    "field_id": "total_assets@AT-2025-09-30",
@@ -803,7 +961,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "AT-2025-09-30",
-   "printed": "24,481"
+   "printed": "24,481",
+   "quote": "16,545 12,844 9,072 Total assets 31,079 24,481 27,921 23,001 18,718 EQUITY AND",
+   "quote_page": 93
   },
   {
    "field_id": "total_assets@FY2026",
@@ -813,7 +973,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2026",
-   "printed": "27,921"
+   "printed": "27,921",
+   "quote": "12,844 9,072 Total assets 31,079 24,481 27,921 23,001 18,718 EQUITY AND LIABILITIES",
+   "quote_page": 93
   },
   {
    "field_id": "total_assets@FY2025",
@@ -823,7 +985,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2025",
-   "printed": "23,001"
+   "printed": "23,001",
+   "quote": "9,072 Total assets 31,079 24,481 27,921 23,001 18,718 EQUITY AND LIABILITIES EQUITY",
+   "quote_page": 93
   },
   {
    "field_id": "total_assets@FY2024",
@@ -833,7 +997,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2024",
-   "printed": "18,718"
+   "printed": "18,718",
+   "quote": "Total assets 31,079 24,481 27,921 23,001 18,718 EQUITY AND LIABILITIES EQUITY Equity",
+   "quote_page": 93
   },
   {
    "field_id": "inventories@AT-2026-09-30",
@@ -843,7 +1009,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "AT-2026-09-30",
-   "printed": "5,149"
+   "printed": "5,149",
+   "quote": "11,376 10,157 9,646 Current Assets Inventories 5,149 4,144 4,406 4,065 2,526 Financial",
+   "quote_page": 93
   },
   {
    "field_id": "inventories@AT-2025-09-30",
@@ -853,7 +1021,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "AT-2025-09-30",
-   "printed": "4,144"
+   "printed": "4,144",
+   "quote": "10,157 9,646 Current Assets Inventories 5,149 4,144 4,406 4,065 2,526 Financial assets",
+   "quote_page": 93
   },
   {
    "field_id": "inventories@FY2026",
@@ -863,7 +1033,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2026",
-   "printed": "4,406"
+   "printed": "4,406",
+   "quote": "9,646 Current Assets Inventories 5,149 4,144 4,406 4,065 2,526 Financial assets (i)",
+   "quote_page": 93
   },
   {
    "field_id": "inventories@FY2025",
@@ -873,7 +1045,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2025",
-   "printed": "4,065"
+   "printed": "4,065",
+   "quote": "Current Assets Inventories 5,149 4,144 4,406 4,065 2,526 Financial assets (i) Investments",
+   "quote_page": 93
   },
   {
    "field_id": "inventories@FY2024",
@@ -883,7 +1057,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2024",
-   "printed": "2,526"
+   "printed": "2,526",
+   "quote": "Assets Inventories 5,149 4,144 4,406 4,065 2,526 Financial assets (i) Investments 1,381",
+   "quote_page": 93
   },
   {
    "field_id": "trade_receivables@AT-2026-09-30",
@@ -893,7 +1069,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "AT-2026-09-30",
-   "printed": "9,942"
+   "printed": "9,942",
+   "quote": "2,981 2,177 920 (ii) Trade receivables 9,942 6,436 7,357 4,970 4,300 (iii)",
+   "quote_page": 93
   },
   {
    "field_id": "trade_receivables@AT-2025-09-30",
@@ -903,7 +1081,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "AT-2025-09-30",
-   "printed": "6,436"
+   "printed": "6,436",
+   "quote": "2,177 920 (ii) Trade receivables 9,942 6,436 7,357 4,970 4,300 (iii) Cash",
+   "quote_page": 93
   },
   {
    "field_id": "trade_receivables@FY2026",
@@ -913,7 +1093,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2026",
-   "printed": "7,357"
+   "printed": "7,357",
+   "quote": "920 (ii) Trade receivables 9,942 6,436 7,357 4,970 4,300 (iii) Cash and",
+   "quote_page": 93
   },
   {
    "field_id": "trade_receivables@FY2025",
@@ -923,7 +1105,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2025",
-   "printed": "4,970"
+   "printed": "4,970",
+   "quote": "(ii) Trade receivables 9,942 6,436 7,357 4,970 4,300 (iii) Cash and cash",
+   "quote_page": 93
   },
   {
    "field_id": "trade_receivables@FY2024",
@@ -933,7 +1117,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2024",
-   "printed": "4,300"
+   "printed": "4,300",
+   "quote": "Trade receivables 9,942 6,436 7,357 4,970 4,300 (iii) Cash and cash equivalents",
+   "quote_page": 93
   },
   {
    "field_id": "lt_borrowings@AT-2026-09-30",
@@ -942,7 +1128,9 @@
    "unit": "INR",
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
-   "period": "AT-2026-09-30"
+   "period": "AT-2026-09-30",
+   "quote": "As at As at September 30, 2026 September 30, 2025",
+   "quote_page": 93
   },
   {
    "field_id": "lt_borrowings@AT-2025-09-30",
@@ -952,7 +1140,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "AT-2025-09-30",
-   "printed": "126"
+   "printed": "126",
+   "quote": "liabilities Financial Liabilities (i) Borrowings - 126 13 231 425 (ii) Lease",
+   "quote_page": 93
   },
   {
    "field_id": "lt_borrowings@FY2026",
@@ -962,7 +1152,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2026",
-   "printed": "13"
+   "printed": "13",
+   "quote": "260 (ii) Other financial assets 25 13 16 11 10 Deferred tax",
+   "quote_page": 93
   },
   {
    "field_id": "lt_borrowings@FY2025",
@@ -972,7 +1164,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2025",
-   "printed": "231"
+   "printed": "231",
+   "quote": "Liabilities (i) Borrowings - 126 13 231 425 (ii) Lease liabilities 190",
+   "quote_page": 93
   },
   {
    "field_id": "lt_borrowings@FY2024",
@@ -982,7 +1176,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2024",
-   "printed": "425"
+   "printed": "425",
+   "quote": "(i) Borrowings - 126 13 231 425 (ii) Lease liabilities 190 139",
+   "quote_page": 93
   },
   {
    "field_id": "st_borrowings@AT-2026-09-30",
@@ -992,7 +1188,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "AT-2026-09-30",
-   "printed": "2,132"
+   "printed": "2,132",
+   "quote": "Current liabilities Financial Liabilities (i) Borrowings 2,132 2,065 2,204 2,074 1,856 (ii)",
+   "quote_page": 93
   },
   {
    "field_id": "st_borrowings@AT-2025-09-30",
@@ -1002,7 +1200,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "AT-2025-09-30",
-   "printed": "2,065"
+   "printed": "2,065",
+   "quote": "liabilities Financial Liabilities (i) Borrowings 2,132 2,065 2,204 2,074 1,856 (ii) Lease",
+   "quote_page": 93
   },
   {
    "field_id": "st_borrowings@FY2026",
@@ -1012,7 +1212,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2026",
-   "printed": "2,204"
+   "printed": "2,204",
+   "quote": "Financial Liabilities (i) Borrowings 2,132 2,065 2,204 2,074 1,856 (ii) Lease liabilities",
+   "quote_page": 93
   },
   {
    "field_id": "st_borrowings@FY2025",
@@ -1022,7 +1224,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2025",
-   "printed": "2,074"
+   "printed": "2,074",
+   "quote": "Liabilities (i) Borrowings 2,132 2,065 2,204 2,074 1,856 (ii) Lease liabilities 49",
+   "quote_page": 93
   },
   {
    "field_id": "st_borrowings@FY2024",
@@ -1032,7 +1236,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 93,
    "period": "FY2024",
-   "printed": "1,856"
+   "printed": "1,856",
+   "quote": "(i) Borrowings 2,132 2,065 2,204 2,074 1,856 (ii) Lease liabilities 49 35",
+   "quote_page": 93
   },
   {
    "field_id": "peer_pe_avg",
@@ -1041,7 +1247,9 @@
    "unit": "x",
    "doc": "encube_RHP_SEBI.pdf",
    "page": 141,
-   "period": null
+   "period": null,
+   "quote": "Ratio Highest 120.89 Lowest 17.23 Average 45.02 Notes: 1. The highest and",
+   "quote_page": 141
   },
   {
    "field_id": "peer_pe_low",
@@ -1050,7 +1258,9 @@
    "unit": "x",
    "doc": "encube_RHP_SEBI.pdf",
    "page": 141,
-   "period": null
+   "period": null,
+   "quote": "ratio P/E Ratio Highest 120.89 Lowest 17.23 Average 45.02 Notes: 1. The",
+   "quote_page": 141
   },
   {
    "field_id": "ronw_reported@FY2026",
@@ -1060,7 +1270,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 141,
    "period": "FY2026",
-   "printed": "25.21"
+   "printed": "25.21",
+   "quote": "ended RoNW % Weight Fiscal 2026 25.21% 3 Fiscal 2025 18.04%",
+   "quote_page": 141
   },
   {
    "field_id": "ronw_reported@FY2025",
@@ -1070,7 +1282,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 141,
    "period": "FY2025",
-   "printed": "18.04"
+   "printed": "18.04",
+   "quote": "Fiscal 2026 25.21% 3 Fiscal 2025 18.04% 2 Fiscal 2024 13.24%",
+   "quote_page": 141
   },
   {
    "field_id": "ronw_reported@FY2024",
@@ -1080,7 +1294,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 141,
    "period": "FY2024",
-   "printed": "13.24"
+   "printed": "13.24",
+   "quote": "Fiscal 2025 18.04% 2 Fiscal 2024 13.24% 1 Weighted Average 20.83%",
+   "quote_page": 141
   },
   {
    "field_id": "nav_per_share@FY2026",
@@ -1090,7 +1306,9 @@
    "doc": "encube_RHP_SEBI.pdf",
    "page": 142,
    "period": "FY2026",
-   "printed": "64.29"
+   "printed": "64.29",
+   "quote": "55.82 As on March 31, 2026 64.29 At the Floor Price [●]*",
+   "quote_page": 142
   },
   {
    "field_id": "objects_of_offer",
@@ -1099,7 +1317,9 @@
    ],
    "type": "text",
    "doc": "encube_RHP_SEBI.pdf",
-   "page": 136
+   "page": 136,
+   "quote": "₹28,300 million; and (ii) achieve the benefits of listing the Equity Shares on the",
+   "quote_page": 136
   },
   {
    "field_id": "company_receives_proceeds",
@@ -1108,7 +1328,9 @@
    ],
    "type": "text",
    "doc": "encube_RHP_SEBI.pdf",
-   "page": "80-136"
+   "page": "80-136",
+   "quote": "equity shares Reason/ Nature of allotment No of equity shares allotted Face",
+   "quote_page": 80
   },
   {
    "field_id": "risk_01",
@@ -1117,7 +1339,9 @@
    ],
    "type": "text",
    "doc": "encube_RHP_SEBI.pdf",
-   "page": 26
+   "page": 26,
+   "quote": "our revenue from operations from our Global Generics business vertical (59.44%, 48.36%, 46.61%, 40.43% and",
+   "quote_page": 26
   },
   {
    "field_id": "risk_02",
@@ -1126,7 +1350,9 @@
    ],
    "type": "text",
    "doc": "encube_RHP_SEBI.pdf",
-   "page": 28
+   "page": 28,
+   "quote": "significant portion of our products for geographies outside India (79.59%, 70.76%, 74.00%, 68.59% and",
+   "quote_page": 28
   },
   {
    "field_id": "risk_03",
@@ -1135,7 +1361,9 @@
    ],
    "type": "text",
    "doc": "encube_RHP_SEBI.pdf",
-   "page": 29
+   "page": 29,
+   "quote": "respectively. 3. We are subject to strict technical specifications and quality requirements, and our",
+   "quote_page": 29
   },
   {
    "field_id": "business_summary",
@@ -1144,7 +1372,9 @@
    ],
    "type": "text",
    "doc": "encube_RHP_SEBI.pdf",
-   "page": 247
+   "page": 247,
+   "quote": "Who we are We are a global pharmaceutical formulations company with deep domain expertise in",
+   "quote_page": 247
   },
   {
    "field_id": "industry_summary",
@@ -1153,7 +1383,9 @@
    ],
    "type": "text",
    "doc": "encube_RHP_SEBI.pdf",
-   "page": "189-246"
+   "page": "189-246",
+   "quote": "\"Independent Market Assessment of the Global Topical Pharma Market and Contract Services\"",
+   "quote_page": 189
   },
   {
    "field_id": "issuer_rating",
@@ -1175,5 +1407,6 @@
    "type": "absent",
    "note": "[●] in the RHP; price-band advertisement not in this input set."
   }
- ]
+ ],
+ "quotes_added": "verbatim quote = shortest window of the cited page containing the labelled value (scripts/gold_add_quotes.py)"
 }

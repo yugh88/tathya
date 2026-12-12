@@ -1,0 +1,6 @@
+# Corpus deal (see data/splits.json for its split). Overrides the `deal` block of config/tathya.yaml.
+deal:
+  id: ATOMBERG-2026
+  issuer: Atomberg Technologies Limited
+  board: mainboard
+  as_of: "2026-12-10"   # anchor bidding day as printed on the RHP cover, before bid open (11-Dec)

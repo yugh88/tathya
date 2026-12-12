@@ -10,12 +10,18 @@ import re
 from decimal import Decimal
 
 from tathya.extract.common import Doc, first_match, fy_of, rec, statement_periods, table_row, try_num
+from tathya.ingest.parse import normalise
 from tathya.models import ExtractedFieldRecord, ValidationStatus
 from tathya.numbers import SCALES, detect_scale, parse_number
 
 FIN = "financials"
+EPS_PFX = r"^(?:-\s*|\(?\d\)\s*|\(?[a-h]\)\s*|\(?[ivx]{1,4}\)\s*)?"
+EPS_UNIT = r"(?:\((?:in\s*)?(?:₹|INR|Rs\.?)\)|\bEPS\b|earnings per)"
 
 PL_ROWS = [
+    # NBFC / multi-line layouts: "Revenue from operations" is a heading over sub-rows (Interest income, Fees, ...)
+    # and the figure is on "Total revenue from operations"; prefer that row whenever it exists
+    ("revenue_ops", "Revenue from operations", r"^Total Revenue from Operations\b", True),
     ("revenue_ops", "Revenue from operations", r"^Revenue from Operations\b", True),
     ("other_income", "Other income", r"^Other Income\b", False),
     ("total_income", "Total income", r"^Total Income\b", False),
@@ -25,8 +31,17 @@ PL_ROWS = [
     # the final PBT row only: not "Profit before tax & share of associates ..." nor "... before tax and exceptional items"
     ("pbt", "Restated profit before tax", r"^(Restated )?Profit before tax\b(?!\s*(?:&|and\b|,|before\b))(?!.*\bexceptional\b)", True),
     ("pat", "Restated profit after tax", r"^(Restated )?Profit (/ \(Loss\) )?for the (year|period)", True),
-    ("eps_basic", "Basic EPS", r"^(?:-\s*)?Basic(?: earnings per share| EPS| \(in ₹\)| \(₹\))", True),
-    ("eps_diluted", "Diluted EPS", r"^(?:-\s*)?Diluted(?: earnings per share| EPS| \(in ₹\)| \(₹\))", True),
+    ("eps_basic", "Basic EPS", EPS_PFX + r"Basic(?: earnings per share| EPS| \(in ₹\)| \(₹\))", True),
+    ("eps_diluted", "Diluted EPS", EPS_PFX + r"Diluted(?: earnings per share| EPS| \(in ₹\)| \(₹\))", True),
+    # generic EPS labels seen across SEBI RHPs: "- Basic (in INR)*", "(1) Basic (INR)", "Basic EPS (₹)"
+    ("eps_basic", "Basic EPS", EPS_PFX + r"Basic\b(?!\s*(?:and|&))(?:[^0-9]{0,40})?" + EPS_UNIT, True),
+    ("eps_diluted", "Diluted EPS", EPS_PFX + r"Diluted\b(?:[^0-9]{0,40})?" + EPS_UNIT, True),
+    # "Earnings per share – Basic (in ₹)" / "Earnings per equity share: Diluted"
+    ("eps_basic", "Basic EPS", r"^Earnings per (?:equity )?share\s*[-–—:]\s*Basic\b", True),
+    ("eps_diluted", "Diluted EPS", r"^Earnings per (?:equity )?share\s*[-–—:]\s*Diluted\b", True),
+    # one combined row: "Basic and Diluted Earnings per equity share (in ₹)", "Basic & Diluted (₹)" -> same value for both
+    ("eps_basic", "Basic EPS", EPS_PFX + r"Basic\s*(?:and|&|/)\s*Diluted\b", True),
+    ("eps_diluted", "Diluted EPS", EPS_PFX + r"Basic\s*(?:and|&|/)\s*Diluted\b", True),
 ]
 # Ind AS statements prefix sub-rows with "i)", "(ii)", "a)" or "-"
 PFX = r"^(?:-\s*|\(?[ivx]{1,4}\)\s*|\(?[a-h]\)\s*)?"
@@ -49,12 +64,34 @@ def _scale_of(text: str) -> tuple[str, Decimal]:
     return s if s else ("million", SCALES["million"])
 
 
+# Generic statement headings (first lines of a page inside the "Summary Financial Information" section). SEBI RHPs
+# word these many ways: "SUMMARY RESTATED STATEMENT OF PROFIT AND LOSS", "SUMMARY OF PROFIT AND LOSS",
+# "RESTATED CONSOLIDATED STATEMENT OF PROFIT AND LOSS", "SUMMARY OF BALANCE SHEET", "... INFORMATION OF ASSETS AND
+# LIABILITIES". Cash-flow statements are excluded.
+GENERIC_HEADING = {
+    "pl": r"^(?!.*CASH ?FLOW)(?:SUMMARY|RESTATED|STATEMENT|CONSOLIDATED|STANDALONE|OF|THE|INFORMATION|\s)*"
+          r"(?:PROFIT (?:AND|&) LOSS|INCOME)\b",
+    "bs": r"^(?!.*CASH ?FLOW)(?:SUMMARY|RESTATED|STATEMENT|CONSOLIDATED|STANDALONE|OF|THE|INFORMATION|\s)*"
+          r"(?:ASSETS (?:AND|&) LIABILITIES|BALANCE SHEET|FINANCIAL POSITION)\b",
+}
+
+
+def _generic_statement_page(doc: Doc, kind: str) -> int | None:
+    rx = re.compile(GENERIC_HEADING[kind], re.I)
+    for pno in doc.sections.pages("summary_financials"):
+        for line in doc.page(pno).text.splitlines()[:8]:
+            if rx.search(normalise(line).strip()) and line.strip().isupper():
+                return pno
+    return None
+
+
 def _statement(doc: Doc, heading_rx: str, rows, *, unit_map, end_page: int = 140) -> list[ExtractedFieldRecord]:
     out: list[ExtractedFieldRecord] = []
     pages = doc.find_pages(heading_rx, end=end_page)
-    if not pages:
+    generic = None if pages else _generic_statement_page(doc, unit_map)
+    if not pages and generic is None:
         return out
-    pno = pages[0]
+    pno = pages[0] if pages else generic
     pg = doc.page(pno)
     periods = statement_periods(pg.text)
     scale_word, _ = _scale_of(pg.text)
@@ -122,6 +159,9 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
         pages=[1], section="Cover page")
     add("promoters", "Promoters", G, r"(?:OUR PROMOTERS?|(?:THE )?PROMOTERS? OF OUR COMPANY)(?::| IS| ARE)\s*(.+?)\s+DETAILS OF (?:THE )?OFFER",
         pages=[1], section="Cover page")
+    if not any(r.field_id == "promoters" for r in out):  # professionally managed issuers state there is no promoter
+        add("promoters", "Promoters", G, r"((?:OUR COMPANY IS A PROFESSIONALLY MANAGED COMPANY AND )?(?:OUR COMPANY )?"
+                                         r"DOES NOT HAVE AN? IDENTIFIABLE PROMOTERS?)", pages=[1], section="Cover page")
     add("issue_type", "Issue type", "issue", r"(100% Book Built Offer)", pages=[1], section="Cover page")
     add("face_value", "Face value per share", "issue", r"face value of ₹\s?(\d+(?:\.\d+)?) each", conv=_num,
         unit="INR/share", pages=[1], section="Cover page")
@@ -199,7 +239,7 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
                                                         bbox_needle="(B) Public"), confidence=0.9))
     # Offer structure (allocation %)
     for fid, name, rx in [
-        ("qib_portion_pct", "QIB portion of net offer", r"Not more than (\d{1,2})% of the Net Offer shall be (?:available for )?allocat\w* (?:on a proportionate basis )?to QIBs"),
+        ("qib_portion_pct", "QIB portion of net offer", r"Not more than (\d{1,2})% of the (?:Net )?(?:Offer|Issue) shall be (?:available for )?allocat\w* (?:on a proportionate basis )?to (?:QIBs|Qualified Institutional Buyers)"),
         ("nii_portion_pct", "NII portion of net offer", r"Not less than (\d{1,2})% of the Net Offer shall be available for allocation to (?:Non-Institutional|NIBs|NIIs)"),
         ("rii_portion_pct", "Retail portion of net offer", r"Not less than (\d{1,2})% of the Net Offer shall be available for allocation to (?:Retail|RIBs|RIIs)"),
     ]:
@@ -233,9 +273,11 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
 
 def basis_for_offer_price(doc: Doc) -> list[ExtractedFieldRecord]:
     out: list[ExtractedFieldRecord] = []
-    pages = doc.find_pages(r"BASIS FOR (THE )?OFFER PRICE", flags=0, start=100, end=200)
+    sec = doc.sections.pages("basis_price")
+    pages = sec or doc.find_pages(r"BASIS FOR (THE )?OFFER PRICE", flags=0, start=100, end=200)
     rng = range(pages[0], min(pages[0] + 6, len(doc.pages) + 1)) if pages else range(130, 160)
-    hit = first_match(doc, r"P/E Ratio#?\s+(?:Highest\s+([\d.]+)\s+)?Lowest\s+([\d.]+)\s+Average\s+([\d.]+)", rng)
+    hit = first_match(doc, r"P/E Ratio#?\s+(?:Highest\s+([\d.]+)\s+)?Lowest\s+([\d.]+)\s+Average\s+([\d.]+)", rng) or \
+        first_match(doc, r"P/ ?E\b[^0-9]{0,80}?Highest\s+([\d.]+)\s+Lowest\s+([\d.]+)\s+Average\s+([\d.]+)", rng)
     if hit:
         n, m = hit
         src = doc.cite(n, m.group(0), section="Basis for Offer Price – Industry P/E", bbox_needle="Average")
@@ -306,15 +348,21 @@ def section_map(doc: Doc) -> dict[str, int]:
 
 def objects_and_profile(doc: Doc) -> list[ExtractedFieldRecord]:
     out: list[ExtractedFieldRecord] = []
-    hit = first_match(doc, r"OBJECTS OF THE OFFER (The objects of the Offer are .+?\.) ", range(100, 200), flags=0)
+    osec = doc.sections.pages("objects")
+    orng = range(osec[0], min(osec[0] + 4, len(doc.pages) + 1)) if osec else range(100, 200)
+    hit = first_match(doc, r"OBJECTS OF THE OFFER (The objects of the Offer are .+?\.) ", orng, flags=0)
     if hit:
         n, m = hit
         out.append(rec("objects_of_offer", "Objects of the offer", "objects", m.group(1), raw=m.group(1),
                        source=doc.cite(n, m.group(1), section="Objects of the Offer"), critical=True, confidence=0.9))
     else:
         # fresh issue: "Our Company proposes to utilise the Net Proceeds ... towards funding the following objects: 1. ..."
+        # a list number ("1. Investment ...") is not the end of the sentence
         hit = first_match(doc, r"proposes to utili[sz]e the Net Proceeds[^:]{0,120}?following objects[^:]{0,60}?: "
-                               r"((?:[^.]|\.(?=\d)|\.(?= [a-z]))+?\.)(?= [A-Z])", range(100, 200), flags=0)
+                               r"((?:[^.]|\.(?=\d)|\.(?= [a-z])|(?<= \d)\.|(?<=^\d)\.)+?(?<![ :]\d)\.)(?= [A-Z(“\x22]|$)", orng, flags=0)
+        if not hit:
+            hit = first_match(doc, r"proposes to utili[sz]e the Net Proceeds(?: from the Fresh Issue)? towards "
+                                   r"(?!funding the following)((?:[^.]|\.(?=\d))+?\.)", orng, flags=0)
         if hit:
             n, m = hit
             out.append(rec("objects_of_offer", "Objects of the offer", "objects", m.group(1), raw=m.group(1),
@@ -323,15 +371,15 @@ def objects_and_profile(doc: Doc) -> list[ExtractedFieldRecord]:
     # Does the company get money? Only "not receive ... from the Offer" (not "from the Offer for Sale") means No;
     # a stated use of Net Proceeds means Yes.
     hit = first_match(doc, r"(Our Company will not receive any (?:proceeds|amount) from the Offer(?! for Sale)[^.]*\.)",
-                      range(100, 200))
+                      orng)
     if hit:
         n, m = hit
         out.append(rec("company_receives_proceeds", "Company receives offer proceeds", "objects", "No",
                        raw=m.group(1), source=doc.cite(n, m.group(1), section="Objects of the Offer"),
                        critical=True, confidence=0.93))
     else:
-        hit = first_match(doc, r"(Our Company proposes to utili[sz]e the Net Proceeds[^:]{0,120}?following objects)",
-                          range(100, 200))
+        hit = first_match(doc, r"(Our Company proposes to utili[sz]e the Net Proceeds(?:[^:]{0,120}?following objects| from"
+                               r" the Fresh Issue towards))", orng)
         if hit:
             n, m = hit
             out.append(rec("company_receives_proceeds", "Company receives offer proceeds", "objects", "Yes",
@@ -361,13 +409,13 @@ def objects_and_profile(doc: Doc) -> list[ExtractedFieldRecord]:
                                                bbox_needle=m.group(1)[:60])))
                 break
     # Top risk factors: numbered headings in the Risk Factors section
-    rf = doc.find_pages(r"^\d+ RISK FACTORS", flags=0, start=15, end=80) or doc.find_pages(r"RISK FACTORS", flags=0,
-                                                                                           start=20, end=60)
+    rf = doc.sections.pages("risk_factors")[:1] or doc.find_pages(r"^\d+ RISK FACTORS", flags=0, start=15, end=80) or \
+        doc.find_pages(r"RISK FACTORS", flags=0, start=20, end=60)
     if rf:
         # sequential parser: accept headings numbered 1, 2, 3 ... in document order (robust to any first word)
         expected, k = 1, 0
         for p in range(rf[0], min(rf[0] + 25, len(doc.pages) + 1)):
-            for m in re.finditer(r"(?:^|\s)(\d{1,2})\. ([A-Z][^.]{30,400}?\.)", doc.page(p).norm()):
+            for m in re.finditer(r"(?:^|\s)(\d{1,2})\. ([A-Z][^.]{30,600}?\.)", doc.page(p).norm()):
                 if int(m.group(1)) != expected:
                     continue
                 k += 1
