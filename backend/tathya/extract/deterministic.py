@@ -10,8 +10,8 @@ import os
 import re
 from decimal import Decimal
 
-from tathya.extract.common import Doc, first_match, fy_of, rec, statement_periods, table_row, try_num
-from tathya.ingest.parse import normalise
+from tathya.extract.common import Doc, first_match, fy_of, has_note_column, rec, statement_periods, table_row, try_num
+from tathya.ingest.parse import Page, normalise
 from tathya.models import ExtractedFieldRecord, ValidationStatus
 from tathya.numbers import SCALES, detect_scale, parse_number
 from tathya.units import governing, line_of
@@ -59,7 +59,9 @@ PL_ROWS = [
 PFX = r"^(?:-\s*|\(?[ivx]{1,4}[.)]\s*|\(?[a-h][.)]\s*)?"
 # (field, name, label regex, critical, occurrence[, section line the row must sit under])
 BS_ROWS = [
-    ("total_equity", "Total equity (net worth per statement)", r"^Total Equity\b", True, 1),
+    # not "Total Equity & Liabilities"; SME statements: "Total Shareholders' Fund(s)"
+    ("total_equity", "Total equity (net worth per statement)",
+     r"^Total (?:Equity|Shareholders?'?s?'? ?Funds?)\b(?!\s*(?:&|and)\s*Liabilit)", True, 1),
     ("lt_borrowings", "Long-term borrowings", PFX + r"Long Term Borrowings", False, 1),
     ("lt_borrowings", "Long-term borrowings", PFX + r"Borrowings\b", False, 1, r"^Non-current liabilities\b"),
     ("st_borrowings", "Short-term borrowings", PFX + r"Short Term Borrowings", False, 1),
@@ -93,21 +95,41 @@ def _scale_of(text: str) -> tuple[str, Decimal]:
 # word these many ways: "SUMMARY RESTATED STATEMENT OF PROFIT AND LOSS", "SUMMARY OF PROFIT AND LOSS",
 # "RESTATED CONSOLIDATED STATEMENT OF PROFIT AND LOSS", "SUMMARY OF BALANCE SHEET", "... INFORMATION OF ASSETS AND
 # LIABILITIES". Cash-flow statements are excluded.
+_HEAD_WORDS = r"(?:SUMMARY|SUMMARISED|RESTATED|STATEMENTS?|CONSOLIDATED|STANDALONE|FINANCIAL|OF|OUR|THE|INFORMATION|\s)*"
+_ANNEX = r"(?:ANNEXURE\s*[-–]?\s*[\dIVXA-Z]{1,4}\s*[:.\-–]?\s*)?"  # SME style: "ANNEXURE 1: RESTATED ..."
 GENERIC_HEADING = {
-    "pl": r"^(?!.*CASH ?FLOW)(?:SUMMARY|RESTATED|STATEMENT|CONSOLIDATED|STANDALONE|OF|THE|INFORMATION|\s)*"
-          r"(?:PROFIT (?:AND|&) LOSS|INCOME)\b",
-    "bs": r"^(?!.*CASH ?FLOW)(?:SUMMARY|RESTATED|STATEMENT|CONSOLIDATED|STANDALONE|OF|THE|INFORMATION|\s)*"
-          r"(?:ASSETS (?:AND|&) LIABILITIES|BALANCE SHEET|FINANCIAL POSITION)\b",
+    "pl": r"^(?!.*CASH ?FLOW)" + _ANNEX + _HEAD_WORDS + r"(?:PROFIT (?:AND|&) LOSS|INCOME)\b",
+    "bs": r"^(?!.*CASH ?FLOW)" + _ANNEX + _HEAD_WORDS + r"(?:ASSETS (?:AND|&) LIABILITIES|BALANCE SHEET|FINANCIAL POSITION)\b",
 }
+_ANY_STATEMENT = re.compile("|".join(f"(?:{v})" for v in GENERIC_HEADING.values())
+                            + r"|^" + _ANNEX + _HEAD_WORDS + r"CASH ?FLOWS?\b", re.I)
 
 
-def _generic_statement_page(doc: Doc, kind: str) -> int | None:
+def _is_heading(line: str, rx: re.Pattern) -> bool:
+    t = normalise(line).strip()
+    return bool(rx.search(t)) and t.isupper() and len(t) <= 160
+
+
+def _generic_statement_page(doc: Doc, kind: str) -> tuple[int, int] | None:
+    """(page, line index) of the statement heading inside the Summary Financial Information section. The heading
+    may sit anywhere on the page: SME RHPs start a statement directly under the end of the previous one."""
     rx = re.compile(GENERIC_HEADING[kind], re.I)
-    for pno in doc.sections.pages("summary_financials"):
-        for line in doc.page(pno).text.splitlines()[:30]:  # may sit below an introductory paragraph
-            if rx.search(normalise(line).strip()) and line.strip().isupper():
-                return pno
+    for pno in doc.sections.pages("summary_financials")[:12]:
+        for i, line in enumerate(doc.page(pno).lines):
+            if _is_heading(line, rx):
+                return pno, i
     return None
+
+
+def _slice(pg: Page, start: int = 0, stop_at_next: bool = True) -> Page:
+    """The part of a page from line `start` to the next statement heading (a statement's rows end where the next
+    statement begins)."""
+    lines = pg.lines
+    end = len(lines)
+    if stop_at_next:
+        end = next((j for j in range(start + 1, len(lines)) if _is_heading(lines[j], _ANY_STATEMENT)
+                    and re.search(r"STATEMENT|BALANCE SHEET|CASH ?FLOW|ANNEXURE", lines[j], re.I)), len(lines))
+    return Page(number=pg.number, text="\n".join(lines[start:end]), route=pg.route, printed_folio=pg.printed_folio)
 
 
 def _statement(doc: Doc, heading_rx: str, rows, *, unit_map, end_page: int = 140) -> list[ExtractedFieldRecord]:
@@ -116,9 +138,18 @@ def _statement(doc: Doc, heading_rx: str, rows, *, unit_map, end_page: int = 140
     generic = None if pages else _generic_statement_page(doc, unit_map)
     if not pages and generic is None:
         return out
-    pno = pages[0] if pages else generic
-    pg = doc.page(pno)
+    if pages:
+        pno = pages[0]
+        pg = doc.page(pno)
+        views = {pno: pg}
+    else:  # read from the heading line to the next statement heading, then on to the top of the next page
+        pno, line_i = generic
+        pg = _slice(doc.page(pno), line_i)
+        views = {pno: pg}
+        if pno + 1 <= len(doc.pages):
+            views[pno + 1] = _slice(doc.page(pno + 1), 0)
     periods = statement_periods(pg.text)
+    note_col = has_note_column(pg.text)
     scale_word, _ = _scale_of(pg.text)
     cont = [pno] + ([pno + 1] if pno + 1 <= len(doc.pages) else [])  # statements may continue
     done: set[str] = set()
@@ -131,7 +162,7 @@ def _statement(doc: Doc, heading_rx: str, rows, *, unit_map, end_page: int = 140
             continue
         found = None
         for p in cont:
-            r = table_row(doc.page(p), rx, len(periods), after_rx=after)
+            r = table_row(views.get(p) or doc.page(p), rx, len(periods), after_rx=after, note_col=note_col)
             if r:
                 found = (p, r)
                 break

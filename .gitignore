@@ -41,3 +41,8 @@ models/bge-small-tathya/model.onnx
 
 # corpus PDFs added by hand (data/corpus/dev, data/corpus/heldout_v2): never tracked
 data/corpus/
+
+# RHP PDFs and archives are never tracked, wherever they are dropped
+*.pdf
+*.zip
+!docs/**/*.pdf

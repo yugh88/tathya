@@ -540,47 +540,27 @@
   },
   {
    "field_id": "total_equity@AT-2026-09-30",
-   "type": "number",
-   "doc": "sillverton_RHP.pdf",
-   "page": 79,
-   "quote": "12,709.04",
-   "expected": "12709040000.00",
-   "unit": "INR",
-   "printed": "12,709.04",
-   "period": "AT-2026-09-30"
+   "type": "absent",
+   "period": "AT-2026-09-30",
+   "note": "corrected 2026-12-12: p79 prints no Total Equity row (only Equity Share Capital and Other Equity); the earlier label 12709040000.00 was the 'Total Equity and Liabilities' row (balance-sheet total)"
   },
   {
    "field_id": "total_equity@FY2026",
-   "type": "number",
-   "doc": "sillverton_RHP.pdf",
-   "page": 79,
-   "quote": "12,270.04",
-   "expected": "12270040000.00",
-   "unit": "INR",
-   "printed": "12,270.04",
-   "period": "FY2026"
+   "type": "absent",
+   "period": "FY2026",
+   "note": "corrected 2026-12-12: p79 prints no Total Equity row (only Equity Share Capital and Other Equity); the earlier label 12270040000.00 was the 'Total Equity and Liabilities' row (balance-sheet total)"
   },
   {
    "field_id": "total_equity@FY2025",
-   "type": "number",
-   "doc": "sillverton_RHP.pdf",
-   "page": 79,
-   "quote": "7,860.83",
-   "expected": "7860830000.00",
-   "unit": "INR",
-   "printed": "7,860.83",
-   "period": "FY2025"
+   "type": "absent",
+   "period": "FY2025",
+   "note": "corrected 2026-12-12: p79 prints no Total Equity row (only Equity Share Capital and Other Equity); the earlier label 7860830000.00 was the 'Total Equity and Liabilities' row (balance-sheet total)"
   },
   {
    "field_id": "total_equity@FY2024",
-   "type": "number",
-   "doc": "sillverton_RHP.pdf",
-   "page": 79,
-   "quote": "6,424.16",
-   "expected": "6424160000.00",
-   "unit": "INR",
-   "printed": "6,424.16",
-   "period": "FY2024"
+   "type": "absent",
+   "period": "FY2024",
+   "note": "corrected 2026-12-12: p79 prints no Total Equity row (only Equity Share Capital and Other Equity); the earlier label 6424160000.00 was the 'Total Equity and Liabilities' row (balance-sheet total)"
   },
   {
    "field_id": "cash@AT-2026-09-30",
@@ -635,6 +615,18 @@
    "field_id": "anchor_price",
    "type": "absent",
    "note": "anchor data is not in an RHP"
+  }
+ ],
+ "corrections": [
+  {
+   "date": "2026-12-12",
+   "fields": [
+    "total_equity@AT-2026-09-30",
+    "total_equity@FY2026",
+    "total_equity@FY2025",
+    "total_equity@FY2024"
+   ],
+   "note": "total_equity relabelled absent: the old value was the balance-sheet total (Total Equity and Liabilities), copied from a rule that matched '^Total Equity'. Found when the rule was tightened."
   }
  ]
 }

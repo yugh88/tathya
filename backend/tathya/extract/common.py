@@ -84,11 +84,12 @@ def try_num(s: str) -> ParsedNumber | None:
 
 
 def table_row(page: Page, label_rx: str, ncols: int, max_label_lines: int = 2, occurrence: int = 1,
-              after_rx: str | None = None) -> tuple[list[ParsedNumber], str, str] | None:
+              after_rx: str | None = None, note_col: bool = False) -> tuple[list[ParsedNumber], str, str] | None:
     """Find a row label in a text-extracted table and return its next `ncols` numbers.
 
     The label may wrap onto a second line ("Depreciation and / amortisation expense"). With `after_rx`, only
     rows below a section line are considered (Ind AS "Borrowings" under "Non-current liabilities").
+    With `note_col` (the header has a "Notes" column), a bare note number before the figures is not a figure.
     Returns (numbers, verbatim snippet, label line) or None.
     """
     lines = page.lines
@@ -145,6 +146,8 @@ def table_row(page: Page, label_rx: str, ncols: int, max_label_lines: int = 2, o
                     break
                 skipped += 1
                 used.append(lines[j])
+            elif note_col and not nums and re.fullmatch(r"\d{1,2}(?:\.\d)?|[A-Z]{1,2}\.?\d{1,2}", lines[j].strip()):
+                used.append(lines[j])  # the note reference ("19", "2.1"), not the first period's figure
             else:
                 nums.append(pn)
                 used.append(lines[j])
@@ -160,6 +163,15 @@ def table_row(page: Page, label_rx: str, ncols: int, max_label_lines: int = 2, o
 _MONTH_RX = "|".join(m for m in MONTHS)
 _DATE_RX = re.compile(rf"\b({_MONTH_RX}) (\d{{1,2}}),? (\d{{4}})((?:\s+\d{{4}}\b)*)", re.I)
 _STUB_WORDS = {"three": 3, "six": 6, "nine": 9, "3": 3, "6": 6, "9": 9}
+
+
+_NOTE_COL = re.compile(r"\bParticulars\s+(?:Notes?|Note No\.?|Annexure(?: No\.?)?|Sch(?:edule)?\.?(?: No\.?)?)\b",
+                       re.I)
+
+
+def has_note_column(text: str) -> bool:
+    """The statement header carries a "Notes" / "Annexure No." column between the labels and the figures."""
+    return bool(_NOTE_COL.search(normalise(text)))
 
 
 def statement_periods(text: str) -> list[str]:
@@ -179,7 +191,7 @@ def statement_periods(text: str) -> list[str]:
     if first and part:
         t = t[part.end():]
     if not first:
-        return []
+        return _bare_periods(t[part.end(): part.end() + 300]) if part else []
     win = t[first.start(): first.start() + 500]
     balance = bool(re.match(r"As (?:at|of)\b", win, re.I))
     sw = re.search(r"\b(three|six|nine|3|6|9)[- ]months?\b", win, re.I)
@@ -194,7 +206,45 @@ def statement_periods(text: str) -> list[str]:
             else:
                 months = _STUB_WORDS[sw.group(1).lower()] if sw else ((mon - 3) % 12 or 12)
                 out.append(f"{months}M-{y}-{mon:02d}-{day:02d}")
+    if not out:  # "30-06-2026 31-03-2026 ..." under the period phrase
+        out = _bare_periods(win, stub_months=_STUB_WORDS[sw.group(1).lower()] if sw else None, balance=balance)
     return list(dict.fromkeys(out))
+
+
+_NUM_DATE_RX = re.compile(r"\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})\b")
+_FY_RX = re.compile(r"\b(?:FY|Fiscal|F\.Y\.)\s?(?:(\d{2}|\d{4})\s?[-–/]\s?)?(\d{2}|\d{4})\b", re.I)
+
+
+def _bare_periods(win: str, *, stub_months: int | None = None, balance: bool = False) -> list[str]:
+    """Column headers without a period phrase: month-name dates ("March 31, 2026 March 31, 2025"), numeric dates
+    ("30-06-2026", day first as printed in Indian filings) or fiscal labels ("FY 25-26", "Fiscal 2026"). Only the
+    run of header tokens before the first table row is read; a column that cannot be read stops the run."""
+    head = win[:200]
+    found: list[tuple[int, str]] = []
+    for m in _DATE_RX.finditer(head):
+        mon, day = MONTHS[m.group(1).lower()], int(m.group(2))
+        for y in [m.group(3)] + m.group(4).split():
+            found.append((m.start(), _pid(int(y), mon, day, stub_months, balance)))
+    for m in _NUM_DATE_RX.finditer(head):
+        day, mon, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if 1 <= mon <= 12 and 1 <= day <= 31:
+            found.append((m.start(), _pid(y, mon, day, stub_months, balance)))
+    if not found:
+        for m in _FY_RX.finditer(head):
+            y = int(m.group(2))
+            y = y + 2000 if y < 100 else y
+            if m.group(1) and int(m.group(1)[-2:]) != (y - 1) % 100:
+                continue  # "FY 24-26" is not a fiscal year
+            found.append((m.start(), f"FY{y}"))
+    return [pid for _, pid in sorted(found)]
+
+
+def _pid(y: int, mon: int, day: int, stub_months: int | None, balance: bool) -> str:
+    if balance:
+        return f"AT-{y}-{mon:02d}-{day:02d}"
+    if mon == 3 and day == 31:
+        return f"FY{y}"
+    return f"{stub_months or ((mon - 3) % 12 or 12)}M-{y}-{mon:02d}-{day:02d}"
 
 
 def fy_of(period: str) -> str:

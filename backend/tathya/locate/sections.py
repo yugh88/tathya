@@ -22,7 +22,7 @@ SECTIONS: dict[str, list[str]] = {
                 r"OFFER DOCUMENT SUMMARY", r"PROSPECTUS SUMMARY"],
     "risk_factors": [r"RISK FACTORS"],
     "the_offer": [r"THE (OFFER|ISSUE)$"],
-    "summary_financials": [r"SUMMARY (OF )?(RESTATED )?(CONSOLIDATED )?FINANCIAL (INFORMATION|STATEMENTS?)",
+    "summary_financials": [r"SUMMARY (OF )?(OUR )?(THE )?(RESTATED )?(CONSOLIDATED )?FINANCIAL (INFORMATION|STATEMENTS?)",
                            r"SUMMARY FINANCIAL INFORMATION"],
     "general_information": [r"GENERAL INFORMATION"],
     "capital_structure": [r"CAPITAL STRUCTURE"],

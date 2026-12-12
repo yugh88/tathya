@@ -1,0 +1,1100 @@
+{
+ "crystal": {
+  "pl": {
+   "section_pages": [
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+   ],
+   "heading_pages": [
+    106
+   ],
+   "generic_page": null,
+   "page": 106,
+   "route": "digital",
+   "heading_line": null,
+   "periods": [
+    "3M-2026-06-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 10,
+   "rows_on_next_page": 2,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+   ],
+   "heading_pages": [
+    104
+   ],
+   "generic_page": null,
+   "page": 104,
+   "route": "digital",
+   "heading_line": null,
+   "periods": [
+    "AT-2026-06-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 7,
+   "rows_on_next_page": 1,
+   "reason": "found"
+  }
+ },
+ "encube": {
+  "pl": {
+   "section_pages": [
+    92,
+    93,
+    94,
+    95,
+    96,
+    97
+   ],
+   "heading_pages": [
+    94
+   ],
+   "generic_page": null,
+   "page": 94,
+   "route": "digital",
+   "heading_line": null,
+   "periods": [
+    "6M-2026-09-30",
+    "6M-2025-09-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 10,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    92,
+    93,
+    94,
+    95,
+    96,
+    97
+   ],
+   "heading_pages": [
+    93
+   ],
+   "generic_page": null,
+   "page": 93,
+   "route": "digital",
+   "heading_line": null,
+   "periods": [
+    "AT-2026-09-30",
+    "AT-2025-09-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 7,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  }
+ },
+ "foodlink": {
+  "pl": {
+   "section_pages": [
+    93,
+    94,
+    95,
+    96,
+    97,
+    98
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    96,
+    1
+   ],
+   "page": 96,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "6M-2026-09-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 10,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    93,
+    94,
+    95,
+    96,
+    97,
+    98
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    94,
+    1
+   ],
+   "page": 94,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "AT-2026-09-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 7,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  }
+ },
+ "gvf": {
+  "pl": {
+   "section_pages": [
+    84,
+    85,
+    86,
+    87,
+    88,
+    89
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    86,
+    1
+   ],
+   "page": 86,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "3M-2026-06-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 10,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    84,
+    85,
+    86,
+    87,
+    88,
+    89
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    85,
+    1
+   ],
+   "page": 85,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "AT-2026-06-30",
+    "AT-2026-03-31"
+   ],
+   "rows_found": 7,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  }
+ },
+ "mahanadi": {
+  "pl": {
+   "section_pages": [
+    89,
+    90,
+    91,
+    92,
+    93,
+    94
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    92,
+    1
+   ],
+   "page": 92,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "6M-2026-09-30",
+    "6M-2025-09-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 10,
+   "rows_on_next_page": 2,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    89,
+    90,
+    91,
+    92,
+    93,
+    94
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    90,
+    1
+   ],
+   "page": 90,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "AT-2026-09-30",
+    "AT-2025-09-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 7,
+   "rows_on_next_page": 1,
+   "reason": "found"
+  }
+ },
+ "monomark": {
+  "pl": {
+   "section_pages": [
+    86,
+    87,
+    88,
+    89,
+    90,
+    91
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    88,
+    1
+   ],
+   "page": 88,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "3M-2026-06-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 10,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    86,
+    87,
+    88,
+    89,
+    90,
+    91
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    86,
+    21
+   ],
+   "page": 86,
+   "route": "digital",
+   "heading_line": 21,
+   "periods": [
+    "3M-2026-06-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 5,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  }
+ },
+ "sillverton": {
+  "pl": {
+   "section_pages": [
+    78,
+    79,
+    80,
+    81,
+    82,
+    83
+   ],
+   "heading_pages": [
+    81
+   ],
+   "generic_page": null,
+   "page": 81,
+   "route": "digital",
+   "heading_line": null,
+   "periods": [
+    "6M-2026-09-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 10,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    78,
+    79,
+    80,
+    81,
+    82,
+    83
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    79,
+    1
+   ],
+   "page": 79,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "AT-2026-09-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 7,
+   "rows_on_next_page": 1,
+   "reason": "found"
+  }
+ },
+ "socialworth": {
+  "pl": {
+   "section_pages": [
+    84,
+    85,
+    86,
+    87,
+    88,
+    89
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    86,
+    1
+   ],
+   "page": 86,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "6M-2026-09-30",
+    "6M-2025-09-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 10,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    84,
+    85,
+    86,
+    87,
+    88,
+    89
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    85,
+    1
+   ],
+   "page": 85,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "AT-2026-09-30",
+    "AT-2025-09-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 6,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  }
+ },
+ "svatantra": {
+  "pl": {
+   "section_pages": [
+    79,
+    80,
+    81,
+    82,
+    83,
+    84
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    82,
+    1
+   ],
+   "page": 82,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "6M-2026-09-30",
+    "6M-2025-09-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 10,
+   "rows_on_next_page": 1,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    79,
+    80,
+    81,
+    82,
+    83,
+    84
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    80,
+    1
+   ],
+   "page": 80,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "AT-2026-09-30",
+    "AT-2025-09-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 4,
+   "rows_on_next_page": 1,
+   "reason": "found"
+  }
+ },
+ "tonbo": {
+  "pl": {
+   "section_pages": [
+    91,
+    92,
+    93,
+    94,
+    95,
+    96
+   ],
+   "heading_pages": [
+    94
+   ],
+   "generic_page": null,
+   "page": 94,
+   "route": "digital",
+   "heading_line": null,
+   "periods": [
+    "3M-2026-06-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 10,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    91,
+    92,
+    93,
+    94,
+    95,
+    96
+   ],
+   "heading_pages": [
+    92
+   ],
+   "generic_page": null,
+   "page": 92,
+   "route": "digital",
+   "heading_line": null,
+   "periods": [
+    "AT-2026-06-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 7,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  }
+ },
+ "travelstack": {
+  "pl": {
+   "section_pages": [
+    75,
+    76,
+    77,
+    78,
+    79,
+    80
+   ],
+   "heading_pages": [
+    78
+   ],
+   "generic_page": null,
+   "page": 78,
+   "route": "digital",
+   "heading_line": null,
+   "periods": [
+    "3M-2026-06-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 10,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    75,
+    76,
+    77,
+    78,
+    79,
+    80
+   ],
+   "heading_pages": [
+    76
+   ],
+   "generic_page": null,
+   "page": 76,
+   "route": "digital",
+   "heading_line": null,
+   "periods": [
+    "AT-2026-06-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 6,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  }
+ },
+ "veritas": {
+  "pl": {
+   "section_pages": [
+    76,
+    77,
+    78,
+    79,
+    80,
+    81
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    78,
+    1
+   ],
+   "page": 78,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "6M-2026-09-30",
+    "6M-2025-09-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 10,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    76,
+    77,
+    78,
+    79,
+    80,
+    81
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    77,
+    1
+   ],
+   "page": 77,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "AT-2026-09-30",
+    "AT-2025-09-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 3,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  }
+ },
+ "travelstack_scan": {
+  "pl": {
+   "section_pages": [
+    75,
+    76,
+    77,
+    78,
+    79,
+    80
+   ],
+   "heading_pages": [
+    78
+   ],
+   "generic_page": null,
+   "page": 78,
+   "route": "ocr",
+   "heading_line": null,
+   "periods": [
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 0,
+   "rows_on_next_page": 0,
+   "reason": "rows: header parsed but no row label matched (OCR page)"
+  },
+  "bs": {
+   "section_pages": [
+    75,
+    76,
+    77,
+    78,
+    79,
+    80
+   ],
+   "heading_pages": [
+    76
+   ],
+   "generic_page": null,
+   "page": 76,
+   "route": "ocr",
+   "heading_line": null,
+   "periods": [
+    "AT-2026-06-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 0,
+   "rows_on_next_page": 0,
+   "reason": "rows: header parsed but no row label matched (OCR page)"
+  }
+ },
+ "atomberg": {
+  "pl": {
+   "section_pages": [
+    91,
+    92,
+    93,
+    94,
+    95,
+    96
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    94,
+    1
+   ],
+   "page": 94,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "6M-2026-09-30",
+    "6M-2025-09-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 8,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    91,
+    92,
+    93,
+    94,
+    95,
+    96
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    92,
+    1
+   ],
+   "page": 92,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "AT-2026-09-30",
+    "AT-2025-09-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 7,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  }
+ },
+ "icel": {
+  "pl": {
+   "section_pages": [
+    86,
+    87,
+    88,
+    89,
+    90,
+    91
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    87,
+    18
+   ],
+   "page": 87,
+   "route": "digital",
+   "heading_line": 18,
+   "periods": [
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 9,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    86,
+    87,
+    88,
+    89,
+    90,
+    91
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    86,
+    2
+   ],
+   "page": 86,
+   "route": "digital",
+   "heading_line": 2,
+   "periods": [
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 3,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  }
+ },
+ "matangi": {
+  "pl": {
+   "section_pages": [
+    72,
+    73,
+    74,
+    75,
+    76,
+    77
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    74,
+    1
+   ],
+   "page": 74,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "3M-2026-06-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 5,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    72,
+    73,
+    74,
+    75,
+    76,
+    77
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    72,
+    5
+   ],
+   "page": 72,
+   "route": "digital",
+   "heading_line": 5,
+   "periods": [
+    "AT-2026-06-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 6,
+   "rows_on_next_page": 1,
+   "reason": "found"
+  }
+ },
+ "shyamdhani": {
+  "pl": {
+   "section_pages": [
+    73,
+    74,
+    75
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    74,
+    3
+   ],
+   "page": 74,
+   "route": "digital",
+   "heading_line": 3,
+   "periods": [
+    "6M-2025-09-30",
+    "FY2025",
+    "FY2024",
+    "FY2023"
+   ],
+   "rows_found": 10,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    73,
+    74,
+    75
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    73,
+    8
+   ],
+   "page": 73,
+   "route": "digital",
+   "heading_line": 8,
+   "periods": [
+    "6M-2025-09-30",
+    "FY2025",
+    "FY2024",
+    "FY2023"
+   ],
+   "rows_found": 4,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  }
+ },
+ "swara": {
+  "pl": {
+   "section_pages": [
+    92,
+    93,
+    94,
+    95,
+    96,
+    97
+   ],
+   "heading_pages": [
+    94
+   ],
+   "generic_page": null,
+   "page": 94,
+   "route": "digital",
+   "heading_line": null,
+   "periods": [
+    "3M-2026-06-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 10,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    92,
+    93,
+    94,
+    95,
+    96,
+    97
+   ],
+   "heading_pages": [
+    93
+   ],
+   "generic_page": null,
+   "page": 93,
+   "route": "digital",
+   "heading_line": null,
+   "periods": [
+    "AT-2026-06-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 7,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  }
+ },
+ "tmc": {
+  "pl": {
+   "section_pages": [
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    97,
+    1
+   ],
+   "page": 97,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "3M-2026-06-30",
+    "3M-2025-06-30",
+    "3M-2024-06-30"
+   ],
+   "rows_found": 9,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    96,
+    1
+   ],
+   "page": 96,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "AT-2026-06-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 7,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  }
+ },
+ "icel_scan": {
+  "pl": {
+   "section_pages": [
+    86,
+    87,
+    88,
+    89,
+    90,
+    91
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    87,
+    82
+   ],
+   "page": 87,
+   "route": "ocr",
+   "heading_line": 82,
+   "periods": [],
+   "header_text": "CONSOLIDATED FINANCIAL STATEMENT OF PROFIT & LOSS AS RESTATED 1,260.98 900.51 2,648.56 1,285.03 15,289.98 13,344.51 16,004.21 14,389.14 (Amount in Lakhs) FY 24-25 FY 23-24 12,188.59 9,924.92 50.29 49.94 12,238.88 9,974.8",
+   "reason": "period header: no period parsed (OCR page)"
+  },
+  "bs": {
+   "section_pages": [
+    86,
+    87,
+    88,
+    89,
+    90,
+    91
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    86,
+    2
+   ],
+   "page": 86,
+   "route": "ocr",
+   "heading_line": 2,
+   "periods": [
+    "FY2024"
+   ],
+   "rows_found": 0,
+   "rows_on_next_page": 0,
+   "reason": "rows: header parsed but no row label matched (OCR page)"
+  }
+ }
+}
