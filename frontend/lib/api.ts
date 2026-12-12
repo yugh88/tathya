@@ -1,5 +1,5 @@
 // Thin API client. Token lives in sessionStorage (cleared when the tab closes).
-export const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+export const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000"; // "" = same origin (behind Caddy)
 
 export type User = { user: string; role: "analyst" | "reviewer" | "approver" | "auditor"; name: string };
 

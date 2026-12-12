@@ -254,3 +254,12 @@ def test_page_image_and_traversal(client):
     assert f["rhp_section"] == "Capital structure"
     row = next(x for x in run["facts"].values() if x["group"] == "anchor_table" and x.get("source"))
     assert row["rhp_section"] == "Anchor allocation (exchange filing)"
+
+
+def test_health_is_public_and_carries_no_run_data(client):
+    r = client.get("/health")
+    assert r.status_code == 200
+    h = r.json()
+    assert h["ok"] and h["checks"] == {"reference_run": True, "audit_chain": True, "storage_writable": True}
+    assert not {"run_id", "issuer", "facts", "user"} & set(h)
+    assert client.get("/api/health").json()["ok"]

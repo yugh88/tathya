@@ -166,3 +166,4 @@ button.show-more { display: inline-block; margin: var(--s-2) 0 0; color: var(--b
 }
 @media (prefers-reduced-motion: reduce) { .stages-list li.running .dot { animation: none; } }
 .tiles a.tile { display: flex; flex-direction: column; }
+dl.grid dd { margin: 0; }

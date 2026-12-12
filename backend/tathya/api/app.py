@@ -309,10 +309,40 @@ def _view(run_id: str | None, v: int | None, who: dict | None = None) -> dict:
     return r
 
 
+STARTED = dt.datetime.now(dt.UTC)
+
+
 @app.get("/api/health")
 def health() -> dict:
     return {"ok": True, "run": (VAR / "runs" / "latest.json").exists(), "environment": ENV_LABEL,
             "data": "public + synthetic data only", "api_version": app.version}
+
+
+@app.get("/health")
+def health_detail(response: Response) -> dict:
+    """Unauthenticated liveness and readiness for the status page and uptime checks: no document, user or run data."""
+    checks = {"reference_run": (VAR / "runs" / "latest.json").exists()}
+    try:
+        checks["audit_chain"] = AuditChain.verify(AuditChain(VAR / "audit" / "audit.jsonl").events)[0]
+    except Exception:  # noqa: BLE001 - reported as a failed check, never as internals
+        checks["audit_chain"] = False
+    try:
+        probe = VAR / ".health"
+        probe.write_text(_now_iso())
+        checks["storage_writable"] = True
+    except OSError:
+        checks["storage_writable"] = False
+    ok = all(checks.values())
+    if not ok:
+        response.status_code = 503
+    return {"ok": ok, "checks": checks, "environment": ENV_LABEL, "data": "public + synthetic data only",
+            "api_version": app.version, "commit": os.environ.get("TATHYA_COMMIT", "")[:12] or None,
+            "started_at": STARTED.isoformat(timespec="seconds"),
+            "uptime_s": int((dt.datetime.now(dt.UTC) - STARTED).total_seconds())}
+
+
+def _now_iso() -> str:
+    return dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
 
 
 @app.get("/api/runs")
