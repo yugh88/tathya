@@ -122,4 +122,6 @@ def test_ranker_trains_only_on_runs_of_the_current_committed_engine():
     assert not _engine_ok({"engine": {"tree": "abc", "dirty": True}}, "abc")  # uncommitted edits
     assert not _engine_ok({"engine": {"tree": "old", "dirty": False}}, "abc")  # an earlier engine
     assert not _engine_ok({}, "abc")  # unstamped (older) run
+    assert not _engine_ok({"engine": {"tree": "abc", "dirty": False, "units": "legacy"}}, "abc")  # ablation stage
+    assert not _engine_ok({"engine": {"tree": "abc", "dirty": False, "gate": "off"}}, "abc")
     assert not _engine_ok({"engine": {"tree": None, "dirty": True}}, None)

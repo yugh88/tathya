@@ -123,7 +123,8 @@ def _engine_ok(run: dict, tree: str | None) -> bool:
     (e.g. a Notes column read as figures) that look like correct VERIFIED values on every feature: kept, they only
     teach the ranker that VERIFIED can't be trusted and make the every-fold threshold unreachable."""
     e = run.get("engine") or {}
-    return tree is not None and e.get("tree") == tree and not e.get("dirty")
+    shipping = e.get("units", "on") != "legacy" and e.get("gate", "on") != "off"  # not an ablation stage's run
+    return tree is not None and e.get("tree") == tree and not e.get("dirty") and shipping
 
 
 def dataset(deals: list[str], tree: str | None = None) -> tuple[list[list[float]], list[int], list[str]]:

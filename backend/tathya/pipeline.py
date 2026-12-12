@@ -390,7 +390,8 @@ def _jsonable(o: Any) -> Any:
 
 def engine_stamp() -> dict[str, Any]:
     """Which engine code produced a run: the git tree id of backend/tathya (changes only when engine code changes)
-    and whether that code had uncommitted edits. The ranker trains only on runs of the current committed engine."""
+    and whether that code had uncommitted edits, plus the ablation switches in force. The ranker trains only on
+    runs of the current committed engine in its shipping setting."""
     import subprocess
     root = pathlib.Path(__file__).resolve().parent
     try:
@@ -399,8 +400,9 @@ def engine_stamp() -> dict[str, Any]:
         dirty = bool(subprocess.run(["git", "status", "--porcelain", "--untracked-files=no", "--", "."], cwd=root,
                                     capture_output=True, text=True, check=True).stdout.strip())
     except Exception:  # noqa: BLE001 - no git: unknown engine, never used for training
-        return {"tree": None, "dirty": True}
-    return {"tree": tree, "dirty": dirty}
+        tree, dirty = None, True
+    return {"tree": tree, "dirty": dirty,  # ablation switches: only the shipping setting (both on) trains the ranker
+            "units": os.environ.get("TATHYA_UNITS", "on"), "gate": os.environ.get("TATHYA_GATE", "on")}
 
 
 def save_run(res: RunResult, out: pathlib.Path) -> pathlib.Path:
