@@ -1093,7 +1093,8 @@ def build_all(run_path: pathlib.Path | None = None, outdir: pathlib.Path | None 
     comp = build_ic_note(ctx, outdir / f"IC_Note_{deal}.docx", tpl)
     res["ic_note_pdf"] = str(to_pdf(outdir / f"IC_Note_{deal}.docx")) if pdf else None
     res["exceptions"] = build_exception_report(ctx, outdir / f"Exception_Report_{deal}.xlsx", outdir / f"Exception_Report_{deal}.md")
-    res["exceptions_pdf"] = str(to_pdf(outdir / f"Exception_Report_{deal}.xlsx")) if pdf else None
+    xp = to_pdf(outdir / f"Exception_Report_{deal}.xlsx") if pdf else None  # None without LibreOffice (e.g. Render)
+    res["exceptions_pdf"] = str(xp) if xp else None
     res["audit"] = build_audit_trail(ctx, outdir / f"Audit_Trail_{deal}.xlsx")
     write_csvs(ctx, outdir, deal)
     res["completeness"] = comp
