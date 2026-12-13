@@ -731,6 +731,21 @@ def section_status(name: str, body: SectionStatus, run: str | None = None, who: 
     return _act(_store().section_status, _load(run), name, body.status, who["user"], who["role"], body.reason)
 
 
+class Narrative(BaseModel):
+    text: str = Field(min_length=1, max_length=4000)
+    reason: str = Field(min_length=5, max_length=1000)
+
+
+@app.post("/api/sections/{name}/narrative")
+def section_narrative(name: str, body: Narrative, run: str | None = None, who: dict = Depends(current)) -> dict:
+    r = _load(run)
+    from tathya.outputs.build import Ctx, _sections
+
+    if name not in {s["name"] for s in _sections(Ctx(state.effective(r, _store(), VAR), _store()))}:
+        raise HTTPException(404, "unknown section")
+    return _act(_store().narrative, r, name, body.text, body.reason, who["user"], who["role"])
+
+
 @app.post("/api/comments")
 def comment(body: Comment, run: str | None = None, who: dict = Depends(current)) -> dict:
     return _act(_store().comment, _load(run), body.subject, body.text, who["user"], who["role"])
@@ -800,7 +815,7 @@ def note(run: str | None = None, v: int | None = None, who: dict = Depends(curre
     """IC-note section model (same builder as the .docx) for the run at a version."""
     from tathya.outputs.build import Ctx, _sections, section_completeness
 
-    r = _view(run, v)
+    r = _view(run, v, who)
     secs = _sections(Ctx(r, _store()))
     return {"sections": secs, "completeness": section_completeness(secs), "policy": r["policy"], "state": r["state"]}
 
@@ -879,7 +894,11 @@ def new_run(who: dict = Depends(current)) -> dict:
 # ---------------------------------------------------------------- analyse a new RHP (upload → staged run)
 MAX_UPLOAD = int(os.environ.get("TATHYA_MAX_UPLOAD_MB", "64")) * 1024 * 1024
 MAX_PAGES = int(os.environ.get("TATHYA_MAX_PAGES", "1200"))
-STAGES = ["parse", "locate", "extract", "verify", "calculate", "policy"]
+STAGES = ["register", "parse", "locate", "extract", "verify", "calculate", "policy", "draft"]
+
+
+class Cancelled(Exception):
+    pass
 JOBS: dict[str, dict] = {}
 _SAFE_NAME = re.compile(r"[^A-Za-z0-9._ -]+")
 
@@ -901,28 +920,77 @@ def _coverage(facts: dict) -> dict:
             "not_found": len(vals) - len(found)}
 
 
+def _draft_outputs(run_id: str) -> None:
+    """Version 1 files for a new appraisal (no PDF here: LibreOffice is slow and optional; Regenerate adds it)."""
+    from tathya.outputs.build import build_all
+
+    r = _load(run_id)
+    store = _store()
+    with _lock:
+        eff = state.effective(r, store, VAR, 1)
+        outdir = state.outputs_dir(VAR, run_id, 1)
+        build_all(run=eff, outdir=outdir, var=VAR, pdf=False, stamp={"run_id": run_id, "version": 1, "approval": None},
+                  update_latest=False)
+        state.write_manifest(outdir, run_id, 1, None)
+    AuditChain(VAR / "audit" / "audit.jsonl").append(actor="system:analysis", action="regenerate_outputs", subject=run_id,
+                                                     page_or_section=f"{run_id} v1", reason="first draft of a new appraisal")
+
+
 def _analyse(job: dict, inputs: pathlib.Path, cfg: dict) -> None:
     from tathya.pipeline import run as run_pipeline
 
     t0 = time.perf_counter()
+    job["t0_epoch"] = time.time()  # lets the page run its own clock between polls
     # parse results are cached by SHA-256: a re-uploaded RHP skips parsing, so its time is not a cold-start time
     job["parse_cached"] = (VAR / "cache" / f"{job['sha256']}.pages.json").exists()
 
-    def progress(stage: str, detail: str = "") -> None:
+    seen: dict[str, dict] = {}
+
+    def progress(stage: str, detail: str = "", records: list | None = None) -> None:
+        if job.get("cancel") and stage != "draft":  # once the run is saved, it finishes
+            raise Cancelled
+        now = round(time.perf_counter() - t0, 2)
+        if stage == "verified":  # live rows and counts; NOT FOUND is only known when every document is read
+            for r in records or []:
+                if r["value"] is not None:
+                    seen[r["field_id"]] = {**r, "value": str(r["value"])}
+            rows = list(seen.values())
+            newest = [{**r, "value": r["value"] if len(r["value"]) <= 80 else r["value"][:77] + "…"} for r in rows[::-1]]
+            job["live"] = {"verified": sum(1 for r in rows if r["status"] == "verified"),
+                           "needs_review": sum(1 for r in rows if r["status"] != "verified"),
+                           "rows": newest[:40]}
+            _save_job(job)
+            return
         if stage not in STAGES:
             return
-        now = round(time.perf_counter() - t0, 2)
         for s in job["stages"]:
             if s["stage"] == stage and s["started_s"] is None:
                 s["started_s"] = now
+            if s["started_s"] is not None and s.get("ended_s") is None and s["stage"] != stage:
+                s["ended_s"] = now
         job["stage"] = stage
+        job.setdefault("details", {}).setdefault(stage, [])
+        if detail and detail not in job["details"][stage]:
+            job["details"][stage].append(detail)
         _save_job(job)
 
     try:
+        progress("register", job["file"])
         res = run_pipeline(inputs=inputs, use_llm=False, log=lambda *a: None, cfg=cfg, var=VAR, progress=progress,
                            save_latest=False, origin="analysis")
-        job.update(status="done", run_id=res.run_id, coverage=_coverage(res.facts), seconds=round(res.seconds, 2),
-                   conclusion=res.policy.conclusion, stage=None)
+        progress("draft")
+        try:
+            _draft_outputs(res.run_id)
+        except Exception:  # noqa: BLE001 - the run is saved; files can still be built with Regenerate
+            log.exception("draft outputs for %s failed", res.run_id)
+            job["draft_error"] = "the first draft files could not be built; use Regenerate on Outputs"
+        for s in job["stages"]:
+            if s["started_s"] is not None and s.get("ended_s") is None:
+                s["ended_s"] = round(time.perf_counter() - t0, 2)
+        job.update(status="done", run_id=res.run_id, coverage=_coverage(res.facts), seconds=round(time.perf_counter() - t0, 2),
+                   pipeline_seconds=round(res.seconds, 2), conclusion=res.policy.conclusion, stage=None)
+    except Cancelled:
+        job.update(status="cancelled", error=f"cancelled during '{job.get('stage')}'; nothing was saved as a run")
     except Exception:  # noqa: BLE001 - the user sees which stage failed, never the internals
         log.exception("analysis %s failed", job["id"])
         job.update(status="failed", error=f"the analysis stopped during '{job.get('stage') or 'start'}'")
@@ -1216,6 +1284,21 @@ async def analyse(request: Request, file: UploadFile = File(...), board: str = F
                                                      reason="analyse a new RHP", version=1)
     threading.Thread(target=_analyse, args=(job, inputs, cfg), name=f"analyse-{job_id}", daemon=True).start()
     return job
+
+
+@app.post("/api/analyses/{job_id}/cancel")
+def cancel_analysis(job_id: str, who: dict = Depends(current)) -> dict:
+    """Stop a running analysis at the next stage boundary. Nothing is saved as a run."""
+    _role(who, "analyst", "reviewer")
+    job = JOBS.get(job_id)
+    if not job:
+        raise HTTPException(404, "unknown or finished analysis")
+    if job["status"] != "running":
+        raise HTTPException(409, f"analysis is {job['status']}")
+    job["cancel"] = True
+    AuditChain(VAR / "audit" / "audit.jsonl").append(actor=f"user:{who['user']}", action="analysis_cancelled",
+                                                     subject=job_id, reason="cancelled by the user")
+    return {"id": job_id, "cancel": True}
 
 
 @app.get("/api/analyses/{job_id}")

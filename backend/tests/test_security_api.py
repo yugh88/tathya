@@ -213,3 +213,17 @@ def test_snapshots_need_a_second_person(client):
     lst = c.get(f"/api/snapshots?run={rid}", headers=audit).json()
     assert lst["stale_after_hours"] == 24 and {i["static"] for i in lst["items"]} == {True, False}
     assert next(i for i in lst["items"] if i["static"])["stale"] is False  # a static capture never goes stale
+
+
+def test_narrative_edit_is_audited_and_makes_a_maker(client):
+    q = f"?run={client.run_id}"
+    asha, meera, audit = (tok(client, u) for u in ("asha", "meera", "audit"))
+    body = {"text": "The issue is entirely an offer for sale; the company receives none of the proceeds.",
+            "reason": "tighter wording"}
+    assert client.post(f"/api/sections/Issue details/narrative{q}", json=body, headers=audit).status_code == 403
+    assert client.post(f"/api/sections/Nope/narrative{q}", json=body, headers=asha).status_code == 404
+    assert client.post(f"/api/sections/Issue details/narrative{q}", json={**body, "reason": "x"}, headers=asha).status_code == 422
+    assert client.post(f"/api/sections/Issue details/narrative{q}", json=body, headers=asha).status_code == 200
+    sec = next(s for s in client.get(f"/api/note{q}", headers=meera).json()["sections"] if s["name"] == "Issue details")
+    assert sec["narrative"] == [body["text"]] and sec["narrative_edited"]["by"] == "asha" and sec["narrative_system"]
+    assert "asha" in client.get(f"/api/run{q}", headers=meera).json()["state"]["makers"]

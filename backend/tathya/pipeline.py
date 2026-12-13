@@ -240,7 +240,7 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
     calculate and policy. `cfg`/`var` run an uploaded RHP with its own deal config into a chosen var/ tree;
     `save_latest=False` leaves var/runs/latest.json (the reference deal) untouched."""
     t0 = time.perf_counter()
-    step = progress or (lambda stage, detail="": None)
+    step = progress or (lambda stage, detail="", **kw: None)
     if deal:
         cfg, inputs, var = load_deal(deal)
     else:
@@ -282,11 +282,19 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
         step("extract", d.filename)
         raw = extract_document(doc)
         step("verify", d.filename)
-        recs = [verify_citation(r, doc) for r in raw]
-        for r in recs:  # a sentence picked to summarise the business or industry is a judgement, not a printed fact
+        recs: list[ExtractedFieldRecord] = []
+        for i, r in enumerate(raw, 1):
+            r = verify_citation(r, doc)
             if r.field_id in REVIEWER_JUDGEMENT and r.validation_status == ValidationStatus.VERIFIED:
+                # a sentence picked to summarise the business or industry is a judgement, not a printed fact
                 r.validation_status = ValidationStatus.NEEDS_REVIEW
                 r.note = (r.note + " | free-text selection: a reviewer confirms it summarises the section").strip(" |")
+            recs.append(r)
+            if progress and (i % 12 == 0 or i == len(raw)):  # values as they are verified, for a new appraisal's live view
+                step("verified", d.filename, records=[{"field_id": x.field_id, "field_name": x.field_name, "value": x.value,
+                                                       "unit": x.unit, "page": x.source.page if x.source else None,
+                                                       "file": d.filename, "status": x.validation_status.value}
+                                                      for x in recs[-12 if i % 12 == 0 else -(i % 12):]])
         for err in doc.errors:  # a section the parser could not read: visible to the reviewer, never silent
             book.add(ExceptionType.EXTRACTION_ERROR, Severity.HIGH, d.filename,
                      f"Extractor failed on part of this document and was skipped (fields fall to NOT FOUND): {err}")

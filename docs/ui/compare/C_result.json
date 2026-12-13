@@ -1,0 +1,32 @@
+[
+ {
+  "step": "screens 06-08",
+  "ok": true,
+  "note": "3 screens at 1440x900"
+ },
+ {
+  "step": "policy: seven checks, limits, uncertainty banner",
+  "ok": true,
+  "note": "7 mandatory checks, limits with headroom, no automated conclusion"
+ },
+ {
+  "step": "analyst corrects a value (v2, dependents STALE)",
+  "ok": true,
+  "note": "Version 2 saved. STALE until regenerated: 3 calculations, 1 policy check, 2 note sections, 6 Working tabs."
+ },
+ {
+  "step": "reviewer resolves (v3), regenerates, reviews a section",
+  "ok": true,
+  "note": "resolved, regenerated at v3, section 1 reviewed, sent for approval"
+ },
+ {
+  "step": "approver (not a maker) approves v3",
+  "ok": true,
+  "note": "v3 approved by the approver; hash chain intact"
+ },
+ {
+  "step": "self-approval refused (screen and server)",
+  "ok": true,
+  "note": "screen: 'You edited or reviewed this run (maker ≠ checker)'; API: 403 maker-checker: the approver must not have edited or reviewed this run; analyst: 403"
+ }
+]

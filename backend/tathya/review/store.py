@@ -25,6 +25,7 @@ CAN = {
     "resolve": {"reviewer", "approver"},
     "comment": {"analyst", "reviewer", "approver"},
     "section_status": {"reviewer"},
+    "narrative": {"analyst", "reviewer"},  # replace a section's system narrative with person-written text (audited)
     "approve": {"approver"},
     "timing": {"analyst", "reviewer", "approver"},
     "suggest": {"analyst", "reviewer"},  # ask the model for a NOT FOUND field: the answer is queued, never applied
@@ -167,6 +168,14 @@ class ReviewStore:
         if status not in ("draft", "reviewed", "returned"):
             raise ReviewError("status must be draft / reviewed / returned")
         return self._append(run["run_id"], "section_status", section, user, role, None, status, reason)
+
+    def narrative(self, run: dict, section: str, text: str, reason: str, user: str, role: str) -> Action:
+        """Edit a section's narrative. The system text is kept in the record; numbers stay where the facts and
+        calculations are, so a narrative edit changes no value and creates no version."""
+        self._authorize("narrative", role)
+        if not text.strip() or len(reason.strip()) < 5:
+            raise ReviewError("a narrative edit needs text and a reason")
+        return self._append(run["run_id"], "narrative", section, user, role, None, text.strip(), reason.strip())
 
     def timing(self, run: dict, subject: str, payload: dict, user: str, role: str) -> Action:
         """Team time study: 'review_start' opens a timed review (closed by the next approval); 'manual_test' stores a

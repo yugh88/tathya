@@ -1,0 +1,28 @@
+{
+ "file": "swara_RHP.pdf",
+ "pages": 580,
+ "board": "mainboard",
+ "as_of": "2026-12-01",
+ "run_id": "RUN-20261213T081650Z",
+ "parse_cached": false,
+ "seconds_total": 15.13,
+ "coverage": {
+  "fields": 124,
+  "found": 104,
+  "to_review": 2,
+  "not_found": 20
+ },
+ "stages_seconds": {
+  "register": 0.14,
+  "parse": 10.9,
+  "locate": 0.04,
+  "extract": 1.16,
+  "verify": 2.24,
+  "calculate": 0.01,
+  "policy": 0.08,
+  "draft": 0.56
+ },
+ "screenshot_while_verifying": true,
+ "rail_text": "APPRAISAL | Overview | \u2713 | Documents | (done) | 1 | 2 | Evidence | 124 | 3 | Exceptions | 43 | \u2713 | Analysis | (done) | 73 | 5 | Policy | 10 | \u2713 | Outputs | (done) | 7 | 7",
+ "page_errors": []
+}

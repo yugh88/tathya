@@ -280,7 +280,7 @@ def effective(run: dict, store: ReviewStore, var: pathlib.Path, version: int | N
         "approval": approval_for(acts_all, v),
         "approved_versions": sorted({a.run_version for a in acts_all if a.kind == "approve" and a.run_version}),
         # users who edited or reviewed this run: maker-checker bars them from approving it (ReviewStore.approve)
-        "makers": sorted({a.user for a in acts_all if a.kind in ("correct", "resolve", "section_status", "mark_na", "accept")}),
+        "makers": sorted({a.user for a in acts_all if a.kind in ("correct", "resolve", "section_status", "mark_na", "accept", "narrative")}),
         "versions": versions_table(acts_all),
     }
     return run

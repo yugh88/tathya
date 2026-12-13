@@ -22,20 +22,17 @@ The accounts are fictional and the demo password is public: **`tathya-demo`**. N
 
 ### Click path (about 5 minutes)
 
-1. **Sign in** as `asha`, password `tathya-demo`. You land on the list of IPO workspaces.
-2. Open **TONBO IMAGING INDIA LIMITED**. The **Overview** shows the run's status, its version and what needs attention. The left rail has the six sections plus **Start here**.
-3. Click **Start here** for the guided path. Each step turns done as you complete it.
-4. **Evidence & Extraction.** Fields are grouped by RHP section. Click **Needs review** to filter, then open **Bid lot (shares)**. The split view shows the value next to the RHP page with the source highlighted. Keys: J/K to move, A to accept, C to correct, N for not applicable.
-5. **Correct** the value: enter `21` and give a reason, for example "Checked against the Bid Lot row of the final prospectus, p.9". This creates **version 2**. Anything computed from the field becomes **STALE**.
-6. **Calculations.** Each metric shows its formula and its inputs, each input linked to its page. STALE metrics ask to be recomputed.
-7. **Policy Checks.** Each rule shows PASS, FAIL, CONDITIONAL or MANUAL REVIEW, with the clause and the utilisation against the limit. The conclusion is **BLOCKED**, because the policy is a placeholder and the limits are SYNTHETIC.
-8. **Outputs.** As asha, **Approve version 2** is disabled: the person who made a change cannot approve it.
-9. Sign out. Sign in as **`meera`**, open the same IPO and go to **Outputs**. Approve version 2 with a reason, then click **Regenerate at version 2**. Download the IPO Working (Excel) and the IC Note (Word or PDF). Each is stamped with the run, the version and the approver.
-10. **Audit & History.** Every version, who made it and why. The hash-chained audit trail shows "hash chain verified". **View** opens version 1 read-only. **Export CSV** downloads the audit trail.
-11. Optional, as `asha`: on the home page, **Analyse a new RHP**. Upload any public mainboard or SME RHP PDF (up to 64 MB and 1,200 pages). Progress is shown by stage, then field coverage, then **Open the workspace**. The hosted demo does not call a language model, so fields the rules miss stay **NOT FOUND**, never guessed.
-12. Optional: sign in as `audit`. Every action is disabled and the page says the auditor is read-only.
-
-Status words used throughout: PASS, FAIL, CONDITIONAL, MANUAL REVIEW, BLOCKED, NOT FOUND, STALE. The legend is in the left rail.
+1. **Sign in** as `asha`, password `tathya-demo`. Open **Tonbo Imaging India Limited** from the deals list. The left rail has **Overview** and the seven stages, each with this deal's own count. **Guided path for judges** (foot of the rail) lists the same steps and ticks each one as you do it. Press `?` for the keyboard shortcuts and the twelve statuses.
+2. **Overview** shows the seven-stage progress with owners, open items by severity, the issue at a glance (each value cited) and evaluation readiness. **CONCLUSION BLOCKED** appears because the policy is a placeholder and the limits are SYNTHETIC.
+3. **Evidence.** Choose the **Needs review** chip, then **Bid lot (shares)**. The page image is zoomed to the quoted value. It reads 21; press `C` to confirm it, or, to see the version chain, press `E` (Correct), enter another value (for example `22`, for the demo only) and a reason. A correction says **Version 2 saved** and lists what turned STALE (calculations, a policy check, note sections, Working tabs).
+4. Sign in as **`ravi`** (reviewer). **Exceptions**: open **Price band – floor**. The sources are listed by hierarchy rank, and the panel shows what will re-run. Give a rationale and resolve it; this saves a new version. The rail count drops without a reload.
+5. **Analysis.** Each metric shows its formula and lineage (inputs with pages, unit, period). STALE metrics say what changed.
+6. **Policy.** The seven mandatory checks show the clause (PENDING until the policy extract arrives), threshold, actual and status. The limits show utilisation and headroom. **NO AUTOMATED CONCLUSION** is shown while any input is uncertain.
+7. **Outputs.** Click **Regenerate stale sections**. Facts are underlined in blue with their page, calculations in green, and the narrative is labelled **SYSTEM NARRATIVE · NOT A FACT**. Click **Mark section reviewed**, then **Send for approval**. Download the IC note (Word/PDF), the IPO Working (Excel), the exception report and the audit trail. Each is stamped with the run ID and version.
+8. Sign in as **`meera`** (approver). **Review & audit** shows the maker (asha), the checker (ravi) and the approver (pending). Click **Approve vN for IC** and give a reason. Then resolve **Price band – cap** yourself (a new version) and return: Approve is now disabled, and the API answers 403 "maker-checker" if asked directly.
+9. On **Review & audit**, **Compare** shows what changed between two versions. The audit log shows time, actor, action, field, source page, before, after, rationale and version, and **chain intact**. **Export audit log (CSV)** downloads it.
+10. Optional, as `asha`: **New appraisal** (top bar). Upload a public mainboard or SME RHP PDF (up to 64 MB and 1,200 pages). The stages run with their times; verified values are listed as they are checked against their page; then **Open the appraisal**. The new deal appears in the rail with its own counts. The hosted demo does not call a language model, so fields the rules miss stay **NOT FOUND**, never guessed.
+11. Optional: sign in as `audit`. Every action is disabled, and Restricted values stay visible because auditors may see them.
 
 ---
 
@@ -93,7 +90,8 @@ Open http://localhost:3000 and follow the **click path** in Path A. Locally the 
 make test                     # backend unit, property, red-team and API tests
 make eval                     # eval/report.md and eval/metrics.json; every number in the docs comes from here
 cd frontend && npx tsc --noEmit -p .
-backend/.venv/bin/python frontend/e2e/guided.py   # browser journey (needs make api + npm run dev; pip install playwright && playwright install chromium)
+# browser tests (Playwright; pip install playwright && playwright install chromium) run against a scratch var/:
+# see docs/ui/README.md for the commands (e2e/stale_flow.py, journey.py, appraise.py, width.py, lighthouse.mjs)
 ```
 
 ### Optional: the model path (Public documents only)

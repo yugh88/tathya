@@ -53,7 +53,6 @@ main.main { padding: 20px 24px 32px; min-width: 0; }
 .footer { margin-top: 20px; display: flex; gap: 18px; color: var(--muted); font-size: var(--fs-1); flex-wrap: wrap; }
 
 /* stale strip under the header when the version on screen has stale items */
-.stale-strip { display: flex; align-items: center; gap: 10px; }
 
 @media (max-width: 1240px) { .brand { width: auto; } .top { gap: 12px; } }
 @media (max-width: 1040px) { .env { display: none; } }

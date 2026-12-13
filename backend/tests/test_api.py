@@ -217,7 +217,11 @@ def test_analyse_a_new_rhp_runs_in_stages(client):
             break
         time.sleep(0.1)
     assert job["status"] == "done", job
-    assert [s["stage"] for s in job["stages"] if s["started_s"] is not None][:3] == ["parse", "locate", "extract"]
+    started = [s["stage"] for s in job["stages"] if s["started_s"] is not None]
+    assert started[:4] == ["register", "parse", "locate", "extract"] and started[-1] == "draft"
+    assert all(s["ended_s"] >= s["started_s"] for s in job["stages"] if s["started_s"] is not None)
+    outs = client.get(f"/api/outputs?run={job['run_id']}", headers=a).json()
+    assert outs["version"] == 1 and any(f["name"].startswith("IC_Note") for f in outs["files"])  # v1 draft built
     assert job["coverage"]["fields"] == job["coverage"]["found"] + job["coverage"]["not_found"]
     assert job["parse_cached"] is False  # a fresh PDF: its time is a cold parse
     runs = client.get("/api/runs", headers=a).json()

@@ -572,6 +572,7 @@ def build_working(ctx: Ctx, out: pathlib.Path) -> dict:
     ck = wb.create_sheet("Checks")
     _title(ck, "Excel formulas vs TATHYA engine", "Diff uses the engine's unrounded result; |diff| ≤ 1e-6 × max(1,|engine|) passes.")
     _hdr(ck, 3, ["Metric ID", "Label", "Excel result (engine units)", "Engine result", "Abs diff", "OK"], [30, 40, 22, 22, 14, 8])
+    checks = [c for c in checks if c[0] in ctx.metrics]  # a metric the engine could not compute has no check row
     for i, (mid, label, xref, scale) in enumerate(checks, 4):
         ck.cell(row=i, column=1, value=mid)
         ck.cell(row=i, column=2, value=label)
@@ -642,11 +643,21 @@ def _sections(ctx: Ctx) -> list[dict]:
         x = m(mid)
         return {"label": label, "value": md(mid, None) if x else None, "formula": x["formula"] if x else "", "mid": mid}
 
+    def _num(v):
+        if v is None:
+            return None
+        try:
+            return Decimal(str(v))
+        except ArithmeticError:
+            return None
+
     def cr(v):  # display only, same formatter as the engine (Indian grouping, −₹ for negatives)
-        return display(Decimal(str(v)), "INR")
+        n = _num(v)
+        return display(n, "INR") if n is not None else "[NOT FOUND]"
 
     def sh(v):
-        return fmt_indian(Decimal(str(v)), 0)
+        n = _num(v)
+        return fmt_indian(n, 0) if n is not None else "[NOT FOUND]"
 
     def per(p: str | None) -> str:
         return period_label(p)
@@ -665,7 +676,7 @@ def _sections(ctx: Ctx) -> list[dict]:
            f"At the cap the issue is priced at {md('pe_high')} diluted {fy} EPS against a peer average of {f('peer_pe_avg')}x "
            f"({md('pe_vs_peers')}). {fy} revenue moved {md(f'revenue_ops_growth@{fy}')} and PAT {md(f'pat_growth@{fy}')} year on year"
            + (f"; the {per(stub)} period shows a PAT margin of {md(f'pat_margin@{stub}')} (not annualised)." if stub else "."),
-           f"Policy status: {pol['conclusion']}. " + ("; ".join(pol["block_reasons"]) if pol["blocked"] else "")]
+           f"Policy status: {pol['conclusion']}. " + (" ".join(r.rstrip(".") + "." for r in pol["block_reasons"]) if pol["blocked"] else "")]
     S.append({"name": "Executive summary", "facts": [F("company_name", "Issuer"), F("issue_type", "Issue type"),
               F("price_band_low", "Price band – floor (₹)"), F("price_band_high", "Price band – cap (₹)"), F("ofs_shares", "OFS shares", sh)],
               "calcs": [M("issue_size_high", "Issue size @ cap"), M("mcap_high", "Market cap @ cap"), M("pe_high", "P/E @ cap"),
@@ -786,8 +797,14 @@ def _sections(ctx: Ctx) -> list[dict]:
     # 10 Recommendation (human-only)
     S.append({"name": "Recommendation", "facts": [], "calcs": [], "human_only": True,
               "narrative": ["This section is completed by the Investment Committee only. TATHYA does not recommend, size or execute investments."]})
+    edits = {a.subject: a for a in ctx.actions if a.kind == "narrative"}  # the latest person-written text wins
     for s in S:
         s["status"] = status.get(s["name"], "draft")
+        e = edits.get(s["name"])
+        if e and not s.get("human_only"):
+            s["narrative_system"] = s["narrative"]
+            s["narrative"] = [e.after]
+            s["narrative_edited"] = {"by": e.user, "at": e.timestamp, "reason": e.reason}
     return S
 
 
@@ -921,7 +938,8 @@ def build_ic_note(ctx: Ctx, out: pathlib.Path, template: pathlib.Path | None) ->
             table(["Rule", "Clause", "Threshold", "Actual", "Status"],
                   [[f"{t['rule_id']} {t['rule']}", t["policy_clause"], t["threshold"], t["actual"], t["status"]] for t in pol["tests"]])
         doc.add_paragraph().add_run("Narrative").bold = True
-        tag = "System observation – reviewer to confirm" if s.get("observations") else "System narrative"
+        tag = (f"Narrative edited by {s['narrative_edited']['by']}" if s.get("narrative_edited")
+               else "System observation – reviewer to confirm" if s.get("observations") else "System narrative")
         for para in s["narrative"]:
             q = doc.add_paragraph(style="List Bullet" if s.get("observations") or s.get("policy") else None)
             label(q, tag, "6B46C1")
@@ -1034,6 +1052,30 @@ def build_audit_trail(ctx: Ctx, xlsx: pathlib.Path) -> dict:
 
 
 # ===================================================================== entry point
+def write_csvs(ctx: Ctx, outdir: pathlib.Path, deal: str) -> None:
+    """Plain CSV copies for systems that do not read Excel: every exception, and the hash-chained audit events.
+    Each row carries the run ID and version the files were built from."""
+    import csv
+
+    rid, ver = ctx.stamp.get("run_id") or ctx.run["run_id"], ctx.stamp.get("version", "")
+    with (outdir / f"Exception_Report_{deal}.csv").open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["run_id", "version", "exc_id", "category", "severity", "subject", "status", "message"])
+        for e in ctx.run["exceptions"]:
+            w.writerow([rid, ver, e["exc_id"], PS_CATEGORY.get(e["type"], e["type"]), e["severity"], e.get("subject"),
+                        e["status"], e["message"]])
+    chain = AuditChain(ctx.store.var / "audit" / "audit.jsonl")
+    with (outdir / f"Audit_Trail_{deal}.csv").open("w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["run_id", "version", "seq", "timestamp", "actor", "action", "subject", "source_file", "page_or_section",
+                    "before", "after", "reason", "event_version", "prev_hash", "hash"])
+        for e in chain.events:
+            w.writerow([rid, ver, e.seq, e.timestamp.isoformat(), e.actor, e.action, e.subject, e.source_file,
+                        e.page_or_section, json.dumps(e.before, ensure_ascii=False, default=str) if e.before is not None else "",
+                        json.dumps(e.after, ensure_ascii=False, default=str) if e.after is not None else "", e.reason, e.version,
+                        e.prev_hash, e.hash])
+
+
 def build_all(run_path: pathlib.Path | None = None, outdir: pathlib.Path | None = None, pdf: bool = True,
               var: pathlib.Path | None = None, run: dict | None = None, stamp: dict | None = None,
               update_latest: bool = True) -> dict:
@@ -1051,7 +1093,9 @@ def build_all(run_path: pathlib.Path | None = None, outdir: pathlib.Path | None 
     comp = build_ic_note(ctx, outdir / f"IC_Note_{deal}.docx", tpl)
     res["ic_note_pdf"] = str(to_pdf(outdir / f"IC_Note_{deal}.docx")) if pdf else None
     res["exceptions"] = build_exception_report(ctx, outdir / f"Exception_Report_{deal}.xlsx", outdir / f"Exception_Report_{deal}.md")
+    res["exceptions_pdf"] = str(to_pdf(outdir / f"Exception_Report_{deal}.xlsx")) if pdf else None
     res["audit"] = build_audit_trail(ctx, outdir / f"Audit_Trail_{deal}.xlsx")
+    write_csvs(ctx, outdir, deal)
     res["completeness"] = comp
     if not update_latest:
         return res

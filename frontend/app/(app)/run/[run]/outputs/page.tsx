@@ -1,107 +1,172 @@
 "use client";
-import { useEffect, useState } from "react";
-import { NoteSection } from "@/components/NoteSection";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { Field, Modal } from "@/components/Modal";
 import { useRun } from "@/components/RunContext";
 import { useSession } from "@/components/Session";
-import { Banner, Card, ErrorState, Loading, PageHead, StatusChip } from "@/components/ui";
-import { StalePrompt, useRegenerate } from "@/components/Workspace";
+import { Status } from "@/components/Status";
+import { Empty, ErrorState, Loading, PageHead } from "@/components/ui";
+import { useRegenerate } from "@/components/Workspace";
 import { api, downloadOutput, markSeen, rq } from "@/lib/api";
+import { invalidateRun, useAction, useAudit, useExceptions, useNote, useOutputs } from "@/lib/store";
+import { useQueryClient } from "@tanstack/react-query";
 
-const FILES: [RegExp, string][] = [[/^IC_Note/, "Investment committee note"], [/^IPO_Working/, "IPO working: data, calculations, policy tests"],
-  [/^Exception_Report/, "Exception report"], [/^Audit_Trail/, "Audit trail with hash chain"]];
-const FORMAT: Record<string, string> = { xlsx: "Excel", docx: "Word", pdf: "PDF", md: "Markdown" };
-const kb = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
+type Card = { title: string; re: RegExp; summary: (n: any) => React.ReactNode };
+const kinds = (f: string) => ({ docx: "Word", pdf: "PDF", xlsx: "Excel", csv: "CSV", md: "Markdown" } as Record<string, string>)[f.split(".").pop() || ""] || f;
+
+function sectionStale(s: any, st: any): boolean {
+  const changed: string[] = st.stale.changed_fields || [];
+  return (s.facts || []).some((f: any) => changed.includes(f.fid)) || (s.calcs || []).some((c: any) => st.stale.metrics.includes(c.mid))
+    || (s.name === "Compliance status" && st.stale.rules.length > 0);
+}
 
 export default function Outputs() {
-  const { run, runId, loading, error, refresh, q, view } = useRun();
+  const { run, runId, view, error, href } = useRun();
   const { user, toast } = useSession();
+  const qc = useQueryClient();
+  const note = useNote(runId, view);
+  const outs = useOutputs(runId);
+  const exc = useExceptions(runId, view);
+  const audit = useAudit(runId);
   const regen = useRegenerate();
-  const [note, setNote] = useState<any>(null);
-  const [man, setMan] = useState<any>(null);
-  const [sel, setSel] = useState(-1);
-  const [busy, setBusy] = useState(false);
-  const version = run?.state?.version;
-  useEffect(() => {
-    if (!run) return;
-    api(q("/api/note")).then(setNote).catch(() => setNote(null));
-    api(rq("/api/outputs", runId)).then(setMan).catch(() => setMan(null));
-  }, [run?.state?.version, run?.state?.outputs_version, run?.review?.actions]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (run && window.location.hash) setTimeout(() => document.querySelector(window.location.hash)?.scrollIntoView({ block: "start" }), 80); }, [!!run]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [sel, setSel] = useState(0);
+  const [dlg, setDlg] = useState<null | "comment" | "edit" | "send">(null);
+  const [text, setText] = useState("");
+  const [why, setWhy] = useState("");
+  const comment = useAction(runId, () => { toast(dlg === "send" ? "Sent for approval: the request is in the audit log" : "Comment added"); setDlg(null); }, (m) => toast(m));
+  useEffect(() => { const h = Number(new URLSearchParams(window.location.search).get("s")); if (h) setSel(h - 1); }, []);
+  const secs: any[] = useMemo(() => note.data?.sections || [], [note.data]);
   if (error) return <ErrorState msg={error} />;
-  if (loading || !run) return <Loading />;
+  if (!run || !note.data) return <Loading rows={8} />;
   const st = run.state;
-  const maker = (st.makers || []).includes(user!.user);
-  const approve = async () => {
-    setBusy(true);
-    try { const r = await api(rq("/api/approve", runId), { method: "POST", json: { reason: "Draft fit for IC circulation", version: st.version } }); toast(`Version ${r.run_version} approved: ${r.reason}`); await refresh(); }
-    catch (e: any) { toast(e.message); } finally { setBusy(false); }
-  };
-  const setStatus = async (name: string, status: string) => {
-    try { await api(rq(`/api/sections/${encodeURIComponent(name)}/status`, runId), { method: "POST", json: { status } }); toast(`${name}: ${status}`); await refresh(); }
+  const files: any[] = outs.data?.files || [];
+  const built = outs.data?.version;
+  const filesStale = !!built && built !== st.current_version;
+  const staleSecs = secs.filter((s) => !s.human_only && (sectionStale(s, st) || filesStale));
+  const s = secs[Math.min(sel, secs.length - 1)];
+  const isReviewer = user!.role === "reviewer";
+  const canEdit = !view && (user!.role === "analyst" || user!.role === "reviewer");
+  const setStatus = async (status: string) => {
+    try { await api(rq(`/api/sections/${encodeURIComponent(s.name)}/status`, runId), { method: "POST", json: { status } }); toast(`${s.name}: ${status}`); invalidateRun(qc, runId); }
     catch (e: any) { toast(e.message); }
   };
-  const secs: any[] = note?.sections || [];
-  const c = note?.completeness;
-  const rowOf = (n: string) => c?.rows.find((r: any) => r.section === n);
-  const go = (k: number) => { setSel(k); document.getElementById("ic-note")?.scrollIntoView({ block: "start" }); };
-  const canApprove = user?.role === "approver" && !maker && !st.approval && !view;
-  const whyNot = view ? "Viewing an earlier version" : user?.role !== "approver" ? "Approver role only" : maker ? "You edited or reviewed this run (maker ≠ checker)" : st.approval ? "Already approved" : "";
-
+  const saveNarrative = async () => {
+    try { await api(rq(`/api/sections/${encodeURIComponent(s.name)}/narrative`, runId), { method: "POST", json: { text: text.trim(), reason: why.trim() } }); toast("Narrative saved; the system text is kept in the record"); setDlg(null); invalidateRun(qc, runId); }
+    catch (e: any) { toast(e.message); }
+  };
+  const ex = exc.data;
+  const cards: Card[] = [
+    { title: "IC Note draft", re: /^IC_Note/, summary: () => <><b>{built ? `v${built}` : "not built"}</b> · {secs.filter((x) => !x.human_only).length} sections{staleSecs.length ? ` · ${staleSecs.length} stale` : ""}</> },
+    { title: "IPO Working", re: /^IPO_Working/, summary: () => <><b>{built ? `v${built}` : "not built"}</b> · data, calculations, policy tests</> },
+    { title: "Exception report", re: /^Exception_Report.*\.(pdf|csv|xlsx)$/, summary: () => <><b>{ex?.open ?? "…"} open</b> · {ex?.resolved ?? "…"} resolved</> },
+    { title: "Audit trail", re: /^Audit_Trail/, summary: () => <><b>{audit.data?.items?.length ?? "…"} events</b> · hash-chained</> },
+  ];
+  const state = (x: any) => x.human_only ? <span className="chip outline">HUMAN ONLY</span>
+    : x.name === "Compliance status" && run.policy.blocked ? <Status s="BLOCKED" />
+    : (sectionStale(x, st) || filesStale) && x.status !== "reviewed" ? <Status s="STALE" />
+    : x.status === "reviewed" ? <span className="chip pass">REVIEWED</span> : x.status === "returned" ? <span className="chip fail">RETURNED</span> : <span className="chip nf">DRAFT</span>;
   return (
-    <div className="stack">
-      <PageHead title="Outputs" purpose="Approve a version, then build the IPO Working, IC note, exception report and audit trail from it. Every file is stamped with the run ID and version it was built from." />
-      <StalePrompt kind="outputs" />
+    <div className="page">
+      <PageHead title="Outputs" purpose="Drafts built from the approved templates. Facts, calculations and written narrative are labelled differently and every fact carries its page.">
+        <button className="btn" onClick={regen.go} disabled={regen.busy || !regen.can || !!view || (!!built && !staleSecs.length)} data-testid="regen-stale">{regen.busy ? "Regenerating…" : !built ? `Build outputs at v${st.current_version}` : `Regenerate stale sections (${staleSecs.length})`}</button>
+        <button className="btn primary" onClick={() => { setText(""); setDlg("send"); }} disabled={!canEdit || !!st.approval} title={st.approval ? "Already approved" : undefined}>Send for approval</button>
+      </PageHead>
+      {!built && <div className="banner info"><span>No files are built for this run yet. The sections below are the live draft at version {st.current_version}; build the outputs to get the stamped IC note, Working and reports.</span></div>}
+      {filesStale && <div className="banner warn"><span className="chip cond">STALE</span><span>The files were built from version {built}; the run is at version {st.current_version}. Regenerate rebuilds every file and section from version {st.current_version}, so the note, Working and reports never mix versions.</span></div>}
 
-      <Card id="approval" title="Approval" purpose="An approver who did not edit or review this run approves the version on screen (maker ≠ checker, enforced by the API)."
-        actions={<button className="primary" onClick={approve} disabled={!canApprove || busy} title={whyNot || `Approve version ${st.version}`}>Approve version {st.version}</button>}>
-        <div className="row wrap">
-          {st.approval ? <StatusChip s="PASS" tag={`version ${st.version} approved by ${st.approval.by}, ${st.approval.at.slice(0, 16).replace("T", " ")} UTC`} />
-            : <StatusChip s="MANUAL REVIEW" tag={`version ${st.version} not approved`} />}
-          {(st.approved_versions || []).filter((v: number) => v !== st.version).length > 0 && <span className="small muted">Earlier approvals: {st.approved_versions.filter((v: number) => v !== st.version).map((v: number) => `v${v}`).join(", ")}</span>}
-        </div>
-        {whyNot && !st.approval && <p className="small muted">{whyNot}.</p>}
-        {run.policy.blocked && <p className="small muted">The policy conclusion is BLOCKED: approval releases the draft for IC circulation only; the recommendation stays with the Investment Committee.</p>}
-      </Card>
+      <div className="grid g4">
+        {cards.map((c) => {
+          const fs = files.filter((f) => c.re.test(f.name) && !/\.md$/.test(f.name));
+          return (
+            <section key={c.title} className="card"><div className="card-b">
+              <div className="k">{c.title}</div>
+              <div className="num">{c.summary(null)}</div>
+              <div className="row small" style={{ gap: 8, marginTop: 6 }}>
+                {fs.length ? fs.map((f) => <button key={f.name} className="linkish" onClick={() => { markSeen(runId, "download"); downloadOutput(runId, f.name).catch((e) => toast(e.message)); }} title={f.name}>{kinds(f.name)}</button>)
+                  : <span className="muted">not built yet</span>}
+              </div>
+            </div></section>
+          );
+        })}
+      </div>
 
-      <Card id="files" title="Generated files" purpose={man?.version ? <>Built from run <span className="tabular">{man.run_id}</span> · version {man.version} · {man.approval ? `approved by ${man.approval.by}` : "not approved"} · {man.built_at?.replace("T", " ").replace("Z", " UTC")}</> : "Not built yet for this run."}
-        actions={<button onClick={regen.go} disabled={regen.busy || !regen.can || !!view}>{regen.busy ? "Regenerating…" : `Regenerate at version ${version}`}</button>} flush>
-        {man?.files?.length ? (
-          <table>
-            <thead><tr><th>File</th><th>Contents</th><th>Format</th><th className="num">Size</th><th>Version</th></tr></thead>
-            <tbody>{man.files.map((f: any) => (
-              <tr key={f.name}>
-                <td className="nowrap"><button className="linkish dl" onClick={() => { markSeen(runId, "download"); downloadOutput(runId, f.name); }}>{f.name}</button></td>
-                <td className="small muted">{FILES.find(([re]) => re.test(f.name))?.[1] || ""}</td>
-                <td className="small">{FORMAT[f.name.split(".").pop() || ""] || ""}</td>
-                <td className="num small tabular muted nowrap">{kb(f.bytes)}</td>
-                <td>{man.version === st.current_version ? <span className="chip st pass mini">v{man.version}</span> : <span className="chip st stale mini">v{man.version} · STALE</span>}</td>
-              </tr>))}</tbody>
-          </table>
-        ) : <p className="muted small pad">No stamped files yet. Regenerate to build them from version {version}.</p>}
-      </Card>
+      <div className="grid" style={{ gridTemplateColumns: "minmax(0, 0.7fr) minmax(0, 1.8fr)", alignItems: "start" }}>
+        <section className="card" aria-labelledby="sec-h">
+          <div className="card-h"><h2 id="sec-h">IC Note sections</h2></div>
+          <table><tbody>
+            {secs.map((x, i) => (
+              <tr key={x.name} className={"click" + (i === sel ? " sel" : "")} onClick={() => setSel(i)} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter") setSel(i); }} data-testid="section-row">
+                <td>{i + 1} {x.name}</td><td className="r">{state(x)}</td>
+              </tr>
+            ))}
+          </tbody></table>
+        </section>
 
-      <Card id="ic-note" title="IC note" purpose={c ? `${secs.length} sections · ${c.items_populated}/${c.items_total} items populated · ${secs.filter((s) => s.status === "reviewed").length} reviewed by a reviewer` : "Loading…"}>
-        {!note ? <Loading /> : sel === -1 ? (
-          <table className="click-rows">
-            <thead><tr><th className="num" style={{ width: 40 }}>#</th><th>Section</th><th className="num">Populated</th><th>Review</th></tr></thead>
-            <tbody>{secs.map((s, i) => {
-              const r = rowOf(s.name);
-              return (
-                <tr key={s.name} className="clickable" onClick={() => go(i)}>
-                  <td className="num muted tabular">{i + 1}</td>
-                  <td><button className="linkish" onClick={(e) => { e.stopPropagation(); go(i); }}>{s.name}</button></td>
-                  <td className="num tabular">{r ? `${r.populated_items}/${r.items}` : "—"}</td>
-                  <td>{s.human_only ? <span className="lab human">Human only</span> : <span className={`chip ${s.status === "reviewed" ? "pass" : s.status === "returned" ? "fail" : ""}`}>{s.status === "draft" ? "Draft" : s.status === "reviewed" ? "Reviewed" : "Returned"}</span>}</td>
-                </tr>
-              );
-            })}</tbody>
-          </table>
-        ) : (
-          <NoteSection key={sel} s={secs[sel]} i={sel} total={secs.length} row={rowOf(secs[sel].name)} policy={note.policy}
-            user={user} setStatus={setStatus} go={(k: number) => go(k)} names={secs.map((s) => s.name)} readOnly={!!view} />
-        )}
-      </Card>
-      {view && <Banner kind="info">Viewing version {view}: the IC note above shows that version; files are always the newest build.</Banner>}
+        {s ? (
+          <section className="card" aria-labelledby="sv-h" data-testid="section">
+            <div className="card-h">
+              <h2 id="sv-h">{sel + 1} · {s.name}</h2>{state(s)}
+              <div className="actions">
+                <span className="legend xs"><i className="lg fact" />Extracted fact <i className="lg calc" />Calculated <i className="lg lg-n" />Narrative</span>
+                <button className="btn sm" onClick={regen.go} disabled={regen.busy || !regen.can || !!view} title="Rebuilds the whole note at the current version, so every section stays on one version">Regenerate section</button>
+              </div>
+            </div>
+            <div className="card-b stack">
+              {s.human_only ? <Empty title="Completed by the Investment Committee only.">{s.narrative[0]}</Empty> : (
+                <>
+                  {s.facts.length > 0 && <ul className="note-items">
+                    {s.facts.map((f: any) => (
+                      <li key={f.fid}><span className="k">{f.label}</span>{" "}
+                        {f.value == null ? <Status s="NOT FOUND" /> : f.value === "N.A." ? <span className="chip outline">N/A</span> : <span className="u-fact num">{f.value}</span>}
+                        {f.source && f.value != null && <sup><Link className="src" href={href(`/evidence?f=${encodeURIComponent(f.fid)}`)}>{f.source}</Link></sup>}</li>
+                    ))}
+                  </ul>}
+                  {s.calcs.length > 0 && <ul className="note-items">
+                    {s.calcs.map((c: any) => (
+                      <li key={c.mid}><span className="k">{c.label}</span>{" "}
+                        {c.value == null ? <Status s="NOT FOUND" /> : <span className="u-calc num">{c.value}</span>}
+                        <sup><Link className="src" href={href(`/analysis?m=${encodeURIComponent(c.mid)}`)} title={c.formula}>calc</Link></sup>
+                        {st.stale.metrics.includes(c.mid) && <> <Status s="STALE" /></>}</li>
+                    ))}
+                  </ul>}
+                  {s.narrative?.length > 0 && (
+                    <div className="narr" data-testid="narrative">
+                      <span className="tag">{s.narrative_edited ? `NARRATIVE EDITED BY ${s.narrative_edited.by.toUpperCase()} · NOT A FACT` : "SYSTEM NARRATIVE · NOT A FACT"}</span>
+                      {s.narrative.map((p: string, k: number) => <p key={k}>{p}</p>)}
+                      {!s.narrative_edited && <p className="xs muted">Assembled by template from the facts and calculations above; it adds no new numbers. No language model writes this text.</p>}
+                    </div>
+                  )}
+                </>
+              )}
+              <p className="small muted" style={{ borderTop: "1px solid var(--line-2)", paddingTop: 10 }}>Reviewer status: <b>{s.status === "draft" ? "Draft" : s.status === "reviewed" ? "Reviewed" : "Returned"}</b>
+                {s.facts?.some((f: any) => f.value === "N.A.") && " · items marked N/A are not applicable to this issue, and are marked N/A in the Working"}</p>
+            </div>
+            {!s.human_only && (
+              <div className="card-f row">
+                <button className="btn" onClick={() => { setText(""); setDlg("comment"); }} disabled={user!.role === "auditor"}>Comment</button>
+                <button className="btn" onClick={() => { setText((s.narrative || []).join("\n\n")); setWhy(""); setDlg("edit"); }} disabled={!canEdit}>Edit narrative</button>
+                <span className="right row">
+                  {isReviewer && s.status === "reviewed" && <button className="btn" onClick={() => setStatus("draft")}>Reopen</button>}
+                  {isReviewer && s.status !== "returned" && s.status !== "reviewed" && <button className="btn" onClick={() => setStatus("returned")}>Return</button>}
+                  <button className="btn primary" onClick={() => setStatus("reviewed")} disabled={!isReviewer || !!view || s.status === "reviewed"} title={isReviewer ? undefined : "Reviewer role only (enforced by the API)"} data-testid="mark-reviewed">Mark section reviewed</button>
+                </span>
+              </div>
+            )}
+          </section>
+        ) : <section className="card"><Empty title="No sections" /></section>}
+      </div>
+      {dlg && (
+        <Modal title={dlg === "edit" ? `Edit narrative: ${s.name}` : dlg === "send" ? `Send version ${st.current_version} for approval` : `Comment on ${s.name}`} onClose={() => setDlg(null)} width={dlg === "edit" ? 680 : 520}
+          footer={<><button className="btn" onClick={() => setDlg(null)}>Cancel</button>
+            {dlg === "edit" ? <button className="btn primary" onClick={saveNarrative} disabled={!text.trim() || why.trim().length < 5}>Save narrative</button>
+              : <button className="btn primary" disabled={comment.isPending || (dlg === "comment" && text.trim().length < 2)}
+                  onClick={() => comment.mutate({ kind: "comment", subject: dlg === "send" ? "approval_request" : `section:${s.name}`, text: dlg === "send" ? `v${st.current_version} sent for approval${text.trim() ? `: ${text.trim()}` : ""}` : text.trim() })}>{dlg === "send" ? "Send" : "Save"}</button>}</>}>
+          {dlg === "edit" && <p className="small muted">Write prose only: numbers belong in the facts and calculations, which carry their pages. The system text is kept in the audit record; the edit makes you a maker on this run, so you cannot also approve it.</p>}
+          {dlg === "send" && <p className="small muted">Records the request in the audit log. An approver who did not edit or review this run approves it on Review &amp; audit (maker ≠ checker, enforced by the API).{staleSecs.length ? ` ${staleSecs.length} section(s) are STALE: regenerate first so the approver sees current files.` : ""}</p>}
+          <Field label={dlg === "edit" ? "Narrative" : dlg === "send" ? "Note to the approver (optional)" : "Comment"}><textarea rows={dlg === "edit" ? 8 : 3} value={text} onChange={(e) => setText(e.target.value)} /></Field>
+          {dlg === "edit" && <Field label="Reason (required)"><input value={why} onChange={(e) => setWhy(e.target.value)} /></Field>}
+        </Modal>
+      )}
     </div>
   );
 }

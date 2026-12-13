@@ -5,8 +5,10 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { logout } from "@/lib/api";
 import { day, issuerName } from "@/lib/format";
+import { LEGEND } from "@/lib/status";
 import { prefetchStage, useRuns } from "@/lib/store";
 import { Modal } from "./Modal";
+import { Status } from "./Status";
 import { useRun } from "./RunContext";
 import { useSession } from "./Session";
 
@@ -174,14 +176,17 @@ function Rail() {
 
 function Shortcuts({ onClose }: { onClose: () => void }) {
   return (
-    <Modal title="Keyboard shortcuts" onClose={onClose}>
-        <div>
-          <table><tbody>
-            {[["J / ↓", "next row"], ["K / ↑", "previous row"], ["Enter", "open the row"], ["C", "confirm the value"],
-              ["E", "edit (correct with a reason)"], ["Esc", "close a panel"], ["Alt + 1…8", "Overview and the seven stages"], ["?", "this list"]]
-              .map(([k, v]) => <tr key={k}><td><kbd>{k}</kbd></td><td>{v}</td></tr>)}
-          </tbody></table>
-        </div>
+    <Modal title="Keyboard shortcuts and statuses" onClose={onClose} width={640}>
+      <div className="grid" style={{ gridTemplateColumns: "1fr 1.4fr", gap: 20, alignItems: "start" }}>
+        <table><caption className="sr-only">Keyboard shortcuts</caption><thead><tr><th>Key</th><th>Does</th></tr></thead><tbody>
+          {[["J / ↓", "next row"], ["K / ↑", "previous row"], ["Enter", "open the row"], ["C", "confirm the value"],
+            ["E", "edit (correct with a reason)"], ["Esc", "close a panel"], ["Alt + 1…8", "Overview and the seven stages"], ["?", "this list"]]
+            .map(([k, v]) => <tr key={k}><td><kbd>{k}</kbd></td><td>{v}</td></tr>)}
+        </tbody></table>
+        <ul className="stack tight" aria-label="Status legend" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          {LEGEND.map(([st, m]) => <li key={st} className="row top" style={{ gap: 8 }}><Status s={st} /><span className="small muted">{m}</span></li>)}
+        </ul>
+      </div>
     </Modal>
   );
 }

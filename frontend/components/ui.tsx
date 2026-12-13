@@ -1,7 +1,5 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
-import { LEGEND, type Status as S } from "@/lib/status";
 import { Status } from "./Status";
 
 /** A card: header (title, one-line purpose, actions) and body, as in the approved mocks. */
@@ -22,17 +20,7 @@ export function Card({ id, title, purpose, actions, children, flush, tone, foote
   );
 }
 
-export function StatusChip({ s, tag }: { s: S; tag?: string }) {
-  return <Status s={s} tag={tag} />;
-}
 
-export function Legend() {
-  return (
-    <ul className="stack tight" aria-label="Status legend">
-      {LEGEND.map(([s, m]) => <li key={s} className="row top"><Status s={s} /><span className="small muted">{m}</span></li>)}
-    </ul>
-  );
-}
 
 export function Details({ summary, children, open, id }: { summary: React.ReactNode; children: React.ReactNode; open?: boolean; id?: string }) {
   return (
@@ -72,14 +60,6 @@ export function Banner({ kind, children, action }: { kind: keyof typeof BANNER; 
   );
 }
 
-export function Tile({ href, label, value, sub }: { href: string; label: string; value: React.ReactNode; sub?: React.ReactNode; status?: string }) {
-  return (
-    <Link href={href} className="tile">
-      <span className="k">{label}</span>
-      <span className="v num"><b>{value}</b>{sub && <span className="muted"> {sub}</span>}</span>
-    </Link>
-  );
-}
 
 /** Skeleton in the shape of a page: header, a banner line and two cards. */
 export function Loading({ rows = 6 }: { rows?: number }) {

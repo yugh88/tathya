@@ -79,13 +79,17 @@ export default function Overview() {
 
   const glance: { k: string; v: React.ReactNode }[] = [];
   const pl = fact("price_band_low"), ph = fact("price_band_high");
-  if (pl || ph) glance.push({ k: "Price band", v: <>{pl?.text ?? "—"} – {ph?.text ?? "—"} <PageLink fid="price_band_high" /></> });
+  const nfChip = <Status s="NOT FOUND" />;
+  const mv = (m: any) => (m.result == null ? <>{nfChip} <span className="xs muted">input missing</span></> : <span className="num">{m.display}</span>);
+  if (pl?.f.value != null || ph?.f.value != null) glance.push({ k: "Price band", v: <>{pl?.text ?? "—"} – {ph?.text ?? "—"} <PageLink fid="price_band_high" /></> });
+  else glance.push({ k: "Price band", v: nfChip });
   const iz = metricOf(run, "issue_size_high");
-  if (iz) glance.push({ k: "Issue size (at upper band)", v: <><span className="num">{iz.display}</span> <Link className="src" href={href(`/analysis?m=${iz.metric_id}`)}>calc</Link></> });
+  if (iz) glance.push({ k: "Issue size (at upper band)", v: <>{mv(iz)} <Link className="src" href={href(`/analysis?m=${iz.metric_id}`)}>calc</Link></> });
   const fr = fact("fresh_issue_shares"), of = fact("ofs_shares");
-  if (fr || of) glance.push({ k: "Fresh issue / OFS (shares)", v: <>{fr?.f.value == null || Number(fr.f.value) === 0 ? "nil" : fr.text} / {of?.text ?? "—"} <PageLink fid="ofs_shares" /></> });
+  if (fr?.f.value == null && of?.f.value == null) glance.push({ k: "Fresh issue / OFS (shares)", v: nfChip });
+  else if (fr || of) glance.push({ k: "Fresh issue / OFS (shares)", v: <>{fr?.f.value == null || Number(fr.f.value) === 0 ? "nil" : fr.text} / {of?.text ?? "—"} <PageLink fid="ofs_shares" /></> });
   const an = metricOf(run, "anchor_amount"), ar = metricOf(run, "anchor_investor_rows");
-  if (an) glance.push({ k: "Anchor portion", v: <><span className="num">{an.display}</span>{ar ? <> · {ar.display} investors</> : null} <PageLink fid="anchor_price" label="anchor" /></> });
+  if (an) glance.push({ k: "Anchor portion", v: <>{mv(an)}{ar && ar.result != null ? <> · {ar.display} investors</> : null} <PageLink fid="anchor_price" label="anchor" /></> });
   const bo = fact("bid_open_date"), bc = fact("bid_close_date");
   if (bo || bc) glance.push({ k: "Bidding", v: <>{shortDate(bo?.f.value) || "—"} – {shortDate(bc?.f.value) || "—"} <PageLink fid="bid_open_date" /></> });
   const rt = fact("issuer_rating");
@@ -101,7 +105,7 @@ export default function Overview() {
     { k: "Facts cited", v: `${(Object.values(run.facts) as any[]).filter((f) => f.value != null && f.source?.snippet).length}/${st.evidence.found}`, to: "/evidence" },
     { k: "Policy tests", v: `${pol.length}/${pol.length}`, sub: "run", to: "/policy" },
     { k: "Note sections", v: comp ? `${comp.sections_populated}/${comp.sections_system}` : "…", sub: "drafted", to: "/outputs" },
-    { k: "Draft time", v: ts ? `${ts.tathya.toFixed(1)} h` : "…", sub: ts ? `vs ${ts.manual.toFixed(1)} h${ts.measured ? "" : " (assumed)"}` : undefined, to: "/audit#productivity" },
+    { k: "Draft time", v: !isRef ? "—" : ts ? `${ts.tathya.toFixed(1)} h` : "…", sub: !isRef ? "no time study on this run" : ts ? `vs ${ts.manual.toFixed(1)} h${ts.measured ? "" : " (assumed)"}` : undefined, to: "/audit#productivity" },
     { k: "Versions", v: `v${s.current_version}`, sub: s.approval ? "approved" : "not approved", to: "/audit" },
   ];
 
@@ -144,7 +148,7 @@ export default function Overview() {
             {exc.isPending ? <div className="card-b"><div className="sk sk-line" /><div className="sk sk-line" /></div>
               : open.length === 0 ? <div className="empty"><b>Nothing open.</b>No exception is waiting for a person.</div>
               : (
-                <table><tbody>
+                <table><thead className="sr-only"><tr><th>Severity</th><th>Item</th><th>Action</th></tr></thead><tbody>
                   {open.slice(0, 3).map((e) => (
                     <tr key={e.exc_id}>
                       <td style={{ width: 96 }}><Severity level={e.severity} /></td>

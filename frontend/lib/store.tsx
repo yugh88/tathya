@@ -19,6 +19,7 @@ export const keys = {
   note: (id: string, v: Ver) => ["note", id, v ?? "cur"] as const,
   outputs: (id: string) => ["outputs", id] as const,
   audit: (id: string) => ["audit", id] as const,
+  actions: (id: string) => ["actions", id] as const,
 };
 
 const fetchers = {
@@ -30,6 +31,7 @@ const fetchers = {
   note: (id: string, v: Ver) => api(rq("/api/note", id, v)),
   outputs: (id: string) => api(rq("/api/outputs", id)),
   audit: (id: string) => api(rq("/api/audit?limit=2000", id)),
+  actions: (id: string) => api(rq("/api/actions", id)),
 };
 
 export function QueryProvider({ children }: { children: React.ReactNode }) {
@@ -47,6 +49,7 @@ export const useSummary = (id: string, v: Ver) => useQuery({ queryKey: keys.summ
 export const useExceptions = (id: string, v: Ver) => useQuery({ queryKey: keys.exceptions(id, v), queryFn: () => fetchers.exceptions(id, v) });
 export const useDocuments = (id: string) => useQuery({ queryKey: keys.documents(id), queryFn: () => fetchers.documents(id) });
 export const useSnapshots = (id: string) => useQuery({ queryKey: keys.snapshots(id), queryFn: () => fetchers.snapshots(id) });
+export const useActions = (id: string) => useQuery({ queryKey: keys.actions(id), queryFn: () => fetchers.actions(id) });
 export const useNote = (id: string, v: Ver) => useQuery({ queryKey: keys.note(id, v), queryFn: () => fetchers.note(id, v) });
 export const useOutputs = (id: string) => useQuery({ queryKey: keys.outputs(id), queryFn: () => fetchers.outputs(id) });
 export const useAudit = (id: string) => useQuery({ queryKey: keys.audit(id), queryFn: () => fetchers.audit(id) });

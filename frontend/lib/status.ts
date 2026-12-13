@@ -46,12 +46,6 @@ export function needsReview(f: any) {
   return s === "LOW CONFIDENCE" || s === "MANUAL REVIEW" || s === "CONFLICT";
 }
 
-export function metricStatus(m: any, stale: string[]): Status {
-  if (stale.includes(m.metric_id)) return "STALE";
-  if (m.exception_status === "ok") return "CALCULATED";
-  if (m.exception_status === "missing_input") return "NOT FOUND";
-  return "MANUAL REVIEW";
-}
 
 export function policyStatus(t: any, stale: string[]): Status {
   if (stale.includes(t.rule_id)) return "STALE";
