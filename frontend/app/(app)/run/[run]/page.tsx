@@ -1,106 +1,180 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { metricOf, PageLink, useFact } from "@/components/Facts";
 import { timeSaved } from "@/components/Productivity";
+import { shortDate } from "@/lib/format";
 import { useRun } from "@/components/RunContext";
 import { useSession } from "@/components/Session";
-import { Card, ErrorState, Loading, PageHead, Tile } from "@/components/ui";
+import { Progress, Severity, Status } from "@/components/Status";
+import { ErrorState, Loading, PageHead } from "@/components/ui";
 import { useRegenerate } from "@/components/Workspace";
 import { api } from "@/lib/api";
-import { isCorrected, needsReview, policyStatus } from "@/lib/status";
+import { useExceptions, useNote } from "@/lib/store";
 
-type Next = { text: string; why: string; href?: string; action?: "regenerate" | "back" };
+const SEV_ORDER: Record<string, number> = { critical: 0, high: 1, medium: 2, low: 3 };
+const ROLE_NAME: Record<string, string> = { analyst: "Analyst", reviewer: "Reviewer", approver: "Approver", auditor: "Auditor" };
 
-/** The one thing the signed-in role should do next on this run. */
-function nextAction(role: string, user: string, run: any, n: { review: number; nf: number; corrected: number }): Next {
-  const st = run.state;
-  if (st.viewing_old) return { text: `Return to version ${st.current_version}`, why: `You are viewing version ${st.version}; actions apply to the current version.`, action: "back" };
-  const openConflicts = run.exceptions.filter((e: any) => e.status === "open" && ["conflicting_values", "stale_market_data"].includes(e.type)).length;
+type Next = { label: string; href?: string; regen?: boolean };
+
+/** The single primary action for the signed-in role on this run. */
+function nextFor(role: string, user: string, s: any, open: any[]): Next {
+  const crit = open.filter((e) => e.severity === "critical").length;
+  if (s.viewing_old) return { label: `Back to v${s.current_version}` };
   if (role === "analyst") {
-    if (n.review) return { text: `Review ${n.review} field${n.review > 1 ? "s" : ""} marked MANUAL REVIEW`, why: "Accept each against its page, or correct it with a reason.", href: "/evidence?filter=review" };
-    if (st.stale.outputs) return { text: `Regenerate the outputs at version ${st.version}`, why: "The calculations, policy checks or files were built from an earlier version.", action: "regenerate" };
-    if (n.nf) return { text: `Look at ${n.nf} NOT FOUND field${n.nf > 1 ? "s" : ""}`, why: "Find them in the RHP, or ask the model on the public pages (the answer is queued for review).", href: "/evidence?filter=nf" };
-    return { text: "Nothing is waiting for you", why: "Every field is verified or reviewed and the outputs are current." };
+    if (s.stages.evidence.needs_review) return { label: `Review ${s.stages.evidence.needs_review} fields`, href: "/evidence?filter=review" };
+    if (s.stale.metrics.length || !s.stages.outputs.done) return { label: `Regenerate at v${s.version}`, regen: true };
+    return { label: "Open the outputs", href: "/outputs" };
   }
   if (role === "reviewer") {
-    if (openConflicts) return { text: `Resolve ${openConflicts} source conflict${openConflicts > 1 ? "s" : ""}`, why: "Choose the value and record a rationale; nothing is picked silently.", href: "/evidence?filter=review" };
-    if (n.review) return { text: `Review ${n.review} field${n.review > 1 ? "s" : ""} marked MANUAL REVIEW`, why: "Accept or correct each one against its page.", href: "/evidence?filter=review" };
-    const done = Object.values(run.review.section_status || {}).filter((s) => s === "reviewed").length;
-    return { text: "Mark the IC note sections reviewed", why: `${done} section${done === 1 ? "" : "s"} marked reviewed so far.`, href: "/outputs#ic-note" };
+    if (crit) return { label: `Resolve ${crit} critical item${crit > 1 ? "s" : ""}`, href: "/exceptions" };
+    if (open.length) return { label: `Resolve ${open.length} open item${open.length > 1 ? "s" : ""}`, href: "/exceptions" };
+    return { label: "Review the IC note", href: "/outputs" };
   }
   if (role === "approver") {
-    const maker = (st.makers || []).includes(user);
-    if (st.approval) return st.stale.outputs ? { text: `Regenerate the IC note at version ${st.version}`, why: "Approved; the files still show an earlier version.", action: "regenerate" }
-      : { text: "Download the approved outputs", why: `Version ${st.version} is approved and the files are stamped with it.`, href: "/outputs" };
-    if (maker) return { text: "Another approver must approve this run", why: "You edited or reviewed this run, so you cannot also approve it (maker ≠ checker).", href: "/audit" };
-    return { text: `Approve version ${st.version}`, why: n.corrected ? `${n.corrected} value${n.corrected > 1 ? "s" : ""} changed by a person await approval.` : "No person-made changes; approve the draft for IC circulation.", href: "/outputs#approval" };
+    if (s.approval) return { label: "Download the approved outputs", href: "/outputs" };
+    if ((s.makers || []).includes(user)) return { label: "See who must approve", href: "/audit" };
+    return { label: `Approve v${s.version} for IC`, href: "/audit" };
   }
-  return { text: "Verify the audit chain and export it", why: "Read-only: every action, version and output stamp is in the chain.", href: "/audit" };
+  return { label: "Open the audit log", href: "/audit" };
 }
 
 export default function Overview() {
-  const { run, loading, error, href, setView } = useRun();
+  const { run, summary: s, runId, view, href, error, setView } = useRun();
   const { user } = useSession();
+  const exc = useExceptions(runId, view);
+  const note = useNote(runId, view);
+  const ev = useQuery({ queryKey: ["eval"], queryFn: () => api("/api/metrics/eval"), staleTime: 300_000 });
+  const tm = useQuery({ queryKey: ["timing"], queryFn: () => api("/api/metrics/timing"), staleTime: 300_000 });
   const regen = useRegenerate();
-  const [ev, setEv] = useState<any>(null);
-  const [tm, setTm] = useState<any>(null);
-  const [note, setNote] = useState<any>(null);
-  const { q } = useRun();
-  useEffect(() => {
-    api("/api/metrics/eval").then(setEv).catch(() => setEv({}));
-    api("/api/metrics/timing").then(setTm).catch(() => setTm({}));
-  }, []);
-  useEffect(() => { if (run) api(q("/api/note")).then(setNote).catch(() => setNote({})); }, [run?.state?.version, run?.run_id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const fact = useFact();
   if (error) return <ErrorState msg={error} />;
-  if (loading || !run) return <Loading />;
-  const facts = Object.values(run.facts) as any[];
-  const found = facts.filter((f) => f.value !== null && f.value !== undefined);
-  const n = { review: facts.filter(needsReview).length, nf: facts.length - found.length, corrected: facts.filter(isCorrected).length };
-  const cited = found.filter((f) => f.source?.page && f.source?.snippet).length;
-  const st = run.state;
-  const tests = run.policy.tests as any[];
-  const count = (s: string) => tests.filter((t) => policyStatus(t, st.stale.rules) === s).length;
-  const isRef = ev?.deal && ev.deal === run.config?.deal?.id;
-  const ts = ev?.productivity && tm ? timeSaved(ev, tm) : null;
-  const nx = nextAction(user!.role, user!.user, run, n);
-  return (
-    <div className="stack">
-      <PageHead title="Overview" purpose="A short summary of this run. Every number links to the evidence behind it." />
-      <Card title={run.facts?.company_name?.value || run.config.deal.issuer}
-        purpose={<>Run <span className="tabular">{run.run_id}</span> · version {st.version}{st.approval ? ` · approved by ${st.approval.by}` : " · not approved"} · {run.config.deal.board === "sme" ? "SME" : "Mainboard"} · as-of {run.config.deal.as_of}</>}>
-        <p className="coverage" data-testid="coverage">
-          <Link href={href("/evidence")}><b className="tabular">{found.length} of {facts.length}</b> found</Link> ·{" "}
-          <Link href={href("/evidence?filter=review")}><b className="tabular">{n.review}</b> to review</Link> ·{" "}
-          <Link href={href("/evidence?filter=nf")}><b className="tabular">{n.nf}</b> NOT FOUND</Link>
-        </p>
-      </Card>
+  if (!run || !s) return <Loading rows={8} />;
+  const st = s.stages;
+  const open = ((exc.data?.items || []) as any[]).filter((e) => e.status === "open")
+    .sort((a, b) => (SEV_ORDER[a.severity] ?? 9) - (SEV_ORDER[b.severity] ?? 9));
+  const crit = open.filter((e) => e.severity === "critical").length;
+  const nx = nextFor(user!.role, user!.user, s, open);
+  const me = (role: string) => (user!.role === role ? `${ROLE_NAME[role]} (you)` : ROLE_NAME[role]);
 
-      <section aria-labelledby="sc-h" className="stack">
-        <h2 id="sc-h" className="tt">Scorecard</h2>
-        <div className="tiles">
-          <Tile href={href("/audit#evaluation")} label="Accuracy" value={isRef ? `${(ev.extraction.accuracy * 100).toFixed(1)}%` : "Not measured"}
-            sub={isRef ? `${ev.extraction.correct}/${ev.extraction.n} gold-labelled fields · critical ${ev.extraction.critical_correct}/${ev.extraction.critical_n}` : "no gold labels for this RHP"} />
-          <Tile href={href("/evidence")} label="Citations" value={found.length ? `${Math.round((cited / found.length) * 100)}%` : "–"}
-            sub={`${cited}/${found.length} values with page and verbatim quote`} />
-          <Tile href={href("/policy")} label="Policy tests" value={`${count("PASS")} PASS`}
-            sub={`${count("CONDITIONAL")} CONDITIONAL · ${count("MANUAL REVIEW")} MANUAL REVIEW · ${count("FAIL")} FAIL · conclusion ${run.policy.blocked ? "BLOCKED" : run.policy.conclusion}`}
-            status={st.stale.policy ? "STALE" : run.policy.blocked ? "BLOCKED" : undefined} />
-          <Tile href={href("/outputs#ic-note")} label="Completeness" value={note?.completeness ? `${note.completeness.item_populated_pct}%` : "…"}
-            sub={note?.completeness ? `IC note: ${note.completeness.items_populated}/${note.completeness.items_total} items, ${note.completeness.sections_populated}/${note.completeness.sections_system} sections populated` : "IC note items populated"}
-            status={st.stale.outputs ? "STALE" : undefined} />
-          <Tile href={href("/audit#productivity")} label="Time saved" value={ts ? `${Math.round(ts.reduction * 100)}%` : "…"}
-            sub={ts ? `first draft ${ts.manual.toFixed(1)} h by hand → ${ts.tathya.toFixed(2)} h with TATHYA · ${ts.measured ? "team time study on the reference deal" : "assumed"}` : "time to first draft"} />
+  const rows: { n: number; name: string; path: string; status: React.ReactNode; items: React.ReactNode; owner: string; sel?: boolean }[] = [
+    { n: 1, name: "Documents & snapshots", path: "/documents", status: <Progress p="COMPLETE" />, items: `${st.documents.count} files`, owner: "System" },
+    { n: 2, name: "Evidence extraction", path: "/evidence",
+      status: st.evidence.needs_review ? <Progress p="NEEDS REVIEW" /> : <Progress p="COMPLETE" />,
+      items: `${st.evidence.found} / ${st.evidence.count} found${st.evidence.needs_review ? ` · ${st.evidence.needs_review} to review` : ""}`,
+      owner: st.evidence.needs_review ? me("analyst") : "System" },
+    { n: 3, name: "Exceptions", path: "/exceptions", status: st.exceptions.count ? <Progress p="NEEDS REVIEW" /> : <Progress p="COMPLETE" />,
+      items: `${st.exceptions.count} open${st.exceptions.critical ? ` · ${st.exceptions.critical} critical` : ""}`, owner: me("reviewer") },
+    { n: 4, name: "Analysis", path: "/analysis", status: st.analysis.stale ? <Status s="STALE" /> : <Progress p="COMPLETE" />,
+      items: `${st.analysis.count} metrics${st.analysis.stale ? ` · ${st.analysis.stale} stale` : ""}`, owner: "System" },
+    { n: 5, name: "Policy checks", path: "/policy", status: st.policy.stale ? <Status s="STALE" /> : s.blocked ? <Status s="BLOCKED" /> : <Progress p="COMPLETE" />,
+      items: `${st.policy.count} checks`, owner: s.blocked && st.exceptions.count ? "Waits on stage 3" : "System" },
+    { n: 6, name: "Outputs", path: "/outputs", status: st.outputs.count === 0 ? <Progress p="NOT STARTED" /> : !st.outputs.done ? <Status s="STALE" /> : <Progress p="COMPLETE" />,
+      items: st.outputs.count ? `${st.outputs.count} files at v${st.outputs.version}` : "Working · IC note · 2 reports", owner: me("reviewer") },
+    { n: 7, name: "Approval", path: "/audit", status: s.approval ? <Progress p="COMPLETE" /> : <Progress p="NOT STARTED" />,
+      items: s.approval ? `v${s.approval.version} by ${s.approval.by}` : "Maker ≠ checker", owner: me("approver") },
+  ];
+  const current = rows.find((r) => !(r.status as any)?.props?.p || (r.status as any).props.p !== "COMPLETE");
+  const firstOpen = current?.n;
+
+  const glance: { k: string; v: React.ReactNode }[] = [];
+  const pl = fact("price_band_low"), ph = fact("price_band_high");
+  if (pl || ph) glance.push({ k: "Price band", v: <>{pl?.text ?? "—"} – {ph?.text ?? "—"} <PageLink fid="price_band_high" /></> });
+  const iz = metricOf(run, "issue_size_high");
+  if (iz) glance.push({ k: "Issue size (at upper band)", v: <><span className="num">{iz.display}</span> <Link className="src" href={href(`/analysis?m=${iz.metric_id}`)}>calc</Link></> });
+  const fr = fact("fresh_issue_shares"), of = fact("ofs_shares");
+  if (fr || of) glance.push({ k: "Fresh issue / OFS (shares)", v: <>{fr?.f.value == null || Number(fr.f.value) === 0 ? "nil" : fr.text} / {of?.text ?? "—"} <PageLink fid="ofs_shares" /></> });
+  const an = metricOf(run, "anchor_amount"), ar = metricOf(run, "anchor_investor_rows");
+  if (an) glance.push({ k: "Anchor portion", v: <><span className="num">{an.display}</span>{ar ? <> · {ar.display} investors</> : null} <PageLink fid="anchor_price" label="anchor" /></> });
+  const bo = fact("bid_open_date"), bc = fact("bid_close_date");
+  if (bo || bc) glance.push({ k: "Bidding", v: <>{shortDate(bo?.f.value) || "—"} – {shortDate(bc?.f.value) || "—"} <PageLink fid="bid_open_date" /></> });
+  const rt = fact("issuer_rating");
+  glance.push({ k: "Rating", v: rt?.f.value ? <>{rt.text} <PageLink fid="issuer_rating" /></> : <Status s="NOT FOUND" /> });
+
+  const isRef = ev.data?.deal && ev.data.deal === run.config?.deal?.id;
+  const comp = note.data?.completeness;
+  const pol = run.policy.tests as any[];
+  const ts = ev.data?.productivity && tm.data ? timeSaved(ev.data, tm.data) : null;
+  const readiness: { k: string; v: React.ReactNode; sub?: string; to: string }[] = [
+    { k: "Extraction", v: isRef ? `${(ev.data.extraction.accuracy * 100).toFixed(1)}%` : "—", sub: isRef ? "≥95 gold set" : "no gold set", to: "/audit#evaluation" },
+    { k: "Calculations", v: `${run.metrics.length}`, sub: `${s.stale.metrics.length} stale`, to: "/analysis" },
+    { k: "Facts cited", v: `${(Object.values(run.facts) as any[]).filter((f) => f.value != null && f.source?.snippet).length}/${st.evidence.found}`, to: "/evidence" },
+    { k: "Policy tests", v: `${pol.length}/${pol.length}`, sub: "run", to: "/policy" },
+    { k: "Note sections", v: comp ? `${comp.sections_populated}/${comp.sections_system}` : "…", sub: "drafted", to: "/outputs" },
+    { k: "Draft time", v: ts ? `${ts.tathya.toFixed(1)} h` : "…", sub: ts ? `vs ${ts.manual.toFixed(1)} h${ts.measured ? "" : " (assumed)"}` : undefined, to: "/audit#productivity" },
+    { k: "Versions", v: `v${s.current_version}`, sub: s.approval ? "approved" : "not approved", to: "/audit" },
+  ];
+
+  return (
+    <div className="page">
+      <PageHead title="Overview" purpose="Where this appraisal stands and what needs a person next.">
+        <Link className="btn" href={href("/exceptions")}>Exception report</Link>
+        {nx.regen ? <button className="btn primary" onClick={regen.go} disabled={regen.busy || !regen.can} data-testid="next-action">{regen.busy ? "Regenerating…" : nx.label}</button>
+          : nx.href ? <Link className="btn primary" href={href(nx.href)} data-testid="next-action">{nx.label}</Link>
+          : <button className="btn primary" onClick={() => setView(null)} data-testid="next-action">{nx.label}</button>}
+      </PageHead>
+
+      {s.blocked && (
+        <div className="banner blocked" role="status">
+          <span className="chip blk">CONCLUSION BLOCKED</span>
+          <span><b>{s.block_reasons.length} reason{s.block_reasons.length === 1 ? "" : "s"}:</b> {s.block_reasons[0]}{s.block_reasons.length > 1 ? ` (+${s.block_reasons.length - 1} more)` : ""} No eligibility conclusion is stated until a reviewer clears them.</span>
+          <span className="act"><Link href={href("/policy")}>See why →</Link></span>
+        </div>
+      )}
+
+      <div className="grid" style={{ gridTemplateColumns: "minmax(0,1.55fr) minmax(0,1fr)", alignItems: "start" }}>
+        <section className="card" aria-labelledby="prog-h">
+          <div className="card-h"><h2 id="prog-h">Progress</h2><span className="sub">7-stage appraisal journey</span></div>
+          <table data-testid="progress">
+            <thead><tr><th>Stage</th><th>Status</th><th className="r">Items</th><th>Owner</th></tr></thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.n} className={r.n === firstOpen ? "sel" : undefined}>
+                  <td><Link href={href(r.path)} style={{ color: "var(--ink)", fontWeight: r.n === firstOpen ? 600 : 400 }}>{r.n} · {r.name}</Link></td>
+                  <td>{r.status}</td><td className="r num">{r.items}</td><td className="muted">{r.owner}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <div className="stack">
+          <section className="card" aria-labelledby="open-h">
+            <div className="card-h"><h2 id="open-h">Open items</h2><span className="sub">by severity</span></div>
+            {exc.isPending ? <div className="card-b"><div className="sk sk-line" /><div className="sk sk-line" /></div>
+              : open.length === 0 ? <div className="empty"><b>Nothing open.</b>No exception is waiting for a person.</div>
+              : (
+                <table><tbody>
+                  {open.slice(0, 3).map((e) => (
+                    <tr key={e.exc_id}>
+                      <td style={{ width: 96 }}><Severity level={e.severity} /></td>
+                      <td><span className="clamp2" title={e.message}>{e.message}</span></td>
+                      <td className="r"><Link href={href(e.kind === "stale" ? "/documents#snapshots" : `/exceptions?e=${encodeURIComponent(e.exc_id)}`)}>{e.kind === "stale" ? "Refresh" : "Resolve"}</Link></td>
+                    </tr>
+                  ))}
+                </tbody></table>
+              )}
+            {open.length > 3 && <div className="card-f">+ {open.length - 3} more · <Link href={href("/exceptions")}>View all {open.length}</Link></div>}
+          </section>
+
+          <section className="card" aria-labelledby="glance-h">
+            <div className="card-h"><h2 id="glance-h">Issue at a glance</h2><span className="sub">every value is cited</span></div>
+            <div className="card-b"><dl className="kv">{glance.map((g) => <div key={g.k}><dt>{g.k}</dt><dd className="num">{g.v}</dd></div>)}</dl></div>
+          </section>
+        </div>
+      </div>
+
+      <section className="card" aria-labelledby="ready-h">
+        <div className="card-h"><h2 id="ready-h">Evaluation readiness</h2><span className="sub">measured on this run · each figure opens its evidence</span></div>
+        <div className="card-b" style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0,1fr))", gap: 16 }}>
+          {readiness.map((r) => (
+            <Link key={r.k} href={href(r.to)} style={{ color: "var(--ink)" }}>
+              <div className="k">{r.k}</div>
+              <div className="num"><b>{r.v}</b>{r.sub && <span className="muted"> {r.sub}</span>}</div>
+            </Link>
+          ))}
         </div>
       </section>
-
-      <Card title="Next for you" purpose={`Signed in as ${user!.role}. One action at a time; the guided path is under Start here.`} tone="warn"
-        actions={nx.action === "regenerate" ? <button className="primary" onClick={regen.go} disabled={regen.busy || !regen.can}>{regen.busy ? "Regenerating…" : "Regenerate"}</button>
-          : nx.action === "back" ? <button className="primary" onClick={() => setView(null)}>Back to current</button>
-          : nx.href ? <Link className="btn primary" href={href(nx.href)}>Go</Link> : undefined}>
-        <p data-testid="next-action"><b>{nx.text}</b></p>
-        <p className="small muted">{nx.why}</p>
-      </Card>
-      <p className="small"><Link href={href("/start")}>New here? Follow the six steps under Start here →</Link></p>
     </div>
   );
 }

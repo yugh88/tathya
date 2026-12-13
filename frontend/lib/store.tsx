@@ -15,6 +15,7 @@ export const keys = {
   summary: (id: string, v: Ver) => ["summary", id, v ?? "cur"] as const,
   exceptions: (id: string, v: Ver) => ["exceptions", id, v ?? "cur"] as const,
   documents: (id: string) => ["documents", id] as const,
+  snapshots: (id: string) => ["snapshots", id] as const,
   note: (id: string, v: Ver) => ["note", id, v ?? "cur"] as const,
   outputs: (id: string) => ["outputs", id] as const,
   audit: (id: string) => ["audit", id] as const,
@@ -25,6 +26,7 @@ const fetchers = {
   summary: (id: string, v: Ver) => api(rq("/api/summary", id, v)),
   exceptions: (id: string, v: Ver) => api(rq("/api/exceptions", id, v)),
   documents: (id: string) => api(rq("/api/documents", id)),
+  snapshots: (id: string) => api(rq("/api/snapshots", id)),
   note: (id: string, v: Ver) => api(rq("/api/note", id, v)),
   outputs: (id: string) => api(rq("/api/outputs", id)),
   audit: (id: string) => api(rq("/api/audit?limit=2000", id)),
@@ -44,6 +46,7 @@ export const useRunQuery = (id: string, v: Ver) => useQuery({ queryKey: keys.run
 export const useSummary = (id: string, v: Ver) => useQuery({ queryKey: keys.summary(id, v), queryFn: () => fetchers.summary(id, v) });
 export const useExceptions = (id: string, v: Ver) => useQuery({ queryKey: keys.exceptions(id, v), queryFn: () => fetchers.exceptions(id, v) });
 export const useDocuments = (id: string) => useQuery({ queryKey: keys.documents(id), queryFn: () => fetchers.documents(id) });
+export const useSnapshots = (id: string) => useQuery({ queryKey: keys.snapshots(id), queryFn: () => fetchers.snapshots(id) });
 export const useNote = (id: string, v: Ver) => useQuery({ queryKey: keys.note(id, v), queryFn: () => fetchers.note(id, v) });
 export const useOutputs = (id: string) => useQuery({ queryKey: keys.outputs(id), queryFn: () => fetchers.outputs(id) });
 export const useAudit = (id: string) => useQuery({ queryKey: keys.audit(id), queryFn: () => fetchers.audit(id) });
@@ -54,7 +57,7 @@ export function prefetchStage(qc: QC, id: string, v: Ver, stage: string) {
   p(keys.run(id, v), () => fetchers.run(id, v));
   p(keys.summary(id, v), () => fetchers.summary(id, v));
   if (stage === "/exceptions") p(keys.exceptions(id, v), () => fetchers.exceptions(id, v));
-  if (stage === "/documents") p(keys.documents(id), () => fetchers.documents(id));
+  if (stage === "/documents") { p(keys.documents(id), () => fetchers.documents(id)); p(keys.snapshots(id), () => fetchers.snapshots(id)); }
   if (stage === "/outputs") { p(keys.note(id, v), () => fetchers.note(id, v)); p(keys.outputs(id), () => fetchers.outputs(id)); }
   if (stage === "/audit") p(keys.audit(id), () => fetchers.audit(id));
 }

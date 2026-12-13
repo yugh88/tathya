@@ -23,8 +23,8 @@
 .who-btn { display: flex; align-items: center; gap: 10px; border-radius: var(--r-btn); padding: 2px 2px 2px 8px; }
 .who-btn:hover { background: var(--sunken); }
 
-.rail { background: var(--surface); border-right: 1px solid var(--line); padding: 16px 10px; position: sticky; top: var(--topbar-h);
-  height: calc(100vh - var(--topbar-h)); overflow-y: auto; }
+.rail { background: var(--surface); border-right: 1px solid var(--line); }
+.rail-in { padding: 16px 10px; position: sticky; top: var(--topbar-h); max-height: calc(100vh - var(--topbar-h)); overflow-y: auto; }
 .rail h6 { font-size: var(--fs-0); font-weight: 600; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; padding: 0 10px 8px; }
 .rail a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: var(--r-btn); color: var(--ink-2); margin-bottom: 1px; }
 .rail a:hover { background: var(--sunken); text-decoration: none; }

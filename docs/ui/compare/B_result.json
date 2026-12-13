@@ -1,0 +1,17 @@
+[
+ {
+  "step": "screens 01-05",
+  "ok": true,
+  "note": "5 screens at 1440x900"
+ },
+ {
+  "step": "analyst corrects a low-confidence field; dependents STALE",
+  "ok": true,
+  "note": "Version 2 saved. STALE until regenerated: 3 calculations, 1 policy check, 2 note sections, 6 Working tabs."
+ },
+ {
+  "step": "reviewer resolves an exception; counts update without a reload",
+  "ok": true,
+  "note": "rail 9 → 8; overview row was '9 open · 1 critical'"
+ }
+]

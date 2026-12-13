@@ -50,3 +50,13 @@ export function day(iso?: string | null): string {
   if (!m) return iso || "";
   return `${+m[3]} ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[+m[2] - 1]} ${m[1]}`;
 }
+
+/** A date printed in words ("Thursday, October 15, 2026") or ISO, shown as 15 Oct 2026; anything else unchanged. */
+export function shortDate(v?: string | null): string {
+  if (!v) return "";
+  if (/^\d{4}-\d{2}-\d{2}/.test(v)) return day(v);
+  const m = /([A-Z][a-z]+)\s+(\d{1,2}),?\s+(\d{4})/.exec(v);
+  if (!m) return v;
+  const i = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ").indexOf(m[1].slice(0, 3));
+  return i < 0 ? v : `${+m[2]} ${m[1].slice(0, 3)} ${m[3]}`;
+}

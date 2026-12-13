@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { logout } from "@/lib/api";
 import { day, issuerName } from "@/lib/format";
 import { prefetchStage, useRuns } from "@/lib/store";
+import { Modal } from "./Modal";
 import { useRun } from "./RunContext";
 import { useSession } from "./Session";
 
@@ -135,7 +136,7 @@ function Rail() {
     return <span className={cls}>{g.count}{g.stale ? <span className="sr-only"> ({g.stale} stale)</span> : null}</span>;
   };
   return (
-    <nav className="rail" aria-label="Appraisal stages and deals">
+    <nav className="rail" aria-label="Appraisal stages and deals"><div className="rail-in">
       {ctx && (
         <>
           <h6>Appraisal</h6>
@@ -167,24 +168,21 @@ function Rail() {
       })}
       {(runs.data || []).length > 12 && <Link href="/" className="help">All {(runs.data || []).length} deals</Link>}
       {ctx && <><div className="div" /><Link href={ctx.href("/start")} className="help">Guided path for judges</Link></>}
-    </nav>
+    </div></nav>
   );
 }
 
 function Shortcuts({ onClose }: { onClose: () => void }) {
   return (
-    <div className="scrim" onClick={onClose}>
-      <div className="modal" role="dialog" aria-modal="true" aria-labelledby="kb-h" onClick={(e) => e.stopPropagation()}>
-        <div className="card-h"><h2 id="kb-h">Keyboard shortcuts</h2><button className="btn sm right" onClick={onClose} autoFocus>Close</button></div>
-        <div className="card-b">
+    <Modal title="Keyboard shortcuts" onClose={onClose}>
+        <div>
           <table><tbody>
             {[["J / ↓", "next row"], ["K / ↑", "previous row"], ["Enter", "open the row"], ["C", "confirm the value"],
               ["E", "edit (correct with a reason)"], ["Esc", "close a panel"], ["Alt + 1…8", "Overview and the seven stages"], ["?", "this list"]]
               .map(([k, v]) => <tr key={k}><td><kbd>{k}</kbd></td><td>{v}</td></tr>)}
           </tbody></table>
         </div>
-      </div>
-    </div>
+    </Modal>
   );
 }
 

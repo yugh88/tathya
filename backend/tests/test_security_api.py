@@ -185,3 +185,31 @@ def test_a_correction_returns_what_is_now_stale(client):
     assert not s1["stages"]["analysis"]["done"] and s1["stages"]["outputs"]["done"] is False
     old = client.get(f"/api/summary{q}&v=1", headers=asha).json()
     assert old["viewing_old"] and old["current_version"] == 2
+
+
+def test_snapshots_need_a_second_person(client):
+    from tathya.api import app as A
+
+    c, rid = client, client.run_id
+    A.LIMITER.reset()
+    asha, ravi, audit = (tok(c, u) for u in ("asha", "ravi", "audit"))
+    pdf = _pdf()
+    up = c.post(f"/api/snapshots?run={rid}", headers=asha,
+                files={"file": ("nse_issue_info.pdf", pdf, "application/pdf")},
+                data={"source": "NSE · issue information", "captures": "lot size, dates, price band",
+                      "retrieved_at": "2026-10-14T10:40:00Z"})
+    assert up.status_code == 200, up.text
+    snap = up.json()
+    assert snap["stale"] is True and snap["used"] is False and snap["approved_by"] is None
+    assert c.post(f"/api/snapshots?run={rid}", headers=asha, files={"file": ("x.pdf", pdf, "application/pdf")},
+                  data={"source": "NSE", "captures": "price", "retrieved_at": "2999-01-01T00:00:00Z"}).status_code == 422
+    assert c.post(f"/api/snapshots/{snap['snap_id']}/approve?run={rid}", headers=asha).status_code == 403  # analyst
+    same = c.post(f"/api/snapshots?run={rid}", headers=ravi, files={"file": ("s.pdf", pdf, "application/pdf")},
+                  data={"source": "Price band ad", "captures": "price band", "retrieved_at": "2026-10-12T03:30:00Z",
+                        "static": "true"}).json()
+    assert c.post(f"/api/snapshots/{same['snap_id']}/approve?run={rid}", headers=ravi).status_code == 403  # maker
+    ok = c.post(f"/api/snapshots/{snap['snap_id']}/approve?run={rid}", headers=ravi)
+    assert ok.status_code == 200 and ok.json()["approved_by"] == "ravi" and ok.json()["used"] is True
+    lst = c.get(f"/api/snapshots?run={rid}", headers=audit).json()
+    assert lst["stale_after_hours"] == 24 and {i["static"] for i in lst["items"]} == {True, False}
+    assert next(i for i in lst["items"] if i["static"])["stale"] is False  # a static capture never goes stale

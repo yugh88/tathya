@@ -539,9 +539,23 @@ def list_exceptions(run: str | None = None, v: int | None = None, who: dict = De
 def documents(run: str | None = None, who: dict = Depends(current)) -> dict:
     """Task 1 register with source-hierarchy rank and parse result per document, plus documents uploaded to this run."""
     r = _view(run, None, who)
-    docs = [{**d, "parse": _parse_stats(d)} for d in r["documents"]]
+    docs = [{**d, "parse": _parse_stats(d)} | ({"confidentiality": "Restricted"} if is_restricted(d) else {})
+            for d in r["documents"]]
+    from tathya.ingest.registry import HIERARCHY, sha256_file
+
+    templates = []
+    for kind, rel in (r["config"].get("templates") or {}).items():
+        p = ROOT / rel
+        if p.is_file():
+            templates.append({"filename": p.name, "doc_type": f"{kind}_template", "confidentiality": "Internal",
+                              "source_owner": "AU DCM (template)", "sha256": sha256_file(p), "hierarchy_rank": None,
+                              "bytes": p.stat().st_size})
+    ranks: dict[int, list[str]] = {}
+    for k, v in HIERARCHY.items():
+        ranks.setdefault(v, []).append(k)
     return {"documents": sorted(docs, key=lambda d: (d.get("hierarchy_rank") or 99, d["filename"])),
-            "uploads": _uploads(r["run_id"]), "masked": r.get("masked")}
+            "uploads": _uploads(r["run_id"]), "templates": templates, "masked": r.get("masked"),
+            "hierarchy": [{"rank": k, "kinds": sorted(v)} for k, v in sorted(ranks.items())]}
 
 
 @app.get("/api/facts/{field_id}/history")
@@ -670,6 +684,20 @@ def _with_impact(act: dict, run_id: str, who: dict, changed: set[str]) -> dict:
     since = set(eff["state"]["stale"]["changed_fields"])
     return {**act, "version": eff["state"]["current_version"], "impact": stale_impact(eff, changed, secs),
             "stale": stale_impact(eff, since, secs)}
+
+
+@app.get("/api/impact")
+def impact_preview(subject: str, run: str | None = None, who: dict = Depends(current)) -> dict:
+    """What would turn STALE if this field changed: shown before a reviewer resolves or corrects it."""
+    from tathya.outputs.build import Ctx, _sections
+
+    store = _store()
+    eff = state.effective(_load(run), store, VAR)
+    out = stale_impact(eff, {subject}, _sections(Ctx(eff, store)))
+    if not can_see_restricted(who):
+        out["metrics"] = [m for m in out["metrics"] if not m.startswith(RESTRICTED_METRICS)]
+        out["rules"] = [x for x in out["rules"] if x not in RESTRICTED_RULES]
+    return out
 
 
 @app.post("/api/facts/{field_id}/correct")
@@ -1001,6 +1029,112 @@ async def add_document(request: Request, file: UploadFile = File(...), doc_type:
         page_or_section=r["run_id"], after={"file": name, "sha256": sha, "type": doc_type, "confidentiality": confidentiality},
         reason="added to the run's register", version=1)
     return rec
+
+
+SNAPSHOT_STALE_HOURS = float(os.environ.get("TATHYA_SNAPSHOT_STALE_HOURS", "24"))
+
+
+def _snapshots_path(run_id: str) -> pathlib.Path:
+    return VAR / "runs" / f"{run_id}.snapshots.jsonl"
+
+
+def _snapshot_records(run_id: str) -> list[dict]:
+    """Snapshot events in order: added, approved. Folded into one record per snapshot."""
+    p = _snapshots_path(run_id)
+    snaps: dict[str, dict] = {}
+    if p.exists():
+        for line in p.read_text().splitlines():
+            if not line.strip():
+                continue
+            ev = json.loads(line)
+            if ev["event"] == "added":
+                snaps[ev["snap_id"]] = {k: v for k, v in ev.items() if k != "event"} | {"approved_by": None, "approved_at": None}
+                for other in snaps.values():  # a refresh supersedes the earlier capture of the same source
+                    if other["snap_id"] != ev["snap_id"] and other["source"] == ev["source"] and not other.get("superseded_by"):
+                        other["superseded_by"] = ev["snap_id"]
+            elif ev["event"] == "approved" and ev["snap_id"] in snaps:
+                snaps[ev["snap_id"]] |= {"approved_by": ev["by"], "approved_at": ev["at"]}
+    return list(snaps.values())
+
+
+def snapshots_view(run_id: str, now: dt.datetime | None = None) -> dict:
+    now = now or dt.datetime.now(dt.UTC)
+    items = []
+    for s_ in _snapshot_records(run_id):
+        age = (now - dt.datetime.fromisoformat(s_["retrieved_at"].replace("Z", "+00:00"))).total_seconds() / 3600
+        items.append(s_ | {"age_hours": round(age, 1), "stale": (not s_["static"]) and age > SNAPSHOT_STALE_HOURS,
+                           "used": bool(s_["approved_by"]) and not s_.get("superseded_by")})
+    return {"stale_after_hours": SNAPSHOT_STALE_HOURS, "items": items}
+
+
+@app.get("/api/snapshots")
+def get_snapshots(run: str | None = None, who: dict = Depends(current)) -> dict:
+    r = _load(run)
+    return snapshots_view(r["run_id"])
+
+
+@app.post("/api/snapshots")
+async def add_snapshot(file: UploadFile = File(...), source: str = Form(...), captures: str = Form(...),
+                       retrieved_at: str = Form(...), static: bool = Form(False), run: str | None = None,
+                       who: dict = Depends(current)) -> dict:
+    """Register a capture of changeable public data (an exchange page saved as PDF, a newspaper advertisement):
+    stored read-only by checksum with its retrieval time. Not used until a second person approves it."""
+    _role(who, "analyst", "reviewer")
+    LIMITER.take(f"upload:{who['user']}", *LIMITS["upload"])
+    r = _load(run)
+    source, captures = source.strip()[:120], captures.strip()[:200]
+    if len(source) < 3 or len(captures) < 3:
+        raise HTTPException(422, "say where the capture is from and what it shows")
+    try:
+        when = dt.datetime.fromisoformat(retrieved_at.replace("Z", "+00:00"))
+    except ValueError:
+        raise HTTPException(422, "retrieval time must be an ISO date and time") from None
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=dt.UTC)
+    if when > dt.datetime.now(dt.UTC) + dt.timedelta(minutes=5):
+        raise HTTPException(422, "retrieval time is in the future")
+    name = _SAFE_NAME.sub("_", pathlib.Path(file.filename or "capture").name).strip(" .") or "capture"
+    data = await file.read(MAX_UPLOAD + 1)
+    meta = validate_document(name, data)
+    import hashlib
+
+    sha = hashlib.sha256(data).hexdigest()
+    dest = VAR / "store" / "originals" / f"{sha}{pathlib.Path(name).suffix.lower()}"
+    if not dest.exists():
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(data)
+        dest.chmod(0o444)
+    rec = {"event": "added", "snap_id": f"SNP-{len(_snapshot_records(r['run_id'])) + 1:03d}-{sha[:6]}",
+           "source": source, "captures": captures, "retrieved_at": when.astimezone(dt.UTC).isoformat().replace("+00:00", "Z"),
+           "static": bool(static), "file": name, "sha256": sha, "pages": meta["pages"],
+           "added_by": who["user"], "added_at": _now_iso()}
+    with _lock, _snapshots_path(r["run_id"]).open("a") as fh:
+        fh.write(json.dumps(rec) + "\n")
+    AuditChain(VAR / "audit" / "audit.jsonl").append(
+        actor=f"user:{who['user']}", action="snapshot_added", subject=rec["snap_id"], page_or_section=r["run_id"],
+        after={"source": source, "captures": captures, "retrieved_at": rec["retrieved_at"], "sha256": sha},
+        reason="market snapshot registered; awaits approval", version=1)
+    return next(i for i in snapshots_view(r["run_id"])["items"] if i["snap_id"] == rec["snap_id"])
+
+
+@app.post("/api/snapshots/{snap_id}/approve")
+def approve_snapshot(snap_id: str, run: str | None = None, who: dict = Depends(current)) -> dict:
+    """A reviewer or approver who did not add the capture approves it for use (maker ≠ checker)."""
+    _role(who, "reviewer", "approver")
+    r = _load(run)
+    snap = next((s_ for s_ in _snapshot_records(r["run_id"]) if s_["snap_id"] == snap_id), None)
+    if not snap:
+        raise HTTPException(404, "unknown snapshot")
+    if snap["approved_by"]:
+        raise HTTPException(409, "already approved")
+    if snap["added_by"] == who["user"]:
+        raise HTTPException(403, "maker-checker: the person who added a snapshot cannot approve it")
+    with _lock, _snapshots_path(r["run_id"]).open("a") as fh:
+        fh.write(json.dumps({"event": "approved", "snap_id": snap_id, "by": who["user"], "at": _now_iso()}) + "\n")
+    AuditChain(VAR / "audit" / "audit.jsonl").append(
+        actor=f"user:{who['user']}", action="snapshot_approved", subject=snap_id, page_or_section=r["run_id"],
+        after={"source": snap["source"], "sha256": snap["sha256"]}, reason="approved for use", version=1)
+    return next(i for i in snapshots_view(r["run_id"])["items"] if i["snap_id"] == snap_id)
 
 
 @app.post("/api/analyses")
