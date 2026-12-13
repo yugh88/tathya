@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Reviewer actions as an append-only overlay on a run: originals are never modified.
 
 Every action is written to var/review/actions.jsonl and mirrored into the hash-chained audit log.

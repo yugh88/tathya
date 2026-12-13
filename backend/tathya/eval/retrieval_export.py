@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Export the dev retrieval task for model training (scripts/train_retriever.py): for every labelled field of every
 DEV RHP, the query the retriever builds, its section tiers with their BM25 ranking, the gold page(s), and the text
 of every candidate page (first 2,000 characters, as the embedder sees it). Held-out deals are refused.

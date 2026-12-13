@@ -2,6 +2,12 @@
 
 *Every number has a page. Every decision has a human.*
 
+## Ownership
+
+**TATHYA (c) 2026 Yugh Juneja. All rights reserved.** Canonical source: https://github.com/yugh88/tathya
+
+Proprietary: no permission is granted to copy, modify, distribute or use this work, except that the organisers and judges of the AU Small Finance Bank AUreka hackathon may view and run it to evaluate the submission. See [`LICENSE`](LICENSE), [`NOTICE`](NOTICE) and [`AUTHORS`](AUTHORS).
+
 A prototype for AU Small Finance Bank's AUreka 2026 problem statement UC2, AI-powered IPO Note and Investment Working automation. TATHYA reads an IPO's offer documents and prepares an IPO Working (Excel), an IC Note (Word/PDF), an exception report and an audit trail. A human reviews, corrects and approves every draft. **It never makes or executes an investment decision.**
 
 > Prototype – not an official AU Bank product. The policy file is a v0 placeholder and the exposure limits are SYNTHETIC until the organiser's data package is released.

@@ -1,3 +1,4 @@
+// TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 // Display-only formatting. All arithmetic happens in the backend Decimal engine; these helpers only scale for display.
 export type UnitMode = "crore" | "million";
 

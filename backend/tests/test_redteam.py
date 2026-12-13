@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Prompt-injection red team: an obedient model must never get an attacker value VERIFIED."""
 from tathya.eval.redteam import _move, main
 

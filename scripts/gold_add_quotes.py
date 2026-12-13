@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Attach a verbatim quote to every gold value that has a page: the shortest window of the cited page's text that
 contains the printed value (or the expected phrase). Values whose text cannot be found on the cited page are listed,
 not guessed, so a person can fix the label. Usage: python scripts/gold_add_quotes.py tonbo crystal ...

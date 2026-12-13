@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Create the default IC-note template (styles, header, footer). A real AU sample can replace it via config/tathya.yaml."""
 import pathlib
 

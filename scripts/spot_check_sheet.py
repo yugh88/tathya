@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Spot-check sheet: a random 10% (at least 3) of the labelled values of every gold file, for a person to check by
 hand against the RHP page. Fixed seed, so the sample is reproducible and cannot be picked after the fact.
 

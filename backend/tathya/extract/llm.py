@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Second, independent extractor through the model gateway (public documents only).
 
 The LLM re-reads the pages the deterministic extractor cited and returns each value *as printed* with a

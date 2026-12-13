@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Make a SYNTHETIC scanned copy of a public RHP: every page rasterised to a black-and-white (1-bit) image, text layer removed,
 so the engine has to read it through OCR. Used only to test the scanned-document path; the copy is labelled
 SYNTHETIC in its file name (the registry then treats it as synthetic: never sent to an external model) and in

@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 variable "owner" {
   description = "Value of the Owner tag on every resource (a team or role name; not an email address)."
   type        = string

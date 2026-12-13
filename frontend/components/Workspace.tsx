@@ -1,3 +1,4 @@
+// TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 "use client";
 import { useState } from "react";
 import { api, rq } from "@/lib/api";

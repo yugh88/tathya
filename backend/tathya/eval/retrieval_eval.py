@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Page-retrieval recall on DEV gold: for each labelled field, is the gold page among the top-k pages retrieved?
 
 Writes eval/retrieval.json. Held-out deals are refused (tathya.eval.splits.assert_dev): retrieval is tuned here.

@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Synthetic edge-case set (all data SYNTHETIC, generated in code; no network, runs in CI).
 
 Each case perturbs a statement page or a source set and states the expected engine behaviour *before* running:

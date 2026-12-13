@@ -1,3 +1,4 @@
+// TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 // One status vocabulary for every screen: fields, calculations, policy checks and the run conclusion.
 export const STATUSES = ["PASS", "FAIL", "CONDITIONAL", "MANUAL REVIEW", "BLOCKED", "NOT FOUND", "VERIFIED", "CORRECTED",
   "LOW CONFIDENCE", "CONFLICT", "STALE", "CALCULATED"] as const;

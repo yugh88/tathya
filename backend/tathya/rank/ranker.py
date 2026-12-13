@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Candidate ranker: decides which extracted values are auto-accepted and which go to a reviewer.
 
 It never changes a value. For every value the engine shows, it scores how likely the value is right from features

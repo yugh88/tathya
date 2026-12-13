@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 # TATHYA prototype on AWS ap-south-1: one small EC2 instance behind Caddy (HTTPS), a private S3 bucket reached through
 # a free gateway endpoint, secrets in Parameter Store, Session Manager instead of SSH, logs in CloudWatch for 7 days.
 # Deliberately absent: NAT gateway, load balancer, Elastic IP, EKS, SageMaker, OpenSearch.

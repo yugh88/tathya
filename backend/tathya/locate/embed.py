@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """CPU page embedder for the retriever: the fine-tuned bge-small, int8 ONNX (models/bge-small-tathya).
 
 Only onnxruntime + tokenizers (no torch), so it runs on the t4g/t3.small server. It exposes the two methods the

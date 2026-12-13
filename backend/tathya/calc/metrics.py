@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Metric catalogue: financial, valuation, float, anchor and exposure metrics.
 
 Each metric is computed by the deterministic primitives in `engine.py` from verified facts only.

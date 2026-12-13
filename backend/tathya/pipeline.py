@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """End-to-end governed pipeline. Deterministic by default; optional LLM path is public-docs-only.
 
 ingest → parse → extract (A: deterministic, B: LLM optional) → verify citations → reconcile sources

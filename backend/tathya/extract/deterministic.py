@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Deterministic extractor (path A): section anchors + regex + text-table parsing.
 
 Generic across SEBI-format RHPs (ICDR mandated section names and statement layouts). Every value is

@@ -1,0 +1,17 @@
+Copyright (c) 2026 Yugh Juneja. All rights reserved.
+
+TATHYA: IPO appraisal prototype
+Canonical source: https://github.com/yugh88/tathya
+
+This software, its source code, documentation, designs, data derived by it and generated outputs are proprietary.
+No permission is granted to copy, modify, merge, publish, distribute, sublicense, sell, deploy or otherwise use
+them, in whole or in part, by any means.
+
+The one exception: the organisers and judges of the AU Small Finance Bank AUreka hackathon may view and run this
+software solely to evaluate the submission. That permission is not transferable and ends with the evaluation.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+Third-party packages installed as dependencies keep their own licences.
+Public filings fetched by scripts/fetch_public.sh belong to their respective issuers and are not part of this work.

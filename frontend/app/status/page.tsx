@@ -1,4 +1,6 @@
+// TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 "use client";
+import { OwnerMark } from "@/components/OwnerMark";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
@@ -41,6 +43,7 @@ export default function Status() {
               <div><dt className="muted">API up for</dt><dd>{uptime(h.api.uptime_s)}</dd></div>
             </dl>}
             <p className="small muted">Machine-readable: <a href="/health">/health</a></p>
+            <p className="small muted"><OwnerMark /></p>
           </div>
         </section>
       </div>

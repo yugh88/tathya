@@ -1,3 +1,4 @@
+// TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 // Thin API client. Token lives in sessionStorage (cleared when the tab closes).
 export const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000"; // "" = same origin (behind Caddy)
 

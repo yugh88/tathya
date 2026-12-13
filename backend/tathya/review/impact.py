@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """What a value change makes stale: calculations, policy checks, IC-note sections and IPO Working tabs.
 
 The server answers this once, for every screen: a correction or a conflict resolution returns the impact, and

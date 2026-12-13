@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Golden regression on the real Tonbo filings (skipped if inputs/public is absent, e.g. in CI)."""
 import json
 import pathlib

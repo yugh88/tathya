@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Typed records that mirror the UC2 'Output object' table exactly.
 
 ExtractedFieldRecord, CalculatedMetricRecord, ComplianceTestRecord, ICNoteSection, AuditEvent

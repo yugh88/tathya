@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Unit declarations from real public RHP pages (dev corpus), SME and mainboard; code does all scaling."""
 from decimal import Decimal
 

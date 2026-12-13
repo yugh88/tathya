@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Number, unit and scale normalisation for Indian financial documents.
 
 - Indian digit grouping (1,21,74,046), western grouping (12,174,046)

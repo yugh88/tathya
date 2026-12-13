@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 # Deterministic anchor-investor categorisation (reviewable; first matching category wins).
 # Insurance is checked first because some AMC names contain "LIFE" (e.g. Aditya Birla Sun Life MF, Nippon Life India).
 insurer: ["INSURANCE", "ASSURANCE"]

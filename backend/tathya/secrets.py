@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Secrets come from the environment or AWS Systems Manager Parameter Store, never from code or files in the repo.
 
 Set TATHYA_SSM_PREFIX (for example /tathya/prod/) on the server: each secret named below that is not already in the

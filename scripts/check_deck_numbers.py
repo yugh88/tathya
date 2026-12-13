@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Check every headline number in the deck against the repository, and rewrite the table in docs/deck_numbers_check.md.
 
 Expected values are computed from eval/metrics.json (written by `make eval`), eval/timing_study.json and the latest

@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Page-level parsing with coordinates. Every token keeps page number + bbox.
 
 Router per page: digital text (PyMuPDF) vs scanned (OCR via Tesseract; eng, +hin if installed).

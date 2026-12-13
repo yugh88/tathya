@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 # Render Blueprint: TATHYA reviewer API (prototype; public data + SYNTHETIC limits only).
 # The build re-downloads the public Tonbo filings (scripts/fetch_public.sh, curated manifest in git) and runs the
 # deterministic pipeline, so the deployed API serves exactly what `make ingest && make outputs` produces locally.

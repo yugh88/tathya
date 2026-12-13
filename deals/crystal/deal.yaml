@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 # Generalisation deal: overrides the `deal` block of config/tathya.yaml; everything else is inherited.
 deal:
   id: CRYSTAL-2026

@@ -1,3 +1,4 @@
+// TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 "use client";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 # Re-creates inputs/public/ from official public sources (snapshots, one request each).
 set -euo pipefail
 cd "$(dirname "$0")/.."

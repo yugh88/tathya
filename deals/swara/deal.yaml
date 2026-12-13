@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 # Corpus deal (see data/splits.json for its split). Overrides the `deal` block of config/tathya.yaml.
 deal:
   id: SWARA-2026

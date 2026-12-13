@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 from tathya.validate.consistency import FAIL, NA, PASS, apply_checks, run_checks
 
 

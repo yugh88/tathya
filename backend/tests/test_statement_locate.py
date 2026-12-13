@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Statement location on weak RHPs: header styles taken from real RHP pages (dev)."""
 from tathya.extract import deterministic as D
 from tathya.extract.common import has_note_column, statement_periods, table_row

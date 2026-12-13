@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Generated outputs in a private S3 bucket, downloaded through short-lived pre-signed URLs.
 
 Off unless TATHYA_S3_BUCKET is set (the AWS deployment sets it; local runs serve files from var/outputs). The bucket

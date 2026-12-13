@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Cross-field consistency checks: identities that must hold between extracted values of one RHP.
 
 A check that fails does not pick a winner: every field it involves is sent to MANUAL REVIEW (needs_review) with the

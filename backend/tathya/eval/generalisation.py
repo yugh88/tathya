@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Generalisation beyond the reference RHP, and calibration of the engine's confidence scores.
 
 Three numbers are kept apart because they mean different things:

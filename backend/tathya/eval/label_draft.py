@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Draft gold labels for an RHP (the mandatory set), for a human to check. Not part of the pipeline.
 
 Bootstrap only: a model proposes {value, page, verbatim quote} for each mandatory field from the retrieved pages;

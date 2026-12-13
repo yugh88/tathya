@@ -1,0 +1,18 @@
+TATHYA
+Copyright (c) 2026 Yugh Juneja. All rights reserved.
+
+Owner:            Yugh Juneja
+Contact:          yugjuneja2003@gmail.com
+Canonical source: https://github.com/yugh88/tathya
+Owner ID:         TATHYA-OWNER-C1DACF1DD0F09CE0
+
+Proprietary software: see LICENSE. Viewing and running are permitted only to the organisers and judges of the
+AU Small Finance Bank AUreka hackathon, solely to evaluate the submission.
+
+Every source file carries the header
+  TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
+(checked by scripts/check_headers.py in CI). The running app shows "TATHYA (c) 2026 Yugh Juneja" on every screen,
+the API's health responses name the owner and source, and generated IC notes and workbooks carry the owner in
+their document properties.
+
+Third-party dependencies keep their own licences. Public filings used as inputs belong to their issuers.

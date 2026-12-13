@@ -1,3 +1,4 @@
+// TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 /** @type {import('next').NextConfig} */
 const api = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000"; // "" = same origin
 const csp = [

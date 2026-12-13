@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Prompt-injection red team (no network).
 
 Two layers are measured separately, because they make different claims:

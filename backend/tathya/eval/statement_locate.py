@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Why were the restated statements (P&L, balance sheet) found or not? One line per dev RHP and statement.
 
 Steps logged: section map ("summary_financials" pages from the TOC / headings), the summary-statement heading match,

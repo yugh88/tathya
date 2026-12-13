@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Security is enforced by the API, not by hiding buttons: every test here calls the endpoints directly.
 
 Roles and maker-checker, Restricted documents masked by role, upload validation by content, and the stale impact a

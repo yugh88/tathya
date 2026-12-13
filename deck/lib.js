@@ -1,3 +1,4 @@
+// TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 // Deck frame: theme, layouts, data access and drawing helpers for the TATHYA deck.
 const fs = require("fs");
 const path = require("path");

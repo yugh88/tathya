@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Per-field page retrieval: search only the sections a field usually lives in, rank pages, log the top k.
 
 Scoring is hybrid: BM25 over page text, optionally fused (reciprocal rank fusion) with a small CPU embedding model.

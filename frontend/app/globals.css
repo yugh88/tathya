@@ -1,3 +1,4 @@
+/* TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya */
 /* Base styles for the approved design (docs/ui/mocks): flat surfaces, 1px borders, Inter with tabular figures. */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: var(--bg); color: var(--ink); font: 400 var(--fs-3)/1.45 var(--font);

@@ -1,4 +1,6 @@
+// TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 "use client";
+import { OwnerMark } from "@/components/OwnerMark";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { API, api } from "@/lib/api";
@@ -88,6 +90,7 @@ export default function Login() {
         )}
         {err && <p role="alert" className="chip fail" style={{ whiteSpace: "normal", borderRadius: 12, padding: "8px 12px" }}>{err}</p>}
         <p className="small muted">Prototype – not an official AU Bank product. Production sign-in: AU SSO with mandatory MFA, role-based access, 15-minute idle timeout.</p>
+        <p className="small muted"><OwnerMark /></p>
       </form>
     </main>
   );

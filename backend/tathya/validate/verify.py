@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Citation verifier and cross-source validator.
 
 verify_citation: the cited snippet must occur verbatim (after whitespace/quote normalisation) on the cited

@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Price the infra/ deployment from the AWS Price List API (ap-south-1, on-demand) and write eval/aws_cost.json.
 
     python scripts/aws_cost.py            # needs AWS credentials (pricing:GetProducts only; read-only, no charge)

@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """One state per run, at a version: every screen and every output reads it from here.
 
 Version 1 is the run as extracted. Each value-changing reviewer action (correct, mark N.A., resolve a conflict) creates

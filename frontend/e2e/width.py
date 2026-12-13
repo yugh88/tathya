@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Every screen at 1280 wide (and 1440) with no horizontal page scroll. Usage: python e2e/width.py <web_url>"""
 import json
 import pathlib

@@ -1,3 +1,4 @@
+// TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 "use client";
 /** One source of truth per run: every screen reads the run, its summary and its lists from this query cache, keyed by
  *  run ID + version. A change goes to the server, which creates the new version and says what is now stale; the cache

@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Model gateway: one interface, swappable providers.
 
 Active providers: "openai" (any OpenAI-compatible chat endpoint: the ChatGPT API key AU provides to finalists, an

@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """TATHYA reviewer API (FastAPI).
 
 Every screen reads one state: a run, keyed by run ID, at a version (tathya.review.state). Read endpoints take `run` (a
@@ -34,6 +35,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from tathya import storage
 from tathya.audit.chain import AuditChain
+from tathya.ownership import ownership
 from tathya.review import state
 from tathya.review.impact import impact as stale_impact
 from tathya.review.store import ReviewError, ReviewStore
@@ -445,7 +447,7 @@ STARTED = dt.datetime.now(dt.UTC)
 @app.get("/api/health")
 def health() -> dict:
     return {"ok": True, "run": (VAR / "runs" / "latest.json").exists(), "environment": ENV_LABEL,
-            "data": "public + synthetic data only", "api_version": app.version}
+            "data": "public + synthetic data only", "api_version": app.version, **ownership()}
 
 
 @app.get("/health")
@@ -465,7 +467,7 @@ def health_detail(response: Response) -> dict:
     ok = all(checks.values())
     if not ok:
         response.status_code = 503
-    return {"ok": ok, "checks": checks, "environment": ENV_LABEL, "data": "public + synthetic data only",
+    return {"ok": ok, "checks": checks, "environment": ENV_LABEL, "data": "public + synthetic data only", **ownership(),
             "api_version": app.version, "commit": os.environ.get("TATHYA_COMMIT", "")[:12] or None,
             "started_at": STARTED.isoformat(timespec="seconds"),
             "uptime_s": int((dt.datetime.now(dt.UTC) - STARTED).total_seconds())}

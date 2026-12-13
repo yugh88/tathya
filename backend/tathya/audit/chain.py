@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Tamper-evident, append-only audit log (SHA-256 hash chain).
 
 hash_n = SHA256(prev_hash || canonical_json(event_n without hash))

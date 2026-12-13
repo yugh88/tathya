@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 terraform {
   required_version = ">= 1.11" # write-only arguments keep the generated JWT secret out of the state file
 

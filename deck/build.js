@@ -1,3 +1,4 @@
+// TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 // Builds deck/TATHYA_UC2_Deck.pptx from the measured run (var/runs/latest.json) and eval (eval/metrics.json).
 // No number on a slide is typed by hand: they are read from the engine's output files.
 const pptxgen = require("pptxgenjs");

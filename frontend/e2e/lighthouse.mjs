@@ -1,3 +1,4 @@
+// TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 // Lighthouse accessibility and performance (desktop preset, production build) on signed-in pages: sign in on one tab, then audit that tab (sessionStorage is per tab).
 // Usage (lighthouse and puppeteer-core are not app dependencies; install them in a scratch folder and run from there):
 //   npm i lighthouse puppeteer-core && node lighthouse.mjs http://localhost:3000 <chrome binary> docs/ui/lighthouse overview=/run/<id> evidence=/run/<id>/evidence

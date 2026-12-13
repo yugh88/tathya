@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 # Field specification shared by retrieval, the model gap fill and gold labelling.
 # sections: where the field usually sits (learned from DEV gold pages only: Tonbo, Crystal, Encube; see
 #   data/splits.json). "cover" = PDF pages 1-3. Retrieval searches these first and widens only if nothing is found.

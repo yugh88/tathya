@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Reviewer API: auth, roles and maker-checker enforced in the API (not only in the UI), one run state with versions,
 STALE and stamped outputs, model suggestions queued, upload validation, rate limits, safe errors."""
 import json
@@ -138,6 +139,12 @@ def test_versions_stale_and_stamped_outputs(client):
     doc = Document(str(A.VAR / "outputs" / client.run_id / "v2" / note))
     text = "\n".join(p.text for p in doc.paragraphs) + doc.sections[0].footer.paragraphs[0].text
     assert f"Run {client.run_id} · version 2 · not approved" in text
+    assert doc.core_properties.author == "Yugh Juneja" and "github.com/yugh88/tathya" in doc.core_properties.comments
+    from openpyxl import load_workbook
+
+    for x in (f["name"] for f in man["files"] if f["name"].endswith(".xlsx")):  # Working, exception report, audit trail
+        props = load_workbook(A.VAR / "outputs" / client.run_id / "v2" / x, read_only=True).properties
+        assert props.creator == "Yugh Juneja" and "github.com/yugh88/tathya" in props.description, x
     assert client.get(f"/api/outputs/{note}{q}", headers=a).status_code == 200
 
 
@@ -301,3 +308,10 @@ def test_outputs_go_to_private_s3_and_download_by_presigned_link(client, monkeyp
     assert params["ResponseContentDisposition"] == f'attachment; filename="{names[0]}"'
     assert client.get(f"/api/outputs/../../etc/passwd/link?run={client.run_id}", headers=a).status_code == 404
     assert client.get(f"/api/outputs/{names[0]}/link?run={client.run_id}").status_code == 401
+
+
+def test_health_names_the_owner(client):
+    for path in ("/api/health", "/health"):
+        h = client.get(path).json()
+        assert h["owner"] == "Yugh Juneja" and h["source"] == "https://github.com/yugh88/tathya"
+        assert h["copyright"].startswith("TATHYA (c) 2026 Yugh Juneja")

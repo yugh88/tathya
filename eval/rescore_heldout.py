@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Re-score the recorded held-out final against the CURRENT gold, without running the engine again.
 
 The engine's outputs from the one final run are kept in eval/heldout_runs/<deal>_{rules,llm}.json ("ranker" = the

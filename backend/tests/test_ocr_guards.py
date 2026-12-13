@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Precision guards found on the SYNTHETIC scanned dev RHP (travelstack_scan): OCR can wrap a column header so a
 period is lost, or read a heading number "1." as "d.". In both cases the engine must say NOT FOUND, not guess."""
 from tathya.extract.common import Doc, table_row

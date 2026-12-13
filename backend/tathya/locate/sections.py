@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Section index: which pages of an RHP belong to which standard section.
 
 RHPs follow the SEBI ICDR layout, so the same ~20 sections appear in almost every offer document, in roughly the

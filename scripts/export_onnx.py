@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Export the fine-tuned bge-small (var/train/bge-small-tathya, from scripts/train_retriever.py --export-only) to an
 int8 ONNX model for the CPU-only server: models/bge-small-tathya/{model.onnx, tokenizer.json, card.json}.
 

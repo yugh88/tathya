@@ -1,3 +1,4 @@
+/* TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya */
 /* TATHYA design tokens, ported from the approved mocks (docs/ui/mocks/base.css). The only colour, type, spacing,
    radius and status values the UI uses. Flat: 1px borders, no gradients, glass, blur or drop shadows.
    Contrast on --surface (#FFF): --ink 16.8:1, --ink-2 10.0:1, --muted 5.2:1 (AA), --accent 9.3:1; --faint (2.7:1) is

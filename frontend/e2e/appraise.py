@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Prompt C check: a new appraisal through the UI (screen 09), against a scratch API, never the real var/.
 
 The analyst uploads one RHP on New appraisal; the page streams the staged pipeline with measured timings and the values

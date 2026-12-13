@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Precision / recall / F1 of extraction per RHP and per field type, for each configuration.
 
     python eval/run_eval.py --set dev --modes rules            # tune on these

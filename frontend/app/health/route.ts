@@ -1,3 +1,4 @@
+// TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 // Liveness of the whole demo for uptime checks and the status page: this web app, plus the API's own /health.
 // Public, and it returns no document, user or run data.
 export const dynamic = "force-dynamic";

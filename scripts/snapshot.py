@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Fetch a public URL as a time-stamped snapshot and record it in inputs/public/manifest.json.
 
 Usage: python scripts/snapshot.py <url> <saved_name> [--kind rhp|nse_page|...] [--note "..."]

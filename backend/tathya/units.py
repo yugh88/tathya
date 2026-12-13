@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Unit declarations of tables and statements ("₹ in lakhs", "(₹ million)", "(Amount in Lakhs)", "in Crores INR").
 
 Every amount in an RHP table is printed in the unit declared above that table. Code (never the model) finds the

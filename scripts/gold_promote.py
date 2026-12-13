@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Promote a reviewed draft (deals/<id>/gold_draft.json) to gold (deals/<id>/gold.json).
 
 The review decisions live in data/gold_review/<id>.yaml, so every label has a trail:

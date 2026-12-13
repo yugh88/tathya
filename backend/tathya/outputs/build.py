@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """`make outputs`: IPO Working (.xlsx, live formulas), IC Note (.docx + .pdf), Exception Report (.xlsx + .md),
 Audit Trail (.xlsx). Built from var/runs/latest.json plus reviewer overrides; originals are never touched.
 
@@ -25,6 +26,7 @@ from tathya.audit.chain import AuditChain
 from tathya.calc.engine import display
 from tathya.calc.metrics import anchor_category
 from tathya.numbers import fmt_indian
+from tathya.ownership import stamp_docx, stamp_xlsx
 from tathya.review.store import ReviewStore
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
@@ -599,6 +601,7 @@ def build_working(ctx: Ctx, out: pathlib.Path) -> dict:
     _write_exceptions(ex, run)
 
     wb.calculation.fullCalcOnLoad = True  # Excel recomputes every formula on open
+    stamp_xlsx(wb, f"IPO Working – {run['run_id']}")
     out.parent.mkdir(parents=True, exist_ok=True)
     wb.save(out)
     return {"checks": len(checks)}
@@ -953,6 +956,7 @@ def build_ic_note(ctx: Ctx, out: pathlib.Path, template: pathlib.Path | None) ->
     table(["File", "Type", "Date", "SHA-256 (first 16)"],
           [[d["filename"], d["doc_type"], d.get("version_date"), d["sha256"][:16]] for d in run["documents"]
            if d.get("use") not in ("integrity_check",)])
+    stamp_docx(doc, f"IC note draft – {run['run_id']}")
     out.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(out))
     return section_completeness(S)
@@ -1000,6 +1004,7 @@ def build_exception_report(ctx: Ctx, xlsx: pathlib.Path, md: pathlib.Path) -> di
             for j, v in enumerate([fid, f["field_name"], f["criticality"], f.get("note")], 1):
                 nf.cell(row=r, column=j, value=v)
             r += 1
+    stamp_xlsx(wb, f"Exception report – {run['run_id']}")
     xlsx.parent.mkdir(parents=True, exist_ok=True)
     wb.save(xlsx)
     lines = [f"# Exception report – {run['run_id']}", "", f"Built from: {ctx.stamp_text()}", "", "| PS category | Count | Open |", "|---|---|---|"]
@@ -1046,6 +1051,7 @@ def build_audit_trail(ctx: Ctx, xlsx: pathlib.Path) -> dict:
                 json.dumps(e.after, default=str) if e.after is not None else None, e.reason, e.version, e.prev_hash[:16], e.hash[:16]]
         for j, v in enumerate(vals, 1):
             ev.cell(row=i, column=j, value=v)
+    stamp_xlsx(wb, "Audit trail")
     xlsx.parent.mkdir(parents=True, exist_ok=True)
     wb.save(xlsx)
     return {"events": len(chain.events), "chain_intact": ok, "reviewer_actions": len(ctx.actions)}

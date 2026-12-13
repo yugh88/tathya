@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Prompt B check (Playwright, against a scratch API, never the real var/):
 
 1. screenshots of screens 01-05 at 1440 wide, next to the approved mocks, in docs/ui/compare/;

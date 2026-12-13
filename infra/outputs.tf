@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 locals {
   host = var.domain != "" ? var.domain : "${replace(aws_instance.app.public_ip, ".", "-")}.sslip.io"
 }

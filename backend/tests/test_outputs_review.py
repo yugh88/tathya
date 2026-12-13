@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Outputs and reviewer workflow (skipped without the public inputs)."""
 import json
 import pathlib

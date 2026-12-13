@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Dev / held-out split (data/splits.json) and the guard that keeps tuning off the held-out set.
 
 Rules enforced here, not by convention:

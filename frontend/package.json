@@ -1,6 +1,9 @@
 {
   "name": "tathya-reviewer",
   "private": true,
+  "license": "UNLICENSED",
+  "author": "Yugh Juneja <yugjuneja2003@gmail.com>",
+  "homepage": "https://github.com/yugh88/tathya",
   "version": "0.1.0",
   "scripts": {
     "dev": "next dev -p 3000",

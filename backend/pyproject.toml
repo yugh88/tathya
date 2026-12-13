@@ -3,6 +3,8 @@ name = "tathya"
 version = "0.1.0"
 description = "TATHYA: cited, computed, compliant IPO appraisal drafts (decision support only)"
 requires-python = ">=3.12"
+authors = [{ name = "Yugh Juneja", email = "yugjuneja2003@gmail.com" }]
+classifiers = ["License :: Other/Proprietary License", "Private :: Do Not Upload"]
 dependencies = [
   "pydantic>=2.9",
   "pyyaml>=6",

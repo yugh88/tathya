@@ -1,3 +1,4 @@
+// TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 "use client";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { API, session, type User } from "@/lib/api";

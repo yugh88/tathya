@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Synthetic edge cases (SYNTHETIC data built in code): every expected behaviour must hold."""
 from tathya.eval.synthetic import main
 

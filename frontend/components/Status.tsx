@@ -1,3 +1,4 @@
+// TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 import { TONE, type Status as S } from "@/lib/status";
 
 /** The one status chip used on every screen: a text label always, colour secondary. */

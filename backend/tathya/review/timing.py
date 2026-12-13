@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Team time study, read from the review action log.
 
 Manual test: a person times themselves finding fields in the RHP by hand (their own PDF viewer, not this app);

@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Prompt C check (Playwright, against a scratch API, never the real var/): the whole journey, by role, in one browser.
 
 1. screens 06-08 at 1440 wide in docs/ui/compare/ (09 is written by e2e/appraise.py);

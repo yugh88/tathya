@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Command line: python -m tathya.cli {ingest|eval|outputs|all}"""
 from __future__ import annotations
 

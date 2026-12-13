@@ -1,3 +1,4 @@
+// TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 import type { ChangeResult } from "./store";
 
 /** Metrics that use a field, directly or through another metric. */

@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Team time study: manual stopwatch test and timed review, read from the review log."""
 import datetime as dt
 

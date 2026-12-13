@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """LLM gateway rules: public-only egress, deterministic fallback, verbatim verification, agreement scoring.
 No network: urlopen is replaced so any real call fails the test."""
 from decimal import Decimal as D

@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Clause-referenced, configurable policy engine. Pure Python, no LLM.
 
 Statuses per rule: PASS / FAIL / CONDITIONAL / MANUAL_REVIEW.

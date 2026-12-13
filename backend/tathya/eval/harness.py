@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """`make eval`: measures every PS evaluation criterion and writes eval/report.md + eval/metrics.json.
 
 Extraction accuracy   gold set (eval/gold/<case>.json), exact numeric match / phrase containment / absence

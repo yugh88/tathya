@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Task 1: intake, classification, metadata and immutable storage.
 
 Drop files anywhere under inputs/. `scan_inputs()`:

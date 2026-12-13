@@ -1,3 +1,4 @@
+// TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 "use client";
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
@@ -8,6 +9,7 @@ import { day, issuerName } from "@/lib/format";
 import { LEGEND } from "@/lib/status";
 import { prefetchStage, useRuns } from "@/lib/store";
 import { Modal } from "./Modal";
+import { OwnerMark } from "./OwnerMark";
 import { Status } from "./Status";
 import { useRun } from "./RunContext";
 import { useSession } from "./Session";
@@ -226,6 +228,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <footer className="footer">
           <span>Prototype, not an official AU Bank product. Outputs are inputs for the IC decision, not investment advice.</span>
           {ctx && <span className="num">Run {ctx.runId}{s ? ` · v${s.version}` : ""}</span>}
+          <OwnerMark />
         </footer>
       </main>
       {help && <Shortcuts onClose={() => setHelp(false)} />}

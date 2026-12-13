@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Fine-tune the page retriever on DEV gold and measure it honestly: 3-fold cross-validation BY RHP (a model is never
 scored on an RHP it was trained on). Runs on Apple MPS (or CPU); training only, the deployed server stays CPU-only.
 

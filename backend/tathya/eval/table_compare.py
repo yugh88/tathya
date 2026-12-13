@@ -1,3 +1,4 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
 """Table parsing compared on dev gold: the engine's text-line row reader (PyMuPDF text) against pdfplumber's
 layout-aware table extraction (ruled tables, then tables found by text alignment). Each method is given the gold page of every statement field (so locating the page
 is not being measured, only reading the row) and the same column order (statement_periods of the page); a cell
