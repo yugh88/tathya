@@ -120,12 +120,13 @@ def test_versions_stale_and_stamped_outputs(client):
     old = client.get(f"/api/run{q}&v=1", headers=a).json()  # an older version is still readable, and says so
     assert old["state"]["viewing_old"] and old["facts"]["lot_size"]["value"] == lot
     assert client.get(f"/api/run{q}&v=9", headers=a).status_code == 404
-    before = {m["metric_id"]: m["result"] for m in v2["metrics"]}
+    rv = tok(client, "ravi")  # bank_shares comes from the bank's own bid (Restricted): read it as a reviewer
+    before = {m["metric_id"]: m["result"] for m in client.get(f"/api/run{q}", headers=rv).json()["metrics"]}
     reg = client.post(f"/api/regenerate{q}", headers=a)
     assert reg.status_code == 200 and reg.json()["version"] == 2
     v2b = client.get(f"/api/run{q}", headers=a).json()
     assert not any(v2b["state"]["stale"][k] for k in ("calculations", "policy", "outputs"))
-    after = {m["metric_id"]: m["result"] for m in v2b["metrics"]}
+    after = {m["metric_id"]: m["result"] for m in client.get(f"/api/run{q}", headers=rv).json()["metrics"]}
     assert after["bank_shares"] != before["bank_shares"]  # recomputed from the corrected lot size, by the engine
     man = client.get(f"/api/outputs{q}", headers=a).json()
     assert man["run_id"] == client.run_id and man["version"] == 2 and man["files"]

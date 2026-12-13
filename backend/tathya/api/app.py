@@ -35,6 +35,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from tathya import storage
 from tathya.audit.chain import AuditChain
 from tathya.review import state
+from tathya.review.impact import impact as stale_impact
 from tathya.review.store import ReviewError, ReviewStore
 from tathya.secrets import get_secret, load_secrets
 
@@ -84,8 +85,8 @@ def _fetch_retriever() -> None:
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
     resp = await call_next(request)
-    resp.headers.update({"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer",
-                         "Cache-Control": "no-store"})
+    resp.headers.update({"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer"})
+    resp.headers.setdefault("Cache-Control", "no-store")
     return resp
 
 
@@ -305,9 +306,137 @@ def _view(run_id: str | None, v: int | None, who: dict | None = None) -> dict:
     except state.StateError as e:
         raise HTTPException(404, str(e)) from None
     r = _annotate(r, store)
-    if who and who["role"] == "analyst" and r["proposal"].get("synthetic") is False:
-        r["proposal"] = {k: ("•••" if "limit" in k or "utilised" in k else v) for k, v in r["proposal"].items()}
+    if who and not can_see_restricted(who):
+        r = mask_restricted(r)
     return r
+
+
+# ---------------------------------------------------------------- confidentiality: Restricted documents and their values
+RESTRICTED_TYPES = {"investment_policy", "cme_summary"}  # the policy extract and the CME exposure summary
+RESTRICTED_ROLES = {x.strip() for x in os.environ.get("TATHYA_RESTRICTED_ROLES", "reviewer,approver,auditor").split(",")}
+MASK = "•••"
+# policy checks and metrics computed from the CME summary (the bank's own exposures and limits)
+RESTRICTED_RULES = {"R5_BANK_HOLDING", "R6_GROUP_CONC", "L1_ISSUER_LIMIT", "L2_ANNUAL_IPO_LIMIT", "L3_CME_LIMIT"}
+RESTRICTED_METRICS = ("issuer_exposure_after", "annual_ipo_utilised_after", "cme_utilised_after",
+                      "industry_group_exposure_after", "bank_holding_post_pct", "bank_shares")
+
+
+def is_restricted(d: dict) -> bool:
+    return d.get("confidentiality") == "Restricted" or d.get("doc_type") in RESTRICTED_TYPES
+
+
+def can_see_restricted(who: dict) -> bool:
+    return who["role"] in RESTRICTED_ROLES
+
+
+def mask_restricted(r: dict) -> dict:
+    """The run as a role without Restricted access sees it: the register still lists the documents (so nothing
+    silently disappears), but their checksums, values and everything computed from them are masked."""
+    hidden = {d["filename"] for d in r["documents"] if is_restricted(d)}
+    for d in r["documents"]:
+        if is_restricted(d):
+            d.update(sha256=MASK, masked=True, confidentiality="Restricted")
+    for f in r["facts"].values():
+        if (f.get("source") or {}).get("file") in hidden:
+            f.update(value=MASK, raw_text=MASK, original_value=MASK, masked=True)
+            f["source"] = {**f["source"], "snippet": MASK, "bbox": None}
+    r["proposal"] = {k: (MASK if k not in ("synthetic", "source") else v) for k, v in r["proposal"].items()}
+    r["proposal"]["masked"] = True
+    for t in r["policy"]["tests"]:
+        if t["rule_id"] in RESTRICTED_RULES:
+            t.update(actual=MASK, utilisation=None, headroom=None, masked=True,
+                     inputs={k: MASK for k in t.get("inputs", {})})
+    for m in r["metrics"]:
+        if m["metric_id"].split("@")[0].startswith(RESTRICTED_METRICS):
+            m.update(result=MASK, display=MASK, masked=True, inputs=[{**i, "value": MASK} for i in m.get("inputs", [])])
+    r["masked"] = {"restricted_documents": sorted(hidden), "visible_to": sorted(RESTRICTED_ROLES)}
+    return r
+
+
+# ---------------------------------------------------------------- exceptions: the six types of the problem statement
+EXC_TYPES = {"conflict": "Conflicting values", "missing": "Missing fields", "stale": "Stale market data",
+             "low_confidence": "Low confidence", "unsupported": "Unsupported calculation", "policy_breach": "Policy breach"}
+_TYPE_OF = {"conflicting_values": "conflict", "conflict": "conflict", "missing_field": "missing",
+            "stale_market_data": "stale", "low_confidence": "low_confidence", "unsupported_calculation": "unsupported",
+            "policy_breach": "policy_breach", "policy_uncertain": "policy_breach"}
+LOW_CONF = 0.75  # below this a critical field that no one has reviewed becomes a low-confidence exception
+
+
+def exceptions_view(r: dict) -> list[dict]:
+    """Every exception the system will not decide on its own: the run's own exceptions plus low-confidence critical
+    fields and failed policy checks, each with what it blocks (calculations and rules that read it)."""
+    out = []
+    for e in r["exceptions"]:
+        subj = e.get("subject") or ""
+        metrics, rules = state.stale_items(r, {subj}) if subj in r["facts"] else ([], [])
+        if e["type"] == "policy_uncertain":
+            rules = [subj] if subj else rules
+        out.append({**e, "kind": _TYPE_OF.get(e["type"], "missing"), "blocks": {"metrics": metrics, "rules": rules},
+                    "derived": False})
+    known = {e.get("subject") for e in r["exceptions"]}
+    for fid, f in r["facts"].items():
+        if fid in known or f.get("criticality") != "critical" or f.get("value") is None or f.get("masked"):
+            continue
+        if f.get("validation_status") != "verified" and (f.get("confidence") or 0) < LOW_CONF and not f.get("review"):
+            metrics, rules = state.stale_items(r, {fid})
+            out.append({"exc_id": f"LC-{fid}", "type": "low_confidence", "kind": "low_confidence", "severity": "medium",
+                        "subject": fid, "message": f"{f['field_name']}: confidence {round((f.get('confidence') or 0) * 100)}%",
+                        "candidates": [], "status": "open", "resolution": None,
+                        "blocks": {"metrics": metrics, "rules": rules}, "derived": True})
+    for t in r["policy"]["tests"]:
+        if t.get("status") == "FAIL":
+            out.append({"exc_id": f"PB-{t['rule_id']}", "type": "policy_breach", "kind": "policy_breach",
+                        "severity": "critical", "subject": t["rule_id"], "message": f"{t['rule']}: {t.get('reason', '')}",
+                        "candidates": [], "status": "open", "resolution": None,
+                        "blocks": {"metrics": [], "rules": [t["rule_id"]]}, "derived": True})
+    return out
+
+
+def _parse_stats(d: dict) -> dict | None:
+    """Text vs OCR pages for a parsed PDF, from the parse cache (None if it was never parsed, e.g. a spreadsheet)."""
+    if d.get("masked"):
+        return None
+    p = VAR / "cache" / f"{d['sha256']}.pages.json"
+    if not p.exists():
+        return None
+    pages = json.loads(p.read_text())
+    ocr = [x for x in pages if x.get("route") == "ocr"]
+    return {"text": sum(1 for x in pages if x.get("route") == "digital"), "ocr": len(ocr),
+            "empty": sum(1 for x in pages if x.get("route") == "empty"),
+            "low_confidence_ocr": sum(1 for x in ocr if (x.get("ocr_confidence") or 0) < 0.8)}
+
+
+def summary_of(r: dict) -> dict:
+    """Counts, stage status and stale items for the run at the version on screen: what the shell's rail and header show."""
+    st = r["state"]
+    facts = list(r["facts"].values())
+    found = [f for f in facts if f.get("value") is not None]
+    review = [f for f in facts if f.get("value") is not None and f.get("validation_status") != "verified" and not f.get("review")]
+    exc = exceptions_view(r)
+    open_exc = [e for e in exc if e["status"] == "open"]
+    man = state.outputs_manifest(VAR, r["run_id"])
+    stale = st["stale"]
+    pol = r["policy"]
+    stages = {
+        "documents": {"count": len(r["documents"]), "done": True},
+        "evidence": {"count": len(facts), "found": len(found), "needs_review": len(review), "done": not review},
+        "exceptions": {"count": len(open_exc), "critical": sum(1 for e in open_exc if e["severity"] == "critical"),
+                       "resolved": len(exc) - len(open_exc), "done": not open_exc},
+        "analysis": {"count": len(r["metrics"]), "stale": len(stale["metrics"]),
+                     "depends_on_open": sum(1 for m in r["metrics"] if m.get("exception_status") not in ("ok", None)),
+                     "done": not stale["metrics"]},
+        "policy": {"count": len(pol["tests"]), "blocked": pol["blocked"], "stale": len(stale["rules"]),
+                   "done": not stale["rules"] and not pol["blocked"]},
+        "outputs": {"count": len(man["files"]) if man else 0, "version": st["outputs_version"],
+                    "done": st["outputs_version"] == st["version"]},
+        "review": {"count": len(st["versions"]), "approved": bool(st["approval"]), "done": bool(st["approval"])},
+    }
+    cfg = r["config"].get("deal", {})
+    return {"run_id": r["run_id"], "deal_id": cfg.get("id"), "board": cfg.get("board"), "as_of": cfg.get("as_of"),
+            "issuer": (r["facts"].get("company_name") or {}).get("value") or cfg.get("issuer"),
+            "version": st["version"], "current_version": st["current_version"], "viewing_old": st["viewing_old"],
+            "stages": stages, "stale": stale, "conclusion": pol["conclusion"], "blocked": pol["blocked"],
+            "block_reasons": pol.get("block_reasons", []), "approval": st["approval"], "makers": st["makers"]}
 
 
 STARTED = dt.datetime.now(dt.UTC)
@@ -386,6 +515,29 @@ def get_run(run: str | None = None, v: int | None = None, who: dict = Depends(cu
     return _view(run, v, who)
 
 
+@app.get("/api/summary")
+def run_summary(run: str | None = None, v: int | None = None, who: dict = Depends(current)) -> dict:
+    """The rail and header for one run at one version: counts per stage, done ticks, stale items, conclusion."""
+    return summary_of(_view(run, v, who))
+
+
+@app.get("/api/exceptions")
+def list_exceptions(run: str | None = None, v: int | None = None, who: dict = Depends(current)) -> dict:
+    items = exceptions_view(_view(run, v, who))
+    counts = {k: sum(1 for e in items if e["kind"] == k and e["status"] == "open") for k in EXC_TYPES}
+    return {"items": items, "types": EXC_TYPES, "open_by_type": counts,
+            "open": sum(1 for e in items if e["status"] == "open"), "resolved": sum(1 for e in items if e["status"] != "open")}
+
+
+@app.get("/api/documents")
+def documents(run: str | None = None, who: dict = Depends(current)) -> dict:
+    """Task 1 register with source-hierarchy rank and parse result per document, plus documents uploaded to this run."""
+    r = _view(run, None, who)
+    docs = [{**d, "parse": _parse_stats(d)} for d in r["documents"]]
+    return {"documents": sorted(docs, key=lambda d: (d.get("hierarchy_rank") or 99, d["filename"])),
+            "uploads": _uploads(r["run_id"]), "masked": r.get("masked")}
+
+
 @app.get("/api/facts/{field_id}/history")
 def fact_history(field_id: str, run: str | None = None, who: dict = Depends(current)) -> list[dict]:
     r = _load(run)
@@ -415,15 +567,42 @@ def _doc_path(doc_id: str, run: str | None) -> pathlib.Path:
     return p
 
 
+PAGE_SIZES = {"s": 0.6, "l": 1.5}  # thumbnail and reading size: each rendered once, then served from disk
+
+
+def _page_file(path: pathlib.Path, page: int, size: str) -> bytes:
+    zoom = PAGE_SIZES[size]
+    cache = VAR / "cache" / "pages" / path.stem
+    f = cache / f"{page}-{size}.png"
+    if f.exists():
+        return f.read_bytes()
+    png, _, _ = _page_png(str(path), page, zoom)
+    cache.mkdir(parents=True, exist_ok=True)
+    tmp = f.with_suffix(f".{uuid.uuid4().hex}.tmp")
+    tmp.write_bytes(png)
+    tmp.replace(f)
+    return png
+
+
 @app.get("/api/docs/{doc_id}/pages/{page}.png")
-def page_png(doc_id: str, page: int, zoom: float = 1.5, run: str | None = None, who: dict = Depends(current)) -> Response:
-    zoom = max(0.5, min(zoom, 3.0))
-    png, _, _ = _page_png(str(_doc_path(doc_id, run)), page, round(zoom, 2))
-    return Response(png, media_type="image/png", headers={"Cache-Control": "private, max-age=3600"})
+def page_png(doc_id: str, page: int, size: str = "l", zoom: float | None = None, run: str | None = None,
+             who: dict = Depends(current)) -> Response:
+    d = next((x for x in _load(run)["documents"] if x["doc_id"] == doc_id), None)
+    if d is not None and is_restricted(d) and not can_see_restricted(who):
+        raise HTTPException(403, "restricted document")
+    path = _doc_path(doc_id, run)
+    if zoom is not None:  # older clients
+        png, _, _ = _page_png(str(path), page, round(max(0.5, min(zoom, 3.0)), 2))
+    else:
+        png = _page_file(path, page, size if size in PAGE_SIZES else "l")
+    return Response(png, media_type="image/png", headers={"Cache-Control": "private, max-age=86400, immutable"})
 
 
 @app.get("/api/docs/{doc_id}/pages/{page}")
 def page_meta(doc_id: str, page: int, run: str | None = None, who: dict = Depends(current)) -> dict:
+    d = next((x for x in _load(run)["documents"] if x["doc_id"] == doc_id), None)
+    if d is not None and is_restricted(d) and not can_see_restricted(who):
+        raise HTTPException(403, "restricted document")
     _, w, h = _page_png(str(_doc_path(doc_id, run)), page, 1.5)
     return {"doc_id": doc_id, "page": page, "width": w, "height": h}
 
@@ -474,9 +653,24 @@ def _act(fn, *a, **kw) -> dict:
             raise HTTPException(code, msg) from None
 
 
+def _with_impact(act: dict, run_id: str, who: dict, changed: set[str]) -> dict:
+    """The action, the version it created, and what is now stale (this change, and everything since the last
+    recompute) in calculations, policy checks, IC-note sections and IPO Working tabs."""
+    from tathya.outputs.build import Ctx, _sections
+
+    store = _store()
+    eff = state.effective(_load(run_id), store, VAR)
+    secs = _sections(Ctx(eff, store))
+    since = set(eff["state"]["stale"]["changed_fields"])
+    return {**act, "version": eff["state"]["current_version"], "impact": stale_impact(eff, changed, secs),
+            "stale": stale_impact(eff, since, secs)}
+
+
 @app.post("/api/facts/{field_id}/correct")
 def correct(field_id: str, body: Correct, run: str | None = None, who: dict = Depends(current)) -> dict:
-    return _act(_store().correct, _load(run), field_id, body.value, body.reason, who["user"], who["role"])
+    r = _load(run)
+    act = _act(_store().correct, r, field_id, body.value, body.reason, who["user"], who["role"])
+    return _with_impact(act, r["run_id"], who, {field_id})
 
 
 @app.post("/api/facts/{field_id}/accept")
@@ -486,13 +680,16 @@ def accept(field_id: str, run: str | None = None, who: dict = Depends(current)) 
 
 @app.post("/api/facts/{field_id}/na")
 def mark_na(field_id: str, body: Reason, run: str | None = None, who: dict = Depends(current)) -> dict:
-    return _act(_store().mark_na, _load(run), field_id, body.reason, who["user"], who["role"])
+    r = _load(run)
+    act = _act(_store().mark_na, r, field_id, body.reason, who["user"], who["role"])
+    return _with_impact(act, r["run_id"], who, {field_id})
 
 
 @app.post("/api/exceptions/{exc_id}/resolve")
 def resolve(exc_id: str, body: Resolve, run: str | None = None, who: dict = Depends(current)) -> dict:
-    return _act(_store().resolve_conflict, _load(run), exc_id, body.field_id, body.value, body.reason, who["user"],
-                who["role"])
+    r = _load(run)
+    act = _act(_store().resolve_conflict, r, exc_id, body.field_id, body.value, body.reason, who["user"], who["role"])
+    return _with_impact(act, r["run_id"], who, {body.field_id})
 
 
 @app.post("/api/sections/{name}/status")
@@ -696,6 +893,108 @@ def _analyse(job: dict, inputs: pathlib.Path, cfg: dict) -> None:
         log.exception("analysis %s failed", job["id"])
         job.update(status="failed", error=f"the analysis stopped during '{job.get('stage') or 'start'}'")
     _save_job(job)
+
+
+# ---------------------------------------------------------------- documents added to a run (PDF, XLSX, DOCX only)
+DOC_KINDS = {".pdf": b"%PDF-", ".xlsx": b"PK\x03\x04", ".docx": b"PK\x03\x04"}
+OOXML_MAIN = {".xlsx": "xl/workbook.xml", ".docx": "word/document.xml"}
+MAX_UNZIPPED = 256 * 1024 * 1024  # a spreadsheet or Word file larger than this unpacked is refused (zip bomb)
+
+
+def _uploads_path(run_id: str) -> pathlib.Path:
+    return VAR / "runs" / f"{run_id}.uploads.jsonl"
+
+
+def _uploads(run_id: str) -> list[dict]:
+    p = _uploads_path(run_id)
+    return [json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.exists() else []
+
+
+def validate_document(name: str, data: bytes) -> dict:
+    """Content checks, not only the extension: signature, structure, page and size caps. Raises 413/415/422."""
+    import zipfile
+
+    ext = pathlib.Path(name).suffix.lower()
+    if ext not in DOC_KINDS:
+        raise HTTPException(415, "PDF, XLSX or DOCX only")
+    if len(data) > MAX_UPLOAD:
+        raise HTTPException(413, f"file exceeds {MAX_UPLOAD // (1024 * 1024)} MB")
+    if not data.startswith(DOC_KINDS[ext]):
+        raise HTTPException(415, f"{ext[1:].upper()} only: the file does not start with a {ext[1:].upper()} signature")
+    if ext == ".pdf":
+        import pymupdf
+
+        try:
+            with pymupdf.open(stream=data, filetype="pdf") as pdf:
+                pages = pdf.page_count
+        except Exception:  # noqa: BLE001 - any parse failure is a bad file
+            raise HTTPException(422, "the PDF could not be read") from None
+        if pages > MAX_PAGES:
+            raise HTTPException(422, f"too many pages: {pages} (limit {MAX_PAGES})")
+        return {"pages": pages}
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            infos = z.infolist()
+            names = {i.filename for i in infos}
+            if "[Content_Types].xml" not in names or OOXML_MAIN[ext] not in names:
+                raise HTTPException(415, f"not a valid {ext[1:].upper()} file")
+            if len(infos) > 5000 or sum(i.file_size for i in infos) > MAX_UNZIPPED:
+                raise HTTPException(422, "the file unpacks to too much data")
+            if ext == ".xlsx" and any(n.lower().endswith("vbaproject.bin") for n in names):
+                raise HTTPException(415, "macro-enabled workbooks are not accepted")
+    except zipfile.BadZipFile:
+        raise HTTPException(415, f"not a valid {ext[1:].upper()} file") from None
+    return {"pages": None}
+
+
+@app.post("/api/documents")
+async def add_document(request: Request, file: UploadFile = File(...), doc_type: str = Form("other"),
+                       source_owner: str = Form(""), confidentiality: str = Form("Public"), version_date: str = Form(""),
+                       run: str | None = None, who: dict = Depends(current)) -> dict:
+    """Register one more document with a run (the run's own extraction is not changed: originals are immutable and
+    a new appraisal is a new run). Stored read-only by checksum, recorded with who added it, audited."""
+    _role(who, "analyst", "reviewer")
+    LIMITER.take(f"upload:{who['user']}", *LIMITS["upload"])
+    r = _load(run)
+    if confidentiality not in ("Public", "Internal", "Confidential", "Restricted"):
+        raise HTTPException(422, "confidentiality must be Public, Internal, Confidential or Restricted")
+    if not re.fullmatch(r"[a-z_]{2,40}", doc_type):
+        raise HTTPException(422, "invalid document type")
+    if version_date:
+        try:
+            dt.date.fromisoformat(version_date)
+        except ValueError:
+            raise HTTPException(422, "version date must be YYYY-MM-DD") from None
+    name = _SAFE_NAME.sub("_", pathlib.Path(file.filename or "document").name).strip(" .") or "document"
+    data = await file.read(MAX_UPLOAD + 1)
+    meta = validate_document(name, data)
+    import hashlib
+
+    from tathya.eval.splits import HeldOutError, assert_unlocked
+
+    sha = hashlib.sha256(data).hexdigest()
+    try:
+        assert_unlocked(pathlib.Path(name), "ingestion", sha)
+    except HeldOutError:
+        raise HTTPException(422, "this file is a locked held-out RHP") from None
+    from tathya.ingest.registry import HIERARCHY
+
+    dest = VAR / "store" / "originals" / f"{sha}{pathlib.Path(name).suffix.lower()}"
+    if not dest.exists():
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(data)
+        dest.chmod(0o444)
+    rec = {"doc_id": f"DOC-{sha[:10]}", "filename": name, "doc_type": doc_type, "version_date": version_date or None,
+           "source_owner": source_owner[:120] or f"uploaded by {who['user']}", "confidentiality": confidentiality,
+           "sha256": sha, "ingested_at": _now_iso(), "pages": meta["pages"], "bytes": len(data),
+           "hierarchy_rank": HIERARCHY.get(doc_type, 9), "added_by": who["user"], "status": "registered"}
+    with _lock, _uploads_path(r["run_id"]).open("a") as fh:
+        fh.write(json.dumps(rec) + "\n")
+    AuditChain(VAR / "audit" / "audit.jsonl").append(
+        actor=f"user:{who['user']}", action="document_registered", subject=rec["doc_id"],
+        page_or_section=r["run_id"], after={"file": name, "sha256": sha, "type": doc_type, "confidentiality": confidentiality},
+        reason="added to the run's register", version=1)
+    return rec
 
 
 @app.post("/api/analyses")

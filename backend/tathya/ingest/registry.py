@@ -35,6 +35,7 @@ HIERARCHY = {"rhp": 1, "rhp_copy": 1, "prospectus": 2, "abridged_prospectus": 2,
              "readme": 9, "data_document": 9, "problem_statement": 9, "other": 9}
 
 INTERNAL_KINDS = {"investment_policy", "cme_summary", "sample_ipo_working", "sample_ic_note"}
+RESTRICTED_KINDS = {"investment_policy", "cme_summary"}  # the bank's policy and exposures: Restricted roles only
 
 
 class QuarantineError(Exception):
@@ -148,7 +149,7 @@ def scan_inputs(inputs: pathlib.Path, store: pathlib.Path) -> tuple[list[Documen
         if rel.parts[0] == "public":
             conf = Confidentiality.PUBLIC
         elif kind in INTERNAL_KINDS or synthetic:
-            conf = Confidentiality.CONFIDENTIAL if kind == "investment_policy" else Confidentiality.INTERNAL
+            conf = Confidentiality.RESTRICTED if kind in RESTRICTED_KINDS else Confidentiality.INTERNAL
         elif kind in {"problem_statement", "readme", "data_document"}:
             conf = Confidentiality.INTERNAL
         else:
@@ -157,7 +158,7 @@ def scan_inputs(inputs: pathlib.Path, store: pathlib.Path) -> tuple[list[Documen
         if declared:
             conf = Confidentiality(declared)
             if kind in INTERNAL_KINDS and conf == Confidentiality.PUBLIC:
-                conf = Confidentiality.CONFIDENTIAL  # policy / CME can never be declared Public (no external egress)
+                conf = Confidentiality.RESTRICTED if kind in RESTRICTED_KINDS else Confidentiality.CONFIDENTIAL  # never Public
         dest = originals / f"{digest}{p.suffix.lower()}"
         if not dest.exists():
             shutil.copy2(p, dest)

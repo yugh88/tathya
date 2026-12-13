@@ -1,0 +1,173 @@
+<!doctype html><html><head><meta charset="utf-8"><style>:root{
+  --bg:#F6F5F1; --surface:#FFFFFF; --sunken:#FAF9F6; --line:#E3E1DA; --line-2:#ECEAE4;
+  --ink:#1A1C20; --ink-2:#3E4249; --muted:#6C7079; --faint:#9A9DA4;
+  --accent:#27467A; --accent-weak:#E9EEF6; --accent-line:#C9D5E8;
+  --pass:#2C6E49; --pass-bg:#E7F1EA; --fail:#A8352C; --fail-bg:#F7E6E3;
+  --cond:#8A5A0B; --cond-bg:#F8EDD6; --rev:#54479A; --rev-bg:#ECE9F6;
+  --blk:#FFFFFF; --blk-bg:#2E3138; --nf:#6C7079; --nf-bg:#EFEEEA;
+  --hl:rgba(39,70,122,.14); --hl-line:#27467A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font:13px/1.45 "Inter",sans-serif;
+  font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:"DejaVu Sans Mono",monospace;font-size:11.5px;color:var(--ink-2)}
+.app{display:grid;grid-template-columns:220px 1fr;grid-template-rows:48px 1fr;min-height:100vh}
+
+/* top bar */
+.top{grid-column:1/3;display:flex;align-items:center;gap:16px;padding:0 20px;background:var(--surface);
+  border-bottom:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:.06em;font-size:14px;width:184px}
+.brand small{font-weight:500;letter-spacing:0;color:var(--muted);margin-left:6px;font-size:11px}
+.deal{display:flex;align-items:center;gap:10px;padding:5px 10px;border:1px solid var(--line);border-radius:6px}
+.deal b{font-weight:600}
+.sep{color:var(--faint)}
+.meta{color:var(--muted);font-size:12px}
+.spacer{flex:1}
+.env{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 7px}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--accent-weak);color:var(--accent);
+  display:grid;place-items:center;font-size:11px;font-weight:600}
+.role{font-size:12px;color:var(--ink-2)}
+
+/* rail */
+.rail{background:var(--surface);border-right:1px solid var(--line);padding:16px 10px}
+.rail h6{font-size:10.5px;font-weight:600;color:var(--faint);letter-spacing:.08em;text-transform:uppercase;padding:0 10px 8px}
+.rail a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;color:var(--ink-2);text-decoration:none;margin-bottom:1px}
+.rail a .n{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:10px;color:var(--muted)}
+.rail a .n.done{background:var(--pass-bg);border-color:#CFE3D6;color:var(--pass)}
+.rail a .c{margin-left:auto;font-size:11px;color:var(--muted)}
+.rail a .c.warn{color:var(--fail);font-weight:600}
+.rail a.on{background:var(--accent-weak);color:var(--accent);font-weight:600}
+.rail a.on .n{border-color:var(--accent-line);color:var(--accent)}
+.rail .div{height:1px;background:var(--line-2);margin:12px 10px}
+
+/* main */
+main{padding:20px 24px 32px;min-width:0}
+.head{display:flex;align-items:flex-end;gap:16px;margin-bottom:16px}
+.head h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.head p{color:var(--muted);margin-top:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:6px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font:500 12.5px "Inter";white-space:nowrap}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--accent)}
+.btn.sm{height:26px;padding:0 9px;font-size:12px}
+.btn[disabled]{opacity:.45}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.card-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line-2)}
+.card-h h3{font-size:13px;font-weight:600}
+.card-h .sub{color:var(--muted);font-size:12px}
+.card-b{padding:14px 16px}
+
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 7px;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.chip.pass{background:var(--pass-bg);color:var(--pass)}
+.chip.fail{background:var(--fail-bg);color:var(--fail)}
+.chip.cond{background:var(--cond-bg);color:var(--cond)}
+.chip.rev{background:var(--rev-bg);color:var(--rev)}
+.chip.blk{background:var(--blk-bg);color:var(--blk)}
+.chip.nf{background:var(--nf-bg);color:var(--nf)}
+.chip.neutral{background:var(--sunken);color:var(--ink-2);border:1px solid var(--line);font-weight:500}
+.tag{white-space:nowrap;font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+
+/* tables */
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;font-weight:600;color:var(--muted);text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--sunken);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+tr.sel td{background:var(--accent-weak)}
+tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.src{color:var(--accent);font-size:12px;white-space:nowrap}
+.muted{color:var(--muted)}.faint{color:var(--faint)}
+.small{font-size:12px}
+.k{font-size:11px;color:var(--muted);margin-bottom:2px}
+.v{font-size:13px}
+
+/* tabs / filters */
+.filters{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fchip{height:26px;padding:0 10px;border-radius:13px;border:1px solid var(--line);background:var(--surface);font-size:12px;display:inline-flex;align-items:center;gap:6px;color:var(--ink-2)}
+.fchip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fchip .ct{color:var(--muted);font-size:11px}.fchip.on .ct{color:#C9CCD2}
+.search{height:30px;border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:0 10px;display:flex;align-items:center;color:var(--faint);font-size:12px;width:240px}
+
+.banner{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:8px;border:1px solid;font-size:12.5px}
+.banner.blocked{background:#F3F2EE;border-color:#D9D6CE}
+.banner.warn{background:var(--cond-bg);border-color:#EBD6A8;color:#5E3F08}
+.banner b{font-weight:600}
+
+.bar{height:6px;background:var(--line-2);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.bar i.w{background:#C2883A}.bar i.d{background:var(--fail)}
+
+.footer{margin-top:20px;display:flex;gap:18px;color:var(--faint);font-size:11px}
+
+td.r.num{white-space:nowrap}
+</style></head><body>
+<div class="app">
+ <header class="top">
+  <div class="brand">TATHYA<small>IPO appraisal</small></div>
+  <div class="deal"><b>Tonbo Imaging India Ltd</b><span class="tag">MAINBOARD</span><span class="muted small">&#9662;</span></div>
+  <span class="meta">Run R-0412 · v3 · data as of 14 Oct 2026, 18:00 IST</span>
+  <div class="spacer"></div>
+  <span class="env">ap-south-1 · public filings + synthetic limits</span>
+  <button class="btn sm">New appraisal</button>
+  <span class="role">Asha · Analyst</span><div class="avatar">AS</div>
+ </header>
+ <nav class="rail">
+  <h6>Appraisal</h6><a class=""><span class="n" style="border:0"></span>Overview<span class="c"></span></a><a class=""><span class="n done">&#10003;</span>Documents<span class="c">7</span></a><a class=""><span class="n done">&#10003;</span>Evidence<span class="c">201</span></a><a class="on"><span class="n">3</span>Exceptions<span class="c warn">9</span></a><a class=""><span class="n">4</span>Analysis<span class="c">38</span></a><a class=""><span class="n">5</span>Policy<span class="c">17</span></a><a class=""><span class="n">6</span>Outputs<span class="c">4</span></a><a class=""><span class="n">7</span>Review & audit<span class="c"></span></a>
+  <div class="div"></div>
+  <h6>Deals</h6>
+  <a><span class="dot" style="background:#C2883A"></span>Tonbo Imaging<span class="c">In review</span></a>
+  <a><span class="dot" style="background:#9A9DA4"></span>Milestone Gears<span class="c">Extracting</span></a>
+  <a><span class="dot" style="background:#2C6E49"></span>Atomberg Tech<span class="c">Approved</span></a>
+ </nav>
+ <main>
+<div class="head"><div><h1>Exceptions</h1><p>Anything the system will not decide on its own. Each one closes only with a reviewer's choice and reason.</p></div>
+<div class="spacer"></div><button class="btn">Download exception report</button></div>
+
+<div class="filters" style="margin-bottom:12px">
+ <span class="fchip on">Open <span class="ct">9</span></span><span class="fchip">Resolved <span class="ct">14</span></span>
+ <span style="width:12px"></span>
+ <span class="fchip">Conflicting values <span class="ct">3</span></span><span class="fchip">Missing fields <span class="ct">3</span></span>
+ <span class="fchip">Stale market data <span class="ct">1</span></span><span class="fchip">Low confidence <span class="ct">1</span></span>
+ <span class="fchip">Unsupported calculation <span class="ct">1</span></span><span class="fchip">Policy breach <span class="ct">0</span></span>
+</div>
+
+<div class="grid" style="grid-template-columns:1fr 470px;align-items:start">
+ <div class="card"><table>
+  <tr><th>Severity</th><th>Type</th><th>Item</th><th>Blocks</th><th>Raised</th></tr>
+  <tr class="sel"><td><span class="chip fail">CRITICAL</span></td><td>Conflict</td><td><b>Post-issue market cap</b><div class="muted small">RHP &#8377;4,812.6 cr vs NSE snapshot &#8377;4,798.9 cr</div></td><td class="small">Policy check 2</td><td class="num small">13:54</td></tr>
+  <tr><td><span class="chip fail">CRITICAL</span></td><td>Missing</td><td><b>Bank's existing holding</b><div class="muted small">Not in CME summary as on 30 Sep 2026</div></td><td class="small">Policy check 5</td><td class="num small">13:54</td></tr>
+  <tr><td><span class="chip cond">MAJOR</span></td><td>Stale</td><td><b>NSE issue information</b><div class="muted small">Snapshot 26 h old; threshold 24 h</div></td><td class="small">Lot size, dates</td><td class="num small">13:54</td></tr>
+  <tr><td><span class="chip cond">MAJOR</span></td><td>Conflict</td><td><b>Anchor portion</b><div class="muted small">Anchor letter &#8377;448.2 cr vs NSE &#8377;448.0 cr</div></td><td class="small">Anchor analysis</td><td class="num small">13:54</td></tr>
+  <tr><td><span class="chip cond">MAJOR</span></td><td>Unsupported calc</td><td><b>ROCE FY24</b><div class="muted small">Capital employed period not comparable</div></td><td class="small">Financial analysis</td><td class="num small">13:55</td></tr>
+  <tr><td><span class="chip neutral">MINOR</span></td><td>Missing</td><td><b>Net worth FY26</b><div class="muted small">Non-critical; derivable from equity lines</div></td><td class="small">—</td><td class="num small">13:54</td></tr>
+  <tr><td><span class="chip neutral">MINOR</span></td><td>Low confidence</td><td><b>Total borrowings FY26</b><div class="muted small">Sum of 2 lines, confidence 71%</div></td><td class="small">3 metrics</td><td class="num small">13:54</td></tr>
+  <tr><td colspan="5" class="muted small">2 more minor</td></tr>
+ </table></div>
+
+ <div class="card">
+  <div class="card-h"><h3>Resolve: Post-issue market cap</h3><span class="chip fail">CRITICAL</span></div>
+  <div class="card-b">
+   <div class="muted small" style="margin-bottom:10px">Sources disagree by &#8377;13.7 cr (0.28%). The policy threshold is &#8377;2,000 cr, so both values pass, but the system does not choose.</div>
+   <table style="border:1px solid var(--line);border-radius:6px;margin-bottom:14px">
+    <tr><th></th><th>Source</th><th>Rank</th><th class="r">Value</th></tr>
+    <tr class="sel"><td><input type="radio" checked></td><td>RHP p.112<div class="muted small">Basis for offer price</div></td><td class="num">1</td><td class="r num"><b>&#8377;4,812.6 cr</b></td></tr>
+    <tr><td><input type="radio"></td><td>NSE snapshot<div class="muted small">14 Oct, 16:10 · stale</div></td><td class="num">5</td><td class="r num">&#8377;4,798.9 cr</td></tr>
+    <tr><td><input type="radio"></td><td>Enter another value</td><td></td><td class="r faint">—</td></tr>
+   </table>
+   <div class="k">Rationale (required)</div>
+   <div style="border:1px solid var(--accent-line);border-radius:6px;padding:8px 10px;min-height:70px;margin-bottom:6px;box-shadow:0 0 0 3px var(--accent-weak)">RHP is the primary source; NSE figure uses pre-anchor share count. Difference does not affect check 2.</div>
+   <div class="faint small" style="margin-bottom:14px">Recorded with your name, time and version. The original values are kept.</div>
+   <div style="display:flex;gap:8px"><button class="btn primary">Accept RHP value</button><button class="btn">Escalate to reviewer</button></div>
+   <div style="border-top:1px solid var(--line-2);margin-top:14px;padding-top:10px" class="small muted">After this: Policy check 2 re-runs · IC note section 3 and Working tab "Valuation" are marked for regeneration.</div>
+  </div>
+ </div>
+</div>
+</main>
+</div></body></html>
