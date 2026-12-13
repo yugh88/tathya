@@ -1,52 +1,44 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { LEGEND, TONE, type Status } from "@/lib/status";
+import { LEGEND, type Status as S } from "@/lib/status";
+import { Status } from "./Status";
 
-/** Every section on a page is one card: a header, a one-line purpose, its own actions. */
-export function Card({ id, title, purpose, actions, children, flush, tone }: {
+/** A card: header (title, one-line purpose, actions) and body, as in the approved mocks. */
+export function Card({ id, title, purpose, actions, children, flush, tone, footer }: {
   id?: string; title: React.ReactNode; purpose?: React.ReactNode; actions?: React.ReactNode; children?: React.ReactNode;
-  flush?: boolean; tone?: "warn" | "fail";
+  flush?: boolean; tone?: "warn" | "fail"; footer?: React.ReactNode;
 }) {
   const hid = id ? `${id}-h` : undefined;
   return (
-    <section id={id} className={"card sc" + (flush ? " flush" : "") + (tone ? ` tone-${tone}` : "")} aria-labelledby={hid}>
-      <header className="sc-head">
-        <div className="sc-title"><h2 id={hid}>{title}</h2>{purpose && <p className="sc-purpose">{purpose}</p>}</div>
-        {actions && <div className="sc-actions">{actions}</div>}
+    <section id={id} className={"card" + (tone ? ` tone-${tone}` : "")} aria-labelledby={hid}>
+      <header className="card-h">
+        <h2 id={hid}>{title}</h2>{purpose && <span className="sub">{purpose}</span>}
+        {actions && <div className="actions">{actions}</div>}
       </header>
-      {children !== undefined && <div className="sc-body">{children}</div>}
+      {children !== undefined && (flush ? children : <div className="card-b">{children}</div>)}
+      {footer && <div className="card-f">{footer}</div>}
     </section>
   );
 }
 
-export function StatusChip({ s, tag }: { s: Status; tag?: string }) {
+export function StatusChip({ s, tag }: { s: S; tag?: string }) {
+  return <Status s={s} tag={tag} />;
+}
+
+export function Legend() {
   return (
-    <span className="status-wrap">
-      <span className={`chip st ${TONE[s]}`}>{s}</span>
-      {tag && <span className="tag">{tag}</span>}
-    </span>
+    <ul className="stack tight" aria-label="Status legend">
+      {LEGEND.map(([s, m]) => <li key={s} className="row top"><Status s={s} /><span className="small muted">{m}</span></li>)}
+    </ul>
   );
 }
 
-/** The status legend: shown in every workspace so each chip reads the same everywhere. */
-export function Legend({ compact }: { compact?: boolean }) {
-  return (
-    <div className={"legend" + (compact ? " compact" : "")} aria-label="Status legend">
-      <div className="legend-h">Status legend</div>
-      <ul>
-        {LEGEND.map(([s, m]) => <li key={s}><span className={`chip st ${TONE[s]}`}>{s}</span><span className="lm">{m}</span></li>)}
-      </ul>
-    </div>
-  );
-}
-
-/** Secondary information stays behind an expander. */
 export function Details({ summary, children, open, id }: { summary: React.ReactNode; children: React.ReactNode; open?: boolean; id?: string }) {
   return (
     <details className="details" open={open} id={id}>
-      <summary>{summary}</summary>
-      <div className="details-body">{children}</div>
+      <summary className="small" style={{ cursor: "pointer", padding: "6px 0" }}>{summary}</summary>
+      <div style={{ paddingTop: 8 }}>{children}</div>
     </details>
   );
 }
@@ -58,52 +50,63 @@ export function ShowMore<T>({ items, max = 7, render, label = "more", cols }: {
   const [all, setAll] = useState(false);
   const shown = all ? items : items.slice(0, max);
   const btn = items.length > max && (
-    <button className="linkish more show-more" onClick={() => setAll(!all)} aria-expanded={all}>
+    <button className="linkish small" onClick={() => setAll(!all)} aria-expanded={all}>
       {all ? "Show fewer" : `Show ${items.length - max} ${label}`}
     </button>
   );
   return (
     <>
       {shown.map(render)}
-      {btn && (cols ? <tr className="more-row"><td colSpan={cols}>{btn}</td></tr> : btn)}
+      {btn && (cols ? <tr><td colSpan={cols}>{btn}</td></tr> : btn)}
     </>
   );
 }
 
-export function Banner({ kind, children, action }: { kind: "stale" | "old" | "blocked" | "info"; children: React.ReactNode; action?: React.ReactNode }) {
+const BANNER = { stale: "warn", old: "warn", blocked: "blocked", info: "info", warn: "warn", fail: "fail" } as const;
+export function Banner({ kind, children, action }: { kind: keyof typeof BANNER; children: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <div className={`banner ${kind}`} role={kind === "info" ? "status" : "alert"}>
-      <div className="banner-text">{children}</div>
-      {action && <div className="banner-action">{action}</div>}
+    <div className={`banner ${BANNER[kind]}`} role={kind === "info" ? "status" : "alert"}>
+      <div>{children}</div>
+      {action && <div className="act">{action}</div>}
     </div>
   );
 }
 
-export function Tile({ href, label, value, sub, status }: { href: string; label: string; value: React.ReactNode; sub: React.ReactNode; status?: Status }) {
+export function Tile({ href, label, value, sub }: { href: string; label: string; value: React.ReactNode; sub?: React.ReactNode; status?: string }) {
   return (
-    <Link href={href} className="card tile stat">
-      <span className="muted small">{label}</span>
-      <b>{value}</b>
-      <span className="small">{sub}</span>
-      {status && <span><span className={`chip st ${TONE[status]}`}>{status}</span></span>}
-      <span className="tile-go small">See the evidence →</span>
+    <Link href={href} className="tile">
+      <span className="k">{label}</span>
+      <span className="v num"><b>{value}</b>{sub && <span className="muted"> {sub}</span>}</span>
     </Link>
   );
 }
 
-export function Loading() {
-  return <div className="stack" aria-busy="true"><div className="skeleton" style={{ height: 28, width: "40%" }} /><div className="skeleton" style={{ height: 180 }} /><div className="skeleton" style={{ height: 120 }} /></div>;
+/** Skeleton in the shape of a page: header, a banner line and two cards. */
+export function Loading({ rows = 6 }: { rows?: number }) {
+  return (
+    <div aria-busy="true" aria-label="Loading">
+      <div className="head"><div style={{ width: 320 }}><div className="sk" style={{ height: 22, width: 180 }} /><div className="sk sk-line" style={{ width: 300 }} /></div></div>
+      <div className="card"><div className="card-h"><div className="sk" style={{ height: 14, width: 160 }} /></div>
+        <div className="card-b">{Array.from({ length: rows }, (_, i) => <div key={i} className="sk sk-line" style={{ width: `${90 - (i % 3) * 12}%` }} />)}</div></div>
+    </div>
+  );
 }
 
 export function ErrorState({ msg }: { msg: string }) {
-  return <Card title="Could not load" purpose={msg}><p className="small">Check that the API is running and this run exists.</p></Card>;
+  return (
+    <div className="card"><div className="empty"><b>This page could not load.</b>{msg}. Check that the API is running, then reload.</div></div>
+  );
 }
 
-export function PageHead({ title, purpose, children }: { title: string; purpose: string; children?: React.ReactNode }) {
+export function Empty({ title, children }: { title: string; children?: React.ReactNode }) {
+  return <div className="empty"><b>{title}</b>{children}</div>;
+}
+
+export function PageHead({ title, purpose, children }: { title: React.ReactNode; purpose: React.ReactNode; children?: React.ReactNode }) {
   return (
-    <div className="page-head">
-      <div><h1>{title}</h1><p className="lede-1">{purpose}</p></div>
-      {children && <div className="right row wrap">{children}</div>}
+    <div className="head">
+      <div><h1>{title}</h1><p>{purpose}</p></div>
+      {children && <div className="actions">{children}</div>}
     </div>
   );
 }

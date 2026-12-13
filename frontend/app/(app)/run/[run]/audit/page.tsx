@@ -10,7 +10,7 @@ const KIND: Record<string, string> = { extracted: "Extracted", correct: "Correct
 
 function excTarget(e: any, run: any, href: (p: string) => string): string | null {
   if (e.type?.startsWith("policy")) return href("/policy");
-  if (run.metrics.some((m: any) => m.metric_id === e.subject)) return href(`/calculations?m=${encodeURIComponent(e.subject)}`);
+  if (run.metrics.some((m: any) => m.metric_id === e.subject)) return href(`/analysis?m=${encodeURIComponent(e.subject)}`);
   const fid = String(e.subject).split(", ")[0];
   if (run.facts[fid]) return href(`/evidence?f=${encodeURIComponent(fid)}`);
   return null;

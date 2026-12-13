@@ -76,7 +76,7 @@ function LongText({ text }: { text: string }) {
 function Basis({ it }: { it: Item }) {
   const { href } = useRun();
   if (it.mid !== undefined)
-    return <span className="basis"><span className="lab calc">Calc</span><Link href={href(`/calculations?m=${encodeURIComponent(it.mid)}`)}>{it.formula || "formula"}</Link></span>;
+    return <span className="basis"><span className="lab calc">Calc</span><Link href={href(`/analysis?m=${encodeURIComponent(it.mid)}`)}>{it.formula || "formula"}</Link></span>;
   return (
     <span className="basis"><span className="lab fact">Fact</span>
       <span>{it.fid ? <Link href={href(`/evidence?f=${encodeURIComponent(it.fid)}`)}>{it.source || "source"}</Link> : it.source}
@@ -106,7 +106,7 @@ function GridTable({ g }: { g: Grid }) {
         <tbody>{g.rows.map((r) => {
           const its = Object.values(r.cells); const first = its[0];
           const srcs = [...new Set(its.map((i) => (i.mid !== undefined ? i.formula : i.source)).filter(Boolean))];
-          const link = first.mid !== undefined ? href(`/calculations?m=${encodeURIComponent(first.mid)}`) : href(`/evidence?f=${encodeURIComponent(first.fid || "")}`);
+          const link = first.mid !== undefined ? href(`/analysis?m=${encodeURIComponent(first.mid)}`) : href(`/evidence?f=${encodeURIComponent(first.fid || "")}`);
           return (
             <tr key={r.base}>
               <td>{r.base}</td>
@@ -214,7 +214,7 @@ export function NoteSection({ s, i, total, row, policy, user, setStatus, go, nam
                 <tbody>{kvCalcs.map((it) => (
                   <tr key={it.label}><td>{it.label}</td>
                     <td className="num nowrap"><b><Val v={it.value} n /></b></td>
-                    <td className="small hide-sm"><Link className="quiet" href={href(`/calculations?m=${encodeURIComponent(it.mid || "")}`)}>{it.formula}</Link></td></tr>))}</tbody>
+                    <td className="small hide-sm"><Link className="quiet" href={href(`/analysis?m=${encodeURIComponent(it.mid || "")}`)}>{it.formula}</Link></td></tr>))}</tbody>
               </table>
             </div>
           )}

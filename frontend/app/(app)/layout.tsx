@@ -1,5 +1,5 @@
-import { SessionProvider } from "@/components/Session";
+import { Session } from "@/components/SessionGate";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
-  return <SessionProvider>{children}</SessionProvider>;
+  return <Session>{children}</Session>;
 }

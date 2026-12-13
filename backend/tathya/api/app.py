@@ -487,10 +487,16 @@ def runs(who: dict = Depends(current)) -> list[dict]:
         s = dict(runs_[0])
         acts = store.actions(s["run_id"])
         cur = state.current_version(acts)
+        approved = state.approval_for(acts, cur) is not None
         s.update(version=cur, earlier_runs=[r["run_id"] for r in runs_[1:6]], earlier_count=len(runs_) - 1,
-                 approved=state.approval_for(acts, cur) is not None)
+                 approved=approved, status="Approved" if approved else "In review")
         out.append(s)
-    return sorted(out, key=lambda s: s["run_id"], reverse=True)
+    for job in list(JOBS.values()):  # uploads still being read show as their own deal, "Extracting"
+        if job.get("status") == "running":
+            out.append({"run_id": None, "job_id": job["id"], "deal_id": job["id"], "issuer": job["file"],
+                        "board": job["board"], "as_of": job["as_of"], "status": "Extracting", "stage": job.get("stage"),
+                        "started_at": job["created"]})
+    return sorted(out, key=lambda s: s.get("run_id") or "~", reverse=True)
 
 
 @app.get("/api/deals")  # kept for older clients and the eval harness: the reference deal only

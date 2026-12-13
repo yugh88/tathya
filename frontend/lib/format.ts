@@ -31,3 +31,22 @@ export function periodLabel(p?: string | null): string {
   if (at) return `as at ${m[+at[2] - 1]}-${at[1]}`;
   return p;
 }
+
+const KEEP = new Set(["SME", "IPO", "RHP", "NSE", "BSE", "SEBI", "OFS", "LLP", "AU", "ICICI", "HDFC", "IIFL", "JM", "CME"]);
+/** Issuer names arrive as printed on the cover (often in capitals): shown in title case, acronyms kept. */
+export function issuerName(s?: string | null): string {
+  if (!s) return "";
+  if (/[a-z]/.test(s)) return s;
+  return s.split(/(\s+)/).map((w) => {
+    const bare = w.replace(/[^A-Z]/g, "");
+    if (KEEP.has(bare) || w.length <= 1) return w;
+    return w.charAt(0) + w.slice(1).toLowerCase();
+  }).join("");
+}
+
+/** 2026-10-14 → 14 Oct 2026 (display only). */
+export function day(iso?: string | null): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+  if (!m) return iso || "";
+  return `${+m[3]} ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[+m[2] - 1]} ${m[1]}`;
+}

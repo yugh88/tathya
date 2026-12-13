@@ -15,7 +15,7 @@ export default function Policy() {
   if (loading || !run) return <Loading />;
   const p = run.policy;
   const stale: string[] = run.state.stale.rules;
-  const target = (id: string) => run.metrics.some((m: any) => m.metric_id === id) ? href(`/calculations?m=${encodeURIComponent(id)}`)
+  const target = (id: string) => run.metrics.some((m: any) => m.metric_id === id) ? href(`/analysis?m=${encodeURIComponent(id)}`)
     : run.facts[id] ? href(`/evidence?f=${encodeURIComponent(id)}`) : null;
   return (
     <div className="stack">

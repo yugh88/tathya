@@ -17,7 +17,8 @@ export default {
   devIndicators: false,
   poweredByHeader: false,
   async redirects() { // the old five-stage screens: their content now lives in a run workspace
-    return [{ source: "/deal/:path*", destination: "/", permanent: false }];
+    return [{ source: "/deal/:path*", destination: "/", permanent: false },
+            { source: "/run/:run/calculations", destination: "/run/:run/analysis", permanent: false }];
   },
   async headers() {
     return [{ source: "/(.*)", headers: [
