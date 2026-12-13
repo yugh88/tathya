@@ -9,7 +9,7 @@ There are two ways to see it: the hosted demo, which only needs a browser, and a
 ## Path A: hosted demo (browser only)
 
 **URL:** `https://<host>/`, the HTTPS address printed by `make aws-up` (AWS ap-south-1, Mumbai). Health: `https://<host>/status`.
-*Until the AWS deployment is applied, the previous prototype is at https://tathya-red.vercel.app. It runs the earlier interface, so some labels below differ.*
+*Until the AWS deployment is applied, the demo runs at https://tathya-red.vercel.app (UI on Vercel, API on Render's free plan), with the interface described below. Sign in by clicking a role. The first click after idle can take about a minute while the API wakes up. Changes made there are lost when the free server restarts.*
 
 The accounts are fictional and the demo password is public: **`tathya-demo`**. Nothing personal is asked.
 
