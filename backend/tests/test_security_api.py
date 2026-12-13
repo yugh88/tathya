@@ -105,6 +105,10 @@ def test_restricted_documents_and_values_are_masked_for_the_analyst(client):
     ra = next(t for t in a["policy"]["tests"] if t["rule_id"] == "L1_ISSUER_LIMIT")
     rr = next(t for t in r["policy"]["tests"] if t["rule_id"] == "L1_ISSUER_LIMIT")
     assert ra["actual"] == "•••" and ra["utilisation"] is None and rr["actual"] != "•••"
+    for rid in ("R5_BANK_HOLDING", "R6_GROUP_CONC"):  # the explanation line must not repeat the hidden figure
+        ta = next(t for t in a["policy"]["tests"] if t["rule_id"] == rid)
+        tr = next(t for t in r["policy"]["tests"] if t["rule_id"] == rid)
+        assert tr["actual"] not in json.dumps(ta, ensure_ascii=False), rid
     raw = json.dumps(a)
     for k, v in r["proposal"].items():  # no Restricted number leaks anywhere in the analyst's payload
         if k not in ("synthetic", "source", "masked") and isinstance(v, (int, float)) and v > 1000:

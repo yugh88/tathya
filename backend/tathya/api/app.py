@@ -347,6 +347,7 @@ def mask_restricted(r: dict) -> dict:
     for t in r["policy"]["tests"]:
         if t["rule_id"] in RESTRICTED_RULES:
             t.update(actual=MASK, utilisation=None, headroom=None, masked=True,
+                     reason="computed from Restricted documents; visible to " + ", ".join(sorted(RESTRICTED_ROLES)),
                      inputs={k: MASK for k in t.get("inputs", {})})
     for m in r["metrics"]:
         if m["metric_id"].split("@")[0].startswith(RESTRICTED_METRICS):
