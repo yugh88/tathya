@@ -1112,6 +1112,17 @@ def build_all(run_path: pathlib.Path | None = None, outdir: pathlib.Path | None 
 def main() -> None:
     r = build_all()
     c = r["completeness"]
+    # the same files, stamped "version 1 · not approved" with a manifest, as the reviewer app lists and serves them
+    from tathya.review import state
+
+    var = ROOT / "var"
+    run = state.load_run(var, r["run_id"])
+    if not state.outputs_manifest(var, r["run_id"]):
+        v1 = state.outputs_dir(var, r["run_id"], 1)
+        build_all(run=state.effective(run, ReviewStore(var), var, 1), outdir=v1, var=var,
+                  stamp={"run_id": r["run_id"], "version": 1, "approval": None}, update_latest=False)
+        state.write_manifest(v1, r["run_id"], 1, None)
+        print(f"stamped v1 → {v1}")
     print(f"outputs → {r['outdir']}")
     print(f"IC note sections populated {c['sections_populated']}/{c['sections_system']} ({c['ic_note_populated_pct']}%), "
           f"items {c['items_populated']}/{c['items_total']} ({c['item_populated_pct']}%); Excel checks {r['working']['checks']}; "
