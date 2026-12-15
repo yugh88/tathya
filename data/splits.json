@@ -55,7 +55,15 @@
   "dasra_healthcare_sme": "sme",
   "paptech_sme_scan": "sme",
   "mehta_hitech": "mainboard",
-  "govindah_nutrition_sme": "sme"
+  "govindah_nutrition_sme": "sme",
+  "anjali_labtech": "mainboard",
+  "appl_containers": "mainboard",
+  "carlsberg_india": "mainboard",
+  "hotel_polo_towers": "mainboard",
+  "integris_medtech": "mainboard",
+  "oravel_stays": "mainboard",
+  "ujin_pharma": "mainboard",
+  "cloud_interiors_sme": "sme"
  },
  "heldout": [],
  "dev": [
@@ -101,6 +109,10 @@
   {
    "date": "2026-12-15",
    "change": "Held-out v3 scored once (eval/heldout_v3_log.json, rules only): mehta_hitech P 98.8% / R 85.9%, govindah_nutrition_sme P 76.9% / R 30.3%. Those numbers stand as the unseen result. v3 is now SEEN: its errors are diagnosed for the SME fix, and later rounds report it as 'held-out v3 (seen)'. A fresh unseen set (v4) is required for the fine-tuned model's held-out evaluation (brief 1.2)."
+  },
+  {
+   "date": "2026-12-16",
+   "change": "Held-out v4 (7 mainboard + 1 SME) downloaded and locked by folder, deal id and sha256 before any PDF was opened."
   }
  ],
  "heldout_v1_seen": [
@@ -209,5 +221,62 @@
  "heldout_v3_seen": [
   "mehta_hitech",
   "govindah_nutrition_sme"
- ]
+ ],
+ "heldout_v4": {
+  "folder": "data/corpus/heldout_v4",
+  "created_on": "2026-12-16",
+  "deals": {
+   "anjali_labtech": {
+    "pdf": "anjali_labtech_RHP.pdf",
+    "board": "mainboard",
+    "sha256": "ee68244d3cdd5cfe108c904c1ad2211e312da9c1148de00a4ff35f28697a58ac",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797332001156.PDF"
+   },
+   "appl_containers": {
+    "pdf": "appl_containers_RHP.pdf",
+    "board": "mainboard",
+    "sha256": "7846b01501029d41cd566520694556c4e39842700612526358b5a90f355d139a",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796980920845.pdf"
+   },
+   "carlsberg_india": {
+    "pdf": "carlsberg_india_RHP.pdf",
+    "board": "mainboard",
+    "sha256": "04de22df59b8721b11bbab4bd00ebc4355d9b33fc6668dcd7b49c31d48f0ece3",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797245667057.pdf"
+   },
+   "hotel_polo_towers": {
+    "pdf": "hotel_polo_towers_RHP.pdf",
+    "board": "mainboard",
+    "sha256": "65dda3f553d7884de5c0674d7616a2f9ba1642aa99b4c7cec37531fdf8571ef9",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797232909370.pdf"
+   },
+   "integris_medtech": {
+    "pdf": "integris_medtech_RHP.pdf",
+    "board": "mainboard",
+    "sha256": "ced6a44acfbfe465eca3158b91635b6a6b695da2b0cde1e49d9f8473ccecd379",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796106339237.PDF"
+   },
+   "oravel_stays": {
+    "pdf": "oravel_stays_RHP.pdf",
+    "board": "mainboard",
+    "sha256": "1fd93de600c97b3e1431175939cd7f3e43b66bd7d87fc69c43002a640bda0131",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796628228140.PDF"
+   },
+   "ujin_pharma": {
+    "pdf": "ujin_pharma_RHP.pdf",
+    "board": "mainboard",
+    "sha256": "1f2483de42c04b7ad30569ba995e2e981a89b7d9db0fbf1c98c62a6032e43358",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797245465831.pdf"
+   },
+   "cloud_interiors_sme": {
+    "pdf": "cloud_interiors_sme_RHP.pdf",
+    "board": "SME",
+    "sha256": "8275a33e76f5f35583b5de2d1231207ab0375a04acdcb709cf650a72e199da44",
+    "source": "https://cloudinteriors.in/Offer%20Documents/RHP_Cloud_01.12.2026.pdf"
+   }
+  },
+  "procedure": "Fresh unseen set for (a) the rules-engine re-test after the v3 fixes and (b) the fine-tuned model test (brief 1.2). Mainboard: all 7 SEBI 'RHP' filings of 28 Nov-15 Dec 2026 not yet in the corpus (the 8 of the v3 draw minus Mehta Hitech): Anjali LabTech, APPL Containers, Carlsberg India, Hotel Polo Towers, Integris Medtech, Oravel Stays, UJIN Pharma. SME: book-built BSE SME issues closing in December 2026 not in the corpus (Cloud Interiors, Mother Agri Food, Vishwas Refoils & Consumer), in the order random.Random(20261216).sample(sorted, 3) = Cloud Interiors, Mother Agri Food, Vishwas Refoils; the first whose RHP is obtainable from a public source without bypassing any access control is used (BSE's issue pages refuse automated clients). Each file is sha256-checked against the whole corpus. Fixed before any PDF was downloaded; do not edit.",
+  "status": "LOCKED. Gold labelled from the pages only (TATHYA_HELDOUT_V4=label), frozen with hashes before any engine or model run; then one recorded rules scoring and one recorded fine-tuned model scoring (eval/heldout_v4_log.json). No tuning, training or debugging on it.",
+  "checked_on": "2026-12-16, by sha256 only (content not opened) against every deal and corpus PDF"
+ }
 }
