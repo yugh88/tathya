@@ -8,8 +8,8 @@ Honest reasons for anything not ✅ are in `docs/STATUS.md`.
 
 | # | Mark | Requirement | Time | Implemented in | Test / evidence | Status |
 |---|---|---|---|---|---|---|
-| M1 | MUST | Board-approved investment policy binds every investment; limits cannot be exceeded | 07:36, 07:50 | `policies/*.yaml` (rule engine) + Policy_Limits sheet of the internal data workbook overrides thresholds (`internal/workbook.py`, `policy/engine.py`) | `test_workbook_limits_replace_policy_thresholds_with_their_clause` | 🟡 (RBI set in WS6) |
-| M2 | MUST | RBI compliance checked as well as the internal policy | 08:13 | | | ⬜ |
+| M1 | MUST | Board-approved investment policy binds every investment; limits cannot be exceeded | 07:36, 07:50 | `policies/*.yaml` (rule engine) + Policy_Limits sheet of the internal data workbook overrides thresholds (`internal/workbook.py`, `policy/engine.py`) | `test_workbook_limits_replace_policy_thresholds_with_their_clause` | ✅ (approved AU policy extract still awaited: placeholder blocks) |
+| M2 | MUST | RBI compliance checked as well as the internal policy | 08:13 | `config/rbi_rules_v1.yaml` (cited to the 13-Feb-2026 Concentration Risk Management Amendment Directions and RBI's restatement of BR Act s.19(2)), evaluated in `pipeline.py` next to the board policy | `tests/test_rbi_rules.py` (8 tests incl. Hypothesis: unverified never PASS) | ✅ (2 of 4 SFB rules MANUAL_REVIEW by design: RBI wording discrepancy; see STATUS) |
 | M3 | MUST | Accuracy paramount; audited (internal, statutory, RBI); no errors | 10:12, 10:28 | | | ⬜ |
 | M4 | MUST | One template that fits any company | 11:12 | | | ⬜ |
 | M5 | MUST | Both large (mainboard) and SME issuers | 11:19 | | | ⬜ |
@@ -38,9 +38,9 @@ Honest reasons for anything not ✅ are in `docs/STATUS.md`.
 | 3.4 | Source hierarchy: SEBI/exchange first, RHP authoritative for its content, aggregators last; conflicts logged and shown | 19:10–19:51 | see M6/M7; equal-rank conflicts still withheld | synthetic set 19/19 | ✅ |
 | 4.1 | Upper band default for valuation, mcap, sizing, lot value, policy; lower alongside | 20:11–20:45 | mcap, issue size, P/E, P/S, EV/EBITDA, P/B, lot value, bank shares and holding at both bands, upper first; R2 + R5 band-paired | `test_metrics_put_the_upper_band_first_…`, `test_thresholds_and_boundaries` | ✅ (sizing calculator itself in 5.5) |
 | 4.2 | Lower → upper band conversion in Decimal with formula and lineage; lot rounding and odd lots tested | 20:27 | `calc/band.py`: fixed-share amounts, multiples, fixed-amount fresh issues (share count and post-issue shares per band), whole-lot applications with unused remainder, odd-lot flag; any fact `<x>@lower_band` gets an `<x>@upper_band` twin | `test_upper_band.py` (Hypothesis: 4 properties × 200–300 cases; Tonbo golden lots 13,605 @ ₹700 / 14,321 @ ₹665) | ✅ |
-| 6.1 | Board-policy rule engine kept (clause-referenced, versioned YAML) | 07:36 | | | ⬜ |
-| 6.2 | RBI rule set, each rule cited to the RBI direction/paragraph/date; unverified → MANUAL_REVIEW | 08:13 | | | ⬜ |
-| 6.3 | Single compliance table (policy + RBI); BLOCKED if anything uncertain | 08:27 | | | ⬜ |
+| 6.1 | Board-policy rule engine kept (clause-referenced, versioned YAML) | 07:36 | `policy/engine.py`, `policies/ipo_equity_v0_placeholder.yaml`; thresholds overridable from the internal workbook | `test_policy_audit.py` | ✅ |
+| 6.2 | RBI rule set, each rule cited to the RBI direction/paragraph/date; unverified → MANUAL_REVIEW | 08:13 | 4 SFB rules + 2 commercial-bank rules + s.19(2); each with reference no., paragraph, date, URL, verbatim quote and `verification`; effective-date gate; `rbi.bank_category` switch | `test_every_rbi_rule_is_cited_…`, `test_a_rule_whose_text_is_not_verified_never_passes`, `test_rule_not_yet_in_force_…` | ✅ |
+| 6.3 | Single compliance table (policy + RBI); BLOCKED if anything uncertain | 08:27 | one `policy.tests` list with `regime`; Working Limits_Policy sheet (regime, rule, clause + URL, threshold, actual, headroom, status, verification) and IC note table; any RBI MANUAL_REVIEW/CONDITIONAL adds a block reason; RBI checks masked for roles without Restricted access | `test_pipeline_puts_both_regimes_in_one_table`, `test_missing_bank_capital_is_manual_review_and_blocks` | ✅ |
 | 5.1 | Anchor quality analytics, reference lists, 2–3 cited lines, lock-in expiry dates | 15:33, 17:07 | | | ⬜ |
 | 5.2 | Business analysis from the RHP, cited | 06:15–07:25 | | | ⬜ |
 | 5.3 | Financial analysis and capital allocation | 06:15–07:25 | | | ⬜ |

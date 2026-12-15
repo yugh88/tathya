@@ -25,7 +25,7 @@ from openpyxl.worksheet.worksheet import Worksheet
 from tathya.audit.chain import AuditChain
 from tathya.calc.engine import display
 from tathya.calc.metrics import anchor_category
-from tathya.numbers import fmt_indian
+from tathya.numbers import fmt_crore, fmt_indian
 from tathya.ownership import stamp_docx, stamp_xlsx
 from tathya.review.store import ReviewStore
 
@@ -543,11 +543,18 @@ def build_working(ctx: Ctx, out: pathlib.Path) -> dict:
         lp.cell(row=r, column=1).fill = PatternFill("solid", fgColor=RED)
         lp.cell(row=r, column=2, value=" / ".join(pol["block_reasons"]))
         r += 2
-    _hdr(lp, r, ["Rule", "Policy clause", "Threshold", "Actual", "Status", "Reason", "Reviewer note", "Synthetic input"])
+    # one compliance table: the board policy and the RBI rules together (AU session 07:36–08:27)
+    _hdr(lp, r, ["Regime", "Rule", "Clause / source", "Threshold", "Actual", "Headroom", "Status", "Reason",
+                 "Reviewer note", "Rule text verified", "Synthetic input"])
     for t in pol["tests"]:
         r += 1
-        vals = [f"{t['rule_id']} – {t['rule']}", t["policy_clause"], t["threshold"], t["actual"], t["status"], t["reason"],
-                t.get("reviewer_note", ""), "YES" if t.get("synthetic_inputs") else ""]
+        hd = t.get("headroom")
+        head = None if hd in (None, "") else (fmt_crore(Decimal(str(hd))) if "%" not in str(t.get("threshold", "")) or
+                                              t.get("regime") == "rbi" else f"{Decimal(str(hd)):.2f} pp")
+        vals = ["RBI" if t.get("regime") == "rbi" else "Board policy", f"{t['rule_id']} – {t['rule']}",
+                t["policy_clause"] + (f" ({t['source_url']})" if t.get("source_url") else ""), t["threshold"], t["actual"],
+                head, t["status"], t["reason"], t.get("reviewer_note", ""), t.get("verification") or "n/a (bank policy)",
+                "YES" if t.get("synthetic_inputs") else ""]
         for j, v in enumerate(vals, 1):
             c = lp.cell(row=r, column=j, value=v)
             c.alignment = Alignment(wrap_text=True, vertical="top")
@@ -942,8 +949,9 @@ def build_ic_note(ctx: Ctx, out: pathlib.Path, template: pathlib.Path | None) ->
             doc.add_paragraph().add_run("Calculated facts").bold = True
             table(["Metric", "Value", "Formula"], [[x["label"], x["value"] or "n/a", x["formula"]] for x in s["calcs"]])
         if s.get("policy"):
-            table(["Rule", "Clause", "Threshold", "Actual", "Status"],
-                  [[f"{t['rule_id']} {t['rule']}", t["policy_clause"], t["threshold"], t["actual"], t["status"]] for t in pol["tests"]])
+            table(["Regime", "Rule", "Clause", "Threshold", "Actual", "Status"],
+                  [["RBI" if t.get("regime") == "rbi" else "Board", f"{t['rule_id']} {t['rule']}", t["policy_clause"],
+                    t["threshold"], t["actual"], t["status"]] for t in pol["tests"]])
         doc.add_paragraph().add_run("Narrative").bold = True
         tag = (f"Narrative edited by {s['narrative_edited']['by']}" if s.get("narrative_edited")
                else "System observation – reviewer to confirm" if s.get("observations") else "System narrative")

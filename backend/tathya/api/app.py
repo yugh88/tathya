@@ -320,7 +320,8 @@ MASK = "•••"
 # policy checks and metrics computed from the CME summary (the bank's own exposures and limits)
 RESTRICTED_RULES = {"R5_BANK_HOLDING", "R6_GROUP_CONC", "L1_ISSUER_LIMIT", "L2_ANNUAL_IPO_LIMIT", "L3_CME_LIMIT"}
 RESTRICTED_METRICS = ("issuer_exposure_after", "annual_ipo_utilised_after", "cme_utilised_after",
-                      "industry_group_exposure_after", "bank_holding_post_pct", "bank_shares")
+                      "industry_group_exposure_after", "bank_holding_post_pct", "bank_shares", "direct_cme_after",
+                      "bank_holding_shares_after", "bank_holding_paidup_after")
 
 
 def is_restricted(d: dict) -> bool:
@@ -345,7 +346,7 @@ def mask_restricted(r: dict) -> dict:
     r["proposal"] = {k: (MASK if k not in ("synthetic", "source") else v) for k, v in r["proposal"].items()}
     r["proposal"]["masked"] = True
     for t in r["policy"]["tests"]:
-        if t["rule_id"] in RESTRICTED_RULES:
+        if t["rule_id"] in RESTRICTED_RULES or t.get("regime") == "rbi":  # RBI checks use the bank's capital
             t.update(actual=MASK, utilisation=None, headroom=None, masked=True,
                      reason="computed from Restricted documents; visible to " + ", ".join(sorted(RESTRICTED_ROLES)),
                      inputs={k: MASK for k in t.get("inputs", {})})
@@ -699,7 +700,7 @@ def impact_preview(subject: str, run: str | None = None, who: dict = Depends(cur
     out = stale_impact(eff, {subject}, _sections(Ctx(eff, store)))
     if not can_see_restricted(who):
         out["metrics"] = [m for m in out["metrics"] if not m.startswith(RESTRICTED_METRICS)]
-        out["rules"] = [x for x in out["rules"] if x not in RESTRICTED_RULES]
+        out["rules"] = [x for x in out["rules"] if x not in RESTRICTED_RULES and not x.startswith("RBI_")]
     return out
 
 

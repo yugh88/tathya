@@ -23,7 +23,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 EXPECTED_POLICY = {"R1_RATING": "MANUAL_REVIEW", "R2_MCAP": "MANUAL_REVIEW", "R3_PROFIT_3Y": "CONDITIONAL",
                    "R4_FREE_FLOAT": "PASS", "R5_BANK_HOLDING": "MANUAL_REVIEW", "R6_GROUP_CONC": "PASS",
                    "R7_STOP_LOSS": "CONDITIONAL", "L1_ISSUER_LIMIT": "PASS", "L2_ANNUAL_IPO_LIMIT": "PASS",
-                   "L3_CME_LIMIT": "PASS"}
+                   "L3_CME_LIMIT": "PASS",
+                   # RBI rule set (config/rbi_rules_v1.yaml) on the SYNTHETIC bank capital: the direct-CME rule's base is
+                   # worded two ways by RBI (MANUAL_REVIEW by design); s.19(2) uses face value / lot from a
+                   # post-decision document (uncertain input → MANUAL_REVIEW)
+                   "RBI_SFB_CME_AGG": "PASS", "RBI_SFB_CME_DIRECT": "MANUAL_REVIEW",
+                   "RBI_SFB_INTERNAL_CEILING": "PASS", "RBI_BR_19_2": "MANUAL_REVIEW"}
 # Baseline is an ASSUMPTION to be validated with AU's DCM team (PS gives no baseline figure).
 BASELINE_MANUAL_HOURS = {"read RHP & locate fields": 6.0, "build IPO Working": 4.0, "anchor & market data": 1.5,
                          "policy & limit checks": 1.5, "draft IC note": 3.0}

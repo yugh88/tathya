@@ -39,6 +39,10 @@ SHEETS: dict[str, list[str]] = {
     "Exposures": ["type", "name", "limit_inr", "existing_inr", "holding_shares", "note"],
     "Proposal": ["key", "value_inr", "note"],
 }
+OPTIONAL_SHEETS: dict[str, list[str]] = {  # read when present; RBI checks go to manual review without them
+    "Bank_Capital": ["key", "value_inr", "note"],
+}
+CAPITAL_KEYS = {"tier1_capital", "eligible_capital_base", "paid_up_capital_and_reserves"}
 META_KEYS = ["template_id", "template_version", "data_version", "as_of_date", "confidentiality", "prepared_by",
              "approved_by", "source_document", "synthetic"]
 # policy rule ← limit_id. A limit in the workbook replaces the YAML threshold for that rule, with its clause reference.
@@ -47,6 +51,7 @@ LIMIT_RULES = {"min_issuer_rating": "R1_RATING", "min_mcap_inr": "R2_MCAP", "min
                "stop_loss_pct": "R7_STOP_LOSS", "max_single_issuer_inr": "L1_ISSUER_LIMIT"}
 UNITS = {"INR", "%", "rating"}
 CME_KEYS = {"cme_aggregate", "annual_ipo"}
+CME_OPTIONAL = {"direct_cme"}  # direct investment in equity etc. (RBI ceiling); its own limit may be left blank
 EXPOSURE_TYPES = {"issuer", "group", "industry"}
 
 
@@ -83,6 +88,7 @@ class InternalData:
     cme: dict[str, tuple[Decimal, Decimal]] = field(default_factory=dict)   # key → (limit, utilised)
     exposures: list[Exposure] = field(default_factory=list)
     proposal: dict[str, Decimal] = field(default_factory=dict)
+    capital: dict[str, Decimal] = field(default_factory=dict)              # Bank_Capital: Tier 1, ECB, paid-up+reserves
 
     @property
     def synthetic(self) -> bool:
@@ -219,8 +225,16 @@ def validate(path: str | pathlib.Path) -> tuple[ValidationReport, InternalData |
         except InvalidOperation:
             rep.errors.append(f"CME_Position row {i} ({key}): amounts must be numbers in rupees")
             continue
-        if key not in CME_KEYS:
-            rep.warnings.append(f"CME_Position row {i}: unknown key {key!r} (expected {sorted(CME_KEYS)})")
+        if key not in CME_KEYS | CME_OPTIONAL:
+            rep.warnings.append(f"CME_Position row {i}: unknown key {key!r} (expected {sorted(CME_KEYS | CME_OPTIONAL)})")
+            continue
+        if key in CME_OPTIONAL and used is None:
+            rep.warnings.append(f"CME_Position {key}: left blank; the RBI direct-CME check goes to manual review")
+            continue
+        if key in CME_OPTIONAL and lim is None:
+            if used < 0:
+                rep.errors.append(f"CME_Position {key}: negative amount")
+            data.cme[key] = (None, used)
             continue
         if lim is None or used is None:
             rep.errors.append(f"CME_Position {key}: limit_inr and utilised_inr are both required")
@@ -264,6 +278,22 @@ def validate(path: str | pathlib.Path) -> tuple[ValidationReport, InternalData |
             if v < 0:
                 rep.errors.append(f"Proposal {key}: negative amount")
             data.proposal[key] = v
+    if "Bank_Capital" in wb.sheetnames:
+        for i, r in enumerate(table("Bank_Capital"), 2):
+            key = str(r.get("key") or "").strip()
+            try:
+                v = _dec(r.get("value_inr"))
+            except InvalidOperation:
+                rep.errors.append(f"Bank_Capital row {i} ({key}): value_inr is not a number")
+                continue
+            if key not in CAPITAL_KEYS:
+                rep.warnings.append(f"Bank_Capital row {i}: unknown key {key!r} (expected {sorted(CAPITAL_KEYS)})")
+            elif v is not None:
+                if v <= 0:
+                    rep.errors.append(f"Bank_Capital {key}: must be positive")
+                data.capital[key] = v
+    else:
+        rep.warnings.append("no Bank_Capital sheet: RBI capital-market-exposure checks go to manual review")
     if rep.errors:
         return rep, None
     rep.summary = {"data_version": data.version, "as_of_date": meta.get("as_of_date"),
@@ -297,13 +327,14 @@ def match_exposure(data: InternalData, typ: str, name: str | None) -> Exposure |
 def _sheet(wb: Workbook, name: str, rows: list[list[Any]], first: bool = False) -> None:
     ws = wb.active if first else wb.create_sheet(name)
     ws.title = name
-    ws.append(SHEETS[name])
+    cols = SHEETS.get(name) or OPTIONAL_SHEETS[name]
+    ws.append(cols)
     for c in ws[1]:
         c.font = Font(bold=True)
         c.fill = PatternFill("solid", fgColor="E7E3F0")
     for r in rows:
         ws.append(r)
-    ref = f"A1:{chr(64 + len(SHEETS[name]))}{max(2, len(rows) + 1)}"
+    ref = f"A1:{chr(64 + len(cols))}{max(2, len(rows) + 1)}"
     t = Table(displayName=f"tbl_{name.lower()}", ref=ref)
     t.tableStyleInfo = TableStyleInfo(name="TableStyleLight9", showRowStripes=True)
     ws.add_table(t)
@@ -338,13 +369,21 @@ def build(path: pathlib.Path, synthetic: bool) -> pathlib.Path:
     _sheet(wb, "Policy_Limits", PS_LIMITS + ([["max_single_issuer_inr", "Single-issuer equity exposure limit",
                                                250000000, "INR", "SYNTHETIC", "both"]] if synthetic else []))
     _sheet(wb, "CME_Position", [["cme_aggregate", "Aggregate capital market exposure", 15000000000, 10200000000],
-                                ["annual_ipo", "Annual IPO investment limit (FY27)", 3000000000, 1850000000]]
+                                ["annual_ipo", "Annual IPO investment limit (FY27)", 3000000000, 1850000000],
+                                ["direct_cme", "Direct investment in equity etc. (RBI direct CME)", None, 9000000000]]
            if synthetic else [["cme_aggregate", "Aggregate capital market exposure", None, None],
-                              ["annual_ipo", "Annual IPO investment limit", None, None]])
+                              ["annual_ipo", "Annual IPO investment limit", None, None],
+                              ["direct_cme", "Direct investment in equity etc. (RBI direct CME)", None, None]])
     _sheet(wb, "Exposures", [["industry", "Defence & Aerospace", 500000000, 280000000, None, "SYNTHETIC existing exposure"],
                              ["industry", "Electrical Equipment", 500000000, 120000000, None, "SYNTHETIC"],
                              ["issuer", "Example Holdings Limited", 250000000, 40000000, 52000, "SYNTHETIC"]]
            if synthetic else [])
+    _sheet(wb, "Bank_Capital", [["tier1_capital", 150000000000, "SYNTHETIC Tier 1 capital (solo), last audited"],
+                                ["eligible_capital_base", 150000000000, "SYNTHETIC eligible capital base"],
+                                ["paid_up_capital_and_reserves", 170000000000, "SYNTHETIC paid-up capital + reserves"]]
+           if synthetic else [["tier1_capital", None, "Tier 1 capital (solo), last audited balance sheet"],
+                              ["eligible_capital_base", None, "as defined by RBI (effective Tier 1, last audited)"],
+                              ["paid_up_capital_and_reserves", None, "for BR Act s.19(2)"]])
     _sheet(wb, "Proposal", [["application_amount", 200000000, "SYNTHETIC proposal: ₹20 cr at the upper band"]]
            if synthetic else [["application_amount", None, "entered by the analyst for each IPO"]])
     wb.properties.title = "TATHYA internal data" + (" – SYNTHETIC" if synthetic else " template")

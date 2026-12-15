@@ -88,8 +88,16 @@ class PolicyEngine:
     def version(self) -> str:
         return str(self.meta["version"])
 
-    def evaluate(self, inputs: dict[str, PolicyInput], board: str = "mainboard") -> PolicyResult:
-        tests = [self._eval_rule(r, inputs) for r in self.rules if board in r.get("applies_to", [board])]
+    def evaluate(self, inputs: dict[str, PolicyInput], board: str = "mainboard", category: str | None = None,
+                 as_of: str | None = None) -> PolicyResult:
+        """`category` (sfb | commercial) selects RBI rules by `applies_to_category`; `as_of` (YYYY-MM-DD) is checked
+        against a rule's `effective_from`. A rule whose text is not fully verified can never PASS."""
+        def applies(r: dict[str, Any]) -> bool:
+            cats = r.get("applies_to_category")
+            if cats is not None and category is not None and category not in ([cats] if isinstance(cats, str) else cats):
+                return False
+            return board in r.get("applies_to", [board])
+        tests = [self._gate(r, self._eval_rule(r, inputs), as_of) for r in self.rules if applies(r)]
         reasons: list[str] = []
         if self.meta.get("status") != "approved":
             reasons.append(
@@ -104,7 +112,27 @@ class PolicyEngine:
         for t in tests:
             if t.inputs.get("_uncertain") and self._rule(t.rule_id).get("severity") == "critical":
                 reasons.append(f"Critical input for {t.rule_id} is uncertain")
+            elif t.regime == "rbi" and t.status in (ComplianceStatus.MANUAL_REVIEW, ComplianceStatus.CONDITIONAL):
+                reasons.append(f"RBI check {t.rule_id} is {t.status.value}: {t.reason}")
         return PolicyResult(self.version, str(self.meta.get("status")), tests, bool(reasons), reasons)
+
+    def _gate(self, r: dict[str, Any], t: ComplianceTestRecord, as_of: str | None) -> ComplianceTestRecord:
+        regime = self.meta.get("regime") or ("rbi" if str(self.meta.get("policy_id", "")).startswith("rbi") else
+                                             "board_policy")
+        upd: dict[str, Any] = {"regime": regime, "source_url": r.get("source_url"), "verification": r.get("verification")}
+        ver = r.get("verification")
+        if ver in ("discrepancy", "unverified") and t.status == ComplianceStatus.PASS:
+            note = r.get("discrepancy_note") or "rule text not read in a final RBI direction"
+            upd.update(status=ComplianceStatus.MANUAL_REVIEW,
+                       reason=f"{t.reason} | rule {ver.upper()}: {note} → manual review, never PASS")
+        eff = r.get("effective_from")
+        if eff and as_of and str(as_of) < str(eff):
+            upd.update(status=ComplianceStatus.MANUAL_REVIEW,
+                       reason=f"{upd.get('reason', t.reason)} | appraisal date {as_of} is before this rule's effective "
+                              f"date {eff}: the rule then in force must be confirmed")
+        if r.get("note"):
+            upd["reviewer_note"] = r["note"]
+        return t.model_copy(update=upd)
 
     def _rule(self, rid: str) -> dict[str, Any]:
         return next(r for r in self.rules if r["id"] == rid)
@@ -192,6 +220,33 @@ class PolicyEngine:
             if ol.capitalize() not in r.get("require_outlook", ["Stable"]):
                 return out(ComplianceStatus.CONDITIONAL, f"{raw} / {ol}", f"rating meets grade but outlook is {ol}")
             return out(ComplianceStatus.PASS, f"{raw} / {ol}", f"{norm}/{ol} meets {r['threshold']} Stable")
+
+        if op == "ratio_lte":  # value as a % of a base (e.g. CME / Tier 1 capital) at most the threshold %
+            v, base = Decimal(str(got[names[0]].value)), Decimal(str(got[names[1]].value))
+            t = Decimal(str(r["threshold"]))
+            if base <= 0:
+                return out(ComplianceStatus.MANUAL_REVIEW, fmt_crore(v), "base is zero or negative; check bank capital data")
+            pct = v / base * 100
+            cap = base * t / 100
+            st = ComplianceStatus.PASS if pct <= t else ComplianceStatus.FAIL
+            if st == ComplianceStatus.PASS and pct > t * Decimal("0.9"):
+                st = ComplianceStatus.CONDITIONAL
+            return out(st, f"{fmt_crore(v)} = {pct:.2f}% of {fmt_crore(base)}",
+                       f"ceiling {t}% = {fmt_crore(cap)}; headroom {fmt_crore(cap - v)}"
+                       + (" (>90% of the ceiling used)" if pct > t * Decimal("0.9") else ""),
+                       threshold=f"≤ {t}% of {names[1].replace('_', ' ')}", utilisation=pct / t, headroom=cap - v)
+
+        if op == "lesser_of_pct_lte":  # BR Act s.19(2): at most threshold% of the lesser of two bases
+            v = Decimal(str(got[names[0]].value))
+            a, b = Decimal(str(got[names[1]].value)), Decimal(str(got[names[2]].value))
+            t = Decimal(str(r["threshold"]))
+            cap = min(a, b) * t / 100
+            which = names[1] if a <= b else names[2]
+            st = ComplianceStatus.PASS if v <= cap else ComplianceStatus.FAIL
+            return out(st, f"{fmt_crore(v)} held (face value)",
+                       f"cap {t}% of {which.replace('_', ' ')} = {fmt_crore(cap)} (the lesser); headroom {fmt_crore(cap - v)}",
+                       threshold=f"≤ {t}% of the lesser of {names[1].replace('_', ' ')} and {names[2].replace('_', ' ')}",
+                       utilisation=v / cap if cap else None, headroom=cap - v)
 
         if op == "stop_loss_trigger":
             px = Decimal(str(got[names[0]].value))

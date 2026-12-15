@@ -154,6 +154,9 @@ class ComplianceTestRecord(BaseModel):
     headroom: Decimal | None = None  # remaining amount, in limit unit
     synthetic_inputs: bool = False
     reviewer_note: str = ""
+    regime: str = "board_policy"      # board_policy | rbi
+    source_url: str | None = None     # where the rule text was read (RBI rules)
+    verification: str | None = None   # RBI rules: verified | discrepancy | unverified
 
 
 class ExceptionType(StrEnum):

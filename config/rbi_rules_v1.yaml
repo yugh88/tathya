@@ -1,0 +1,127 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
+# RBI rules for a bank's investment in an equity IPO (AU Treasury session, 14-Dec-2026, 08:13: "we also have RBI
+# because we are a bank, we are RBI regulated").
+#
+# Every rule cites the RBI direction, paragraph, reference number and date it comes from. `verification` records
+# what was read on rbi.org.in on 15-Dec-2026:
+#   verified     the limit and its base were read verbatim in a FINAL direction (not a draft)
+#   discrepancy  the limit was read, but two RBI pages word it differently: MANUAL_REVIEW, never PASS
+#   unverified   not read in a final text: MANUAL_REVIEW, never PASS
+# The rule set used is chosen by `bank_category` (config/tathya.yaml rbi.bank_category): AU is a Small Finance Bank;
+# the commercial-bank set applies once AU operates as a universal bank. The bank's capital figures (Tier 1, eligible
+# capital base, paid-up capital and reserves) and its CME position come from the internal data workbook (Restricted).
+meta:
+  policy_id: rbi_equity_ipo
+  version: rbi-v1
+  status: approved          # the rule texts are RBI's; each rule's own `verification` governs whether it can PASS
+  source_document: "RBI directions on rbi.org.in, read 2026-12-15 (see each rule)"
+  retrieved_at: "2026-12-15"
+  effective_note: "Feb-2026 amendments: in force from the date a bank implements the Credit Facilities Amendment
+    Directions, 2026, or from 1-Apr-2026, whichever is earlier (para 4). Deals appraised before 1-Apr-2026 are
+    evaluated against these rules with a manual-review note."
+
+rules:
+  # ---------------------------------------------------------------- Small Finance Banks
+  - id: RBI_SFB_CME_AGG
+    title: "Aggregate capital market exposure ≤ 40% of Tier 1 capital (solo and consolidated)"
+    applies_to_category: sfb
+    clause_ref: "RBI (Small Finance Banks – Concentration Risk Management) Amendment Directions, 2026, para 3(3)(iv) inserting para 31A(1); RBI/2025-26/217, DOR.CRE.REC.408/07-03-002/2025-26, 13-Feb-2026"
+    source_url: "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13301&Mode=0"
+    quote: "The aggregate CME of a bank, on both solo and consolidated basis, shall not exceed 40 per cent of its Tier 1 capital."
+    verification: verified
+    effective_from: "2026-04-01"
+    kind: limit
+    inputs: [cme_utilised_after, tier1_capital]
+    operator: ratio_lte
+    threshold: 40
+    unit: "%"
+    severity: critical
+    on_missing: MANUAL_REVIEW
+    note: "Exposure measured at cost (direct investment 'shall be calculated at its cost price', para 40A(1)); the IPO application is added at the upper band. Consolidated basis needs the consolidated figures: reviewer confirms."
+
+  - id: RBI_SFB_CME_DIRECT
+    title: "Direct capital market exposure (equity investments) ≤ 20% of the capital base (solo and consolidated)"
+    applies_to_category: sfb
+    clause_ref: "RBI (Small Finance Banks – Concentration Risk Management) Amendment Directions, 2026, para 31A(2) (direct investment as per para 28A(1)); RBI/2025-26/217, 13-Feb-2026"
+    source_url: "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13301&Mode=0"
+    quote: "A bank's direct capital market exposure, consisting of investment exposures as per paragraph 28A(1) shall not exceed 20 per cent of eligible capital base on both solo and consolidated basis."
+    verification: discrepancy
+    discrepancy_note: "The amendment says '20 per cent of eligible capital base'; the consolidated SFB Concentration Risk Management Master Direction (RBI/2025-26/189, updated 01-Oct-2026, para 31A(2)) says '20 per cent of Tier I Capital'. Compliance officer to confirm the base."
+    effective_from: "2026-04-01"
+    kind: limit
+    inputs: [direct_cme_after, eligible_capital_base]
+    operator: ratio_lte
+    threshold: 20
+    unit: "%"
+    severity: critical
+    on_missing: MANUAL_REVIEW
+
+  - id: RBI_SFB_INTERNAL_CEILING
+    title: "Board's internal CME ceiling set within the regulatory 40% ceiling"
+    applies_to_category: sfb
+    clause_ref: "RBI (Small Finance Banks – Concentration Risk Management) Directions, 2025, para 6(1) item 7 and para 32; RBI/2025-26/189, DOR.CRE.REC.108/07-03-002/2025-26, 28-Nov-2025 (updated 01-Oct-2026)"
+    source_url: "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13120"
+    quote: "Internal Ceiling, within the regulatory prescribed ceilings, for capital market exposure."
+    verification: verified
+    effective_from: "2025-11-28"
+    kind: limit
+    inputs: [cme_limit, tier1_capital]
+    operator: ratio_lte
+    threshold: 40
+    unit: "%"
+    severity: high
+    on_missing: MANUAL_REVIEW
+    note: "Para 32: 'a bank's Board of Directors is free to adopt a lower ceiling.'"
+
+  - id: RBI_BR_19_2
+    title: "Shares held in the company ≤ 30% of its paid-up capital or 30% of the bank's own paid-up capital and reserves, whichever is less (BR Act s.19(2))"
+    applies_to_category: [sfb, commercial]
+    clause_ref: "Banking Regulation Act, 1949, s.19(2), as restated in RBI (Small Finance Banks – Concentration Risk Management) Directions, 2025, para 29; RBI/2025-26/189, 28-Nov-2025"
+    source_url: "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13120"
+    quote: "no banking company shall hold shares in any company, whether as pledgee, mortgagee or absolute owner, of an amount exceeding 30 per cent of the paid-up share capital of that company or 30 per cent of its own paid-up share capital and reserves, whichever is less"
+    verification: verified
+    verification_note: "Read in RBI's restatement (verbatim); the Act's own text on India Code did not load."
+    effective_from: "1949-03-16"
+    kind: limit
+    inputs: [bank_holding_paidup_after, company_paidup_capital, bank_paidup_and_reserves]
+    operator: lesser_of_pct_lte
+    threshold: 30
+    unit: INR
+    severity: critical
+    on_missing: MANUAL_REVIEW
+    note: "Measured at face value (shares × face value), the 'amount' of share capital held; existing holding from the Exposures sheet plus the shares applied at the upper band."
+
+  # ---------------------------------------------------------------- Commercial banks (universal bank)
+  - id: RBI_CB_CME_AGG
+    title: "Aggregate capital market exposure ≤ 40% of eligible capital base (solo and consolidated)"
+    applies_to_category: commercial
+    clause_ref: "RBI (Commercial Banks – Concentration Risk Management) Amendment Directions, 2026, para 3(3)(iv) inserting para 98A(1); RBI/2025-26/212, DOR.CRE.REC.403/07-03-001/2025-26, 13-Feb-2026"
+    source_url: "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13296&Mode=0"
+    quote: "The aggregate CME of a bank, on both solo and consolidated basis, shall not exceed 40 per cent of its eligible capital base."
+    verification: discrepancy
+    discrepancy_note: "Effective date: the amendment says 1-Apr-2026 (or earlier adoption); the consolidated Master Direction page summary indicated 1-Jul-2026. Not resolved from the verbatim text."
+    effective_from: "2026-04-01"
+    kind: limit
+    inputs: [cme_utilised_after, eligible_capital_base]
+    operator: ratio_lte
+    threshold: 40
+    unit: "%"
+    severity: critical
+    on_missing: MANUAL_REVIEW
+
+  - id: RBI_CB_CME_DIRECT
+    title: "Direct capital market exposure ≤ 20% of eligible capital base (solo and consolidated)"
+    applies_to_category: commercial
+    clause_ref: "RBI (Commercial Banks – Concentration Risk Management) Amendment Directions, 2026, para 98A(2) (direct investment as per para 95A); RBI/2025-26/212, 13-Feb-2026"
+    source_url: "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13296&Mode=0"
+    quote: "A bank's direct capital market exposure, consisting of investment exposures as per paragraph 95A, shall not exceed 20 per cent of eligible capital base on both solo and consolidated basis."
+    verification: discrepancy
+    discrepancy_note: "Same effective-date conflict as RBI_CB_CME_AGG."
+    effective_from: "2026-04-01"
+    kind: limit
+    inputs: [direct_cme_after, eligible_capital_base]
+    operator: ratio_lte
+    threshold: 20
+    unit: "%"
+    severity: critical
+    on_missing: MANUAL_REVIEW

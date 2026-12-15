@@ -109,8 +109,9 @@ def internal_data(who: dict = Depends(A.current)) -> dict:
                "limits": [{"limit_id": x.limit_id, "description": x.description, "threshold": str(x.threshold),
                            "unit": x.unit, "clause_ref": x.clause_ref, "applies_to": x.applies_to}
                           for x in data.limits.values()],
-               "cme": [{"key": k, "limit_inr": str(v[0]), "utilised_inr": str(v[1]),
-                        "headroom_inr": str(v[0] - v[1])} for k, v in data.cme.items()],
+               "cme": [{"key": k, "limit_inr": None if v[0] is None else str(v[0]), "utilised_inr": str(v[1]),
+                        "headroom_inr": None if v[0] is None else str(v[0] - v[1])} for k, v in data.cme.items()],
+               "capital": {k: str(v) for k, v in data.capital.items()},
                "exposures": [{"type": e.type, "name": e.name, "limit_inr": None if e.limit_inr is None else str(e.limit_inr),
                               "existing_inr": str(e.existing_inr), "note": e.note} for e in data.exposures],
                "proposal": {k: str(v) for k, v in data.proposal.items()}}

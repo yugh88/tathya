@@ -33,3 +33,7 @@ fetch:
   exchange_auto: false
   allow_hosts: [sebi.gov.in, bseindia.com]
   min_interval_s: 5
+rbi:
+  # RBI rule set evaluated next to the board policy (config/rbi_rules_v1.yaml; each rule cites its direction).
+  rules: config/rbi_rules_v1.yaml
+  bank_category: sfb        # sfb (AU today) | commercial (once AU operates as a universal bank)

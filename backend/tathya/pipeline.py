@@ -160,6 +160,13 @@ def load_proposal(docs: list[DocumentRecord], cfg: dict[str, Any], inputs: pathl
     else:
         p.notes.append(f"industry/group {'not set in deal config' if not grp_name else repr(grp_name) + ' not in exposure list'}"
                        ": group concentration check goes to manual review")
+    p.tier1_capital = data.capital.get("tier1_capital")
+    p.eligible_capital_base = data.capital.get("eligible_capital_base")
+    p.paid_up_and_reserves = data.capital.get("paid_up_capital_and_reserves")
+    if "direct_cme" in data.cme:
+        p.direct_cme_utilised = data.cme["direct_cme"][1]
+    if iss is not None:
+        p.issuer_holding_shares = iss.holding_shares
     for lid, rid in LIMIT_RULES.items():
         lm = data.limits.get(lid)
         if lm is not None and not rid.startswith("L"):
@@ -225,6 +232,16 @@ def policy_inputs(facts: dict[str, ExtractedFieldRecord], ms: MetricSet, prop: P
         "cme_utilised_after": from_metric("cme_utilised_after", []),
         "cme_limit": lim(prop.cme_limit),
     }
+    inp.update({  # RBI rules: bank capital (Bank_Capital sheet) and exposures, all from the internal data workbook
+        "tier1_capital": lim(prop.tier1_capital), "eligible_capital_base": lim(prop.eligible_capital_base),
+        "bank_paidup_and_reserves": lim(prop.paid_up_and_reserves),
+        "direct_cme_after": from_metric("direct_cme_after", []),
+        "bank_holding_paidup_after": from_metric("bank_holding_paidup_after", ["price_band_high", "lot_size", "face_value"]),
+        "company_paidup_capital": from_metric("company_paidup_capital", ["post_offer_shares", "face_value"]),
+    })
+    for k in ("direct_cme_after", "bank_holding_paidup_after"):
+        if inp.get(k) is not None:
+            inp[k].synthetic = syn
     for k in ("industry_group_exposure_after", "issuer_exposure_after", "annual_ipo_utilised_after",
               "cme_utilised_after", "bank_holding_post_pct", "bank_holding_post_pct_lower"):
         if inp.get(k) is not None:
@@ -444,7 +461,15 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
     checks = certified_cross_checks(facts, ms, book)
     step("policy", cfg["policy"]["file"])
     engine = PolicyEngine(ROOT / cfg["policy"]["file"], limits=proposal.policy_limits)
-    pol = engine.evaluate(policy_inputs(facts, ms, proposal), board=cfg["deal"]["board"])
+    pinp = policy_inputs(facts, ms, proposal)
+    pol = engine.evaluate(pinp, board=cfg["deal"]["board"])
+    rcfg = cfg.get("rbi") or {}
+    if rcfg.get("rules"):  # RBI rule set next to the board policy: one compliance table (AU session 08:13)
+        rbi = PolicyEngine(ROOT / rcfg["rules"]).evaluate(
+            pinp, board=cfg["deal"]["board"], category=rcfg.get("bank_category", "sfb"),
+            as_of=str(cfg["deal"].get("as_of") or ""))
+        pol = PolicyResult(f"{pol.policy_version} + {rbi.policy_version}", pol.policy_status, pol.tests + rbi.tests,
+                           pol.blocked or rbi.blocked, pol.block_reasons + rbi.block_reasons)
     for t in pol.tests:
         if t.status == ComplianceStatus.FAIL:
             book.add(ExceptionType.POLICY_BREACH, Severity.CRITICAL, t.rule_id, f"{t.rule}: {t.reason}")

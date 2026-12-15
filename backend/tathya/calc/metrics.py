@@ -44,6 +44,11 @@ class Proposal:
     internal: dict = field(default_factory=dict)        # which internal data version (origin, sha256, synthetic)
     notes: list = field(default_factory=list)           # how issuer / group exposures were matched
     policy_limits: dict = field(default_factory=dict)   # rule_id → threshold override from the internal workbook
+    tier1_capital: Decimal | None = None                # Bank_Capital sheet (RBI ceilings)
+    eligible_capital_base: Decimal | None = None
+    paid_up_and_reserves: Decimal | None = None
+    direct_cme_utilised: Decimal | None = None
+    issuer_holding_shares: Decimal | None = None        # shares of this issuer the bank already holds
 
 
 @dataclass
@@ -307,6 +312,11 @@ def compute_metrics(facts: dict[str, ExtractedFieldRecord], proposal: Proposal |
             ms.add(E.ratio("free_float_post_pct", "Post-issue free float", ms.as_input("public_post_shares",
                            "Public shares post-offer"), post, as_percent=True, require_same_period=False))
 
+    fv = inp("face_value", "Face value")
+    if fv is not None and post_at["high"] is not None:
+        ms.add(E.product("company_paidup_capital", "Issuer paid-up share capital post-issue (upper band)",
+                         post_at["high"], fv, "INR", "Post-offer shares × Face value", "OFFER"))
+
     # ---------------------------------------------------------------- anchor analysis
     ash, apx = inp("anchor_shares", "Anchor shares"), inp("anchor_price", "Anchor price")
     if need("anchor_amount", "Anchor book size", "INR", "Anchor shares × Anchor price", "OFFER", ash=ash, apx=apx):
@@ -391,4 +401,22 @@ def compute_metrics(facts: dict[str, ExtractedFieldRecord], proposal: Proposal |
                              unit="INR", period="OFFER")
             ms.add(E.linear(mid, label, [(1, ex), (1, amt)], "INR", "Existing exposure + Proposed application",
                             period="OFFER", require_same_period=False))
+        syn = " (SYNTHETIC)" if proposal.synthetic else ""
+        if proposal.direct_cme_utilised is not None:  # RBI direct CME: equity investments at cost
+            ex = MetricInput(name="Direct CME utilised" + syn, value=proposal.direct_cme_utilised, unit="INR",
+                             period="OFFER")
+            ms.add(E.linear("direct_cme_after", "Direct CME after allotment", [(1, ex), (1, amt)], "INR",
+                            "Direct CME utilised + Proposed application (at cost)", period="OFFER",
+                            require_same_period=False))
+        fv, bsh = inp("face_value", "Face value"), ms.as_input("bank_shares", "Bank shares applied @ upper band")
+        if fv is not None and bsh is not None:  # BR Act s.19(2): share capital held, at face value
+            held = MetricInput(name="Shares already held" + syn, value=proposal.issuer_holding_shares or D(0),
+                               unit="shares", period="OFFER")
+            tot_sh = E.linear("bank_holding_shares_after", "Bank shares held after allotment", [(1, held), (1, bsh)],
+                              "shares", "Shares already held + Shares applied (upper band)", period="OFFER",
+                              require_same_period=False)
+            ms.add(tot_sh)
+            ms.add(E.product("bank_holding_paidup_after", "Paid-up value of shares held after allotment",
+                             ms.as_input("bank_holding_shares_after", "Shares held"), fv, "INR",
+                             "Shares held × Face value", "OFFER"))
     return ms
