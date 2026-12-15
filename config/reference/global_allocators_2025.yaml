@@ -1,0 +1,46 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
+# Large global allocators: the world's largest asset managers and sovereign wealth funds. Used only to describe who
+# anchored a deal; a name match is a brand match the reviewer confirms (an anchor account may be one fund of a group).
+id: global_allocators_2025
+retrieved_at: "2026-12-15"
+lists:
+  asset_managers:
+    publisher: Thinking Ahead Institute / Pensions & Investments
+    title: "The world's largest 500 asset managers, 2025 edition (AUM at end-2024), press release 10-Nov-2025"
+    url: "https://www.thinkingaheadinstitute.org/news/article/worlds-largest-asset-managers-aum-surges-to-record-140-trillion-driven-by-north-america-and-passives/"
+    unit: "US$ million"
+    read: verbatim
+    entries:
+      - {rank: 1,  name: BlackRock,                aum: 11551251, aliases: ["BLACKROCK"]}
+      - {rank: 2,  name: Vanguard Group,           aum: 10105443, aliases: ["VANGUARD"]}
+      - {rank: 3,  name: Fidelity Investments,     aum: 5520234,  aliases: ["FIDELITY"]}
+      - {rank: 4,  name: State Street Inv. Mgmt,   aum: 4715442,  aliases: ["STATE STREET"]}
+      - {rank: 5,  name: J.P. Morgan Chase,        aum: 4045000,  aliases: ["J\\.?P\\.? ?MORGAN", "JPMORGAN"]}
+      - {rank: 6,  name: Goldman Sachs Group,      aum: 3137000,  aliases: ["GOLDMAN SACHS"]}
+      - {rank: 7,  name: UBS,                      aum: 2860700,  aliases: ["\\bUBS\\b"]}
+      - {rank: 8,  name: Capital Group,            aum: 2842451,  aliases: ["CAPITAL GROUP", "CAPITAL INTERNATIONAL", "AMERICAN FUNDS"]}
+      - {rank: 9,  name: Allianz Group,            aum: 2549739,  aliases: ["ALLIANZ", "PIMCO"]}
+      - {rank: 10, name: Amundi,                   aum: 2319589,  aliases: ["AMUNDI"]}
+      - {rank: 11, name: BNY Investments,          aum: 2029054,  aliases: ["\\bBNY\\b", "BNY MELLON"]}
+      - {rank: 12, name: Invesco,                  aum: 1845995,  aliases: ["^INVESCO (?!INDIA|MUTUAL|TRUSTEE)"]}
+      - {rank: 13, name: Northern Trust,           aum: 1610400,  aliases: ["NORTHERN TRUST"]}
+      - {rank: 14, name: T Rowe Price Group,       aum: 1606600,  aliases: ["T\\.? ?ROWE PRICE"]}
+      - {rank: 15, name: Morgan Stanley Inv. Mgmt, aum: 1577807,  aliases: ["MORGAN STANLEY"]}
+  sovereign_wealth_funds:
+    publisher: Global SWF
+    title: "Ranking (all investor types; filtered here to type SWF)"
+    url: "https://globalswf.com/ranking"
+    unit: "US$ billion"
+    read: verbatim
+    as_of: "not shown on the page as read (retrieved 2026-12-15)"
+    entries:
+      - {rank: 1,  name: NBIM (Norway),        aum: 2294, aliases: ["NORGES BANK", "\\bNBIM\\b"]}
+      - {rank: 2,  name: SAFE IC (China),      aum: 2157, aliases: ["SAFE INVESTMENT COMPANY"]}
+      - {rank: 3,  name: CIC (China),          aum: 1813, aliases: ["CHINA INVESTMENT CORPORATION"]}
+      - {rank: 4,  name: GIC (Singapore),      aum: 1161, aliases: ["GOVERNMENT OF SINGAPORE", "\\bGIC\\b"]}
+      - {rank: 5,  name: ADIA (Abu Dhabi),     aum: 1156, aliases: ["ABU DHABI INVESTMENT AUTHORITY", "\\bADIA\\b"]}
+      - {rank: 6,  name: KIA (Kuwait),         aum: 1085, aliases: ["KUWAIT INVESTMENT AUTHORITY"]}
+      - {rank: 7,  name: PIF (Saudi Arabia),   aum: 906,  aliases: ["PUBLIC INVESTMENT FUND"]}
+      - {rank: 8,  name: Danantara (Indonesia), aum: 695, aliases: ["DANANTARA"]}
+      - {rank: 9,  name: QIA (Qatar),          aum: 574,  aliases: ["QATAR INVESTMENT AUTHORITY"]}
+      - {rank: 10, name: ICD (Dubai),          aum: 500,  aliases: ["INVESTMENT CORPORATION OF DUBAI"]}

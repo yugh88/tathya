@@ -22,6 +22,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.worksheet import Worksheet
 
+from tathya.analysis.anchors import anchor_quality
 from tathya.audit.chain import AuditChain
 from tathya.calc.engine import display
 from tathya.calc.metrics import anchor_category
@@ -465,8 +466,11 @@ def build_working(ctx: Ctx, out: pathlib.Path) -> dict:
     # ---------------- Anchor
     an = wb.create_sheet("Anchor")
     _title(an, "Anchor investor analysis (formulas)", "Category: MF if listed in the letter's scheme-wise MF schedule; otherwise config keyword rules (reviewer to confirm).")
-    _hdr(an, 3, ["#", "Allottee", "Shares", "Price (₹)", "Amount (₹ cr)", "% of anchor", "Category", "Source"],
-         [5, 52, 14, 10, 14, 12, 14, 30])
+    _hdr(an, 3, ["#", "Allottee", "Shares", "Price (₹)", "Amount (₹ cr)", "% of anchor", "Category", "Source",
+                 "Top-15 AMC (AMFI AAUM)", "Global allocator (brand match)"],
+         [5, 52, 14, 10, 14, 12, 14, 30, 28, 28])
+    aq = anchor_quality(run) or {}
+    aq_by = {x["fact"]: x for x in aq.get("investors", [])}
     rows = sorted(k for k in run["facts"] if k.startswith("anchor_row_"))
     mf_names = {run["facts"][k]["field_name"].split(": ", 1)[-1] for k in run["facts"] if k.startswith("anchor_mf_row_")}
     r0 = 4
@@ -484,6 +488,11 @@ def build_working(ctx: Ctx, out: pathlib.Path) -> dict:
             an.cell(row=r, column=5, value=f"=C{r}*D{r}/10^7").number_format = CR
         an.cell(row=r, column=7, value=anchor_category(name, mf_names))
         an.cell(row=r, column=8, value=ctx.cite(k))
+        q = aq_by.get(k) or {}
+        if q.get("top_amc"):
+            an.cell(row=r, column=9, value=f"#{q['top_amc']['rank']} {q['top_amc']['name']}")
+        if q.get("global_allocator"):
+            an.cell(row=r, column=10, value=f"#{q['global_allocator']['rank']} {q['global_allocator']['name']}")
     rl = r0 + len(rows) - 1
     tot = rl + 2
     if rows:
@@ -499,6 +508,7 @@ def build_working(ctx: Ctx, out: pathlib.Path) -> dict:
                  ("Top-5 concentration %", f"=SUM(LARGE(C{r0}:C{rl},{{1,2,3,4,5}}))/C{tot}*100", PCT, "anchor_top5_pct"),
                  ("Domestic MF %", f'=SUMIF(G{r0}:G{rl},"mutual_fund",C{r0}:C{rl})/C{tot}*100', PCT, "anchor_mutual_fund_pct"),
                  ("Insurer %", f'=SUMIF(G{r0}:G{rl},"insurer",C{r0}:C{rl})/C{tot}*100', PCT, "anchor_insurer_pct"),
+                 ("Pension fund %", f'=SUMIF(G{r0}:G{rl},"pension",C{r0}:C{rl})/C{tot}*100', PCT, "anchor_pension_pct"),
                  ("FPI / other %", f'=SUMIF(G{r0}:G{rl},"fpi_other",C{r0}:C{rl})/C{tot}*100', PCT, "anchor_fpi_other_pct"),
                  ("MF % stated in letter", f"={R('anchor_mf_pct_stated')}" if R("anchor_mf_pct_stated") else None, PCT, None),
                  ("Anchor rows (count)", f"=COUNT(C{r0}:C{rl})", "0", "anchor_investor_rows")]
@@ -509,6 +519,22 @@ def build_working(ctx: Ctx, out: pathlib.Path) -> dict:
                 an.cell(row=rr, column=3, value=expr).number_format = fmt
                 if mid:
                     checks.append((mid, label, f"Anchor!C{rr}", 1))
+        rr = tot + len(lines) + 2
+        if aq.get("lockin"):  # lock-in expiry: tranche % from the RHP, allotment date (actual or indicative)
+            lk = aq["lockin"]
+            an.cell(row=rr, column=2, value="Anchor lock-in expiry").font = Font(bold=True)
+            an.cell(row=rr, column=3, value=f"Allotment {lk['allotment_date'] or 'NOT FOUND'} ({lk['allotment_basis']})")
+            for t in lk["tranches"]:
+                rr += 1
+                an.cell(row=rr, column=2, value=f"{t['pct_of_anchor']}% after {t['days']} days")
+                an.cell(row=rr, column=3, value=f"=C{tot}*{t['pct_of_anchor']}/100").number_format = "#,##0"
+                an.cell(row=rr, column=4, value=t["release_date"] or "n/a")
+                an.cell(row=rr, column=5, value=f"{t['pct_post_issue']}% of post-issue shares" if t["pct_post_issue"] else "")
+            rr += 1
+            an.cell(row=rr, column=2, value=lk["convention"]).alignment = Alignment(wrap_text=True)
+        for q in aq.get("lines", []):
+            rr += 1
+            an.cell(row=rr, column=2, value=q["text"]).alignment = Alignment(wrap_text=True)
 
     # ---------------- Limits & policy
     lp = wb.create_sheet("Limits_Policy")
@@ -798,11 +824,16 @@ def _sections(ctx: Ctx) -> list[dict]:
                                                      F("anchor_mf_schemes_stated", "MF schemes stated")],
               "calcs": [M("anchor_amount", "Anchor book"), M("anchor_pct_offer", "Anchor % of offer"), M("anchor_pct_qib", "Anchor % of QIB portion"),
                         M("anchor_investor_rows", "Allottee rows"), M("anchor_top5_pct", "Top-5 concentration"),
-                        M("anchor_mutual_fund_pct", "Domestic MF"), M("anchor_insurer_pct", "Insurers"), M("anchor_fpi_other_pct", "FPI / other")],
+                        M("anchor_mutual_fund_pct", "Domestic MF"), M("anchor_insurer_pct", "Insurers"),
+                        M("anchor_pension_pct", "Pension funds"), M("anchor_fpi_other_pct", "FPI / other")],
               "narrative": [f"Anchor book of {md('anchor_amount')} ({md('anchor_pct_qib')} of the QIB portion) across {md('anchor_investor_rows')} "
                             f"allottee rows. Mutual funds take {md('anchor_mutual_fund_pct')} (letter states {f('anchor_mf_pct_stated')}%), "
-                            f"insurers {md('anchor_insurer_pct')}, FPI/other {md('anchor_fpi_other_pct')}; top-5 concentration "
-                            f"{md('anchor_top5_pct')}. Category split beyond the MF schedule uses keyword rules – reviewer to confirm."]})
+                            f"insurers {md('anchor_insurer_pct')}, pension funds {md('anchor_pension_pct')}, FPI/other "
+                            f"{md('anchor_fpi_other_pct')}; top-5 concentration "
+                            f"{md('anchor_top5_pct')}. Category split beyond the MF schedule uses keyword rules – reviewer to confirm."]
+              + [q["text"] for q in (anchor_quality(ctx.run) or {}).get("lines", [])]})
+    S[-1]["facts"] += [F("allotment_date_indicative", "Basis of allotment (indicative)"),
+                       F("anchor_lockin_a_days", "Lock-in tranche (days)"), F("anchor_lockin_b_days", "Lock-in tranche (days)")]
 
     # 9 Compliance
     S.append({"name": "Compliance status", "facts": [], "calcs": [], "policy": True,

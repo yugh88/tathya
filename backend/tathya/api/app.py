@@ -525,6 +525,14 @@ def get_run(run: str | None = None, v: int | None = None, who: dict = Depends(cu
     return _view(run, v, who)
 
 
+@app.get("/api/anchor-quality")
+def anchor_quality_view(run: str | None = None, v: int | None = None, who: dict = Depends(current)) -> dict:
+    """Anchor quality on the effective run (reviewer corrections applied): category mix, top-15 AMC and large global
+    allocator participation, lock-in expiry, cited summary lines. Public data only; descriptive, not a score."""
+    from tathya.analysis.anchors import anchor_quality
+    return anchor_quality(_view(run, v, who)) or {"investors": [], "lines": [], "note": "no anchor allocation table in this run"}
+
+
 @app.get("/api/summary")
 def run_summary(run: str | None = None, v: int | None = None, who: dict = Depends(current)) -> dict:
     """The rail and header for one run at one version: counts per stage, done ticks, stale items, conclusion."""

@@ -13,4 +13,5 @@ mutual_fund:   # domestic MFs and SEBI Specialised Investment Funds (SIFs) run b
   - "^CANARA ROBECO"
   - "^ALTIVA "        # SIF (Edelweiss MF)
   - "^TITANIUM "      # SIF (Tata MF)
-fpi_other: [".*"]
+pension: ["PENSION INVESTMENT BOARD", "PENSION FUND(?! ?\\()", "PROVIDENT FUND", "SUPERANNUATION", "RETIREMENT SYSTEM", "PENSIOENFONDS", "\\bCPP\\b"]
+fpi_other: [".*"]   # foreign portfolio investors and others: the anchor letter does not state FPI registration

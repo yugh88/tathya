@@ -1,0 +1,39 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
+# Top 15 Indian mutual fund houses by quarterly Average AUM (excluding fund of funds), July–September 2026.
+# Used only to describe who anchored a deal ("anchor quality"); never as a score or a recommendation.
+id: amc_aaum_2026q3
+period: "July–September 2026"
+retrieved_at: "2026-12-15"
+unit: "₹ crore"
+sources:
+  - publisher: Association of Mutual Funds in India (AMFI)
+    title: "Latest Fund-wise AAUM (RSS feed, pubDate 15-12-2026)"
+    url: "https://portal.amfiindia.com/rssNAV.aspx?fwise=y"
+    note: "Figures published in ₹ lakh; divided by 100 here."
+  - publisher: Cafemutual (analysis of AMFI quarterly AUM data)
+    title: "Quarterly AUM ranking: SBI, ICICI Pru, HDFC continue to dominate the MF industry (6-Oct-2026)"
+    url: "https://cafemutual.com/news/industry/38981-quarterly-aum-ranking-sbi-icici-pru-hdfc-continue-to-dominate-the-mf-industry"
+    note: "Full ranking read verbatim; used to cross-check the AMFI feed (agrees to rounding for every AMC)."
+# read: amfi = read verbatim in the AMFI feed; cross_checked = value matched Cafemutual's verbatim table where the
+# AMFI feed text was only partly read
+# aliases: upper-case name patterns (regex) for anchor allottees that are schemes of this AMC; applied ONLY to rows
+# classified as mutual funds, so a group insurer (e.g. HDFC Life) never matches its group AMC. Reviewable.
+amcs:
+  - {rank: 1,  name: SBI Mutual Fund,                   aaum_cr: 1309607.41, read: cross_checked, aliases: ["^SBI "]}
+  - {rank: 2,  name: ICICI Prudential Mutual Fund,      aaum_cr: 1155870.56, read: amfi, aliases: ["^ICICI PRUDENTIAL"]}
+  - {rank: 3,  name: HDFC Mutual Fund,                  aaum_cr: 969075.95,  read: amfi, aliases: ["^HDFC MUTUAL FUND", "^HDFC TRUSTEE"]}
+  - {rank: 4,  name: Nippon India Mutual Fund,          aaum_cr: 787052.99,  read: amfi, aliases: ["^NIPPON LIFE INDIA TRUSTEE", "^NIPPON INDIA "]}
+  - {rank: 5,  name: Kotak Mahindra Mutual Fund,        aaum_cr: 614115.71,  read: amfi, aliases: ["^KOTAK MAHINDRA TRUSTEE", "^KOTAK MAHINDRA MUTUAL", "^KOTAK (?!MAHINDRA LIFE)"]}
+  - {rank: 6,  name: Aditya Birla Sun Life Mutual Fund, aaum_cr: 441786.97,  read: amfi, aliases: ["^ADITYA BIRLA SUN LIFE (MUTUAL FUND|TRUSTEE)"]}
+  - {rank: 7,  name: UTI Mutual Fund,                   aaum_cr: 402336.96,  read: cross_checked, aliases: ["^UTI "]}
+  - {rank: 8,  name: Axis Mutual Fund,                  aaum_cr: 382966.01,  read: amfi, aliases: ["^AXIS MUTUAL FUND"]}
+  - {rank: 9,  name: DSP Mutual Fund,                   aaum_cr: 244022.15,  read: amfi, aliases: ["^DSP "]}
+  - {rank: 10, name: Mirae Asset Mutual Fund,           aaum_cr: 237420.85,  read: amfi, aliases: ["^MIRAE ASSET"]}
+  - {rank: 11, name: Tata Mutual Fund,                  aaum_cr: 236198.88,  read: cross_checked, aliases: ["^TATA MUTUAL FUND", "^TATA TRUSTEE", "^TITANIUM "]}
+  - {rank: 12, name: Bandhan Mutual Fund,               aaum_cr: 217748.66,  read: amfi, aliases: ["^BANDHAN "]}
+  - {rank: 13, name: Edelweiss Mutual Fund,             aaum_cr: 177098.70,  read: amfi, aliases: ["^EDELWEISS (MUTUAL|TRUSTEE)", "^ALTIVA "]}
+  - {rank: 14, name: PPFAS Mutual Fund,                 aaum_cr: 169069.05,  read: cross_checked, aliases: ["^PARAG PARIKH", "^PPFAS "]}
+  - {rank: 15, name: Invesco Mutual Fund,               aaum_cr: 164686.57,  read: amfi, aliases: ["^INVESCO (INDIA|MUTUAL|TRUSTEE)"]}
+alias_notes:
+  "^TITANIUM ": "Specialised Investment Fund (SIF) brand of Tata MF: reviewer confirms"
+  "^ALTIVA ": "Specialised Investment Fund (SIF) brand of Edelweiss MF: reviewer confirms"

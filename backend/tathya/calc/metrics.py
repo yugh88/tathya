@@ -82,11 +82,11 @@ def _stub(facts: dict[str, ExtractedFieldRecord]) -> str | None:
 
 def anchor_category(name: str, mf_names: set[str] | None = None) -> str:
     """Classify an anchor allottee. The letter's scheme-wise MF schedule is authoritative when present;
-    config keyword rules (checked insurer → mutual_fund → fpi_other) cover the rest."""
+    config keyword rules (checked insurer → pension → mutual_fund → fpi_other) cover the rest."""
     if mf_names and name in mf_names:
         return "mutual_fund"
     n = name.upper()
-    for c in ("insurer", "mutual_fund", "fpi_other"):
+    for c in ("insurer", "pension", "mutual_fund", "fpi_other"):
         if any(re.search(rx, n) for rx in ANCHOR_CATS.get(c, [])):
             return "fpi_other" if (c == "mutual_fund" and mf_names) else c
     return "fpi_other"
@@ -368,7 +368,7 @@ def compute_metrics(facts: dict[str, ExtractedFieldRecord], proposal: Proposal |
         def cat(name: str) -> str:
             return anchor_category(name, mf_names)
         for c, label in (("mutual_fund", "Domestic MF share of anchor book"), ("insurer", "Insurer share of anchor book"),
-                         ("fpi_other", "FPI/other share of anchor book")):
+                         ("pension", "Pension fund share of anchor book"), ("fpi_other", "FPI/other share of anchor book")):
             s = sum((f.value for f in rows if cat(f.field_name.split(": ", 1)[-1]) == c), D(0))
             ms.add(E.from_value(f"anchor_{c}_pct", label, s / ash.value * 100, "%",
                                 "Σ rows in category / Anchor shares × 100 (category rules: config/anchor_categories.yaml; reviewer "

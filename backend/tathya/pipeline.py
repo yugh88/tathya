@@ -542,6 +542,8 @@ def save_run(res: RunResult, out: pathlib.Path, latest: bool = True) -> pathlib.
         "cross_checks": res.cross_checks, "consistency": res.consistency,
         "llm": res.llm_stats, "per_doc_counts": res.per_doc_counts,
     }
+    from tathya.analysis.anchors import anchor_quality  # analysis reads the verified facts above
+    payload["analysis"] = {"anchor_quality": anchor_quality(json.loads(json.dumps(payload, default=_jsonable)))}
     p = out / f"{res.run_id}.json"
     p.write_text(json.dumps(payload, indent=1, default=_jsonable, ensure_ascii=False))
     if latest:

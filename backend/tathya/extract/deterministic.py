@@ -457,6 +457,27 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
         r"BID ?/ ?(?:OFFER|ISSUE) OPEN(?:S|ING DATE)? ON\*?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=True)
     add("bid_close_date", "Bid/offer closing date", "issue",
         r"BID ?/ ?(?:OFFER|ISSUE) CLOS(?:ES|ING DATE)? ON(?:\(\d\))?\*?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=True)
+    # indicative timetable ("Offer Procedure"/"Terms of the Offer") and the anchor lock-in ("Capital Structure"):
+    # the inputs to the anchor lock-in expiry dates
+    add("allotment_date_indicative", "Finalisation of Basis of Allotment (indicative)", "issue",
+        r"Finalisation of Basis of Allotment with the Designated Stock Exchange,? On or about (\w+day,? \w+ \d{1,2},? \d{4})",
+        critical=False, section="Indicative timetable")
+    add("listing_date_indicative", "Commencement of trading (indicative)", "issue",
+        r"Commencement of trading of the Equity Shares on the Stock Exchanges,? On or about (\w+day,? \w+ \d{1,2},? \d{4})",
+        critical=False, section="Indicative timetable")
+    hit = first_match(doc, r"(\d{1,3})% of the Equity Shares Allotted to Anchor Investors (?:under|in) the Anchor Investor "
+                           r"Portion shall be locked-in for a period (?:of )?(\d{2,3}) days from the date of Allotment,? and "
+                           r"the remaining (\d{1,3})% of the Equity Shares Allotted to Anchor Investors (?:under|in) the Anchor "
+                           r"Investor Portion shall be locked-in for a period (?:of )?(\d{2,3}) days from the date of Allotment")
+    if hit:
+        n, m = hit
+        src = doc.cite(n, m.group(0), section="Capital Structure – anchor lock-in", bbox_needle="Allotted to Anchor Investors")
+        for fid, name, g, unit in (("anchor_lockin_a_pct", "Anchor lock-in tranche A (% of anchor shares)", 1, "%"),
+                                   ("anchor_lockin_a_days", "Anchor lock-in tranche A (days from allotment)", 2, "days"),
+                                   ("anchor_lockin_b_pct", "Anchor lock-in tranche B (% of anchor shares)", 3, "%"),
+                                   ("anchor_lockin_b_days", "Anchor lock-in tranche B (days from allotment)", 4, "days")):
+            out.append(rec(fid, name, "issue", _num(m.group(g)), unit=unit, raw=m.group(g), source=src, critical=False,
+                           confidence=0.93))
     return out
 
 

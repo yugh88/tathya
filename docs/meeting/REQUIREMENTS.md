@@ -20,8 +20,8 @@ Honest reasons for anything not ✅ are in `docs/STATUS.md`.
 | P1 | PREFERRED | Target time: half an hour or 15–20 minutes | 11:47 | | | ⬜ |
 | P2 | PREFERRED | Efficiency, accuracy, traceability | 11:56 | | | ⬜ |
 | P3 | PREFERRED | More quality, not more pages | 16:42 | | | ⬜ |
-| P4 | PREFERRED | Add short analytical lines (e.g. anchor quality) | 17:00 | | | ⬜ |
-| P5 | PREFERRED | Characterise anchors, don't just list names | 17:07 | | | ⬜ |
+| P4 | PREFERRED | Add short analytical lines (e.g. anchor quality) | 17:00 | 2–3 cited anchor lines in the IC note (see 5.1) | `test_categories_amcs_allocators_…` | ✅ |
+| P5 | PREFERRED | Characterise anchors, don't just list names | 17:07 | category mix incl. pension; top-15 AMC and global-allocator tags per allottee | `test_anchor_quality.py` | ✅ |
 | P6 | PREFERRED | Copilot preferred | 18:28, 27:47 | | | ⬜ |
 | P7 | PREFERRED | Copilot or an open-source model | 18:35 | | | ⬜ |
 | P8 | PREFERRED | Open-source model over the Gemini API | 25:36 | | | ⬜ |
@@ -41,7 +41,7 @@ Honest reasons for anything not ✅ are in `docs/STATUS.md`.
 | 6.1 | Board-policy rule engine kept (clause-referenced, versioned YAML) | 07:36 | `policy/engine.py`, `policies/ipo_equity_v0_placeholder.yaml`; thresholds overridable from the internal workbook | `test_policy_audit.py` | ✅ |
 | 6.2 | RBI rule set, each rule cited to the RBI direction/paragraph/date; unverified → MANUAL_REVIEW | 08:13 | 4 SFB rules + 2 commercial-bank rules + s.19(2); each with reference no., paragraph, date, URL, verbatim quote and `verification`; effective-date gate; `rbi.bank_category` switch | `test_every_rbi_rule_is_cited_…`, `test_a_rule_whose_text_is_not_verified_never_passes`, `test_rule_not_yet_in_force_…` | ✅ |
 | 6.3 | Single compliance table (policy + RBI); BLOCKED if anything uncertain | 08:27 | one `policy.tests` list with `regime`; Working Limits_Policy sheet (regime, rule, clause + URL, threshold, actual, headroom, status, verification) and IC note table; any RBI MANUAL_REVIEW/CONDITIONAL adds a block reason; RBI checks masked for roles without Restricted access | `test_pipeline_puts_both_regimes_in_one_table`, `test_missing_bank_capital_is_manual_review_and_blocks` | ✅ |
-| 5.1 | Anchor quality analytics, reference lists, 2–3 cited lines, lock-in expiry dates | 15:33, 17:07 | | | ⬜ |
+| 5.1 | Anchor quality analytics, reference lists, 2–3 cited lines, lock-in expiry dates | 15:33, 17:07 | `analysis/anchors.py`; reference lists `config/reference/amc_aaum_2026q3.yaml` (AMFI, Jul–Sep 2026) and `global_allocators_2025.yaml` (Thinking Ahead Institute; Global SWF); lock-in % and days from the RHP (Tonbo p.126), allotment date actual or RHP-indicative (p.478); IC note Anchor section, Working Anchor sheet, `GET /api/anchor-quality` | `test_anchor_quality.py` (6 tests incl. Tonbo golden: 10 top-15 AMCs, 53.41% of the anchor book; release 20-Nov-2026 / 19-Jan-2027) | ✅ (release dates indicative until the Basis of Allotment ad is imported) |
 | 5.2 | Business analysis from the RHP, cited | 06:15–07:25 | | | ⬜ |
 | 5.3 | Financial analysis and capital allocation | 06:15–07:25 | | | ⬜ |
 | 5.4 | Relative valuation at the upper band; indicator with thresholds, never a recommendation | 07:00 | | | ⬜ |
