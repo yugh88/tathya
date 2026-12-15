@@ -162,7 +162,7 @@ def table_row(page: Page, label_rx: str, ncols: int, max_label_lines: int = 2, o
 
 
 _MONTH_RX = "|".join(m for m in MONTHS)
-_DATE_RX = re.compile(rf"\b({_MONTH_RX}) (\d{{1,2}}),? (\d{{4}})((?:\s+\d{{4}}\b)*)", re.I)
+_DATE_RX = re.compile(rf"\b({_MONTH_RX}) (\d{{1,2}}),?\s*(\d{{4}})((?:\s+\d{{4}}\b)*)", re.I)  # "March 31,2025" too
 _STUB_WORDS = {"three": 3, "six": 6, "nine": 9, "3": 3, "6": 6, "9": 9}
 
 
@@ -194,6 +194,8 @@ def statement_periods(text: str) -> list[str]:
     if not first:
         return _bare_periods(t[part.end(): part.end() + 300]) if part else []
     win = t[first.start(): first.start() + 500]
+    # day-first dates ("31st March, 2025", "30 June 2026") read as "March 31, 2025"
+    win = re.sub(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({_MONTH_RX}),?\s*(\d{{4}})\b", r"\2 \1, \3", win, flags=re.I)
     balance = bool(re.match(r"As (?:at|of)\b", win, re.I))
     sw = re.search(r"\b(three|six|nine|3|6|9)[- ]months?\b", win, re.I)
     out: list[str] = []
@@ -215,7 +217,13 @@ def statement_periods(text: str) -> list[str]:
                 out.append(f"{months}M-{y}-{mon:02d}-{day:02d}")
     if not out:  # "30-06-2026 31-03-2026 ..." under the period phrase
         out = _bare_periods(win, stub_months=_STUB_WORDS[sw.group(1).lower()] if sw else None, balance=balance)
-    return list(dict.fromkeys(out))
+    out = list(dict.fromkeys(out))
+    # one column per "As at ..." / "... ended" phrase: fewer dates read than phrases printed means a column header
+    # was not understood, and mapping figures to periods by position would shift every value: read nothing instead
+    heads = len(re.findall(r"\bAs (?:at|of)\b|\b(?:period|months?|year) ended\b", win, re.I))
+    if heads > len(out) and len(re.findall(r"\bAs (?:at|of)\b", win, re.I)) == heads:
+        return []
+    return out
 
 
 _NUM_DATE_RX = re.compile(r"\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})\b")

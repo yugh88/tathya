@@ -1,12 +1,12 @@
 {
- "run_id": "RUN-20261215T122336Z",
+ "run_id": "RUN-20261215T154633Z",
  "extraction": {
   "n": 129,
   "correct": 128,
   "accuracy": 0.9922480620155039,
   "critical_n": 61,
   "critical_correct": 61,
-  "page_correct_given_value_correct": 0.9765625,
+  "page_correct_given_value_correct": 0.96875,
   "misses": [
    {
     "field_id": "industry_summary",
@@ -598,9 +598,9 @@
   "run_id": "RUN-20261215T113405Z"
  },
  "timing": {
-  "rhp_cold_parse_seconds": 6.85,
+  "rhp_cold_parse_seconds": 6.86,
   "rhp_pages": 554,
-  "pipeline_warm_seconds": 7.5
+  "pipeline_warm_seconds": 7.48
  },
  "productivity": {
   "source": "team time study (eval/timing_study.json)",
@@ -623,7 +623,7 @@
   "machine_hours_measured": 0.004,
   "review_hours": 0.89,
   "review_source": "timed",
-  "reduction": 0.9134572980531355,
+  "reduction": 0.9134575669570829,
   "hours_freed": 9.44,
   "baseline_breakdown": {
    "read RHP & locate fields": 6.0,
@@ -636,7 +636,7 @@
   "superseded": {
    "what": "assumption-only estimate: 16.0 h baseline and 3.0 h review, both assumed",
    "baseline_manual_hours_ASSUMPTION": 16.0,
-   "reduction": 0.8122508680555556,
+   "reduction": 0.8122510416666666,
    "superseded_by": "the team time study above"
   }
  },
@@ -738,8 +738,8 @@
    "status": "held-out: frozen 60609e4, patterns frozen d13230b"
   },
   "scanner_corpus": {
-   "documents": 40,
-   "pages": 12432,
+   "documents": 42,
+   "pages": 13474,
    "flagged": 0,
    "examples": []
   },
@@ -863,6 +863,17 @@
     "first_run": null,
     "role": "dev (fixed after its first run)"
    },
+   "govindah_nutrition_sme": {
+    "correct": 99,
+    "n": 107,
+    "accuracy": 0.9252336448598131,
+    "missing": 8,
+    "wrong_verified": [],
+    "wrong_flagged": [],
+    "case": "govindah_nutrition_sme_RHP.pdf (sme)",
+    "first_run": null,
+    "role": "dev (fixed after its first run)"
+   },
    "gvf": {
     "correct": 58,
     "n": 58,
@@ -875,10 +886,10 @@
     "role": "dev (fixed after its first run)"
    },
    "icel": {
-    "correct": 70,
+    "correct": 71,
     "n": 88,
-    "accuracy": 0.7954545454545454,
-    "missing": 18,
+    "accuracy": 0.8068181818181818,
+    "missing": 17,
     "wrong_verified": [],
     "wrong_flagged": [],
     "case": "IC Electricals Company Limited (SME, NSE Emerge; fresh issue only, Reg 229(2); Indian GAAP consolidated statements in \u20b9 lakh; no stub period; unrated)",
@@ -910,10 +921,10 @@
     "role": "held-out (never tuned on)"
    },
    "icel_scan": {
-    "correct": 11,
+    "correct": 12,
     "n": 88,
-    "accuracy": 0.125,
-    "missing": 77,
+    "accuracy": 0.13636363636363635,
+    "missing": 76,
     "wrong_verified": [],
     "wrong_flagged": [],
     "case": "SYNTHETIC SCAN of icel: IC Electricals Company Limited (SME, NSE Emerge; fresh issue only, Reg 229(2); Indian GAAP consolidated statements in \u20b9 lakh; no stub period; unrated)",
@@ -942,11 +953,22 @@
     "first_run": null,
     "role": "dev (fixed after its first run)"
    },
-   "monomark": {
-    "correct": 62,
-    "n": 62,
+   "mehta_hitech": {
+    "correct": 107,
+    "n": 107,
     "accuracy": 1.0,
     "missing": 0,
+    "wrong_verified": [],
+    "wrong_flagged": [],
+    "case": "mehta_hitech_RHP.pdf (mainboard)",
+    "first_run": null,
+    "role": "dev (fixed after its first run)"
+   },
+   "monomark": {
+    "correct": 58,
+    "n": 62,
+    "accuracy": 0.9354838709677419,
+    "missing": 4,
     "wrong_verified": [],
     "wrong_flagged": [],
     "case": "monomark_RHP.pdf (mainboard)",
@@ -954,10 +976,10 @@
     "role": "dev (fixed after its first run)"
    },
    "shreyas_fabtech_sme": {
-    "correct": 85,
+    "correct": 86,
     "n": 107,
-    "accuracy": 0.794392523364486,
-    "missing": 21,
+    "accuracy": 0.8037383177570093,
+    "missing": 20,
     "wrong_verified": [],
     "wrong_flagged": [
      "industry_summary"
@@ -967,10 +989,10 @@
     "role": "dev (fixed after its first run)"
    },
    "shyamdhani": {
-    "correct": 95,
+    "correct": 96,
     "n": 107,
-    "accuracy": 0.8878504672897196,
-    "missing": 12,
+    "accuracy": 0.897196261682243,
+    "missing": 11,
     "wrong_verified": [],
     "wrong_flagged": [],
     "case": "shyamdhani_RHP.pdf (sme)",
@@ -1024,10 +1046,10 @@
     "role": "dev (fixed after its first run)"
    },
    "tmc": {
-    "correct": 93,
+    "correct": 95,
     "n": 105,
-    "accuracy": 0.8857142857142857,
-    "missing": 12,
+    "accuracy": 0.9047619047619048,
+    "missing": 10,
     "wrong_verified": [],
     "wrong_flagged": [],
     "case": "TMC Transformers (India) Limited (mainboard, fresh issue only, Reg 6(2), unrated, stub-quarter loss after an exceptional item)",
@@ -1197,9 +1219,9 @@
    }
   },
   "calibration": {
-   "predictions": 1518,
+   "predictions": 1710,
    "wrong": 4,
-   "brier": 0.006487483530961793,
+   "brier": 0.006330175438596494,
    "table": [
     {
      "bin": "0.70\u20130.80",
@@ -1209,20 +1231,20 @@
     },
     {
      "bin": "0.80\u20130.90",
-     "n": 94,
-     "mean_conf": 0.8552127659574468,
-     "accuracy": 0.9574468085106383
+     "n": 106,
+     "mean_conf": 0.8552830188679245,
+     "accuracy": 0.9622641509433962
     },
     {
      "bin": "0.90\u20130.95",
-     "n": 360,
-     "mean_conf": 0.9217500000000001,
+     "n": 412,
+     "mean_conf": 0.9206796116504854,
      "accuracy": 1.0
     },
     {
      "bin": "0.95\u20131.00",
-     "n": 1058,
-     "mean_conf": 0.9500756143667296,
+     "n": 1186,
+     "mean_conf": 0.9500674536256324,
      "accuracy": 1.0
     }
    ],
@@ -1291,8 +1313,8 @@
      "recall": 0.10909090909090909,
      "now": {
       "precision": 1.0,
-      "recall": 1.0,
-      "correct_shown": 55,
+      "recall": 0.9272727272727272,
+      "correct_shown": 51,
       "gold_with_value": 55
      }
     },
@@ -1303,9 +1325,9 @@
      "precision": 0.9444444444444444,
      "recall": 0.17346938775510204,
      "now": {
-      "precision": 0.987012987012987,
-      "recall": 0.7755102040816326,
-      "correct_shown": 76,
+      "precision": 0.9871794871794872,
+      "recall": 0.7857142857142857,
+      "correct_shown": 77,
       "gold_with_value": 98
      }
     },

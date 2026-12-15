@@ -4,6 +4,7 @@ unlabelled Shareholders' funds subtotal, public-company CIN) and the board-drive
 from __future__ import annotations
 
 import pathlib
+from decimal import Decimal
 from types import SimpleNamespace
 
 import pytest
@@ -148,3 +149,74 @@ def test_sme_working_builds_without_promoter_holding(deal, tmp_path):
     res = build_all(run_path=runs[-1], var=v, outdir=tmp_path, pdf=False, update_latest=False)
     assert res["working"]["checks"] > 0 and (tmp_path / "IC_Note_AJPACK-2026.docx").exists() or \
         list(tmp_path.glob("IC_Note_*.docx"))
+
+
+# ---- held-out v3 diagnosis (2026-12-15): each fix below is a failure seen on an unseen RHP
+
+
+def test_period_header_never_shifts_columns():
+    sp = statement_periods
+    assert sp("Particulars As at June 30, 2026 As at March 31,2025 As at March 31, 2024 X") == \
+        ["AT-2026-06-30", "AT-2025-03-31", "AT-2024-03-31"]  # no space after the comma
+    assert sp("Particulars As at June 30, 2026 As at 31st March, 2025 X") == ["AT-2026-06-30", "AT-2025-03-31"]
+    # a column header that cannot be read: nothing, rather than every figure one period off
+    assert sp("Particulars As at June 30, 2026 As at Marhc 31, 2025 As at March 31, 2024 X") == []
+
+
+def test_pl_headed_as_at_reads_as_periods():
+    pl = ("SUMMARY OF RESTATED STATEMENT OF PROFIT AND LOSS\n(₹ in lakhs)\nParticulars As at June 30, 2026 As at March 31, 2026\n"
+          "1. Revenue from Operations\n6,430.39\n22,461.87\nTotal Income\n6,454.10\n22,536.78\n")
+    out = {r.field_id: r.value for r in financials(_doc([pl], {"summary_financials": [1]}))}
+    assert out.get("revenue_ops@3M-2026-06-30") == 643039000 and out.get("revenue_ops@FY2026") == 2246187000
+
+
+def _basis(stmt_fy25: str, adjusted: bool) -> list[str]:
+    stmt = ("SUMMARY OF RESTATED STATEMENT OF PROFIT AND LOSS\n(₹ in lakhs)\nParticulars For the year ended March 31, 2026 "
+            "For the year ended March 31, 2025\nRevenue from Operations\n10.00\n9.00\n"
+            f"Earnings per Equity Share\nBasic\n10.87\n{stmt_fy25}\n")
+    note = "Restated Basic and diluted EPS is calculated after adjusting for Bonus. " if adjusted else ""
+    basis = ("BASIS FOR ISSUE PRICE 1. Basic & Diluted Earnings per share (EPS), as restated: " + note +
+             "Sr. No. Period Restated Basic & Diluted EPS (in ₹ ) Weights 1. FY 2025-26 10.87 3 2. FY 2024-25 8.07 2 "
+             "Weighted Average 9.94")
+    return [stmt] + [""] * 70 + [basis]
+
+
+@pytest.mark.parametrize("adjusted", [False, True])
+def test_two_eps_figures_are_a_conflict_not_a_choice(adjusted, monkeypatch):
+    from tathya.extract.deterministic import _eps_cross_check
+    from tathya.models import ValidationStatus
+    monkeypatch.delenv("TATHYA_EPS_TWO_BASES", raising=False)
+    doc = _doc(_basis("16.14", adjusted), {"summary_financials": [1]})
+    recs = {r.field_id: r for r in _eps_cross_check(doc, financials(doc))}
+    assert recs["eps_basic@FY2026"].value == Decimal("10.87")  # both print the same: kept
+    fy25 = recs["eps_basic@FY2025"]
+    assert fy25.value is None and fy25.validation_status == ValidationStatus.CONFLICT and "8.07" in fy25.note
+    monkeypatch.setenv("TATHYA_EPS_TWO_BASES", "prefer_adjusted")
+    recs = {r.field_id: r for r in _eps_cross_check(doc, financials(doc))}
+    assert (recs["eps_basic@FY2025"].value == Decimal("8.07")) is adjusted
+
+
+def test_brlm_table_names_and_exclusions():
+    from tathya.extract.deterministic import _brlm_table
+    cover = ('Designated Stock Exchange will be BSE Limited ("BSE"). NAME OF THE BOOK RUNNING LEAD MANAGER AND LOGO '
+             "CONTACT PERSON Contact Person Email and Telephone Equirus Capital Limited Jenny B Email: a@b.com Tel: +91 22 "
+             "4332 0724 JM Financial Limited Prachee Dhuri NAME OF THE REGISTRAR Bigshare Services Private Limited")
+    v = _brlm_table(_doc([cover]))[0].value
+    assert v == "Equirus Capital Limited; JM Financial Limited"
+
+
+def test_ofs_not_applicable_only_as_a_statement():
+    ids = lambda t: {r.field_id: r.value for r in issue_and_capital(_doc([t]))}  # noqa: E731
+    assert ids("OFFER FOR SALE Not Applicable RISKS IN RELATION TO THE FIRST ISSUE").get("ofs_shares") == 0
+    assert "ofs_shares" not in ids("TOTAL OFFER SIZE Offer for Sale Not applicable Up to [●] Equity Shares")
+
+
+def test_issue_structure_split_wins_over_regulatory_cover():
+    cover = ("not more than 50% of the Net Issue shall be available for allocation on a proportionate basis to "
+             "Qualified Institutional Buyers")
+    st = ("362 ISSUE STRUCTURE Number of Equity Shares Not more than 1.06% of the Net Issue being available for "
+          "allocation to QIB Bidders. Not less than 25.09% of the Net Issue or the Issue less allocation to QIB Bidders "
+          "and Individual Investors shall be available Not less 73.85% than of the Net Issue Basis of Allotment")
+    out = {r.field_id: r.value for r in issue_and_capital(_doc([cover] + [""] * 45 + [st]))}
+    assert (out["qib_portion_pct"], out["nii_portion_pct"], out["rii_portion_pct"]) == (
+        Decimal("1.06"), Decimal("25.09"), Decimal("73.85"))

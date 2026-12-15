@@ -18,9 +18,9 @@ from tathya.numbers import SCALES, detect_scale, parse_number
 from tathya.units import governing, line_of, unit_word
 
 FIN = "financials"
-EPS_PFX = r"^(?:-\s*|\(?\d\)\s*|\(?[a-h]\)\s*|\(?[ivx]{1,4}\)\s*)?"
+EPS_PFX = r"^(?:-+\s*|\(?\d\)\s*|\(?[a-h]\)\s*|\(?[ivx]{1,4}\)\s*)?"
 # statement line numbering in front of a label: "V. ", "VII. ", "iii. ", "(1) ", "a) "
-ROW = r"^(?:[IVX]{1,5}\.\s*|\(?[ivx]{1,4}[.)]\s*|\(?[a-h][.)]\s*|\(\d{1,2}\)\s*)?"
+ROW = r"^(?:[IVX]{1,5}\.\s*|\(?[ivx]{1,4}[.)]\s*|\(?[a-h][.)]\s*|\(\d{1,2}\)\s*|\d{1,2}\.\s+)?"  # "1. Revenue ..." too
 EPS_UNIT = r"(?:\((?:in\s*)?(?:₹|INR|Rs\.?)\)|\bEPS\b|earnings per)"
 
 PL_ROWS = [
@@ -43,6 +43,9 @@ PL_ROWS = [
     # not the subtotal "Profit after Tax and before share of Profit from Associate" (the final line follows it)
     ("pat", "Restated profit after tax", ROW + r"(Restated )?(?:Net )?Profit\s*(?:/\s*\(Loss\)\s*)?after tax(?:es)?\b"
      r"(?!\s*(?:and|&)\s*before\b)", True),
+    # a statement printing the EPS twice, before and after a bonus issue: the post-bonus row is the comparable one
+    ("eps_basic", "Basic EPS", EPS_PFX + r"(?:Restated\s+)?Basic\s*(?:and|&|/)\s*Diluted\b.*\bpost[- ]bonus\b", True),
+    ("eps_diluted", "Diluted EPS", EPS_PFX + r"(?:Restated\s+)?Basic\s*(?:and|&|/)\s*Diluted\b.*\bpost[- ]bonus\b", True),
     ("eps_basic", "Basic EPS", EPS_PFX + r"Basic(?: earnings per share| EPS| \(in ₹\)| \(₹\))", True),
     ("eps_diluted", "Diluted EPS", EPS_PFX + r"Diluted(?: earnings per share| EPS| \(in ₹\)| \(₹\))", True),
     # generic EPS labels seen across SEBI RHPs: "- Basic (in INR)*", "(1) Basic (INR)", "Basic EPS (₹)"
@@ -55,8 +58,8 @@ PL_ROWS = [
     ("eps_basic", "Basic EPS", EPS_PFX + r"Basic\s*(?:\((?:in\s*)?(?:₹|INR|Rs\.?)\))?\s*\*?$", True, 1, r"^\W{0,3}Earnings per\b"),
     ("eps_diluted", "Diluted EPS", EPS_PFX + r"Diluted\s*(?:\((?:in\s*)?(?:₹|INR|Rs\.?)\))?\s*\*?$", True, 1, r"^\W{0,3}Earnings per\b"),
     # one combined row: "Basic and Diluted Earnings per equity share (in ₹)", "Basic & Diluted (₹)" -> same value for both
-    ("eps_basic", "Basic EPS", EPS_PFX + r"Basic\s*(?:and|&|/)\s*Diluted\b", True),
-    ("eps_diluted", "Diluted EPS", EPS_PFX + r"Basic\s*(?:and|&|/)\s*Diluted\b", True),
+    ("eps_basic", "Basic EPS", EPS_PFX + r"(?:Restated\s+)?Basic\s*(?:and|&|/)\s*Diluted\b", True),
+    ("eps_diluted", "Diluted EPS", EPS_PFX + r"(?:Restated\s+)?Basic\s*(?:and|&|/)\s*Diluted\b", True),
 ]
 # Ind AS statements prefix sub-rows with "i)", "(ii)", "a)" or "-"
 PFX = r"^(?:-\s*|\(?[ivx]{1,4}[.)]\s*|\(?[a-h][.)]\s*)?"
@@ -248,6 +251,9 @@ def _statement(doc: Doc, heading_rx: str, rows, *, unit_map, end_page: int = 140
             value = pn.value if is_eps else pn.value * SCALES[word]
             if unit_map == "bs":  # a balance sheet is "as at" its date, even under a "for the period ended" header
                 per = re.sub(r"^\d{1,2}M-(?=\d{4}-\d{2}-\d{2}$)", "AT-", per)
+            elif per.startswith("AT-"):  # a P&L or cash flow headed "As at <date>" (SME RHPs) covers the period to that
+                y, mo, dd = per[3:].split("-")  # date: March 31 is the fiscal year, other dates a stub from April 1
+                per = f"FY{y}" if (mo, dd) == ("03", "31") else f"{(int(mo) - 3) % 12 or 12}M-{y}-{mo}-{dd}"
             per_id = fy_of(per) if per.startswith("AT-") and unit_map == "bs" else per
             out.append(rec(
                 f"{fid}@{per_id}", name, FIN, value, unit=unit, period=per_id,
@@ -385,12 +391,16 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
     add("issue_type", "Issue type", "issue", r"(100% Book Buil(?:t|ding) (?:Offer|Issue))", pages=[1], section="Cover page")
     add("face_value", "Face value per share", "issue", r"face value (?:of )?₹\s?(\d+(?:\.\d+)?)(?:/-)? each", conv=_num,
         unit="INR/share", pages=[1], section="Cover page")
+    if not any(r.field_id == "face_value" for r in out):  # "The face value of the Equity Shares is ₹ 10 each"
+        add("face_value", "Face value per share", "issue",
+            r"face value of (?:the |each )?Equity Shares? is ₹\s?(\d+(?:\.\d+)?)(?:/-)? each", conv=_num,
+            unit="INR/share", pages=[1], section="Cover page")
     add("ofs_shares", "Offer for sale (shares)", "issue",
         # not a tranche: "... of up to 8,700,000 Equity Shares ... and up to 17,737,236 Equity Shares ..., respectively"
         r"Offer for Sale of (?:up to )?([\d,]+) Equity Shares(?![^.]{0,200}?\band up ?to [\d,]+ Equity Shares)",
         conv=_num, unit="shares", section="Capital Structure")
     add("pre_offer_shares", "Paid-up equity shares before the offer", "capital",
-        r"PAID-UP SHARE CAPITAL BEFORE THE (?:OFFER|ISSUE)[*$#^]*\s*(?:\(\d\)\s*)?(?:1\.\s*)?([\d,]+) Equity Shares",
+        r"PAID-UP SHARE CAPITAL (?:BEFORE|PRIOR TO) THE (?:OFFER|ISSUE)[*$#^]*\s*(?:\(\d\)\s*)?(?:1\.\s*)?([\d,]+) Equity Shares",
         conv=_num, unit="shares",
         section="Capital Structure")
     if not any(r.field_id == "pre_offer_shares" for r in out):
@@ -406,7 +416,8 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
         section="Capital Structure")
     # Offer for sale: the cover says there are no selling shareholders ("DETAILS OF OFFER FOR SALE ... NOT APPLICABLE")
     if not any(r.field_id == "ofs_shares" for r in out):
-        hit = first_match(doc, r"DETAILS OF (?:THE )?OFFER FOR SALE.{0,200}?(NOT APPLICABLE|NIL)\b", [1])
+        hit = first_match(doc, r"DETAILS OF (?:THE )?OFFER FOR SALE.{0,200}?\b(NOT APPLICABLE|NIL|NA)\b", [1]) or \
+            first_match(doc, r"(?-i:\bOFFER FOR SALE)\s*[-:]?\s*(NOT APPLICABLE)\b(?!\s*(?:Up ?to|\[|₹|\d))", [1])
         if hit:
             n, m = hit
             out.append(rec("ofs_shares", "Offer for sale (shares)", "issue", Decimal(0), unit="shares", raw=m.group(1),
@@ -456,7 +467,7 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
                                        bbox_needle="(A) Promoters and Promoter Group"), confidence=0.9))
     if not any(r.field_id == "promoter_group_pre_shares" for r in out):
         # fallback: the "Shareholding of our Promoters and Promoter Group" table total (A + B)
-        hit = first_match(doc, r"Promoter Group .{0,3000}?Total \(A ?\+ ?B\) ([\d,]{7,}) (\d{1,2}\.\d{2})", range(100, 200))
+        hit = first_match(doc, r"Promoter Group .{0,3000}?Total \(A\)? ?\+ ?\(?B\) ([\d,]{7,}) (\d{1,2}\.\d{2})", range(100, 200))
         if hit:
             n, m = hit
             src = doc.cite(n, m.group(0)[-80:], section="Capital Structure – Promoter & group holding",
@@ -512,12 +523,16 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
         out.append(rec("public_pre_pct", "Public holding (pre-offer)", "capital", _num(m.group(3)), unit="%",
                        raw=m.group(3), source=doc.cite(n, m.group(0), section="Capital Structure – Shareholding pattern",
                                                         bbox_needle="(B) Public"), confidence=0.9))
-    # Offer structure (allocation %)
+    # Offer structure (allocation %): this issue's own figures from the Issue/Offer Structure table first (an SME table
+    # prints e.g. "Not more than 1.06% of the Net Issue" where the cover repeats the regulatory "not more than 50%")
+    out += _issue_structure_split(doc)
     for fid, name, rx in [
         ("qib_portion_pct", "QIB portion of net offer", r"Not (?:more|less) than (\d{1,2})% of the (?:Net )?(?:Offer|Issue) shall be (?:available for )?allocat\w* (?:on a proportionate basis )?to (?:QIBs|Qualified Institutional Buyers)"),
-        ("nii_portion_pct", "NII portion of net offer", r"Not less than (\d{1,2})% of the Net Offer shall be available for allocation to (?:Non-Institutional|NIBs|NIIs)"),
-        ("rii_portion_pct", "Retail portion of net offer", r"Not less than (\d{1,2})% of the Net Offer shall be available for allocation to (?:Retail|RIBs|RIIs)"),
+        ("nii_portion_pct", "NII portion of net offer", r"Not less than (\d{1,2})% of the Net (?:Offer|Issue) shall be available for allocation (?:on a proportionate basis )?to (?:Non-Institutional|NIBs|NIIs)"),
+        ("rii_portion_pct", "Retail portion of net offer", r"Not less than (\d{1,2})% of the Net (?:Offer|Issue) shall be available for allocation to (?:Retail|RIBs|RIIs|Individual Investors)"),
     ]:
+        if any(r.field_id == fid for r in out):  # read from this issue's Issue Structure table above
+            continue
         add(fid, name, "issue", rx, conv=_num, unit="%", critical=fid == "qib_portion_pct", section="Offer structure")
     add("anchor_pct_of_qib", "Anchor share of QIB portion (max)", "issue",
         r"allocate up to (\d{1,2})% of the QIB Portion to Anchor Investors", conv=_num, unit="%", critical=False)
@@ -537,6 +552,8 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
         if names:
             out.append(rec("brlms", "Book running lead managers", "issue", "; ".join(names), raw=m.group(0)[:300],
                            source=doc.cite(n, names[0], section="Cover page – BRLMs"), critical=True, confidence=0.9))
+    if not any(r.field_id == "brlms" for r in out):  # cover table "NAME OF THE BOOK RUNNING LEAD MANAGER ... REGISTRAR"
+        out += _brlm_table(doc)
     if not any(r.field_id == "brlms" for r in out):
         hit = first_match(doc, r"BOOK RUNNING LEAD MANAGERS?\b(?! ?\(\“|\s*”).+?REGISTRAR TO THE (?:OFFER|ISSUE)", range(1, 4))
         if hit:
@@ -547,14 +564,19 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
                             r"RUNNING|LEAD|MANAGERS?)\s+)+",
                             "", x) for x in dict.fromkeys(names)]
             names = [x for x in names if x and x.split()[0] not in {"MAIL", "NAME", "LOGO", "Name", "Logo"}
-                     and _distinctive(x)]
+                     and _distinctive(x) and not _NOT_BRLM.search(x)]
             if names:
                 out.append(rec("brlms", "Book running lead managers", "issue", "; ".join(names), raw=m.group(0)[:300],
                                source=doc.cite(n, names[0], section="Cover page – BRLMs"), critical=True,
                                confidence=0.88))
     add("registrar", "Registrar to the offer", "issue",
-        r"(?:NAME AND LOGO OF THE |NAME OF (?:THE )?)REGISTRAR CONTACT PERSON TELEPHONE AND E-MAIL ([A-Z][A-Za-z&. ]+? Limited)", critical=False,
+        r"(?:NAME AND LOGO OF THE |NAME OF (?:THE )?)REGISTRAR CONTACT PERSON TELEPHONE AND E-?MAIL ([A-Z][A-Za-z&. ]+? Limited)", critical=False,
         pages=range(1, 6), section="Cover page – Registrar")
+    if not any(r.field_id == "registrar" for r in out):  # "NAME OF THE REGISTRAR AND LOGO CONTACT PERSON CONTACT DETAILS"
+        add("registrar", "Registrar to the offer", "issue",
+            r"(?:DETAILS OF THE REGISTRAR TO THE (?:OFFER|ISSUE) Name of the Registrar|NAME OF THE REGISTRAR AND LOGO)"
+            r" Contact Person (?:Telephone and E-?mail|Contact Details) ([A-Z][A-Za-z&. ]+? Limited)", critical=False,
+            pages=range(1, 6), section="Cover page – Registrar")
     # Dates
     add("anchor_bid_date", "Anchor investor bidding date", "issue",
         r"ANCHOR INVESTOR (?:BIDDING DATE|BID ?/ ?(?:OFFER|ISSUE) (?:OPENS AND CLOSES ON|PERIOD))\*?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=False, pages=range(1, 6))
@@ -593,12 +615,14 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
 def basis_for_offer_price(doc: Doc) -> list[ExtractedFieldRecord]:
     out: list[ExtractedFieldRecord] = []
     sec = doc.sections.pages("basis_price")
-    pages = sec or doc.find_pages(r"BASIS FOR (THE )?OFFER PRICE", flags=0, start=100, end=200)
+    pages = sec or doc.find_pages(r"BASIS (?:FOR|OF) (?:THE )?(?:OFFER|ISSUE) PRICE", flags=0, start=60, end=260)
     rng = range(pages[0], min(pages[0] + 6, len(doc.pages) + 1)) if pages else range(130, 160)
     hit = first_match(doc, r"P/E Ratio#?\s+(?:Highest\s+([\d.]+)\s+)?Lowest\s+([\d.]+)\s+Average\s+([\d.]+)", rng) or \
         first_match(doc, r"P/ ?E\b[^0-9]{0,80}?Highest\s+([\d.]+)\s+Lowest\s+([\d.]+)\s+Average\s+([\d.]+)", rng) or \
         first_match(doc, r"P/ ?E\b[^0-9]{0,120}?Highest\s+([\d.]+)\b(?:(?!Average).){0,80}?Lowest\s+([\d.]+)\s+"
-                         r"(?:Average|Industry Composite|Industry Average)\s+([\d.]+)", rng)
+                         r"(?:Average|Industry Composite|Industry Average)\s+([\d.]+)", rng) or \
+        first_match(doc, r"P/ ?E\b[^0-9]{0,160}?Highest\s+(\d+\.\d+)\b(?:(?!Average).){0,80}?Lowest\s+(\d+\.\d+)\b"
+                         r"(?:(?!Average|Highest).){0,80}?(?:Industry )?(?:Average|Composite)\s+(\d+\.\d+)", rng)
     if hit:
         n, m = hit
         src = doc.cite(n, m.group(0), section="Basis for Offer Price – Industry P/E", bbox_needle="Average")
@@ -611,13 +635,15 @@ def basis_for_offer_price(doc: Doc) -> list[ExtractedFieldRecord]:
     blk = first_match(doc, r"Return on Net Worth .{0,1500}?Weighted", rng)
     if blk:
         n, b = blk
-        for rm in re.finditer(r"((?:March 31, |Fiscal |FY ?)(\d{4})\*? (\(?[\d.]+\)?)%? ([123]))(?=\s)", b.group(0)):
-            fy = "FY" + rm.group(2)
-            out.append(rec(f"ronw_reported@{fy}", "RoNW (as reported, certified)", FIN, _num(rm.group(3)), unit="%",
-                           period=fy, raw=rm.group(3), confidence=0.9,
+        for rm in re.finditer(r"((?:March 31, |Fiscal |FY ?)(\d{4})(?:-(\d{2}))?\*? (\(?[\d.]+\)?)%? ([123]))(?=\s)",
+                              b.group(0)):
+            fy = f"FY{int(rm.group(2)) + 1}" if rm.group(3) else "FY" + rm.group(2)  # "FY 2025-26" is fiscal 2026
+            out.append(rec(f"ronw_reported@{fy}", "RoNW (as reported, certified)", FIN, _num(rm.group(4)), unit="%",
+                           period=fy, raw=rm.group(4), confidence=0.9,
                            source=doc.cite(n, rm.group(1), section="Basis for Offer Price – RoNW",
                                            bbox_needle="Return on Net Worth")))
-    hit = first_match(doc, r"Net Asset Value .{0,400}?(As (?:on|at) March 31, (\d{4})) ([\d.,]+)", rng)
+    hit = first_match(doc, r"Net Asset Value .{0,400}?((?:As (?:on|at)|(?:Financial )?Year ended) March 31, (\d{4})) "
+                           r"(\d[\d,]*\.\d{1,2})\b", rng)
     if hit:
         n, m = hit
         out.append(rec("nav_per_share@FY" + m.group(2), "NAV per share", "valuation", _num(m.group(3)),
@@ -910,6 +936,147 @@ def _isolated(doc: Doc, *groups) -> list[ExtractedFieldRecord]:
     return out
 
 
+_PCT = r"(\d{1,2}(?:\.\d{1,2})?)\s?%"
+
+
+def _issue_structure_split(doc: Doc) -> list[ExtractedFieldRecord]:
+    """QIB / NII / Retail-or-Individual shares of the net issue from the Issue (Offer) Structure table. Each figure is
+    read from its own column wording; the retail column without its own wording is taken only as the next
+    "Not less than X% of the Net Issue" after the NII column on the same page (the order SEBI's table format fixes)."""
+    start = next((n for n in range(40, len(doc.pages) + 1)
+                  if re.match(r"\s*(?:\d{1,4}\s+)?(?:SECTION [IVX]+\s*[-–]\s*)?(?:ISSUE|OFFER) STRUCTURE\b",
+                              doc.page(n).norm())), None)
+    if start is None:
+        return []
+    out: list[ExtractedFieldRecord] = []
+    for n in (start, start + 1):
+        if n > len(doc.pages) or out:
+            break
+        t = doc.page(n).norm()
+        q = re.search(rf"Not more than {_PCT} of the Net (?:Issue|Offer) (?:shall be |being )?(?:available for )?"
+                      r"allocat\w* to QIB", t)
+        nii = re.search(rf"Not less than {_PCT} of the Net (?:Issue|Offer) or the (?:Net )?(?:Issue|Offer) less allocation "
+                        r"to QIB(?:s| Bidders)? and (?:Retail|Individual)", t)
+        rii = re.search(rf"Not less than {_PCT} of the Net (?:Issue|Offer) or the (?:Net )?(?:Issue|Offer) less allocation "
+                        r"to QIB(?:s| Bidders)? and Non-?\s?Institutional", t)
+        if nii and not rii:
+            rii = re.compile(r"Not less (?:than )?(\d{1,2}(?:\.\d{1,2})?)\s?% (?:than )?of the Net (?:Issue|Offer)").search(
+                t, nii.end(), nii.end() + 1500)
+        for fid, name, m in (("qib_portion_pct", "QIB portion of net offer", q),
+                             ("nii_portion_pct", "NII portion of net offer", nii),
+                             ("rii_portion_pct", "Retail portion of net offer", rii)):
+            if m:
+                out.append(rec(fid, name, "issue", _num(m.group(1)), unit="%", raw=m.group(1),
+                               critical=fid == "qib_portion_pct", confidence=0.9,
+                               source=doc.cite(n, m.group(0), section="Issue Structure")))
+    return out
+
+
+_NOT_BRLM = re.compile(r"^(?:BSE|National Stock Exchange|Securities and Exchange Board|Metropolitan Stock Exchange)\b"
+                       r"|Stock Exchange|Depository|Registrar of Companies", re.I)
+
+
+def _brlm_table(doc: Doc) -> list[ExtractedFieldRecord]:
+    """BRLM names from the cover table between its own header and the registrar's (the table may cross a page break:
+    the end of one page is read with the top of the next). Names are all-caps or title-case "... Limited"; an exchange,
+    depository or SEBI is never a BRLM."""
+    for n in range(1, 4):
+        if n > len(doc.pages):
+            break
+        t = doc.page(n).norm() + (" " + doc.page(n + 1).norm() if n + 1 <= len(doc.pages) else "")
+        m = re.search(r"(?:NAME OF (?:THE )?|DETAILS OF (?:THE )?)BOOK RUNNING LEAD MANAGERS?\b(.{0,500}?)"
+                      r"(?:NAME OF (?:THE )?REGISTRAR|DETAILS OF (?:THE )?REGISTRAR)", t, re.I)
+        if not m:
+            continue
+        seg = re.sub(r"\((?:formerly|previously) known as [^)]*\)", " ", m.group(1))
+        names = re.findall(r"\b([A-Z][A-Z&.]*(?: (?:&|[A-Z][A-Z&.]*)){0,5} LIMITED)\b", seg) + \
+            re.findall(r"\b((?:[A-Z]{2,4}|[A-Z][a-z&.]*)(?: (?:&|[A-Z]{2,4}|[A-Z][a-z&.]*)){0,5} Limited)\b", seg)
+        # table header words run into the first name ("... Telephone Equirus Capital Limited"): strip, never keep
+        names = [re.sub(r"^(?:(?:NAME|LOGO|CONTACT|PERSONS?|DETAILS|TELEPHONE|TEL|EMAIL|E-MAIL|AND)\s+)+", "", x, flags=re.I)
+                 for x in names]
+        names = [x for x in dict.fromkeys(names) if x and _distinctive(x) and not _NOT_BRLM.search(x)]
+        names = sorted(names, key=seg.find)
+        if not names:
+            continue
+        page = n if names[0] in doc.page(n).norm() else n + 1
+        return [rec("brlms", "Book running lead managers", "issue", "; ".join(names), raw=names[0],
+                    source=doc.cite(page, names[0], section="Cover page – BRLMs"), critical=True, confidence=0.88)]
+    return []
+
+
+def _isolated_post(doc: Doc, out: list[ExtractedFieldRecord], *checks) -> list[ExtractedFieldRecord]:
+    """Cross-checks over the extracted records; a failure is recorded and the records are kept unchanged."""
+    for c in checks:
+        try:
+            out = c(doc, out)
+        except Exception as e:  # noqa: BLE001
+            doc.errors.append(f"{c.__name__}: {type(e).__name__}: {e}")
+    return out
+
+
+_ADJUSTED = re.compile(r"adjust(?:ed|ing) (?:for|to reflect)\b[^.]{0,60}\b(?:bonus|split|sub-?division|changes? in capital)"
+                       r"|after adjusting for (?:the )?bonus|post[- ]bonus", re.I)
+
+
+def basis_eps(doc: Doc) -> tuple[dict[str, tuple[Decimal, Decimal, str, int]], bool]:
+    """EPS by fiscal year from the Basis for Issue/Offer Price weighted-average table: {FY: (basic, diluted, row, page)},
+    and whether that section states the EPS is adjusted for a bonus / split / changes in capital."""
+    sec = doc.sections.pages("basis_price")
+    pages = sec or doc.find_pages(r"BASIS (?:FOR|OF) (?:THE )?(?:OFFER|ISSUE) PRICE", flags=0, start=60, end=260)
+    if not pages:
+        return {}, False
+    rng = range(pages[0], min(pages[0] + 4, len(doc.pages) + 1))
+    # to the weighted-average figure itself: a "Weighted Average EPS:" caption can precede the rows
+    blk = first_match(doc, r"Earnings? per (?:Equity )?Share.{0,1800}?Weighted Average(?: EPS)?:?\s*\(?\d+\.\d", rng)
+    if not blk:
+        return {}, False
+    n, b = blk
+    found: dict[str, tuple[Decimal, Decimal, str, int]] = {}
+    row = (r"((?:March 31, |Fiscal |FY ?|Financial Year ended March 31, )(\d{4})(?:-(\d{2}))?\*? "
+           r"(\(?\d+\.\d{1,2}\)?)(?: (\(?\d+\.\d{1,2}\)?))? ([123]))(?=\s|$)")
+    for m in re.finditer(row, b.group(0)):
+        y = int(m.group(2)) + 1 if m.group(3) else int(m.group(2))  # "FY 2025-26" is fiscal 2026
+        basic = _num(m.group(4))
+        found.setdefault(f"FY{y}", (basic, _num(m.group(5)) if m.group(5) else basic, m.group(1), n))
+    text = " ".join(doc.page(p).norm() for p in rng)
+    return found, bool(_ADJUSTED.search(text))
+
+
+def _eps_cross_check(doc: Doc, out: list[ExtractedFieldRecord]) -> list[ExtractedFieldRecord]:
+    """Statement EPS against the Basis for Issue Price EPS for the same fiscal year. Where they differ, the RHP prints
+    two figures and the field is a CONFLICT with no value committed (default), both cited for the reviewer. With
+    TATHYA_EPS_TWO_BASES=prefer_adjusted, a Basis that says its EPS is adjusted for a bonus/split supplies the value,
+    held for review. Never silently one or the other."""
+    basis, adjusted = basis_eps(doc)
+    if not basis:
+        return out
+    res: list[ExtractedFieldRecord] = []
+    for r in out:
+        base, _, per = r.field_id.partition("@")
+        if base not in ("eps_basic", "eps_diluted") or per not in basis or r.value is None:
+            res.append(r)
+            continue
+        b_basic, b_dil, row, n = basis[per]
+        want = b_basic if base == "eps_basic" else b_dil
+        if Decimal(str(r.value)) == want:
+            res.append(r)
+            continue
+        printed = f"statement p.{r.source.page if r.source else '?'} prints {r.value}; Basis for Issue Price p.{n} prints {want}"
+        if adjusted and os.environ.get("TATHYA_EPS_TWO_BASES", "conflict") == "prefer_adjusted":
+            res.append(rec(r.field_id, r.field_name, r.group, want, unit=r.unit, period=r.period, raw=str(want),
+                           critical=r.criticality == "critical", confidence=0.8,
+                           source=doc.cite(n, row, section="Basis for Issue Price – EPS (adjusted)"),
+                           note=f"two EPS figures: {printed}; the Basis states its EPS is adjusted for bonus/changes in "
+                                "capital, so the comparable figure is used: reviewer to confirm"))
+            res[-1].agreement = "held_for_review"
+        else:
+            r.value, r.validation_status, r.agreement = None, ValidationStatus.CONFLICT, "intra_document_conflict"
+            r.note = (f"CONFLICT: {printed}" + ("; the Basis states its EPS is adjusted for bonus/changes in capital"
+                                                if adjusted else "") + "; no value is committed: reviewer to choose")
+            res.append(r)
+    return res
+
+
 _MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june", "july", "august",
                                         "september", "october", "november", "december"), 1)}
 _NUM_WORDS = {"three": 3, "six": 6, "nine": 9}
@@ -981,8 +1148,9 @@ def business_kpis(doc: Doc) -> list[ExtractedFieldRecord]:
 def extract_document(doc: Doc) -> list[ExtractedFieldRecord]:
     kind = doc.record.doc_type
     if kind == "rhp":
-        return _isolated(doc, financials, issue_and_capital, basis_for_offer_price, objects_and_profile, credit_rating,
-                         business_kpis)
+        out = _isolated(doc, financials, issue_and_capital, basis_for_offer_price, objects_and_profile, credit_rating,
+                        business_kpis)
+        return _isolated_post(doc, out, _eps_cross_check)
     if kind in ("prospectus", "price_band_ad"):
         return prospectus_pricing(doc)
     if kind == "anchor_filing":

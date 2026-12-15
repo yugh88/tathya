@@ -80,7 +80,9 @@
   "tmc",
   "icel_scan",
   "aj_packaging_sme",
-  "shreyas_fabtech_sme"
+  "shreyas_fabtech_sme",
+  "mehta_hitech",
+  "govindah_nutrition_sme"
  ],
  "pending": "3+ more SME RHPs to be added by the user (NSE blocks automated download); they go to dev unless stated.",
  "addenda": [
@@ -177,8 +179,18 @@
   "folder": "data/corpus/heldout_v3",
   "created_on": "2026-12-15",
   "procedure": "Brief 2.3: two RHPs never seen by the project (sha256 checked against every deal and corpus file), at least one SME, gold-labelled from the pages before any engine run. Mainboard: random.Random(20261215).choice over the 8 SEBI 'RHP' filings of 28 Nov-15 Dec 2026 not already in the corpus, sorted case-insensitively (Anjali LabTech, APPL Containers, Carlsberg India, Hotel Polo Towers, Integris Medtech, Mehta Hitech Industries, Oravel Stays, UJIN Pharma) -> Mehta Hitech Industries. SME: the only book-built SME RHP on the BSE SME RHP page on 15 Dec 2026 not already used (Paptech is held-out v2; Meta Tech Ventures is a fixed-price prospectus) -> Govindah Nutrition. Fixed before either PDF was opened; do not edit.",
-  "status": "SCORED ONCE on 2026-12-15 (eval/heldout_v3_log.json); now seen. LOCKED. Gold is labelled from the pages only (TATHYA_HELDOUT_V3=label); the extractor is not run on these PDFs and its output is not looked at until the one final scoring (TATHYA_HELDOUT_V3=final, eval/heldout_v3_log.json) on committed code.",
-  "deals": {
+  "status": "SCORED ONCE on 2026-12-15 (eval/heldout_v3_log.json) and now SEEN: moved to dev for the SME fix (as v1 was). Its unseen result stays in the report as 'held-out v3 (scored once, now dev)'.",
+  "checked_on": "2026-12-15, by sha256 only (content not opened) against every deal and corpus PDF",
+  "labelled": {
+   "on": "2026-12-15",
+   "by": "Claude Code from the page text only (pymupdf text, no extractor run); every quote checked by code to occur verbatim on its page; human verification pending",
+   "frozen_gold_sha256": {
+    "mehta_hitech": "a34d64296dc4d96ccc265d013d9d9c6b238bd2a90841eb0b50f7257b1d2a785d",
+    "govindah_nutrition_sme": "11e7f81fc154cf67701b8c26e69d49494e3420ad12157adb8f0d123d5df4759e"
+   },
+   "note": "107 fields each, same schema as v2. Govindah: EPS FY2025/FY2024 labelled bonus-adjusted (Basis for Issue Price) where the summary P&L prints unadjusted values; QIB/NII/Individual split labelled as printed in the Issue Structure, which conflicts with the Capital Structure page (noted in gold.json)."
+  },
+  "deals_scored": {
    "mehta_hitech": {
     "pdf": "mehta_hitech_RHP.pdf",
     "board": "mainboard",
@@ -192,15 +204,10 @@
     "source": "https://www.bseindia.com/downloads/ipo/RHP&GID_101220262131.zip (RHP&GID/RHP.pdf)"
    }
   },
-  "checked_on": "2026-12-15, by sha256 only (content not opened) against every deal and corpus PDF",
-  "labelled": {
-   "on": "2026-12-15",
-   "by": "Claude Code from the page text only (pymupdf text, no extractor run); every quote checked by code to occur verbatim on its page; human verification pending",
-   "frozen_gold_sha256": {
-    "mehta_hitech": "a34d64296dc4d96ccc265d013d9d9c6b238bd2a90841eb0b50f7257b1d2a785d",
-    "govindah_nutrition_sme": "11e7f81fc154cf67701b8c26e69d49494e3420ad12157adb8f0d123d5df4759e"
-   },
-   "note": "107 fields each, same schema as v2. Govindah: EPS FY2025/FY2024 labelled bonus-adjusted (Basis for Issue Price) where the summary P&L prints unadjusted values; QIB/NII/Individual split labelled as printed in the Issue Structure, which conflicts with the Capital Structure page (noted in gold.json)."
-  }
- }
+  "deals": {}
+ },
+ "heldout_v3_seen": [
+  "mehta_hitech",
+  "govindah_nutrition_sme"
+ ]
 }

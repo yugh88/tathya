@@ -24,10 +24,15 @@ from tathya.models import ExceptionRecord, ExceptionType, ExtractedFieldRecord, 
 from tathya.validate.hierarchy import effective_rank, on_conflict
 from tathya.validate.hierarchy import version as hierarchy_version
 
+# an extractor that found the document contradicting itself sets one of these: the citation is still checked, but a
+# verified citation does not upgrade the record (the reviewer decides between the printed figures)
+HELD = ("intra_document_conflict", "held_for_review")
+
 
 def verify_citation(rec: ExtractedFieldRecord, doc: Doc) -> ExtractedFieldRecord:
     if rec.source is None or rec.source.page is None:
         return rec
+    held = rec.validation_status if rec.agreement in HELD else None
     page_txt = doc.page(rec.source.page).norm()
     snip = normalise(rec.source.snippet)
     exact = snip in page_txt
@@ -49,6 +54,8 @@ def verify_citation(rec: ExtractedFieldRecord, doc: Doc) -> ExtractedFieldRecord
         rec.note = (rec.note + f" | citation REJECTED (match {score:.0f}, value_in_snippet={value_in_snip})").strip(" |")
     if rec.validation_status != ValidationStatus.REJECTED:
         verify_units(rec, doc)
+        if held is not None:
+            rec.validation_status = held
     return rec
 
 
