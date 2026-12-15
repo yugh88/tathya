@@ -17,7 +17,9 @@ internal:
   synthetic_file: inputs/synthetic/internal_data_SYNTHETIC.xlsx
 templates:
   ipo_working: templates/ipo_working_template.xlsx   # replace with organiser sample to adopt its layout
-  ic_note: templates/ic_note_template.docx
+  ic_note:                  # chosen by the deal's board (read from the RHP cover when not configured)
+    mainboard: templates/ic_note_template.docx
+    sme: templates/ic_note_template_sme.docx
 retrieval:
   # page locator for the model gap fill: BM25 fused with the fine-tuned bge-small (int8 ONNX, CPU). 3-fold CV by RHP
   # on dev: recall@1 0.824 vs BM25 0.740, @3 0.955 vs 0.939 (eval/retrieval_finetune.json). "none" = BM25 only.

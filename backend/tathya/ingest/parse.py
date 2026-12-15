@@ -48,14 +48,20 @@ class Page:
 def normalise(s: str) -> str:
     s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
     s = s.replace("ﬁ", "fi").replace("ﬂ", "fl").replace("\xa0", " ").replace("−", "-")
+    s = s.replace("\u2010", "-").replace("\u2011", "-").replace("\u2012", "-")  # Unicode hyphens ("Long‐Term")
     return re.sub(r"\s+", " ", s).strip()
 
 
 def _folio(text: str) -> str | None:
-    for ln in text.splitlines()[:3]:
-        ln = ln.strip()
+    """The printed page number: a bare number in the first lines, or an SME header/footer "Page 83 of 480"."""
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    for ln in lines[:3]:
         if re.fullmatch(r"\d{1,4}", ln):
             return ln
+    for ln in lines[:3] + lines[-3:]:
+        m = re.fullmatch(r"Page\s+(\d{1,4})\s+of\s+\d{1,4}", ln, re.I)
+        if m:
+            return m.group(1)
     return None
 
 
@@ -108,7 +114,9 @@ def parse_pdf(path: str | pathlib.Path, cache_dir: str | pathlib.Path | None = N
         cache = pathlib.Path(cache_dir) / f"{sha256}.pages.json"
         if cache.exists():
             raw = json.loads(cache.read_text())
-            return [Page(**{**p, "words": [Word(**w) for w in p["words"]]}) for p in raw]
+            # the folio is re-read from the cached text, so a better folio rule applies without re-parsing
+            return [Page(**{**p, "printed_folio": _folio(p["text"]) or p.get("printed_folio"),
+                            "words": [Word(**w) for w in p["words"]]}) for p in raw]
     doc = pymupdf.open(path)
     pages: list[Page] = []
     for i, pg in enumerate(doc):

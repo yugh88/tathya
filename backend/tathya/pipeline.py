@@ -89,6 +89,30 @@ class RunResult:
     origin: str = "pipeline"  # "pipeline" (reference deal) or "analysis" (an RHP uploaded in the app)
 
 
+def _board_check(cfg: dict[str, Any], doc: Any, book: ExceptionBook, audit: Any) -> None:
+    """Detect the board from the RHP cover pages. With no board configured (or "auto") the detected one is used; a
+    configured board that disagrees is kept and raised to the reviewer, never silently switched."""
+    from tathya.ingest.dealpack import SME_MARKERS
+    text = " ".join(doc.page(n).norm() for n in range(1, min(4, len(doc.pages)) + 1))
+    low = text.lower()
+    mark = next((m for m in SME_MARKERS if m in low), None)
+    detected = "sme" if mark else "mainboard"
+    i = low.find(mark) if mark else -1
+    evidence = (f"'{text[max(0, i - 40): i + len(mark) + 40].strip()}' on the RHP cover pages" if mark
+                else "no SME platform named on the RHP cover pages")
+    deal = cfg.setdefault("deal", {})
+    configured = deal.get("board")
+    deal["board_detected"], deal["board_evidence"] = detected, evidence
+    if configured in (None, "", "auto"):
+        deal["board"] = detected
+        audit.append(actor="system:pipeline", action="board_detected", subject=deal.get("id", "deal"),
+                     after={"board": detected}, reason=evidence, version=1)
+    elif configured != detected:
+        book.add(ExceptionType.CONFLICT, Severity.HIGH, "deal.board",
+                 f"Deal is configured as {configured} but the RHP reads as {detected} ({evidence}); the configured "
+                 f"board is used: reviewer to confirm (templates and policy rules differ by board)")
+
+
 def _load_config() -> dict[str, Any]:
     return yaml.safe_load((ROOT / "config" / "tathya.yaml").read_text())
 
@@ -348,6 +372,8 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
         step("parse", d.filename)
         pages = parse_pdf(path, var / "cache", d.sha256, ocr=True)
         doc = Doc(d, pages, str(path))
+        if d.doc_type == "rhp":  # mainboard or SME from the platform the RHP cover names (brief 2.2)
+            _board_check(cfg, doc, book, audit)
         if d.doc_type in ("rhp", "prospectus"):
             step("locate", d.filename)
             sections[d.doc_id] = {k: list(v) for k, v in doc.sections.ranges.items()}  # built once, reused by extractors

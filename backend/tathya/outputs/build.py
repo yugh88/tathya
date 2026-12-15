@@ -464,19 +464,27 @@ def build_working(ctx: Ctx, out: pathlib.Path) -> dict:
         checks.append(("promoter_ofs_shares", "Promoter OFS shares", f"Shareholding!B{r}", 1))
         srow["ofs_sum"] = f"B{r}"
         r += 1
+    # each derived row only when every input it needs was found (an SME RHP may not print them all): a missing input
+    # leaves the row out, it never breaks the workbook
+    if "ofs_sum" in srow and "promoter_group_pre_shares" in srow:
         sh.cell(row=r, column=1, value="Promoter & group – post-offer")
         sh.cell(row=r, column=2, value=f"={srow['promoter_group_pre_shares']}-{srow['ofs_sum']}").number_format = "#,##0"
         srow["prom_post"] = f"B{r}"
         checks.append(("promoter_post_shares", "Promoter post shares", f"Shareholding!B{r}", 1))
         r += 1
+    if "prom_post" in srow and "post_offer_shares" in srow:
         sh.cell(row=r, column=1, value="Promoter & group – post-offer %")
         sh.cell(row=r, column=2, value=f"={srow['prom_post']}/{srow['post_offer_shares']}*100").number_format = PCT
         checks.append(("promoter_post_pct", "Promoter post %", f"Shareholding!B{r}", 1))
         r += 1
+    if {"prom_post", "post_offer_shares", "employee_trust_shares"} <= set(srow):
         sh.cell(row=r, column=1, value="Public free float – post-offer %")
         sh.cell(row=r, column=2, value=f"=({srow['post_offer_shares']}-{srow['prom_post']}-{srow['employee_trust_shares']})/{srow['post_offer_shares']}*100").number_format = PCT
         checks.append(("free_float_post_pct", "Free float post %", f"Shareholding!B{r}", 1))
         r += 1
+    missing = [x for x in ("promoter_group_pre_shares", "post_offer_shares") if x not in srow]
+    if missing:
+        sh.cell(row=r + 1, column=1, value="NOT FOUND: " + ", ".join(missing) + " – post-offer holding rows left out")
 
     # ---------------- Anchor
     an = wb.create_sheet("Anchor")
@@ -677,6 +685,19 @@ PS_CATEGORY = {"missing_field": "Missing fields", "conflicting_values": "Conflic
 
 
 # ===================================================================== IC Note
+def _sme_lines(ctx, f, md, sh) -> list[str]:
+    """SME IPO specifics (brief 2.2): platform, market maker reservation, minimum application at the upper band."""
+    deal = ctx.run["config"].get("deal") or {}
+    if deal.get("board") != "sme":
+        return []
+    parts = [f"SME IPO: listing on {f('listing_exchanges') or 'the SME platform (name NOT FOUND)'}"]
+    if f("market_maker_shares") is not None:
+        parts.append(f"market maker reservation {sh(f('market_maker_shares'))} shares")
+    if (ctx.m("lot_value_high") or {}).get("result") is not None:
+        parts.append(f"minimum application one lot = {md('lot_value_high')} at the upper band")
+    return ["; ".join(parts) + f". Board read from the RHP: {deal.get('board_evidence', 'configured')}."]
+
+
 def _business_lines(f, md, fys, stub, per, cr) -> list[str]:
     """Business analysis from facts the RHP states (customer concentration, exports, order book): printed only when
     the facts exist, every figure from a cited fact or a computed metric (brief 5.2)."""
@@ -800,7 +821,7 @@ def _sections(ctx: Ctx) -> list[dict]:
               "calcs": [M("ofs_pct", "OFS share of offer"), M("fresh_proceeds_high", "Fresh proceeds to company @ cap"),
                         M("lot_value_high", "Minimum application @ cap"), M("promoter_post_pct", "Promoter & group post-offer"),
                         M("free_float_post_pct", "Public free float post-offer")],
-              "narrative": [f"The offer is {md('ofs_pct')} offer for sale, so the company receives {md('fresh_proceeds_high')} of the proceeds; "
+              "narrative": _sme_lines(ctx, f, md, sh) + [f"The offer is {md('ofs_pct')} offer for sale, so the company receives {md('fresh_proceeds_high')} of the proceeds; "
                             f"selling shareholders receive the issue amount. Promoter & group holding moves from {f('promoter_group_pre_pct')}% "
                             f"to {md('promoter_post_pct')} after the offer; public free float is {md('free_float_post_pct')}."]})
 
@@ -997,7 +1018,9 @@ def build_ic_note(ctx: Ctx, out: pathlib.Path, template: pathlib.Path | None) ->
     run = ctx.run
     pol = run["policy"]
     S = _sections(ctx)
-    h = doc.add_heading(f"Investment Committee Note – {ctx.val('company_name') or ''} IPO", level=0)
+    board = (run["config"].get("deal") or {}).get("board", "mainboard")
+    h = doc.add_heading(f"Investment Committee Note – {ctx.val('company_name') or ''} "
+                        f"{'SME IPO' if board == 'sme' else 'IPO'}", level=0)
     h.alignment = 0
     p = doc.add_paragraph()
     p.add_run("DRAFT · Prototype – not an official AU Bank product · ").italic = True
@@ -1255,7 +1278,9 @@ def build_all(run_path: pathlib.Path | None = None, outdir: pathlib.Path | None 
     cfg = _cfg()
     outdir = outdir or var / "outputs" / run["run_id"]
     deal = run["config"].get("deal", {}).get("id", "DEAL")
-    tpl = ROOT / cfg.get("templates", {}).get("ic_note", "templates/ic_note_template.docx")
+    board = (run["config"].get("deal") or {}).get("board", "mainboard")
+    t_ic = cfg.get("templates", {}).get("ic_note", "templates/ic_note_template.docx")
+    tpl = ROOT / (t_ic.get(board) or t_ic.get("mainboard") if isinstance(t_ic, dict) else t_ic)  # per-board (brief 2.2)
     res: dict[str, Any] = {"run_id": run["run_id"], "outdir": str(outdir)}
     res["working"] = build_working(ctx, outdir / f"IPO_Working_{deal}.xlsx")
     comp = build_ic_note(ctx, outdir / f"IC_Note_{deal}.docx", tpl)

@@ -176,8 +176,12 @@ def _generic_statement_page(doc: Doc, kind: str) -> tuple[int, int] | None:
     may sit anywhere on the page: SME RHPs start a statement directly under the end of the previous one."""
     rx = re.compile(GENERIC_HEADING[kind], re.I)
     for pno in doc.sections.pages("summary_financials")[:12]:
-        for i, line in enumerate(doc.page(pno).lines):
+        lines = doc.page(pno).lines
+        for i, line in enumerate(lines):
             if _is_heading(line, rx):
+                return pno, i
+            # a heading wrapped over two lines ("... STATEMENT OF ASSETS &" / "LIABILITIES")
+            if i + 1 < len(lines) and len(lines[i + 1].strip()) <= 40 and _is_heading(line + " " + lines[i + 1], rx):
                 return pno, i
     return None
 
@@ -259,13 +263,84 @@ def _statement(doc: Doc, heading_rx: str, rows, *, unit_map, end_page: int = 140
     return out
 
 
+def _gaap_rows(kind: str) -> list[tuple]:
+    """Indian GAAP label aliases from config/gaap_map.yaml, tried after the Ind AS labels (brief 2.1)."""
+    import pathlib
+
+    import yaml
+    p = pathlib.Path(__file__).resolve().parents[3] / "config" / "gaap_map.yaml"
+    if not p.exists():
+        return []
+    names = {r[0]: r[1] for r in PL_ROWS + BS_ROWS}
+    names["total_equity_liabilities"] = "Total equity and liabilities"
+    return [(e["field"], names.get(e["field"], e["field"]), e["label"], e["field"] in CRITICAL_FIN, 1)
+            for e in (yaml.safe_load(p.read_text()) or {}).get(kind, [])]
+
+
+CRITICAL_FIN = {r[0] for r in PL_ROWS + BS_ROWS if r[3]}
+
 def financials(doc: Doc) -> list[ExtractedFieldRecord]:
-    out = _statement(doc, r"Summary of restated (consolidated )?statement of profit and loss", PL_ROWS, unit_map="pl")
-    out += _statement(doc, r"Summary of restated (consolidated )?statement of assets and liabilities", BS_ROWS,
-                      unit_map="bs")
+    out = _statement(doc, r"Summary of restated (consolidated )?statement of profit and loss", PL_ROWS + _gaap_rows("pl"),
+                     unit_map="pl")
+    out += _statement(doc, r"Summary of restated (consolidated )?statement of assets and liabilities",
+                      BS_ROWS + _gaap_rows("bs"), unit_map="bs")
+    if not any(r.field_id.startswith("total_equity@") for r in out):
+        out += _equity_subtotal(doc, out)
     out += _statement(doc, r"Summary of restated (consolidated )?statements? of cash flows?", CF_ROWS, unit_map="pl",
                       generic_ok=False)
     return out
+
+
+def _equity_subtotal(doc: Doc, out: list[ExtractedFieldRecord]) -> list[ExtractedFieldRecord]:
+    """Indian GAAP balance sheets print Shareholders' funds as an unlabelled subtotal under Share capital and Reserves
+    and surplus. Read it only when, in every period column, it equals Share capital + Reserves (checked in code); the
+    citation is the printed rows themselves."""
+    import pathlib
+
+    import yaml
+    cfg = (yaml.safe_load((pathlib.Path(__file__).resolve().parents[3] / "config" / "gaap_map.yaml").read_text())
+           or {}).get("equity_subtotal")
+    anchor = next((r for r in out if r.field_id.split("@")[0] in ("cash", "inventories", "trade_receivables",
+                                                                  "lt_borrowings", "st_borrowings", "total_assets")
+                   and r.source and r.raw_text), None)
+    if not cfg or anchor is None:
+        return []
+    fam = anchor.field_id.split("@")[0]
+    pers = [r.period for r in out if r.field_id.split("@")[0] == fam]
+    n, p = len(pers), anchor.source.page
+    try:
+        factor = anchor.value / parse_number(anchor.raw_text).value
+    except (ArithmeticError, ValueError, TypeError):
+        return []
+    pg = doc.page(p)
+    nc = has_note_column(pg.text)
+    sc, rs = table_row(pg, cfg["share_capital"], n, note_col=nc), table_row(pg, cfg["reserves"], n, note_col=nc)
+    if not sc or not rs:
+        return []
+    t, snip = pg.norm(), normalise(rs[1])
+    k = t.find(snip)
+    if k < 0:
+        return []
+    num = r"(\(?-?[\d,]+\.\d{1,2}\)?)"
+    m = re.match(r"\s*" + r"\s+".join([num] * n), t[k + len(snip):])
+    if not m:
+        return []
+    subs = [parse_number(x) for x in m.groups()]
+    if any(a.value + b.value != c.value for a, b, c in zip(sc[0], rs[0], subs, strict=False)):
+        return []
+    snippet = t[k: k + len(snip) + m.end()].strip()
+    src = doc.cite(p, snippet, section="Shareholders' funds (subtotal)", bbox_needle=rs[2][:30])
+    res = []
+    for per, c in zip(pers, subs, strict=False):
+        r = rec(f"total_equity@{per}", "Total equity (net worth per statement)", FIN, c.value * factor, unit="INR",
+                period=per, raw=c.raw, source=src, critical=True, confidence=0.9,
+                note="unlabelled Shareholders' funds subtotal; equals Share capital + Reserves and surplus "
+                     "(checked in code)")
+        r.unit_declared = anchor.unit_declared
+        res.append(r)
+    return res
+
+
 
 
 def _num(s: str) -> Decimal:
@@ -287,20 +362,27 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
         out.append(rec(fid, name, group, val, unit=unit, period=period, raw=raw, critical=critical,
                        source=doc.cite(n, m.group(snippet_grp), section=section), confidence=0.93))
 
-    add("company_name", "Issuer name", G, r"(?:100% Book Built Offer )?([A-Z][A-Z&.' ]+ (?:\(?INDIA\)? )?LIMITED) "
-        r"(?:\((?:formerly|previously) known as [^)]{3,120}\) )?CORPORATE IDENTITY", pages=[1], section="Cover page")
+    add("company_name", "Issuer name", G, r"(?:100% Book Buil(?:t|ding) (?:Offer|Issue) )?([A-Z][A-Z&.' ]+ (?:\(?INDIA\)? )?LIMITED) "
+        r"(?:\(\W?(?:formerly|previously) known as [^)]{3,120}\) )?(?:CORPORATE IDENTI(?:TY|FICATION)|CIN\b)",
+        pages=[1], section="Cover page")
     if not any(r.field_id == "company_name" for r in out):  # name followed by the office block instead of the CIN
         add("company_name", "Issuer name", G, r"(?-i:(?:Book Built (?:Offer|Issue) )?([A-Z][A-Z&.']+(?: [A-Z&.'()]+)* LIMITED)) "
             r"(?:\((?:formerly|previously) known as [^)]{3,120}\) )?(?:REGISTERED|CORPORATE IDENTITY|CIN\b)",
             pages=[1], section="Cover page")
-    add("cin", "Corporate Identity Number", G, r"CORPORATE IDENTITY NUMBER:\s*([LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6})",
+    add("cin", "Corporate Identity Number", G,
+        # an IPO issuer is a public company: its CIN carries PLC (or GOI / SGC for government companies); a cover
+        # also prints the BRLM's and registrar's CINs, which OCR may read first
+        r"(?:CORPORATE IDENTI(?:TY|FICATION) NUMBER|\bCIN)\s*:?\s*([LU]\d{5}[A-Z]{2}\d{4}(?:PLC|GOI|SGC)\d{6})",
         pages=[1], section="Cover page")
     add("promoters", "Promoters", G, r"(?:OUR PROMOTERS?|(?:THE )?PROMOTERS? OF OUR COMPANY)(?::| IS| ARE)?\s*(.+?)\s+DETAILS OF (?:THE )?(?:OFFER|ISSUE)",
         pages=[1], section="Cover page")
+    if not any(r.field_id == "promoters" for r in out):  # SME: "NAME OF PROMOTER(S) OF THE COMPANY ..."
+        add("promoters", "Promoters", G, r"NAME OF (?:THE )?PROMOTERS?(?:\(S\))? OF (?:THE|OUR) COMPANY:?\s*(.+?)\s+"
+                                         r"DETAILS OF (?:THE )?(?:OFFER|ISSUE)", pages=[1], section="Cover page")
     if not any(r.field_id == "promoters" for r in out):  # professionally managed issuers state there is no promoter
         add("promoters", "Promoters", G, r"((?:OUR COMPANY IS A PROFESSIONALLY MANAGED COMPANY AND )?(?:OUR COMPANY )?"
                                          r"DOES NOT HAVE AN? IDENTIFIABLE PROMOTERS?)", pages=[1], section="Cover page")
-    add("issue_type", "Issue type", "issue", r"(100% Book Built (?:Offer|Issue))", pages=[1], section="Cover page")
+    add("issue_type", "Issue type", "issue", r"(100% Book Buil(?:t|ding) (?:Offer|Issue))", pages=[1], section="Cover page")
     add("face_value", "Face value per share", "issue", r"face value (?:of )?₹\s?(\d+(?:\.\d+)?)(?:/-)? each", conv=_num,
         unit="INR/share", pages=[1], section="Cover page")
     add("ofs_shares", "Offer for sale (shares)", "issue",
@@ -442,6 +524,10 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
     add("listing_exchanges", "Proposed listing", "issue",
         r"proposed to be listed on (?:the Stock Exchanges,? being )?(BSE Limited .{0,20}?and National Stock Exchange of India Limited|BSE and NSE|NSE and BSE)",
         critical=False, pages=range(1, 6))
+    if not any(r.field_id == "listing_exchanges" for r in out):  # SME platforms
+        add("listing_exchanges", "Proposed listing", "issue",
+            r"proposed to be listed on the ((?:SME|Emerge) Platform of (?:the )?National Stock Exchange of India(?: Limited)?"
+            r"|SME Platform of BSE(?: Limited)?|BSE SME(?: Platform)?)", critical=False, pages=range(1, 6))
     hit = first_match(doc, r"BOOK RUNNING LEAD MANAGERS NAMES? AND LOGOS?.+?REGISTRAR TO THE OFFER", range(1, 6))
     if hit:
         n, m = hit
@@ -476,6 +562,10 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
         r"BID ?/ ?(?:OFFER|ISSUE) OPEN(?:S|ING DATE)? ON\*?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=True)
     add("bid_close_date", "Bid/offer closing date", "issue",
         r"BID ?/ ?(?:OFFER|ISSUE) CLOS(?:ES|ING DATE)? ON(?:\(\d\))?\*?\s*:?\s*(\w+day,? \w+ \d{1,2},? \d{4})", critical=True)
+    # SME: the market maker's reserved portion, from its glossary definition only
+    add("market_maker_shares", "Market maker reservation (shares)", "issue",
+        r"Market Maker Reservation Portion\W{0,3} The [Rr]eserved [Pp]ortion of (?:up to )?([\d,]+) Equity Shares",
+        conv=_num, unit="shares", critical=False, section="Definitions and abbreviations")
     # indicative timetable ("Offer Procedure"/"Terms of the Offer") and the anchor lock-in ("Capital Structure"):
     # the inputs to the anchor lock-in expiry dates
     add("allotment_date_indicative", "Finalisation of Basis of Allotment (indicative)", "issue",
@@ -625,6 +715,8 @@ def objects_and_profile(doc: Doc) -> list[ExtractedFieldRecord]:
         for pno in range(start, min(start + 4, len(doc.pages) + 1)):
             t = doc.page(pno).norm()
             m = re.search(r"\b(?:Overview|OVERVIEW) ([A-Z].{60,}?\.(?: [A-Z][^.]{30,}?\.){1,2})", t)
+            if m and re.match(r"Our Company was (?:originally )?incorporated", m.group(1)):
+                m = None  # the incorporation history, not what the business does: leave it to the reviewer
             if m:
                 out.append(rec("business_summary", "Business summary", "issuer", m.group(1), raw=m.group(1),
                                confidence=0.85, source=doc.cite(pno, m.group(1), section="Our Business – Overview",

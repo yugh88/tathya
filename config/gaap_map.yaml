@@ -1,0 +1,32 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
+# Indian GAAP (Companies Act Schedule III, AS) row labels, as SME and older RHPs print them, mapped to TATHYA fields.
+# They are tried only after the Ind AS labels in extract/deterministic.py found nothing, so an Ind AS statement reads
+# exactly as before. Each entry: field, regex for the row label (line start), optional section the row must sit under.
+# Review: add a label here when an RHP prints one we miss; never map a label to a field it does not mean.
+version: gaap-v1
+pl:
+  - {field: eps_basic,   label: '^(?:Basic\s+)?Earnings?\s+Per\s+(?:Equity\s+)?Share\s*\((?:in\s*)?(?:Rs\.?|₹|INR)\)(?!.*Diluted)'}
+  - {field: eps_basic,   label: '^Earnings?\s+Per\s+(?:Equity\s+)?Share\s*(?:\(.*\))?\s*[-–:]?\s*Basic'}
+  - {field: eps_diluted, label: '^Diluted\s+Earnings?\s+Per\s+(?:Equity\s+)?Share'}
+  - {field: eps_diluted, label: '^Earnings?\s+Per\s+(?:Equity\s+)?Share\s*(?:\(.*\))?\s*[-–:]?\s*Diluted'}
+  - {field: finance_costs, label: '^(?:[IVX]+\.\s*|\(?[a-h]\)\s*)?Financ(?:e|ial)\s+(?:Costs?|Charges?)\b'}
+  - {field: finance_costs, label: '^(?:[IVX]+\.\s*|\(?[a-h]\)\s*)?Interest\s+(?:and|&)\s+Finance\s+(?:Costs?|Charges)\b'}
+  - {field: total_expenses, label: '^(?:[IVX]+\.\s*)?Total\s+Expenditure\b'}
+  - {field: pat, label: '^(?:[IVX]+\.\s*)?(?:Restated\s+)?Profit\s*/?\s*(?:\(Loss\))?\s*after\s+Tax\b(?!\s*(?:and|&)\s*before)'}
+  - {field: pat, label: '^(?:[IVX]+\.\s*)?Net\s+Profit\s*/?\s*(?:\(Loss\))?\s*for\s+the\s+(?:year|period)'}
+bs:
+  - {field: lt_borrowings, label: '^(?:-\s*|\(?[a-h][.)]\s*)?Long[- ]?term\s+Borrowings?\b'}
+  - {field: st_borrowings, label: '^(?:-\s*|\(?[a-h][.)]\s*)?Short[- ]?term\s+Borrowings?\b'}
+  - {field: cash, label: '^(?:-\s*|\(?[a-h][.)]\s*)?Cash\s+(?:and|&)\s+(?:Cash\s+Equivalents|Bank\s+Balances?)'}
+  - {field: trade_receivables, label: '^(?:-\s*|\(?[a-h][.)]\s*)?(?:Trade\s+Receivables?|Sundry\s+Debtors)\b'}
+  - {field: inventories, label: '^(?:-\s*|\(?[a-h][.)]\s*)?(?:Inventories|Stock[- ]in[- ]trade)\b'}
+  # Schedule III ends each half with a bare "TOTAL": the first is equity and liabilities, which equals total assets
+  - {field: total_assets, label: '^TOTAL\s*$', note: "bare TOTAL of the balance sheet (equity and liabilities = assets)"}
+  - {field: total_equity_liabilities, label: '^TOTAL\s*$'}
+  - {field: total_equity, label: "^Total\\s+Shareholders?['’]?\\s*Funds?\\b"}
+  - {field: total_equity, label: "^Net\\s+Worth\\b"}
+# Shareholders' funds printed as an unlabelled subtotal under "Share capital" and "Reserves and surplus": read only when
+# every column equals Share capital + Reserves and surplus (checked in code), cited from the printed subtotal.
+equity_subtotal:
+  share_capital: '^(?:\(?[a-h][.)]\s*)?(?:Equity\s+)?Share\s+Capital\b'
+  reserves: '^(?:\(?[a-h][.)]\s*)?(?:Reserves?\s+(?:and|&)\s+Surplus|Other\s+Equity)\b'
