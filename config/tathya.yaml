@@ -37,3 +37,10 @@ rbi:
   # RBI rule set evaluated next to the board policy (config/rbi_rules_v1.yaml; each rule cites its direction).
   rules: config/rbi_rules_v1.yaml
   bank_category: sfb        # sfb (AU today) | commercial (once AU operates as a universal bank)
+outputs:
+  ic_note:
+    # concise: each section shows its narrative and up to N key figures (value + source or formula); every verified
+    # fact and calculation stays in Appendix A with its citation. full: all tables inline (the earlier layout).
+    mode: concise
+    key_figures_per_section: 6
+    page_budget: 6          # body pages before Appendix A; ASSUMPTION until AU's sample IC note is received

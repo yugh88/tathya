@@ -20,6 +20,7 @@ import tempfile
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
 
 from tathya.api import app as A
 from tathya.audit.chain import AuditChain
@@ -160,3 +161,51 @@ def internal_template(who: dict = Depends(A.current)) -> FileResponse:
     p = dealpack.ROOT / "templates" / "internal_data_template.xlsx"  # a repo asset, holds no bank data
     return FileResponse(p, filename="TATHYA_internal_data_template.xlsx",
                         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+
+
+class FinalSize(BaseModel):
+    amount_inr: str = Field(min_length=1, max_length=20)
+    reason: str = Field(min_length=5, max_length=1000)
+
+
+def _amount(x: str | None):
+    from decimal import Decimal, InvalidOperation
+    if x is None:
+        return None
+    try:
+        v = Decimal(x.replace(",", ""))
+    except InvalidOperation:
+        raise HTTPException(422, "amount must be a number in rupees") from None
+    if not v.is_finite() or v <= 0 or v > Decimal("1e13"):
+        raise HTTPException(422, "amount must be positive and below ₹1,00,000 crore")
+    return v
+
+
+@router.get("/api/sizing")
+def sizing_view(run: str | None = None, amount: str | None = None, who: dict = Depends(A.current)) -> dict:
+    """Sizing calculator at the upper band: headroom under every limit in whole lots, the binding limit, and the
+    position for an amount the reviewer types. Restricted (it reads the bank's limits); every view is audited."""
+    _need_restricted(who)
+    from tathya.analysis.sizing import sizing
+    r = A._view(run, None, who)
+    out = sizing(r, _amount(amount))
+    _audit().append(actor=f"user:{who['user']}", action="sizing_viewed", subject=r["run_id"], before=None,
+                    after={"amount": amount}, reason="sizing calculator (internal limits)", version=1)
+    finals = [a for a in A._store().actions(r["run_id"]) if a.kind == "final_size"]
+    out["final"] = finals[-1].__dict__ if finals else None
+    return out
+
+
+@router.post("/api/sizing/final")
+def sizing_final(body: FinalSize, run: str | None = None, who: dict = Depends(A.current)) -> dict:
+    """A reviewer or approver records the application size decided; refused if it breaches a checkable limit."""
+    _need_restricted(who)
+    from tathya.analysis.sizing import sizing
+    r = A._load(run)
+    calc = sizing(A._view(run, None, who), _amount(body.amount_inr))
+    app_ = calc.get("application") or {}
+    payload = {"amount_inr": app_.get("amount_entered_inr"), "lots": app_.get("lots"), "shares": app_.get("shares"),
+               "amount_applied_inr": app_.get("amount_applied_inr"), "price_upper_band": calc.get("price_upper_band"),
+               "breaches": app_.get("breaches", []), "unchecked_limits": calc.get("incomplete", []),
+               "synthetic_limits": calc.get("synthetic_limits")}
+    return A._act(A._store().final_size, r, payload, body.reason, who["user"], who["role"])

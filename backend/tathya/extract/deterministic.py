@@ -76,6 +76,22 @@ BS_ROWS = [
     ("trade_receivables", "Trade receivables", PFX + r"Trade Receivables", False, 1),
 ]
 
+# summary cash-flow statement: the three section totals and capital expenditure (PPE + intangibles), for cash
+# conversion and free cash flow (brief 5.3). Read only under its own heading: no generic-page fallback.
+CF_ROWS = [
+    ("cfo", "Net cash from operating activities",
+     PFX + r"Net Cash (?:flows? )?(?:\(?used in\)?|from|generated from|generated (?:from|by)\s*/\s*\(used in\))\s*\)?\s*"
+           r"(?:/\s*\(?used in\)?\s*)?Operating Activities", True, 1),
+    ("cfi", "Net cash from investing activities",
+     PFX + r"Net Cash (?:flows? )?(?:\(?used in\)?|from|generated from|generated (?:from|by)\s*/\s*\(used in\))\s*\)?\s*"
+           r"(?:/\s*\(?used in\)?\s*)?Investing Activities", False, 1),
+    ("cff", "Net cash from financing activities",
+     PFX + r"Net Cash (?:flows? )?(?:\(?used in\)?|from|generated from|generated (?:from|by)\s*/\s*\(used in\))\s*\)?\s*"
+           r"(?:/\s*\(?used in\)?\s*)?Financing Activities", False, 1),
+    ("capex_ppe", "Purchase of property, plant and equipment",
+     PFX + r"(?:Payments? for )?(?:the )?(?:purchase|acquisition) of property,? plant (?:and|&) equipment", False, 1),
+    ("capex_intangible", "Purchase of intangible assets", PFX + r"(?:Payments? for )?(?:the )?(?:purchase|acquisition) of intangible assets", False, 1),
+]
 
 _GENERIC_NAME_WORDS = {"india", "limited", "private", "pvt", "ltd", "the", "of", "and", "&", "company"}
 
@@ -177,10 +193,11 @@ def _slice(pg: Page, start: int = 0, stop_at_next: bool = True) -> Page:
     return Page(number=pg.number, text="\n".join(lines[start:end]), route=pg.route, printed_folio=pg.printed_folio)
 
 
-def _statement(doc: Doc, heading_rx: str, rows, *, unit_map, end_page: int = 140) -> list[ExtractedFieldRecord]:
+def _statement(doc: Doc, heading_rx: str, rows, *, unit_map, end_page: int = 140,
+               generic_ok: bool = True) -> list[ExtractedFieldRecord]:
     out: list[ExtractedFieldRecord] = []
     pages = doc.find_pages(heading_rx, end=end_page)
-    generic = None if pages else _generic_statement_page(doc, unit_map)
+    generic = None if pages or not generic_ok else _generic_statement_page(doc, unit_map)
     if not pages and generic is None:
         return out
     if pages:
@@ -246,6 +263,8 @@ def financials(doc: Doc) -> list[ExtractedFieldRecord]:
     out = _statement(doc, r"Summary of restated (consolidated )?statement of profit and loss", PL_ROWS, unit_map="pl")
     out += _statement(doc, r"Summary of restated (consolidated )?statement of assets and liabilities", BS_ROWS,
                       unit_map="bs")
+    out += _statement(doc, r"Summary of restated (consolidated )?statements? of cash flows?", CF_ROWS, unit_map="pl",
+                      generic_ok=False)
     return out
 
 
@@ -799,10 +818,79 @@ def _isolated(doc: Doc, *groups) -> list[ExtractedFieldRecord]:
     return out
 
 
+_MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june", "july", "august",
+                                        "september", "october", "november", "december"), 1)}
+_NUM_WORDS = {"three": 3, "six": 6, "nine": 9}
+
+
+def _stated_periods(sentence: str) -> list[str]:
+    """Column order as the RHP states it before a KPI table: "for the three months ended June 30, 2026 and Fiscals
+    2026, 2025 and 2024" → ["3M-2026-06-30", "FY2026", "FY2025", "FY2024"]. Empty when not stated."""
+    out = []
+    m = re.search(r"(three|six|nine) months (?:period )?ended (\w+) (\d{1,2}),? (\d{4})", sentence, re.I)
+    if m and m.group(2).lower() in _MONTHS:
+        out.append(f"{_NUM_WORDS[m.group(1).lower()]}M-{m.group(4)}-{_MONTHS[m.group(2).lower()]:02d}-{int(m.group(3)):02d}")
+    f = re.search(r"Fiscals? ((?:\d{4}(?:,\s*|\s+and\s+))*\d{4})", sentence)
+    if f:
+        out += [f"FY{y}" for y in re.findall(r"\d{4}", f.group(1))]
+    return out
+
+
+def business_kpis(doc: Doc) -> list[ExtractedFieldRecord]:
+    """Business-analysis facts the RHP states (brief 5.2): customer concentration, export share, order book. Each is
+    read from its own table or sentence with the period order the RHP states just before it; a table whose period
+    order is not stated is skipped rather than guessed."""
+    out: list[ExtractedFieldRecord] = []
+    G, N = "business", r"(\(?[\d,]+\.\d{1,2}\)?|NA\W?)"
+    intro = first_match(doc, r"revenue contribution (?:and revenue contribution )?as a percentage of our revenue from "
+                             r"operations of our largest customer.{0,160}?for the ([^:]{10,160}?)(?:, respectively)?:")
+    if intro:
+        pers = _stated_periods(intro[1].group(1))
+        for fid, label, rx in (("cust_top1_pct", "Largest customer (% of revenue)", r"Largest customer\W{0,2}"),
+                               ("cust_top5_pct", "Top 5 customers (% of revenue)", r"Top 5 customers\W{0,2}"),
+                               ("cust_top10_pct", "Top 10 customers (% of revenue)", r"Top 10 customers\W{0,2}")):
+            hit = first_match(doc, rx + " " + " ".join([N] * (2 * len(pers))), range(intro[0], intro[0] + 2)) if pers else None
+            if not hit:
+                continue
+            n, m = hit
+            src = doc.cite(n, m.group(0), section="Risk factors – customer concentration", bbox_needle=label.split(" (")[0])
+            for j, per in enumerate(pers):
+                raw = m.group(2 * j + 2)
+                if raw.upper().startswith("NA"):
+                    continue
+                out.append(rec(f"{fid}@{per}", label, G, _num(raw), unit="%", period=per, raw=raw, source=src,
+                               confidence=0.9, note="amount/percentage pairs; percentage column read"))
+    intro = first_match(doc, r"revenue from exports (?:in|for) the ([^:]{10,160}?)(?:, respectively)?:")
+    if intro:
+        pers = _stated_periods(intro[1].group(1))
+        hit = first_match(doc, r"Revenue from exports " + " ".join([N] * (2 * len(pers))),
+                          range(intro[0], intro[0] + 2)) if pers else None
+        if hit:
+            n, m = hit
+            src = doc.cite(n, m.group(0), section="Our Business – exports", bbox_needle="Revenue from exports")
+            for j, per in enumerate(pers):
+                raw = m.group(2 * j + 2)
+                if not raw.upper().startswith("NA"):
+                    out.append(rec(f"export_pct@{per}", "Revenue from exports (% of revenue)", G, _num(raw), unit="%",
+                                   period=per, raw=raw, source=src, confidence=0.9))
+    hit = first_match(doc, r"As (?:of|at) (\w+) (\d{1,2}),? (\d{4}),? (?:we|our Company) had an (?:outstanding )?order book "
+                           r"of ₹ ?([\d,]+(?:\.\d+)?) (million|crore|lakh)")
+    if hit and hit[1].group(1).lower() in _MONTHS:
+        n, m = hit
+        per = f"AT-{m.group(3)}-{_MONTHS[m.group(1).lower()]:02d}-{int(m.group(2)):02d}"
+        word = {"million": "million", "crore": "crore", "lakh": "lakh"}[m.group(5).lower()]
+        out.append(rec("order_book", "Order book", G, _num(m.group(4)) * SCALES[word], unit="INR", period=per,
+                       raw=m.group(4), source=doc.cite(n, m.group(0), section="Our Business – order book",
+                                                       bbox_needle="order book"),
+                       confidence=0.92, note=f"scale: ₹ {word} (stated in the sentence)"))
+    return out
+
+
 def extract_document(doc: Doc) -> list[ExtractedFieldRecord]:
     kind = doc.record.doc_type
     if kind == "rhp":
-        return _isolated(doc, financials, issue_and_capital, basis_for_offer_price, objects_and_profile, credit_rating)
+        return _isolated(doc, financials, issue_and_capital, basis_for_offer_price, objects_and_profile, credit_rating,
+                         business_kpis)
     if kind in ("prospectus", "price_band_ad"):
         return prospectus_pricing(doc)
     if kind == "anchor_filing":

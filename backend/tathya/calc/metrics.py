@@ -163,6 +163,23 @@ def compute_metrics(facts: dict[str, ExtractedFieldRecord], proposal: Proposal |
             r = E.ratio(f"inventory_days@{fy}", "x", inv, rev, unit="days")
             ms.add(E.from_value(f"inventory_days@{fy}", f"Inventory days (on revenue) {fy}", r.result * 365, "days",
                                 "Inventories / Revenue × 365 (revenue basis; COGS not extracted)", [inv, rev, days], fy))
+        # cash flow and capital allocation (summary cash-flow statement; capex rows are printed as negatives)
+        cfo = inp(f"cfo@{fy}", "Net cash from operating activities")
+        cx1, cx2 = inp(f"capex_ppe@{fy}", "Purchase of PPE"), inp(f"capex_intangible@{fy}", "Purchase of intangibles")
+        cx_terms = [(-1, x) for x in (cx1, cx2) if x is not None]
+        if cx_terms:
+            ms.add(E.linear(f"capex@{fy}", f"Capital expenditure {fy}", cx_terms, "INR",
+                            "−(Purchase of PPE + Purchase of intangible assets/CWIP) (cash-flow statement)"
+                            + ("" if len(cx_terms) == 2 else "; only one capex line printed")))
+        capex = ms.as_input(f"capex@{fy}", "Capital expenditure")
+        if need(f"fcf@{fy}", f"Free cash flow {fy}", "INR", "CFO − Capex", fy, cfo=cfo, capex=capex):
+            ms.add(E.linear(f"fcf@{fy}", f"Free cash flow {fy}", [(1, cfo), (-1, capex)], "INR",
+                            "Net cash from operating activities − Capital expenditure"))
+        if need(f"cash_conversion@{fy}", f"Cash conversion (CFO / EBITDA) {fy}", "%", "CFO / EBITDA × 100", fy,
+                cfo=cfo, eb=eb):
+            ms.add(E.ratio(f"cash_conversion@{fy}", f"Cash conversion (CFO / EBITDA) {fy}", cfo, eb, as_percent=True))
+        if need(f"capex_intensity@{fy}", f"Capex / Revenue {fy}", "%", "Capex / Revenue × 100", fy, capex=capex, rev=rev):
+            ms.add(E.ratio(f"capex_intensity@{fy}", f"Capex / Revenue {fy}", capex, rev, as_percent=True))
         if i > 0:
             prev = fys[i - 1]
             eq_prev = inp(f"total_equity@{prev}", "Total equity (prior)")
@@ -178,6 +195,18 @@ def compute_metrics(facts: dict[str, ExtractedFieldRecord], proposal: Proposal |
             c, p = ms.as_input(f"ebitda@{fy}", f"EBITDA {fy}"), ms.as_input(f"ebitda@{prev}", f"EBITDA {prev}")
             if c and p:
                 ms.add(E.growth(f"ebitda_growth@{fy}", f"EBITDA growth {fy}", c, p))
+    ob = inp("order_book", "Order book")
+    if fys and ob is not None:  # stated order book against the last full year's revenue (a stock vs a flow: not a ratio of like periods)
+        rv = inp(f"revenue_ops@{fys[-1]}", f"Revenue {fys[-1]}")
+        if need("order_book_cover", f"Order book / Revenue {fys[-1]}", "x", "Order book / Revenue", ob.period, ob=ob, rv=rv):
+            ms.add(E.ratio("order_book_cover", f"Order book / Revenue {fys[-1]}", ob, rv, require_same_period=False,
+                           formula=f"Order book ({ob.period}) / Revenue from operations {fys[-1]}"))
+    for base, label in (("cfo", "Cumulative CFO"), ("fcf", "Cumulative free cash flow"), ("pat", "Cumulative PAT")):
+        xs = [ms.as_input(f"{base}@{fy}", f"{base.upper()} {fy}") if base == "fcf" else inp(f"{base}@{fy}", f"{base.upper()} {fy}")
+              for fy in fys]
+        if fys and all(x is not None for x in xs):
+            ms.add(E.linear(f"{base}_cum", f"{label} {fys[0]}–{fys[-1]}", [(1, x) for x in xs], "INR",
+                            " + ".join(x.name for x in xs), period=f"{fys[0]}→{fys[-1]}"))
     if len(fys) >= 3:
         a, b = inp(f"revenue_ops@{fys[-1]}", f"Revenue {fys[-1]}"), inp(f"revenue_ops@{fys[0]}", f"Revenue {fys[0]}")
         if a and b:

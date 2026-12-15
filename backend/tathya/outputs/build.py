@@ -8,9 +8,11 @@ computes anything.
 """
 from __future__ import annotations
 
+import collections
 import datetime as dt
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 from decimal import Decimal
@@ -23,6 +25,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.worksheet import Worksheet
 
 from tathya.analysis.anchors import anchor_quality
+from tathya.analysis.valuation import valuation_indicator
 from tathya.audit.chain import AuditChain
 from tathya.calc.engine import display
 from tathya.calc.metrics import anchor_category
@@ -419,6 +422,18 @@ def build_working(ctx: Ctx, out: pathlib.Path) -> dict:
         vrow(f"P/B @ {tag_l}", f"{px}/{g(f'nav_per_share@{fy}')}" if g(f"nav_per_share@{fy}") else None, "x", X, f"pb_{tag}", 1, "price / NAV per share")
     vrow("P/E @ upper band vs peer average", f"({g('pe_high')}/{g('peer_pe_avg')}-1)*100" if g("pe_high") and g("peer_pe_avg") else None,
          "%", PCT, "pe_vs_peers", 1, "negative = discount to peers")
+    peer_refs = [R(k) for k in sorted(run["facts"]) if k.startswith("peer_pe_row_") and R(k)]
+    if peer_refs and g("pe_high"):
+        vrow("Peer median P/E", f"MEDIAN({','.join(peer_refs)})", "x", X, None, None, "median of the RHP's listed peers")
+        vrow("P/E @ upper band vs peer median", f"({g('pe_high')}/MEDIAN({','.join(peer_refs)})-1)*100", "%", PCT, None, None,
+             "relative valuation indicator basis (config/valuation_indicator.yaml)")
+        vi = valuation_indicator(run) or {}
+        if vi.get("line"):
+            va.cell(row=r, column=1, value="Relative valuation INDICATOR (not a recommendation)").font = Font(bold=True)
+            va.cell(row=r, column=2, value=vi["indicator"])
+            va.cell(row=r, column=4, value="; ".join(f"{b['label']}: {b.get('min', '−∞')}% to {b.get('max', '+∞')}%"
+                                                     for b in vi["thresholds"]) + f" ({vi['version']})")
+            r += 1
     vrow("Lot value @ upper band (₹)", f"{g('lot_size')}*{g('price_band_high')}" if g("lot_size") and g("price_band_high") else None,
          "₹", "#,##0", "lot_value_high", 1, "minimum application")
     vrow("Check: P/E @ lower band vs printed (diff)", f"ROUND({g('pe_low')},2)-{g('pe_floor_certified')}" if g("pe_low") and g("pe_floor_certified") else None,
@@ -662,6 +677,44 @@ PS_CATEGORY = {"missing_field": "Missing fields", "conflicting_values": "Conflic
 
 
 # ===================================================================== IC Note
+def _business_lines(f, md, fys, stub, per, cr) -> list[str]:
+    """Business analysis from facts the RHP states (customer concentration, exports, order book): printed only when
+    the facts exist, every figure from a cited fact or a computed metric (brief 5.2)."""
+    out = []
+    fy = fys[-1] if fys else None
+    if fy and f(f"cust_top10_pct@{fy}") is not None:
+        prev = [p for p in fys[:-1] if f(f"cust_top10_pct@{p}") is not None]
+        out.append(f"Customer concentration: the top 10 customers were {f(f'cust_top10_pct@{fy}')}% of {fy} revenue "
+                   f"(largest customer {f(f'cust_top1_pct@{fy}')}%)"
+                   + (", against " + ", ".join(f"{f('cust_top10_pct@' + p)}% in {p}" for p in prev) if prev else "")
+                   + (f"; {f(f'cust_top10_pct@{stub}')}% in {per(stub)}" if stub and f(f"cust_top10_pct@{stub}") is not None else "")
+                   + ".")
+    if fy and f(f"export_pct@{fy}") is not None:
+        hist = [f"{f(f'export_pct@{p}')}% in {p}" for p in fys if f(f"export_pct@{p}") is not None]
+        out.append("Export share of revenue: " + ", ".join(hist)
+                   + (f"; {f(f'export_pct@{stub}')}% in {per(stub)}" if stub and f(f"export_pct@{stub}") is not None else "")
+                   + ".")
+    if f("order_book") is not None:
+        out.append(f"Order book {cr(f('order_book'))} ({md('order_book_cover')} of {fy} revenue).")
+    return out
+
+
+def _cash_lines(f, md, m, fys, cr) -> list[str]:
+    """Cash flow and capital allocation lines (brief 5.3): cash conversion, free cash flow, capex, use of proceeds."""
+    if not fys or not m(f"fcf@{fys[-1]}"):
+        return []
+    fy = fys[-1]
+    out = [f"Cash flow: CFO {cr(f(f'cfo@{fy}'))} in {fy} ({md(f'cash_conversion@{fy}')} of EBITDA); capex {md(f'capex@{fy}')} "
+           f"({md(f'capex_intensity@{fy}')} of revenue); free cash flow {md(f'fcf@{fy}')}. Over {fys[0]}–{fy} cumulative CFO was "
+           f"{md('cfo_cum')} and free cash flow {md('fcf_cum')} against cumulative PAT of {md('pat_cum')}."]
+    if str(f("company_receives_proceeds")).lower().startswith("no"):
+        out.append("Capital allocation: the offer is entirely an offer for sale; the company receives no proceeds from it.")
+    elif f("objects_of_offer"):
+        out.append(f"Capital allocation: fresh-issue proceeds of {md('fresh_proceeds_high')} at the upper band go to the "
+                   "objects stated in the RHP (see Issue details).")
+    return out
+
+
 def _sections(ctx: Ctx) -> list[dict]:
     """Section model per PS 'IC Note Section': name, verified facts, calculated facts, narrative, sources, status."""
     f, m, md, cite = ctx.val, ctx.m, ctx.md, ctx.cite
@@ -728,7 +781,12 @@ def _sections(ctx: Ctx) -> list[dict]:
                         F("registrar", "Registrar"), F("listing_exchanges", "Proposed listing")],
               "calcs": [], "narrative": [str(risks_bs)[:900] if risks_bs else "[Business overview NOT FOUND]",
                                          "Industry overview: " + (str(f("industry_summary")) if f("industry_summary") else
-                                                                  "NOT FOUND in a quotable form – reviewer to summarise the RHP 'Industry Overview' section.")]})
+                                                                  "NOT FOUND in a quotable form – reviewer to summarise the RHP 'Industry Overview' section.")]
+              + _business_lines(f, md, fys, stub, per, cr)})
+    S[-1]["facts"] += [F(k, ctx.facts[k]["field_name"] + f" {per(ctx.facts[k].get('period'))}".rstrip())
+                       for k in sorted(ctx.facts) if k.split("@")[0] in ("cust_top1_pct", "cust_top10_pct", "export_pct")
+                       and k.split("@")[-1] in (fy, stub)] + [F("order_book", "Order book (₹)", cr)]
+    S[-1]["calcs"] += [M("order_book_cover", "Order book / last full-year revenue")]
 
     # 3 Issue details
     S.append({"name": "Issue details",
@@ -763,7 +821,11 @@ def _sections(ctx: Ctx) -> list[dict]:
                             f"RoCE {md(f'roce@{fy}')}. Revenue CAGR over {fys[0] if fys else ''}–{fy} is {md('revenue_cagr')}."
                             if f(f"revenue_ops@{fy}") else "[Financial statements NOT FOUND]"]
               + ([f"Stub period {per(stub)}: revenue {cr(f(f'revenue_ops@{stub}'))}, PAT {cr(f(f'pat@{stub}'))} – a loss; three-month "
-                  f"figures are not annualised and growth versus a full year is not computed."] if stub and f(f"pat@{stub}") else [])})
+                  f"figures are not annualised and growth versus a full year is not computed."] if stub and f(f"pat@{stub}") else [])
+              + _cash_lines(f, md, m, fys, cr)})
+    S[-1]["calcs"] += [M(f"cash_conversion@{fy}", f"Cash conversion (CFO/EBITDA) {fy}"), M(f"fcf@{fy}", f"Free cash flow {fy}"),
+                       M(f"capex_intensity@{fy}", f"Capex / revenue {fy}"), M("cfo_cum", "Cumulative CFO"),
+                       M("fcf_cum", "Cumulative FCF"), M(f"inventory_days@{fy}", f"Inventory days {fy}")]
 
     # 5 Strengths (system-derived observations; reviewer to confirm)
     obs = []
@@ -816,7 +878,9 @@ def _sections(ctx: Ctx) -> list[dict]:
               "narrative": [f"At the upper band of ₹{f('price_band_high')} the issue values the company at {md('pe_high')} diluted "
                             f"{fy} EPS ({md('pe_low')} at the lower band ₹{f('price_band_low')}), {md('ev_ebitda_high')} EV/EBITDA "
                             f"({md('ev_ebitda_low')}) and {md('pb_high')} book. "
-                            f"Computed P/E matches the issuer's printed figure ({f('pe_cap_certified')}x at the upper band)."]})
+                            f"Computed P/E matches the issuer's printed figure ({f('pe_cap_certified')}x at the upper band)."]
+              + ([vi["line"]] + [f"Context: {c}." for c in vi.get("caveats", [])] if (vi := valuation_indicator(ctx.run)) and vi.get("line")
+                 else [])})
 
     # 8 Anchor assessment
     S.append({"name": "Anchor assessment", "facts": [F("anchor_shares", "Anchor shares allotted", sh), F("anchor_price", "Anchor price (₹)"),
@@ -841,7 +905,14 @@ def _sections(ctx: Ctx) -> list[dict]:
 
     # 10 Recommendation (human-only)
     S.append({"name": "Recommendation", "facts": [], "calcs": [], "human_only": True,
-              "narrative": ["This section is completed by the Investment Committee only. TATHYA does not recommend, size or execute investments."]})
+              "narrative": ["This section is completed by the Investment Committee only. TATHYA does not recommend, size or execute investments."]
+              + [f"Application size entered by {a.user} ({a.role}) on {a.timestamp[:10]}: ₹{fmt_indian(Decimal(a.after['amount_inr']), 0)} "
+                 f"→ {a.after['lots']} whole lots ({fmt_indian(Decimal(a.after['shares']), 0)} shares) at the upper band of "
+                 f"₹{a.after['price_upper_band']}"
+                 + (" (limits SYNTHETIC)" if a.after.get("synthetic_limits") else "")
+                 + (f"; limits not checkable: {', '.join(a.after['unchecked_limits'])}" if a.after.get("unchecked_limits") else "")
+                 + f". Reason: {a.reason}"
+                 for a in [x for x in ctx.actions if x.kind == "final_size"][-1:]]})
     edits = {a.subject: a for a in ctx.actions if a.kind == "narrative"}  # the latest person-written text wins
     for s in S:
         s["status"] = status.get(s["name"], "draft")
@@ -958,6 +1029,9 @@ def build_ic_note(ctx: Ctx, out: pathlib.Path, template: pathlib.Path | None) ->
     label(p, "Human only", RED)
     p.add_run("not drafted by the system.")
 
+    ic_cfg = (_cfg().get("outputs") or {}).get("ic_note") or {}
+    concise = ic_cfg.get("mode", "concise") == "concise"
+    k_max = int(ic_cfg.get("key_figures_per_section", 6))
     for i, s in enumerate(S, 1):
         doc.add_heading(f"{i}. {s['name']}", level=1)
         p = doc.add_paragraph()
@@ -971,15 +1045,33 @@ def build_ic_note(ctx: Ctx, out: pathlib.Path, template: pathlib.Path | None) ->
                                            ["Amount and investor category", ""], ["Conditions / exit triggers", ""],
                                            ["Proposed by (DCM)", ""], ["Reviewed by", ""], ["Approved by (IC)", ""], ["Date", ""]])
             continue
-        if s["facts"]:
-            doc.add_paragraph().add_run("Verified facts").bold = True
-            table(["Item", "Value", "Source", "Status"],
-                  [[x["label"], _clip(x["value"]) if x["value"] is not None else "NOT FOUND",
-                    x["source"], x["status"]] for x in s["facts"]])
-        if s["calcs"]:
-            doc.add_paragraph().add_run("Calculated facts").bold = True
-            table(["Metric", "Value", "Formula"], [[x["label"], x["value"] or "n/a", x["formula"]] for x in s["calcs"]])
-        if s.get("policy"):
+        if concise:  # brief 5.6 / AU 16:42: key figures here, every cited fact and formula in Appendix A
+            calc_rows = [[x["label"], x["value"], "calc: " + _clip(x["formula"], 90)] for x in s["calcs"] if x["value"]]
+            fact_rows = [[x["label"], _clip(x["value"], 90), x["source"]] for x in s["facts"]
+                         if x["value"] is not None and len(str(x["value"])) <= 60]
+            rows = (calc_rows + fact_rows)[:k_max] if s["name"] != "Executive summary" else (fact_rows[:3] + calc_rows)[:k_max]
+            if rows:
+                doc.add_paragraph().add_run("Key figures").bold = True
+                table(["Item", "Value", "Source / formula"], rows)
+        else:
+            if s["facts"]:
+                doc.add_paragraph().add_run("Verified facts").bold = True
+                table(["Item", "Value", "Source", "Status"],
+                      [[x["label"], _clip(x["value"]) if x["value"] is not None else "NOT FOUND",
+                        x["source"], x["status"]] for x in s["facts"]])
+            if s["calcs"]:
+                doc.add_paragraph().add_run("Calculated facts").bold = True
+                table(["Metric", "Value", "Formula"], [[x["label"], x["value"] or "n/a", x["formula"]] for x in s["calcs"]])
+        if s.get("policy") and concise:  # clauses and source links in Appendix B
+            table(["Regime", "Rule", "Threshold", "Actual", "Status"],
+                  [["RBI" if t.get("regime") == "rbi" else "Board", f"{t['rule_id']} – {_clip(t['rule'], 70)}",
+                    t["threshold"], _clip(t["actual"], 70), t["status"]] for t in pol["tests"]])
+            cnt = collections.Counter(t["status"] for t in pol["tests"])
+            s["narrative"] = [f"{len(pol['tests'])} checks ({sum(t.get('regime') == 'rbi' for t in pol['tests'])} RBI): "
+                              + ", ".join(f"{n} {k}" for k, n in sorted(cnt.items())) + f". Conclusion {pol['conclusion']}"
+                              + (" – reasons in the banner on page 1." if pol["blocked"] else ".")
+                              + " Clauses and sources: Appendix B."]
+        elif s.get("policy"):
             table(["Regime", "Rule", "Clause", "Threshold", "Actual", "Status"],
                   [["RBI" if t.get("regime") == "rbi" else "Board", f"{t['rule_id']} {t['rule']}", t["policy_clause"],
                     t["threshold"], t["actual"], t["status"]] for t in pol["tests"]])
@@ -995,6 +1087,23 @@ def build_ic_note(ctx: Ctx, out: pathlib.Path, template: pathlib.Path | None) ->
             q = doc.add_paragraph()
             q.add_run("Sources: ").italic = True
             q.add_run("; ".join(srcs)).italic = True
+    if concise:
+        doc.add_heading("Appendix A – Verified facts and calculations", level=1)
+        for i, s in enumerate(S, 1):
+            if not (s["facts"] or s["calcs"]):
+                continue
+            doc.add_heading(f"A{i}. {s['name']}", level=2)
+            if s["facts"]:
+                table(["Item", "Value", "Source", "Status"],
+                      [[x["label"], _clip(x["value"]) if x["value"] is not None else "NOT FOUND",
+                        x["source"], x["status"]] for x in s["facts"]])
+            if s["calcs"]:
+                table(["Metric", "Value", "Formula"], [[x["label"], x["value"] or "n/a", x["formula"]] for x in s["calcs"]])
+    if concise:
+        doc.add_heading("Appendix B – Compliance clauses and sources", level=1)
+        table(["Rule", "Clause / source", "Verification", "Reason"],
+              [[t["rule_id"], t["policy_clause"] + (f" ({t['source_url']})" if t.get("source_url") else ""),
+                t.get("verification") or "bank policy", _clip(t["reason"], 200)] for t in pol["tests"]])
     doc.add_heading("Appendix – source documents", level=1)
     table(["File", "Type", "Date", "SHA-256 (first 16)"],
           [[d["filename"], d["doc_type"], d.get("version_date"), d["sha256"][:16]] for d in run["documents"]
@@ -1003,6 +1112,16 @@ def build_ic_note(ctx: Ctx, out: pathlib.Path, template: pathlib.Path | None) ->
     out.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(out))
     return section_completeness(S)
+
+
+def ic_note_pages(pdf: pathlib.Path) -> dict:
+    """Pages in the IC note PDF: total, and body = pages before "Appendix A" (or before the source-documents appendix)."""
+    import pymupdf
+    d = pymupdf.open(str(pdf))
+    first_app = next((i for i, p in enumerate(d) if re.search(r"^Appendix (A –|– source)", p.get_text(), re.M)), len(d))
+    budget = int(((_cfg().get("outputs") or {}).get("ic_note") or {}).get("page_budget", 0) or 0)
+    return {"ic_note_pages_total": len(d), "ic_note_pages_body": first_app, "ic_note_page_budget": budget or None,
+            "ic_note_within_budget": (first_app <= budget) if budget else None}
 
 
 def to_pdf(docx: pathlib.Path) -> pathlib.Path | None:
@@ -1141,6 +1260,8 @@ def build_all(run_path: pathlib.Path | None = None, outdir: pathlib.Path | None 
     res["working"] = build_working(ctx, outdir / f"IPO_Working_{deal}.xlsx")
     comp = build_ic_note(ctx, outdir / f"IC_Note_{deal}.docx", tpl)
     res["ic_note_pdf"] = str(to_pdf(outdir / f"IC_Note_{deal}.docx")) if pdf else None
+    if res["ic_note_pdf"] not in (None, "None"):
+        comp.update(ic_note_pages(pathlib.Path(res["ic_note_pdf"])))
     res["exceptions"] = build_exception_report(ctx, outdir / f"Exception_Report_{deal}.xlsx", outdir / f"Exception_Report_{deal}.md")
     xp = to_pdf(outdir / f"Exception_Report_{deal}.xlsx") if pdf else None  # None without LibreOffice (e.g. Render)
     res["exceptions_pdf"] = str(xp) if xp else None
@@ -1176,6 +1297,8 @@ def main() -> None:
     print(f"IC note sections populated {c['sections_populated']}/{c['sections_system']} ({c['ic_note_populated_pct']}%), "
           f"items {c['items_populated']}/{c['items_total']} ({c['item_populated_pct']}%); Excel checks {r['working']['checks']}; "
           f"PDF {'yes' if r['ic_note_pdf'] not in (None, 'None') else 'no'}; audit chain {'intact' if r['audit']['chain_intact'] else 'BROKEN'}")
+    if c.get("ic_note_pages_total"):
+        print(f"IC note pages: body {c['ic_note_pages_body']} (budget {c['ic_note_page_budget']}), total {c['ic_note_pages_total']}")
 
 
 if __name__ == "__main__":

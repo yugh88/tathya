@@ -1,0 +1,16 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
+# Relative-valuation INDICATOR (brief 5.4): where the issue's P/E at the upper band sits against the listed peers the
+# RHP itself names ("Basis for Offer Price"). Descriptive only: never a recommendation; the decision is human-only.
+# Thresholds are an ASSUMPTION for AU's DCM team to set; change them here, every run records the version it used.
+version: vi-v1
+basis: pe_vs_peer_median        # pe_vs_peer_median | pe_vs_peer_average
+bands:                          # premium (+) / discount (−) of the issue P/E to the peer basis, in %
+  - {label: "Discount to peers", max: -15}
+  - {label: "In line with peers", min: -15, max: 15}
+  - {label: "Premium to peers", min: 15}
+min_peers: 3                    # fewer listed peers → the indicator is shown as LOW CONFIDENCE
+caveats:                        # context flags printed next to the indicator (they never change the band)
+  negative_latest_growth: "latest full-year PAT fell year on year: the trailing P/E rests on a declining earnings base"
+  stub_loss: "the latest interim period is loss-making"
+  peer_dispersion: "peer P/Es spread more than 2x from lowest to highest: the average is sensitive to the peer set"
+disclaimer: "Indicator only, computed from RHP figures; not a recommendation. The investment decision is the IC's."

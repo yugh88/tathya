@@ -533,6 +533,14 @@ def anchor_quality_view(run: str | None = None, v: int | None = None, who: dict 
     return anchor_quality(_view(run, v, who)) or {"investors": [], "lines": [], "note": "no anchor allocation table in this run"}
 
 
+@app.get("/api/valuation-indicator")
+def valuation_indicator_view(run: str | None = None, v: int | None = None, who: dict = Depends(current)) -> dict:
+    """Relative valuation at the upper band against the RHP's listed peers, banded by config/valuation_indicator.yaml.
+    An indicator with stated thresholds, never a recommendation."""
+    from tathya.analysis.valuation import valuation_indicator
+    return valuation_indicator(_view(run, v, who)) or {}
+
+
 @app.get("/api/summary")
 def run_summary(run: str | None = None, v: int | None = None, who: dict = Depends(current)) -> dict:
     """The rail and header for one run at one version: counts per stage, done ticks, stale items, conclusion."""

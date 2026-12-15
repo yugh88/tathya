@@ -66,6 +66,19 @@ def verify_units(rec: ExtractedFieldRecord, doc: Doc) -> ExtractedFieldRecord:
     from tathya.units import governing, line_of, parse_unit
     if not is_statement_amount(rec) or os.environ.get("TATHYA_UNITS") == "legacy" or rec.source is None:
         return rec
+    import re
+
+    from tathya.numbers import SCALES
+    inline = re.search(re.escape(rec.raw_text) + r"\s*(million|crores?|lakhs?|billion)\b", rec.source.snippet or "", re.I)
+    if inline and not rec.extractor.startswith("llm"):  # "order book of ₹ 3,142.40 million": the unit is in the sentence
+        try:
+            ok = parse_number(rec.raw_text).value * SCALES[inline.group(1).lower()] == rec.value
+        except NumberParseError:
+            ok = False
+        rec.unit_declared = rec.unit_declared or inline.group(0)
+        if ok:
+            rec.unit_check = "pass (unit stated in the cited sentence)"
+            return rec
     p = rec.source.page
     lines = doc.page(p).lines
     li = line_of(lines, rec.source.snippet)

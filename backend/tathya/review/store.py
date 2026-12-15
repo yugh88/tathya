@@ -29,7 +29,8 @@ CAN = {
     "narrative": {"analyst", "reviewer"},  # replace a section's system narrative with person-written text (audited)
     "approve": {"approver"},
     "timing": {"analyst", "reviewer", "approver"},
-    "suggest": {"analyst", "reviewer"},  # ask the model for a NOT FOUND field: the answer is queued, never applied
+    "suggest": {"analyst", "reviewer"},
+    "final_size": {"reviewer", "approver"},  # the application size is entered by a person, never proposed by TATHYA  # ask the model for a NOT FOUND field: the answer is queued, never applied
 }
 
 
@@ -208,6 +209,16 @@ class ReviewStore:
         else:
             payload = {}
         return self._append(run["run_id"], "timing", subject, user, role, None, payload, "team time study")
+
+    def final_size(self, run: dict, payload: dict, reason: str, user: str, role: str) -> Action:
+        """Record the application size a person decided (amount, whole lots at the upper band, the limits checked).
+        Refused if it breaches a limit the calculator can check; changes no extracted value (no new run version)."""
+        self._authorize("final_size", role)
+        if len(reason.strip()) < 5:
+            raise ReviewError("a final size needs a reason")
+        if payload.get("breaches"):
+            raise ReviewError("size breaches " + ", ".join(payload["breaches"]) + ": not recorded")
+        return self._append(run["run_id"], "final_size", "application", user, role, None, payload, reason.strip())
 
     def approve(self, run: dict, user: str, role: str, reason: str = "", version: int | None = None) -> Action:
         """Approve the run at its current version. `version` is the version the approver was looking at: if the run
