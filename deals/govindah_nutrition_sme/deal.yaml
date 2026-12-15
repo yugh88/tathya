@@ -1,0 +1,7 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
+# Corpus deal (see data/splits.json: held-out v3, LOCKED). Overrides the `deal` block of config/tathya.yaml.
+deal:
+  id: GOVINDAH-2026
+  issuer: Govindah Nutrition Limited
+  board: sme
+  as_of: "2026-12-10"   # no anchor date in the issue programme: the working day before bid open (Friday, December 11, 2026)

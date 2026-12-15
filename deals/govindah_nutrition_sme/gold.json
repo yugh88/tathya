@@ -1,0 +1,1191 @@
+{
+ "case": "govindah_nutrition_sme_RHP.pdf (sme)",
+ "labelled_by": "Claude Code, transcribed from the RHP pages only (no extractor or model output was run or seen on this RHP)",
+ "reviewed_by": "pending: human verification by the team",
+ "labelled_on": "2026-12-15",
+ "status": "held-out v3 gold: labelled before any engine run on this RHP, before the one final scoring",
+ "split": "heldout_v3",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending",
+ "rhp_sha256": "bb3ba8ffb64fd0e9232b48a6cca76267510e496482cf07714f8ba675e3f2caa5",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "page": 1,
+   "quote": "GOVINDAH NUTRITION LIMITED CORPORATE IDENTITY NUMBER: U15110MP2017PLC044463",
+   "expected_contains": [
+    "GOVINDAH NUTRITION LIMITED"
+   ],
+   "doc": "govindah_nutrition_sme_RHP.pdf"
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "page": 1,
+   "quote": "GOVINDAH NUTRITION LIMITED CORPORATE IDENTITY NUMBER: U15110MP2017PLC044463",
+   "expected_contains": [
+    "U15110MP2017PLC044463"
+   ],
+   "doc": "govindah_nutrition_sme_RHP.pdf"
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "page": 1,
+   "quote": "OUR PROMOTER: VISHAL JAISWAL",
+   "expected_contains": [
+    "VISHAL JAISWAL"
+   ],
+   "doc": "govindah_nutrition_sme_RHP.pdf"
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "page": 1,
+   "quote": "100% Book Built Issue",
+   "expected_contains": [
+    "Book Built"
+   ],
+   "doc": "govindah_nutrition_sme_RHP.pdf"
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "page": 1,
+   "quote": "The face value of the Equity Shares is ₹ 10 each",
+   "printed": "10",
+   "unit": "INR/share",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "expected": "10"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "number",
+   "page": 1,
+   "quote": "Fresh Issue of upto 40,49,600 Equity Shares",
+   "printed": "40,49,600",
+   "unit": "shares",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "expected": "4049600"
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "page": 1,
+   "quote": "aggregating up to ₹ [●] lakhs NA Up to 40,49,600 Equity Shares",
+   "printed": "NA",
+   "unit": "shares",
+   "note": "OFS size cell 'NA': the entire issue is a fresh issue",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "expected": "0"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "absent",
+   "note": "No offer for sale (DETAILS OF OFFER FOR SALE ... NA, p1)."
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "page": 1,
+   "quote": "NAME OF THE BOOK RUNNING LEAD MANAGER AND LOGO CONTACT PERSON CONTACT DETAILS Corpwis Advisors Private Limited",
+   "expected_contains": [
+    "Corpwis Advisors"
+   ],
+   "doc": "govindah_nutrition_sme_RHP.pdf"
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "page": 1,
+   "quote": "NAME OF THE REGISTRAR AND LOGO CONTACT PERSON CONTACT DETAILS Bigshare Services Private Limited",
+   "expected_contains": [
+    "Bigshare Services"
+   ],
+   "doc": "govindah_nutrition_sme_RHP.pdf"
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "page": 1,
+   "quote": "BID/ISSUE OPENS ON Friday, December 11, 2026",
+   "expected_contains": [
+    "December 11, 2026"
+   ],
+   "doc": "govindah_nutrition_sme_RHP.pdf"
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "page": 1,
+   "quote": "BID/ISSUE CLOSES ON Tuesday. December 15, 2026",
+   "expected_contains": [
+    "December 15, 2026"
+   ],
+   "doc": "govindah_nutrition_sme_RHP.pdf"
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "absent",
+   "note": "No anchor investor bid date in the issue programme (p1)"
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "page": 365,
+   "quote": "Not more than 1.06% of the Net Issue being available for allocation to QIB Bidders",
+   "printed": "1.06",
+   "unit": "%",
+   "note": "as printed in the Issue Structure (p365) for this issue; the cover (p2) repeats the regulatory 50/15/35, and the Capital Structure (p101) prints 40,800 QIB / 19,00,800 NII / 19,04,000 Individual of a 38,45,600 net issue, which disagrees with the Issue Structure's 9,64,800 NII / 28,40,000 Individual: an RHP-internal conflict a reviewer should see",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "expected": "1.06"
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "page": 365,
+   "quote": "Not less than 25.09% of the Net Issue",
+   "printed": "25.09",
+   "unit": "%",
+   "note": "as printed in the Issue Structure (p365) for this issue; the cover (p2) repeats the regulatory 50/15/35, and the Capital Structure (p101) prints 40,800 QIB / 19,00,800 NII / 19,04,000 Individual of a 38,45,600 net issue, which disagrees with the Issue Structure's 9,64,800 NII / 28,40,000 Individual: an RHP-internal conflict a reviewer should see",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "expected": "25.09"
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "page": 365,
+   "quote": "Not less 73.85% than of the Net Issue",
+   "printed": "73.85",
+   "unit": "%",
+   "note": "Individual Investors; as printed in the Issue Structure (p365) for this issue; the cover (p2) repeats the regulatory 50/15/35, and the Capital Structure (p101) prints 40,800 QIB / 19,00,800 NII / 19,04,000 Individual of a 38,45,600 net issue, which disagrees with the Issue Structure's 9,64,800 NII / 28,40,000 Individual: an RHP-internal conflict a reviewer should see",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "expected": "73.85"
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "Bid Lot [●] Equity Shares in the RHP (p7)"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "page": 101,
+   "quote": "Issued, Subscribed & Paid-up Share Capital prior to the Issue 1,12,41,098 Equity Shares",
+   "printed": "1,12,41,098",
+   "unit": "shares",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "expected": "11241098"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "number",
+   "page": 101,
+   "quote": "D. Issued, Subscribed and Paid-Up Share Capital after the Issue 1,52,90,698 Equity Shares",
+   "printed": "1,52,90,698",
+   "unit": "shares",
+   "note": "= 1,12,41,098 pre-issue + 40,49,600 fresh",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "expected": "15290698"
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "page": 105,
+   "quote": "(A) Promoter and Promoter Group 4 99,16,596 99,16,596 88.22%",
+   "printed": "99,16,596",
+   "unit": "shares",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "expected": "9916596"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "page": 132,
+   "quote": "Average 44.52",
+   "printed": "44.52",
+   "unit": "x",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "expected": "44.52"
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "number",
+   "page": 132,
+   "quote": "Lowest 21.91",
+   "printed": "21.91",
+   "unit": "x",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "expected": "21.91"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "page": 113,
+   "quote": "1. Capital Expenditure 2. Working Capital requirements 3. Repayment of Borrowings 4. General Corporate Purposes",
+   "expected_contains": [
+    "Capital Expenditure"
+   ],
+   "doc": "govindah_nutrition_sme_RHP.pdf"
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "page": 113,
+   "quote": "Our Issue comprise of Fresh Issue only",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "entire issue is a fresh issue",
+   "doc": "govindah_nutrition_sme_RHP.pdf"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "page": 25,
+   "quote": "1. We had earlier filed a Draft Red Herring Prospectus with the National Stock Exchange in connection with the proposed public issue and subsequently withdrawn the same",
+   "expected_contains": [
+    "Draft Red Herring Prospectus",
+    "withdrawn"
+   ],
+   "doc": "govindah_nutrition_sme_RHP.pdf"
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "page": 26,
+   "quote": "2. Our business is geographically concentrated in the State of Madhya Pradesh",
+   "expected_contains": [
+    "geographically concentrated"
+   ],
+   "doc": "govindah_nutrition_sme_RHP.pdf"
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "page": 28,
+   "quote": "3. We derive a significant portion of our revenue from the sale Milk (Processed and Loose)",
+   "expected_contains": [
+    "significant portion of our revenue"
+   ],
+   "doc": "govindah_nutrition_sme_RHP.pdf"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "type": "number",
+   "page": 132,
+   "quote": "2. As at March 31, 2026 34.20",
+   "printed": "34.20",
+   "unit": "INR/share",
+   "period": "FY2026",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "expected": "34.20"
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "type": "number",
+   "page": 132,
+   "quote": "1. FY 2025-26 37.58 3",
+   "printed": "37.58",
+   "unit": "%",
+   "period": "FY2026",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "expected": "37.58"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "page": 132,
+   "quote": "2. FY 2024-25 45.08 2",
+   "printed": "45.08",
+   "unit": "%",
+   "period": "FY2025",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "expected": "45.08"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "number",
+   "page": 132,
+   "quote": "3. FY 2023-24 44.96 1",
+   "printed": "44.96",
+   "unit": "%",
+   "period": "FY2024",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "expected": "44.96"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "no anchor investor bid date in the issue programme; anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "no anchor investor bid date in the issue programme; anchor data is not in an RHP"
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "page": 1,
+   "quote": "proposed to be listed on the SME Platform of BSE Limited",
+   "expected_contains": [
+    "SME Platform of BSE"
+   ],
+   "doc": "govindah_nutrition_sme_RHP.pdf"
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "page": 181,
+   "quote": "We are a milk & milk products company based out of Indore, Madhya Pradesh in the business of collection, processing & distribution of packaged milk & milk-based products",
+   "expected_contains": [
+    "packaged milk"
+   ],
+   "doc": "govindah_nutrition_sme_RHP.pdf"
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "page": 164,
+   "quote": "The Indian dairy market has witnessed steady growth over the years, with its market size expanding from Rs. 11,851 billion in CY20",
+   "expected_contains": [
+    "dairy market"
+   ],
+   "doc": "govindah_nutrition_sme_RHP.pdf"
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "absent",
+   "note": "No credit rating of the company is stated."
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "1. Revenue from Operations 6,430.39 22,461.87 17,661.44 13,914.83",
+   "expected": "643039000.00",
+   "unit": "INR",
+   "printed": "6,430.39",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "1. Revenue from Operations 6,430.39 22,461.87 17,661.44 13,914.83",
+   "expected": "2246187000.00",
+   "unit": "INR",
+   "printed": "22,461.87",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "1. Revenue from Operations 6,430.39 22,461.87 17,661.44 13,914.83",
+   "expected": "1766144000.00",
+   "unit": "INR",
+   "printed": "17,661.44",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "1. Revenue from Operations 6,430.39 22,461.87 17,661.44 13,914.83",
+   "expected": "1391483000.00",
+   "unit": "INR",
+   "printed": "13,914.83",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "2. Other Income 23.71 74.91 58.24 41.73",
+   "expected": "2371000.00",
+   "unit": "INR",
+   "printed": "23.71",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "2. Other Income 23.71 74.91 58.24 41.73",
+   "expected": "7491000.00",
+   "unit": "INR",
+   "printed": "74.91",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "2. Other Income 23.71 74.91 58.24 41.73",
+   "expected": "5824000.00",
+   "unit": "INR",
+   "printed": "58.24",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "2. Other Income 23.71 74.91 58.24 41.73",
+   "expected": "4173000.00",
+   "unit": "INR",
+   "printed": "41.73",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Total Income 6,454.10 22,536.78 17,719.68 13,956.56",
+   "expected": "645410000.00",
+   "unit": "INR",
+   "printed": "6,454.10",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Total Income 6,454.10 22,536.78 17,719.68 13,956.56",
+   "expected": "2253678000.00",
+   "unit": "INR",
+   "printed": "22,536.78",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Total Income 6,454.10 22,536.78 17,719.68 13,956.56",
+   "expected": "1771968000.00",
+   "unit": "INR",
+   "printed": "17,719.68",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Total Income 6,454.10 22,536.78 17,719.68 13,956.56",
+   "expected": "1395656000.00",
+   "unit": "INR",
+   "printed": "13,956.56",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Total Expenses 5,883.18 20,880.27 16,553.94 13,491.89",
+   "expected": "588318000.00",
+   "unit": "INR",
+   "printed": "5,883.18",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Total Expenses 5,883.18 20,880.27 16,553.94 13,491.89",
+   "expected": "2088027000.00",
+   "unit": "INR",
+   "printed": "20,880.27",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Total Expenses 5,883.18 20,880.27 16,553.94 13,491.89",
+   "expected": "1655394000.00",
+   "unit": "INR",
+   "printed": "16,553.94",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Total Expenses 5,883.18 20,880.27 16,553.94 13,491.89",
+   "expected": "1349189000.00",
+   "unit": "INR",
+   "printed": "13,491.89",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "e. Finance Costs 103.65 469.60 364.49 412.00",
+   "expected": "10365000.00",
+   "unit": "INR",
+   "printed": "103.65",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "e. Finance Costs 103.65 469.60 364.49 412.00",
+   "expected": "46960000.00",
+   "unit": "INR",
+   "printed": "469.60",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "e. Finance Costs 103.65 469.60 364.49 412.00",
+   "expected": "36449000.00",
+   "unit": "INR",
+   "printed": "364.49",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "e. Finance Costs 103.65 469.60 364.49 412.00",
+   "expected": "41200000.00",
+   "unit": "INR",
+   "printed": "412.00",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "f. Depreciation and Amortization Expenses 45.38 171.86 170.47 171.67",
+   "expected": "4538000.00",
+   "unit": "INR",
+   "printed": "45.38",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "f. Depreciation and Amortization Expenses 45.38 171.86 170.47 171.67",
+   "expected": "17186000.00",
+   "unit": "INR",
+   "printed": "171.86",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "f. Depreciation and Amortization Expenses 45.38 171.86 170.47 171.67",
+   "expected": "17047000.00",
+   "unit": "INR",
+   "printed": "170.47",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "f. Depreciation and Amortization Expenses 45.38 171.86 170.47 171.67",
+   "expected": "17167000.00",
+   "unit": "INR",
+   "printed": "171.67",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Profit Before Tax 570.92 1,656.51 1,165.73 464.67",
+   "expected": "57092000.00",
+   "unit": "INR",
+   "printed": "570.92",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Profit Before Tax 570.92 1,656.51 1,165.73 464.67",
+   "expected": "165651000.00",
+   "unit": "INR",
+   "printed": "1,656.51",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Profit Before Tax 570.92 1,656.51 1,165.73 464.67",
+   "expected": "116573000.00",
+   "unit": "INR",
+   "printed": "1,165.73",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Profit Before Tax 570.92 1,656.51 1,165.73 464.67",
+   "expected": "46467000.00",
+   "unit": "INR",
+   "printed": "464.67",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Profit After Tax 425.71 1,221.31 800.64 326.94",
+   "expected": "42571000.00",
+   "unit": "INR",
+   "printed": "425.71",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Profit After Tax 425.71 1,221.31 800.64 326.94",
+   "expected": "122131000.00",
+   "unit": "INR",
+   "printed": "1,221.31",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Profit After Tax 425.71 1,221.31 800.64 326.94",
+   "expected": "80064000.00",
+   "unit": "INR",
+   "printed": "800.64",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Profit After Tax 425.71 1,221.31 800.64 326.94",
+   "expected": "32694000.00",
+   "unit": "INR",
+   "printed": "326.94",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Basic 3.79 10.87 16.14 6.59",
+   "expected": "3.79",
+   "unit": "INR/share",
+   "printed": "3.79",
+   "period": "3M-2026-06-30",
+   "note": "3M and FY2026 match the Basis for Issue Price (p131)"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Basic 3.79 10.87 16.14 6.59",
+   "expected": "10.87",
+   "unit": "INR/share",
+   "printed": "10.87",
+   "period": "FY2026",
+   "note": "3M and FY2026 match the Basis for Issue Price (p131)"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 131,
+   "quote": "2. FY 2024-25 8.07 2",
+   "expected": "8.07",
+   "unit": "INR/share",
+   "printed": "8.07",
+   "period": "FY2025",
+   "note": "bonus-adjusted, as printed in Basis for Issue Price (p131: 'calculated ... after adjusting for Bonus'); the summary P&L (p83) prints the unadjusted 16.14 (FY2025) and 6.59 (FY2024)"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 131,
+   "quote": "3. FY 2023-24 3.30 1",
+   "expected": "3.30",
+   "unit": "INR/share",
+   "printed": "3.30",
+   "period": "FY2024",
+   "note": "bonus-adjusted, as printed in Basis for Issue Price (p131: 'calculated ... after adjusting for Bonus'); the summary P&L (p83) prints the unadjusted 16.14 (FY2025) and 6.59 (FY2024)"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Diluted 3.79 10.87 16.14 6.59",
+   "expected": "3.79",
+   "unit": "INR/share",
+   "printed": "3.79",
+   "period": "3M-2026-06-30",
+   "note": "3M and FY2026 match the Basis for Issue Price (p131)"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 83,
+   "quote": "Diluted 3.79 10.87 16.14 6.59",
+   "expected": "10.87",
+   "unit": "INR/share",
+   "printed": "10.87",
+   "period": "FY2026",
+   "note": "3M and FY2026 match the Basis for Issue Price (p131)"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 131,
+   "quote": "2. FY 2024-25 8.07 2",
+   "expected": "8.07",
+   "unit": "INR/share",
+   "printed": "8.07",
+   "period": "FY2025",
+   "note": "bonus-adjusted, as printed in Basis for Issue Price (p131: 'calculated ... after adjusting for Bonus'); the summary P&L (p83) prints the unadjusted 16.14 (FY2025) and 6.59 (FY2024); 'Basic & Diluted' row"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 131,
+   "quote": "3. FY 2023-24 3.30 1",
+   "expected": "3.30",
+   "unit": "INR/share",
+   "printed": "3.30",
+   "period": "FY2024",
+   "note": "bonus-adjusted, as printed in Basis for Issue Price (p131: 'calculated ... after adjusting for Bonus'); the summary P&L (p83) prints the unadjusted 16.14 (FY2025) and 6.59 (FY2024); 'Basic & Diluted' row"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "Total Equity 4,264.95 3,844.16 2,661.27 890.59",
+   "expected": "426495000.00",
+   "unit": "INR",
+   "printed": "4,264.95",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "Total Equity 4,264.95 3,844.16 2,661.27 890.59",
+   "expected": "384416000.00",
+   "unit": "INR",
+   "printed": "3,844.16",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "Total Equity 4,264.95 3,844.16 2,661.27 890.59",
+   "expected": "266127000.00",
+   "unit": "INR",
+   "printed": "2,661.27",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "Total Equity 4,264.95 3,844.16 2,661.27 890.59",
+   "expected": "89059000.00",
+   "unit": "INR",
+   "printed": "890.59",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "b. Cash and Cash Equivalents 14.72 49.87 1,355.79 231.46",
+   "expected": "1472000.00",
+   "unit": "INR",
+   "printed": "14.72",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "b. Cash and Cash Equivalents 14.72 49.87 1,355.79 231.46",
+   "expected": "4987000.00",
+   "unit": "INR",
+   "printed": "49.87",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "b. Cash and Cash Equivalents 14.72 49.87 1,355.79 231.46",
+   "expected": "135579000.00",
+   "unit": "INR",
+   "printed": "1,355.79",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "b. Cash and Cash Equivalents 14.72 49.87 1,355.79 231.46",
+   "expected": "23146000.00",
+   "unit": "INR",
+   "printed": "231.46",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@AT-2026-06-30",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "Total Assets 11,428.11 10,950.90 8,829.36 6,462.84",
+   "expected": "1142811000.00",
+   "unit": "INR",
+   "printed": "11,428.11",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "Total Assets 11,428.11 10,950.90 8,829.36 6,462.84",
+   "expected": "1095090000.00",
+   "unit": "INR",
+   "printed": "10,950.90",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "Total Assets 11,428.11 10,950.90 8,829.36 6,462.84",
+   "expected": "882936000.00",
+   "unit": "INR",
+   "printed": "8,829.36",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "Total Assets 11,428.11 10,950.90 8,829.36 6,462.84",
+   "expected": "646284000.00",
+   "unit": "INR",
+   "printed": "6,462.84",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@AT-2026-06-30",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "c. Inventories 130.53 148.30 132.64 244.54",
+   "expected": "13053000.00",
+   "unit": "INR",
+   "printed": "130.53",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "c. Inventories 130.53 148.30 132.64 244.54",
+   "expected": "14830000.00",
+   "unit": "INR",
+   "printed": "148.30",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "c. Inventories 130.53 148.30 132.64 244.54",
+   "expected": "13264000.00",
+   "unit": "INR",
+   "printed": "132.64",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "c. Inventories 130.53 148.30 132.64 244.54",
+   "expected": "24454000.00",
+   "unit": "INR",
+   "printed": "244.54",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "a. Trade Receivables 7,195.65 5,629.39 3,754.02 2,748.34",
+   "expected": "719565000.00",
+   "unit": "INR",
+   "printed": "7,195.65",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "a. Trade Receivables 7,195.65 5,629.39 3,754.02 2,748.34",
+   "expected": "562939000.00",
+   "unit": "INR",
+   "printed": "5,629.39",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "a. Trade Receivables 7,195.65 5,629.39 3,754.02 2,748.34",
+   "expected": "375402000.00",
+   "unit": "INR",
+   "printed": "3,754.02",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "a. Trade Receivables 7,195.65 5,629.39 3,754.02 2,748.34",
+   "expected": "274834000.00",
+   "unit": "INR",
+   "printed": "2,748.34",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "a. Long Term Borrowings 504.82 456.57 951.11 1,393.90",
+   "expected": "50482000.00",
+   "unit": "INR",
+   "printed": "504.82",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "a. Long Term Borrowings 504.82 456.57 951.11 1,393.90",
+   "expected": "45657000.00",
+   "unit": "INR",
+   "printed": "456.57",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "a. Long Term Borrowings 504.82 456.57 951.11 1,393.90",
+   "expected": "95111000.00",
+   "unit": "INR",
+   "printed": "951.11",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "a. Long Term Borrowings 504.82 456.57 951.11 1,393.90",
+   "expected": "139390000.00",
+   "unit": "INR",
+   "printed": "1,393.90",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "a. Short Term Borrowings 4,491.29 4,811.88 3,749.48 2,976.30",
+   "expected": "449129000.00",
+   "unit": "INR",
+   "printed": "4,491.29",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "a. Short Term Borrowings 4,491.29 4,811.88 3,749.48 2,976.30",
+   "expected": "481188000.00",
+   "unit": "INR",
+   "printed": "4,811.88",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "a. Short Term Borrowings 4,491.29 4,811.88 3,749.48 2,976.30",
+   "expected": "374948000.00",
+   "unit": "INR",
+   "printed": "3,749.48",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "govindah_nutrition_sme_RHP.pdf",
+   "page": 82,
+   "quote": "a. Short Term Borrowings 4,491.29 4,811.88 3,749.48 2,976.30",
+   "expected": "297630000.00",
+   "unit": "INR",
+   "printed": "2,976.30",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  }
+ ]
+}

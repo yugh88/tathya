@@ -1,0 +1,1195 @@
+{
+ "case": "mehta_hitech_RHP.pdf (mainboard)",
+ "labelled_by": "Claude Code, transcribed from the RHP pages only (no extractor or model output was run or seen on this RHP)",
+ "reviewed_by": "pending: human verification by the team",
+ "labelled_on": "2026-12-15",
+ "status": "held-out v3 gold: labelled before any engine run on this RHP, before the one final scoring",
+ "split": "heldout_v3",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending",
+ "rhp_sha256": "e2c2a0d4577732395fdf5dce550626aeccc4b3488b9e725c293a087a91b081b1",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "page": 1,
+   "quote": "100% Book Built Issue MEHTA HITECH INDUSTRIES LIMITED",
+   "expected_contains": [
+    "MEHTA HITECH INDUSTRIES LIMITED"
+   ],
+   "doc": "mehta_hitech_RHP.pdf"
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "page": 1,
+   "quote": "CORPORATE IDENTITY NUMBER: U72200GJ2000PLC038163",
+   "expected_contains": [
+    "U72200GJ2000PLC038163"
+   ],
+   "doc": "mehta_hitech_RHP.pdf"
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "page": 1,
+   "quote": "OUR PROMOTERS: SHAILESH NARAYANCHAND MEHTA, SANGITA MEHTA, RIYA MEHTA, RAJ SHAILESH MEHTA AND SPECTRON LASERS LLP",
+   "expected_contains": [
+    "SHAILESH NARAYANCHAND MEHTA",
+    "SANGITA MEHTA",
+    "RIYA MEHTA",
+    "RAJ SHAILESH MEHTA",
+    "SPECTRON LASERS LLP"
+   ],
+   "doc": "mehta_hitech_RHP.pdf"
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "page": 1,
+   "quote": "100% Book Built Issue",
+   "expected_contains": [
+    "Book Built"
+   ],
+   "doc": "mehta_hitech_RHP.pdf"
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "page": 1,
+   "quote": "Fresh Issue 6,396,000 Equity Shares of face value of ₹10 each",
+   "printed": "10",
+   "unit": "INR/share",
+   "doc": "mehta_hitech_RHP.pdf",
+   "expected": "10"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "number",
+   "page": 1,
+   "quote": "Fresh Issue 6,396,000 Equity Shares of face value of ₹10 each",
+   "printed": "6,396,000",
+   "unit": "shares",
+   "doc": "mehta_hitech_RHP.pdf",
+   "expected": "6396000"
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "page": 1,
+   "quote": "OFFER FOR SALE Not Applicable",
+   "printed": "Not Applicable",
+   "unit": "shares",
+   "note": "OFS 'Not applicable': the entire issue is a fresh issue",
+   "doc": "mehta_hitech_RHP.pdf",
+   "expected": "0"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "absent",
+   "note": "No offer for sale (OFFER FOR SALE Not Applicable, p1)."
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "page": 2,
+   "quote": "BEELINE CAPITAL ADVISORS PRIVATE LIMITED Nikhil Shah",
+   "expected_contains": [
+    "BEELINE CAPITAL ADVISORS"
+   ],
+   "note": "BRLM table spans p1-p2",
+   "doc": "mehta_hitech_RHP.pdf"
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "page": 2,
+   "quote": "DETAILS OF THE REGISTRAR TO THE ISSUE Name of the Registrar Contact Person Telephone and Email KFIN TECHNOLOGIES LIMITED",
+   "expected_contains": [
+    "KFIN TECHNOLOGIES"
+   ],
+   "doc": "mehta_hitech_RHP.pdf"
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "page": 2,
+   "quote": "BID/ISSUE OPENS ON Tuesday, December 8, 2026",
+   "expected_contains": [
+    "December 8, 2026"
+   ],
+   "doc": "mehta_hitech_RHP.pdf"
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "page": 2,
+   "quote": "BID/ISSUE CLOSES ON Thursday, December 10, 2026",
+   "expected_contains": [
+    "December 10, 2026"
+   ],
+   "doc": "mehta_hitech_RHP.pdf"
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "text",
+   "page": 2,
+   "quote": "ANCHOR INVESTOR BID/ISSUE DATE Monday, December 7, 2026",
+   "expected_contains": [
+    "December 7, 2026"
+   ],
+   "doc": "mehta_hitech_RHP.pdf"
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "page": 3,
+   "quote": "not more than 50% of the Net Issue shall be available for allocation on a proportionate basis to Qualified Institutional Buyers",
+   "printed": "50",
+   "unit": "%",
+   "note": "Regulation 6(1) issue",
+   "doc": "mehta_hitech_RHP.pdf",
+   "expected": "50"
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "page": 3,
+   "quote": "not less than 15% of the Net Issue shall be available for allocation on a proportionate basis to Non-Institutional Bidders",
+   "printed": "15",
+   "unit": "%",
+   "doc": "mehta_hitech_RHP.pdf",
+   "expected": "15"
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "page": 3,
+   "quote": "not less than 35% of the Net Issue shall be available for allocation to Retail Individual Bidders",
+   "printed": "35",
+   "unit": "%",
+   "doc": "mehta_hitech_RHP.pdf",
+   "expected": "35"
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "Bid Lot [●] Equity Shares in the RHP (p11)"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "page": 119,
+   "quote": "ISSUED, SUBSCRIBED AND PAID-UP SHARE CAPITAL BEFORE THE ISSUE 17,655,657 Equity Shares",
+   "printed": "17,655,657",
+   "unit": "shares",
+   "doc": "mehta_hitech_RHP.pdf",
+   "expected": "17655657"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "absent",
+   "note": "[●] Equity Shares after the Issue (p119)"
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "page": 145,
+   "quote": "Total (A) + (B) 16,800,000 95.16",
+   "printed": "16,800,000",
+   "unit": "shares",
+   "note": "Promoters (A) + Promoter Group (B); 95.16% (also p134 shareholding pattern)",
+   "doc": "mehta_hitech_RHP.pdf",
+   "expected": "16800000"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "page": 218,
+   "quote": "Industry Average 66.13",
+   "printed": "66.13",
+   "unit": "x",
+   "doc": "mehta_hitech_RHP.pdf",
+   "expected": "66.13"
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "number",
+   "page": 218,
+   "quote": "Lowest 61.90",
+   "printed": "61.90",
+   "unit": "x",
+   "doc": "mehta_hitech_RHP.pdf",
+   "expected": "61.90"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "page": 152,
+   "quote": "1. Funding capital expenditure requirements for civil construction work and towards purchase of equipment, plant and machinery for setting up new manufacturing facility",
+   "expected_contains": [
+    "capital expenditure",
+    "manufacturing facility"
+   ],
+   "doc": "mehta_hitech_RHP.pdf"
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "page": 152,
+   "quote": "The Issue comprises of a fresh issue of 6,396,000 Equity Shares",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "entire issue is a fresh issue",
+   "doc": "mehta_hitech_RHP.pdf"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "page": 32,
+   "quote": "1. The land and premises for majority of our Units are taken on lease by us for a period of less than a year",
+   "expected_contains": [
+    "taken on lease"
+   ],
+   "doc": "mehta_hitech_RHP.pdf"
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "page": 32,
+   "quote": "2. Our manufacturing operations including our 16 Manufacturing Units are located in Kathwada GIDC and Sanand GIDC",
+   "expected_contains": [
+    "Kathwada GIDC"
+   ],
+   "doc": "mehta_hitech_RHP.pdf"
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "page": 33,
+   "quote": "3. We generate certain portion of our revenues from our top 10 customers",
+   "expected_contains": [
+    "top 10 customers"
+   ],
+   "doc": "mehta_hitech_RHP.pdf"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "type": "number",
+   "page": 218,
+   "quote": "Financial Year ended March 31, 2026 39.07",
+   "printed": "39.07",
+   "unit": "INR/share",
+   "period": "FY2026",
+   "doc": "mehta_hitech_RHP.pdf",
+   "expected": "39.07"
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "type": "number",
+   "page": 218,
+   "quote": "Financial Year ended March 31, 2026 17.36% 3",
+   "printed": "17.36",
+   "unit": "%",
+   "period": "FY2026",
+   "doc": "mehta_hitech_RHP.pdf",
+   "expected": "17.36"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "page": 218,
+   "quote": "Financial Year ended March 31, 2025 44.81% 2",
+   "printed": "44.81",
+   "unit": "%",
+   "period": "FY2025",
+   "doc": "mehta_hitech_RHP.pdf",
+   "expected": "44.81"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "number",
+   "page": 218,
+   "quote": "Financial Year ended March 31, 2024 29.01% 1",
+   "printed": "29.01",
+   "unit": "%",
+   "period": "FY2024",
+   "doc": "mehta_hitech_RHP.pdf",
+   "expected": "29.01"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "page": 1,
+   "quote": "proposed to be listed on the Stock Exchanges being BSE Limited (\"BSE\") and National Stock Exchange of India Limited",
+   "expected_contains": [
+    "BSE",
+    "National Stock Exchange"
+   ],
+   "doc": "mehta_hitech_RHP.pdf"
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "page": 317,
+   "quote": "We are manufacturers of Co2 laser equipments, fiber laser equipments, CNC routers and digital printers",
+   "expected_contains": [
+    "laser equipments"
+   ],
+   "doc": "mehta_hitech_RHP.pdf"
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "page": 282,
+   "quote": "The Indian CNC machines market has demonstrated strong momentum, expanding from around USD 1.16 billion in FY 2021 to an estimated USD 2.03 billion in FY 2025",
+   "expected_contains": [
+    "CNC machines market"
+   ],
+   "doc": "mehta_hitech_RHP.pdf"
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "absent",
+   "note": "No credit rating of the company is stated (\"As the Issue is of Equity Shares, credit rating is not required\", p116)."
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "I. Revenue from Operations 867.92 3,291.45 2,561.18 1,950.30",
+   "expected": "867920000.00",
+   "unit": "INR",
+   "printed": "867.92",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "I. Revenue from Operations 867.92 3,291.45 2,561.18 1,950.30",
+   "expected": "3291450000.00",
+   "unit": "INR",
+   "printed": "3,291.45",
+   "period": "FY2026",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "I. Revenue from Operations 867.92 3,291.45 2,561.18 1,950.30",
+   "expected": "2561180000.00",
+   "unit": "INR",
+   "printed": "2,561.18",
+   "period": "FY2025",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "I. Revenue from Operations 867.92 3,291.45 2,561.18 1,950.30",
+   "expected": "1950300000.00",
+   "unit": "INR",
+   "printed": "1,950.30",
+   "period": "FY2024",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "other_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "II. Other Income 7.37 11.29 14.04 5.49",
+   "expected": "7370000.00",
+   "unit": "INR",
+   "printed": "7.37",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "II. Other Income 7.37 11.29 14.04 5.49",
+   "expected": "11290000.00",
+   "unit": "INR",
+   "printed": "11.29",
+   "period": "FY2026",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "II. Other Income 7.37 11.29 14.04 5.49",
+   "expected": "14040000.00",
+   "unit": "INR",
+   "printed": "14.04",
+   "period": "FY2025",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "II. Other Income 7.37 11.29 14.04 5.49",
+   "expected": "5490000.00",
+   "unit": "INR",
+   "printed": "5.49",
+   "period": "FY2024",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "total_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "III. Total Income (I + II) 875.29 3,302.74 2,575.22 1,955.79",
+   "expected": "875290000.00",
+   "unit": "INR",
+   "printed": "875.29",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "III. Total Income (I + II) 875.29 3,302.74 2,575.22 1,955.79",
+   "expected": "3302740000.00",
+   "unit": "INR",
+   "printed": "3,302.74",
+   "period": "FY2026",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "III. Total Income (I + II) 875.29 3,302.74 2,575.22 1,955.79",
+   "expected": "2575220000.00",
+   "unit": "INR",
+   "printed": "2,575.22",
+   "period": "FY2025",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "III. Total Income (I + II) 875.29 3,302.74 2,575.22 1,955.79",
+   "expected": "1955790000.00",
+   "unit": "INR",
+   "printed": "1,955.79",
+   "period": "FY2024",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "Total expenses (IV) 820.28 3,143.30 2,343.22 1,859.11",
+   "expected": "820280000.00",
+   "unit": "INR",
+   "printed": "820.28",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "Total expenses (IV) 820.28 3,143.30 2,343.22 1,859.11",
+   "expected": "3143300000.00",
+   "unit": "INR",
+   "printed": "3,143.30",
+   "period": "FY2026",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "Total expenses (IV) 820.28 3,143.30 2,343.22 1,859.11",
+   "expected": "2343220000.00",
+   "unit": "INR",
+   "printed": "2,343.22",
+   "period": "FY2025",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "Total expenses (IV) 820.28 3,143.30 2,343.22 1,859.11",
+   "expected": "1859110000.00",
+   "unit": "INR",
+   "printed": "1,859.11",
+   "period": "FY2024",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "Finance Costs 7.71 32.25 41.34 30.60",
+   "expected": "7710000.00",
+   "unit": "INR",
+   "printed": "7.71",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "Finance Costs 7.71 32.25 41.34 30.60",
+   "expected": "32250000.00",
+   "unit": "INR",
+   "printed": "32.25",
+   "period": "FY2026",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "Finance Costs 7.71 32.25 41.34 30.60",
+   "expected": "41340000.00",
+   "unit": "INR",
+   "printed": "41.34",
+   "period": "FY2025",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "Finance Costs 7.71 32.25 41.34 30.60",
+   "expected": "30600000.00",
+   "unit": "INR",
+   "printed": "30.60",
+   "period": "FY2024",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "Depreciation and Amortisation Expense 5.23 19.03 41.75 37.54",
+   "expected": "5230000.00",
+   "unit": "INR",
+   "printed": "5.23",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "Depreciation and Amortisation Expense 5.23 19.03 41.75 37.54",
+   "expected": "19030000.00",
+   "unit": "INR",
+   "printed": "19.03",
+   "period": "FY2026",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "Depreciation and Amortisation Expense 5.23 19.03 41.75 37.54",
+   "expected": "41750000.00",
+   "unit": "INR",
+   "printed": "41.75",
+   "period": "FY2025",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "Depreciation and Amortisation Expense 5.23 19.03 41.75 37.54",
+   "expected": "37540000.00",
+   "unit": "INR",
+   "printed": "37.54",
+   "period": "FY2024",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "IX. Profit/(Loss) Before Tax (VII-VIII) 55.01 159.44 232.00 96.68",
+   "expected": "55010000.00",
+   "unit": "INR",
+   "printed": "55.01",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "IX. Profit/(Loss) Before Tax (VII-VIII) 55.01 159.44 232.00 96.68",
+   "expected": "159440000.00",
+   "unit": "INR",
+   "printed": "159.44",
+   "period": "FY2026",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "IX. Profit/(Loss) Before Tax (VII-VIII) 55.01 159.44 232.00 96.68",
+   "expected": "232000000.00",
+   "unit": "INR",
+   "printed": "232.00",
+   "period": "FY2025",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "IX. Profit/(Loss) Before Tax (VII-VIII) 55.01 159.44 232.00 96.68",
+   "expected": "96680000.00",
+   "unit": "INR",
+   "printed": "96.68",
+   "period": "FY2024",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "XI. Restated Profit/(Loss) for the year (IX-X) 43.16 119.78 185.29 66.14",
+   "expected": "43160000.00",
+   "unit": "INR",
+   "printed": "43.16",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "XI. Restated Profit/(Loss) for the year (IX-X) 43.16 119.78 185.29 66.14",
+   "expected": "119780000.00",
+   "unit": "INR",
+   "printed": "119.78",
+   "period": "FY2026",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "XI. Restated Profit/(Loss) for the year (IX-X) 43.16 119.78 185.29 66.14",
+   "expected": "185290000.00",
+   "unit": "INR",
+   "printed": "185.29",
+   "period": "FY2025",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 99,
+   "quote": "XI. Restated Profit/(Loss) for the year (IX-X) 43.16 119.78 185.29 66.14",
+   "expected": "66140000.00",
+   "unit": "INR",
+   "printed": "66.14",
+   "period": "FY2024",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 100,
+   "quote": "Restated Basic and diluted earnings per share (post bonus issue) (₹) 2.44 6.91 11.03 3.94",
+   "expected": "2.44",
+   "unit": "INR/share",
+   "printed": "2.44",
+   "period": "3M-2026-06-30",
+   "note": "the post-bonus row (matches Basis of Issue Price p217); the pre-bonus row prints 55.12 for FY2024"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 100,
+   "quote": "Restated Basic and diluted earnings per share (post bonus issue) (₹) 2.44 6.91 11.03 3.94",
+   "expected": "6.91",
+   "unit": "INR/share",
+   "printed": "6.91",
+   "period": "FY2026",
+   "note": "the post-bonus row (matches Basis of Issue Price p217); the pre-bonus row prints 55.12 for FY2024"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 100,
+   "quote": "Restated Basic and diluted earnings per share (post bonus issue) (₹) 2.44 6.91 11.03 3.94",
+   "expected": "11.03",
+   "unit": "INR/share",
+   "printed": "11.03",
+   "period": "FY2025",
+   "note": "the post-bonus row (matches Basis of Issue Price p217); the pre-bonus row prints 55.12 for FY2024"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 100,
+   "quote": "Restated Basic and diluted earnings per share (post bonus issue) (₹) 2.44 6.91 11.03 3.94",
+   "expected": "3.94",
+   "unit": "INR/share",
+   "printed": "3.94",
+   "period": "FY2024",
+   "note": "the post-bonus row (matches Basis of Issue Price p217); the pre-bonus row prints 55.12 for FY2024"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 100,
+   "quote": "Restated Basic and diluted earnings per share (post bonus issue) (₹) 2.44 6.91 11.03 3.94",
+   "expected": "2.44",
+   "unit": "INR/share",
+   "printed": "2.44",
+   "period": "3M-2026-06-30",
+   "note": "one 'Basic and diluted' row, post bonus"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 100,
+   "quote": "Restated Basic and diluted earnings per share (post bonus issue) (₹) 2.44 6.91 11.03 3.94",
+   "expected": "6.91",
+   "unit": "INR/share",
+   "printed": "6.91",
+   "period": "FY2026",
+   "note": "one 'Basic and diluted' row, post bonus"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 100,
+   "quote": "Restated Basic and diluted earnings per share (post bonus issue) (₹) 2.44 6.91 11.03 3.94",
+   "expected": "11.03",
+   "unit": "INR/share",
+   "printed": "11.03",
+   "period": "FY2025",
+   "note": "one 'Basic and diluted' row, post bonus"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 100,
+   "quote": "Restated Basic and diluted earnings per share (post bonus issue) (₹) 2.44 6.91 11.03 3.94",
+   "expected": "3.94",
+   "unit": "INR/share",
+   "printed": "3.94",
+   "period": "FY2024",
+   "note": "one 'Basic and diluted' row, post bonus"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "Total Equity 729.82 689.82 413.53 227.96",
+   "expected": "729820000.00",
+   "unit": "INR",
+   "printed": "729.82",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "Total Equity 729.82 689.82 413.53 227.96",
+   "expected": "689820000.00",
+   "unit": "INR",
+   "printed": "689.82",
+   "period": "FY2026",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "Total Equity 729.82 689.82 413.53 227.96",
+   "expected": "413530000.00",
+   "unit": "INR",
+   "printed": "413.53",
+   "period": "FY2025",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "Total Equity 729.82 689.82 413.53 227.96",
+   "expected": "227960000.00",
+   "unit": "INR",
+   "printed": "227.96",
+   "period": "FY2024",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "ii. Cash and Cash Equivalents 2.97 3.78 36.11 3.51",
+   "expected": "2970000.00",
+   "unit": "INR",
+   "printed": "2.97",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "ii. Cash and Cash Equivalents 2.97 3.78 36.11 3.51",
+   "expected": "3780000.00",
+   "unit": "INR",
+   "printed": "3.78",
+   "period": "FY2026",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "ii. Cash and Cash Equivalents 2.97 3.78 36.11 3.51",
+   "expected": "36110000.00",
+   "unit": "INR",
+   "printed": "36.11",
+   "period": "FY2025",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "ii. Cash and Cash Equivalents 2.97 3.78 36.11 3.51",
+   "expected": "3510000.00",
+   "unit": "INR",
+   "printed": "3.51",
+   "period": "FY2024",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@AT-2026-06-30",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "Total Assets 2,259.98 1,999.00 1,419.54 1,118.83",
+   "expected": "2259980000.00",
+   "unit": "INR",
+   "printed": "2,259.98",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "Total Assets 2,259.98 1,999.00 1,419.54 1,118.83",
+   "expected": "1999000000.00",
+   "unit": "INR",
+   "printed": "1,999.00",
+   "period": "FY2026",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "Total Assets 2,259.98 1,999.00 1,419.54 1,118.83",
+   "expected": "1419540000.00",
+   "unit": "INR",
+   "printed": "1,419.54",
+   "period": "FY2025",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "Total Assets 2,259.98 1,999.00 1,419.54 1,118.83",
+   "expected": "1118830000.00",
+   "unit": "INR",
+   "printed": "1,118.83",
+   "period": "FY2024",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "inventories@AT-2026-06-30",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "(a) Inventories 1,351.35 1,138.86 743.85 556.29",
+   "expected": "1351350000.00",
+   "unit": "INR",
+   "printed": "1,351.35",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "(a) Inventories 1,351.35 1,138.86 743.85 556.29",
+   "expected": "1138860000.00",
+   "unit": "INR",
+   "printed": "1,138.86",
+   "period": "FY2026",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "(a) Inventories 1,351.35 1,138.86 743.85 556.29",
+   "expected": "743850000.00",
+   "unit": "INR",
+   "printed": "743.85",
+   "period": "FY2025",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "(a) Inventories 1,351.35 1,138.86 743.85 556.29",
+   "expected": "556290000.00",
+   "unit": "INR",
+   "printed": "556.29",
+   "period": "FY2024",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "i. Trade Receivables 254.23 264.89 240.84 178.71",
+   "expected": "254230000.00",
+   "unit": "INR",
+   "printed": "254.23",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "i. Trade Receivables 254.23 264.89 240.84 178.71",
+   "expected": "264890000.00",
+   "unit": "INR",
+   "printed": "264.89",
+   "period": "FY2026",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "i. Trade Receivables 254.23 264.89 240.84 178.71",
+   "expected": "240840000.00",
+   "unit": "INR",
+   "printed": "240.84",
+   "period": "FY2025",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "i. Trade Receivables 254.23 264.89 240.84 178.71",
+   "expected": "178710000.00",
+   "unit": "INR",
+   "printed": "178.71",
+   "period": "FY2024",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "i. Borrowings 150.44 156.95 95.46 113.27",
+   "expected": "150440000.00",
+   "unit": "INR",
+   "printed": "150.44",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6; Non-Current Liabilities"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "i. Borrowings 150.44 156.95 95.46 113.27",
+   "expected": "156950000.00",
+   "unit": "INR",
+   "printed": "156.95",
+   "period": "FY2026",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6; Non-Current Liabilities"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "i. Borrowings 150.44 156.95 95.46 113.27",
+   "expected": "95460000.00",
+   "unit": "INR",
+   "printed": "95.46",
+   "period": "FY2025",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6; Non-Current Liabilities"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "i. Borrowings 150.44 156.95 95.46 113.27",
+   "expected": "113270000.00",
+   "unit": "INR",
+   "printed": "113.27",
+   "period": "FY2024",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6; Non-Current Liabilities"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "i. Borrowings 382.60 273.96 358.52 212.40",
+   "expected": "382600000.00",
+   "unit": "INR",
+   "printed": "382.60",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6; Current Liabilities"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "i. Borrowings 382.60 273.96 358.52 212.40",
+   "expected": "273960000.00",
+   "unit": "INR",
+   "printed": "273.96",
+   "period": "FY2026",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6; Current Liabilities"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "i. Borrowings 382.60 273.96 358.52 212.40",
+   "expected": "358520000.00",
+   "unit": "INR",
+   "printed": "358.52",
+   "period": "FY2025",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6; Current Liabilities"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "mehta_hitech_RHP.pdf",
+   "page": 97,
+   "quote": "i. Borrowings 382.60 273.96 358.52 212.40",
+   "expected": "212400000.00",
+   "unit": "INR",
+   "printed": "212.40",
+   "period": "FY2024",
+   "note": "(₹ in million, unless otherwise stated): value × 10^6; Current Liabilities"
+  }
+ ]
+}

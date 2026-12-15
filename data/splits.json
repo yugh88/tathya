@@ -187,6 +187,16 @@
     "sha256": "bb3ba8ffb64fd0e9232b48a6cca76267510e496482cf07714f8ba675e3f2caa5",
     "source": "https://www.bseindia.com/downloads/ipo/RHP&GID_101220262131.zip (RHP&GID/RHP.pdf)"
    }
+  },
+  "checked_on": "2026-12-15, by sha256 only (content not opened) against every deal and corpus PDF",
+  "labelled": {
+   "on": "2026-12-15",
+   "by": "Claude Code from the page text only (pymupdf text, no extractor run); every quote checked by code to occur verbatim on its page; human verification pending",
+   "frozen_gold_sha256": {
+    "mehta_hitech": "a34d64296dc4d96ccc265d013d9d9c6b238bd2a90841eb0b50f7257b1d2a785d",
+    "govindah_nutrition_sme": "11e7f81fc154cf67701b8c26e69d49494e3420ad12157adb8f0d123d5df4759e"
+   },
+   "note": "107 fields each, same schema as v2. Govindah: EPS FY2025/FY2024 labelled bonus-adjusted (Basis for Issue Price) where the summary P&L prints unadjusted values; QIB/NII/Individual split labelled as printed in the Issue Structure, which conflicts with the Capital Structure page (noted in gold.json)."
   }
  }
 }

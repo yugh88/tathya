@@ -1,0 +1,7 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
+# Corpus deal (see data/splits.json: held-out v3, LOCKED). Overrides the `deal` block of config/tathya.yaml.
+deal:
+  id: MEHTA-2026
+  issuer: Mehta Hitech Industries Limited
+  board: mainboard
+  as_of: "2026-12-07"   # anchor investor bid date (p2: Monday, December 7, 2026)

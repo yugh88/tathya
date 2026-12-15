@@ -1,0 +1,13 @@
+[
+  {
+    "file": "govindah_nutrition_sme_RHP.pdf",
+    "url": "https://www.bseindia.com/downloads/ipo/RHP&GID_101220262131.zip",
+    "kind": "rhp",
+    "source_owner": "BSE SME (issuer filing)",
+    "content_type": "application/pdf",
+    "bytes": 11661881,
+    "sha256": "bb3ba8ffb64fd0e9232b48a6cca76267510e496482cf07714f8ba675e3f2caa5",
+    "retrieved_at": "2026-12-15T12:22:12+00:00",
+    "note": "RHP.pdf from the RHP&GID zip; held-out v3 (LOCKED), chosen by the procedure in data/splits.json"
+  }
+]

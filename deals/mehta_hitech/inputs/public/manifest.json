@@ -1,0 +1,13 @@
+[
+  {
+    "file": "mehta_hitech_RHP.pdf",
+    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796211671274.pdf",
+    "kind": "rhp",
+    "source_owner": "SEBI (issuer filing)",
+    "content_type": "application/pdf",
+    "bytes": 11161068,
+    "sha256": "e2c2a0d4577732395fdf5dce550626aeccc4b3488b9e725c293a087a91b081b1",
+    "retrieved_at": "2026-12-15T12:22:12+00:00",
+    "note": "held-out v3 (LOCKED), chosen by the procedure in data/splits.json"
+  }
+]
