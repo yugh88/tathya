@@ -126,3 +126,22 @@ def test_ranker_trains_only_on_runs_of_the_current_committed_engine():
     assert not _engine_ok({"engine": {"tree": "abc", "dirty": False, "units": "legacy"}}, "abc")  # ablation stage
     assert not _engine_ok({"engine": {"tree": "abc", "dirty": False, "gate": "off"}}, "abc")
     assert not _engine_ok({"engine": {"tree": None, "dirty": True}}, None)
+
+
+def test_heldout_v3_locked_like_v2(monkeypatch, tmp_path):
+    import pytest
+
+    from tathya.eval import splits
+    monkeypatch.setattr(splits, "LOCKED_V3", tmp_path)
+    monkeypatch.delenv("TATHYA_HELDOUT_V3", raising=False)
+    monkeypatch.setenv("TATHYA_HELDOUT_V2", "final")  # unlocking v2 does not unlock v3
+    with pytest.raises(splits.HeldOutError, match="v3"):
+        splits.assert_unlocked(tmp_path / "x.pdf")
+    monkeypatch.setattr(splits, "heldout_v3", lambda: {"new_deal": {"sha256": "ab" * 32}})
+    with pytest.raises(splits.HeldOutError):
+        splits.assert_dev("new_deal", "tuning")
+    with pytest.raises(splits.HeldOutError):
+        splits.assert_unlocked(tmp_path.parent / "renamed.pdf", sha="ab" * 32)
+    monkeypatch.setenv("TATHYA_HELDOUT_V3", "label")
+    splits.assert_unlocked(tmp_path / "x.pdf")
+

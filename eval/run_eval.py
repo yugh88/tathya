@@ -213,7 +213,7 @@ def table(results: dict[str, Any]) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=["dev", "heldout", "heldout_v2"], default="dev")
+    ap.add_argument("--set", choices=["dev", "heldout", "heldout_v2", "heldout_v3"], default="dev")
     ap.add_argument("--modes", nargs="+", default=["rules"], choices=list(STAGES) + ["ranker"])
     ap.add_argument("--stages", action="store_true", help="the five-stage ablation: s_rules s_llm s_units s_gate ranker")
     ap.add_argument("--deals", nargs="*")
@@ -222,23 +222,24 @@ def main() -> None:
     a = ap.parse_args()
     if a.stages:
         a.modes = ["s_rules", "s_llm", "s_units", "s_gate", "ranker"]
-    v2 = a.set == "heldout_v2"
+    tag = {"heldout_v2": "v2", "heldout_v3": "v3"}.get(a.set)
+    v2: bool | str = tag or False  # the locked set's tag ("v2", "v3"), or False for dev / held-out v1
     if a.set != "dev" and not a.final:
         sys.exit("Held-out deals are scored only with --final (once; recorded). Use --set dev to tune.")
-    pool = splits.dev() if a.set == "dev" else (sorted(splits.heldout_v2()) if v2 else splits.heldout())
+    pool = splits.dev() if a.set == "dev" else (sorted(splits.locked_set(tag)) if tag else splits.heldout())
     deals = a.deals or pool
     if a.set == "dev":
         splits.assert_dev_all(deals, "dev evaluation")
     elif set(deals) - set(pool):
         sys.exit(f"--set {a.set} takes its own held-out deals only")
     if a.final and splits.final_runs(v2) and not a.rerun_reason:  # refuse before spending anything
-        sys.exit(f"held-out already scored; see {splits.LOG_V2 if v2 else splits.LOG} (pass --rerun-reason)")
-    if v2:
+        sys.exit(f"held-out already scored; see {splits.LOGS.get(tag, splits.LOG)} (pass --rerun-reason)")
+    if tag:
         import os
-        if os.environ.get("TATHYA_HELDOUT_V2") != "final":
-            sys.exit("set TATHYA_HELDOUT_V2=final for the one held-out v2 scoring")
+        if os.environ.get(f"TATHYA_HELDOUT_{tag.upper()}") != "final":
+            sys.exit(f"set TATHYA_HELDOUT_{tag.upper()}=final for the one held-out {tag} scoring")
         if not splits.tree_clean():
-            sys.exit("commit first: the held-out v2 scoring records the commit it ran on")
+            sys.exit(f"commit first: the held-out {tag} scoring records the commit it ran on")
     deals = [d for d in deals if gold_path(d).exists()]
     results: dict[str, Any] = {}
     llm_runs: dict[str, dict[str, Any]] = {}

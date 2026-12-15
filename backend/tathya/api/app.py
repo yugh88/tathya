@@ -564,9 +564,12 @@ def documents(run: str | None = None, who: dict = Depends(current)) -> dict:
     from tathya.ingest.registry import HIERARCHY, sha256_file
 
     templates = []
+    board = (r["config"].get("deal") or {}).get("board", "mainboard")
     for kind, rel in (r["config"].get("templates") or {}).items():
-        p = ROOT / rel
-        if p.is_file():
+        if isinstance(rel, dict):  # per-board templates: the one this deal uses
+            rel = rel.get(board) or rel.get("mainboard")
+        p = ROOT / rel if rel else None
+        if p and p.is_file():
             templates.append({"filename": p.name, "doc_type": f"{kind}_template", "confidentiality": "Internal",
                               "source_owner": "AU DCM (template)", "sha256": sha256_file(p), "hierarchy_rank": None,
                               "bytes": p.stat().st_size})

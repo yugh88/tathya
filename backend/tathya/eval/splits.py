@@ -21,6 +21,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 SPLITS = ROOT / "data" / "splits.json"
 LOG = ROOT / "eval" / "heldout_log.json"
 LOG_V2 = ROOT / "eval" / "heldout_v2_log.json"
+LOG_V3 = ROOT / "eval" / "heldout_v3_log.json"
+LOGS = {"v2": LOG_V2, "v3": LOG_V3}
 
 
 class HeldOutError(RuntimeError):
@@ -44,42 +46,66 @@ def board(deal: str) -> str:
     return splits()["board"].get(deal, "mainboard")
 
 
+def _set_deals(tag: str) -> dict[str, Any]:
+    v = splits().get(f"heldout_{tag}") or {}
+    return v.get("deals") if isinstance(v.get("deals"), dict) else {}
+
+
 def heldout_v2() -> dict[str, Any]:
-    v2 = splits().get("heldout_v2") or {}
-    return v2.get("deals") if isinstance(v2.get("deals"), dict) else {}
+    return _set_deals("v2")
+
+
+def heldout_v3() -> dict[str, Any]:
+    return _set_deals("v3")
+
+
+def locked_set(tag: str) -> dict[str, Any]:
+    """Deals of a locked held-out set ("v2", "v3"), by deal id."""
+    return {"v2": heldout_v2, "v3": heldout_v3}[tag]()
 
 
 def heldout_v2_shas() -> set[str]:
     return {d["sha256"] for d in heldout_v2().values() if d.get("sha256")}
 
 
+def locked_shas(tag: str) -> set[str]:
+    return {d["sha256"] for d in locked_set(tag).values() if d.get("sha256")}
+
+
 def assert_dev(deal: str, purpose: str) -> None:
     """Call before using a deal to tune, train or debug. Held-out deals (v1 list and v2) are refused."""
-    if deal in heldout_v2():
-        raise HeldOutError(f"'{deal}' is in the LOCKED held-out v2 set (data/splits.json); refusing to use it for "
-                           f"{purpose}. It is scored once, at the end of the round.")
+    for tag in LOCKED:
+        if deal in locked_set(tag):
+            raise HeldOutError(f"'{deal}' is in the LOCKED held-out {tag} set (data/splits.json); refusing to use it "
+                               f"for {purpose}. It is scored once, at the end of the round.")
     if deal in heldout():
         raise HeldOutError(f"'{deal}' is in the LOCKED held-out set (data/splits.json); refusing to use it for "
                            f"{purpose}. Held-out deals are scored once, by eval/run_eval.py --final-heldout.")
 
 
 LOCKED_V2 = ROOT / "data" / "corpus" / "heldout_v2"
+LOCKED_V3 = ROOT / "data" / "corpus" / "heldout_v3"
+LOCKED = ("v2", "v3")
+
+
+def _folder(tag: str) -> pathlib.Path:
+    return {"v2": LOCKED_V2, "v3": LOCKED_V3}[tag]
 
 
 def assert_unlocked(path: str | pathlib.Path, purpose: str = "reading", sha: str | None = None) -> None:
-    """Held-out v2 PDFs (data/corpus/heldout_v2) are not opened or parsed until the round's code is frozen:
-    TATHYA_HELDOUT_V2=label unlocks them for gold labelling (pages only), =final for the one scoring run."""
+    """Held-out PDFs (data/corpus/heldout_v2, heldout_v3) are not opened or parsed until the round's code is frozen:
+    TATHYA_HELDOUT_V<n>=label unlocks a set for gold labelling (pages only), =final for its one scoring run."""
     path = pathlib.Path(path)
-    try:
-        path.resolve().relative_to(LOCKED_V2.resolve())
-        locked = True
-    except ValueError:  # a copy elsewhere (renamed, re-uploaded) is still the held-out document
-        locked = sha is not None and sha in heldout_v2_shas()
-    if not locked:
-        return
-    if os.environ.get("TATHYA_HELDOUT_V2") not in ("label", "final"):
-        raise HeldOutError(f"{path} is in the LOCKED held-out v2 folder; refusing {purpose}. Set TATHYA_HELDOUT_V2="
-                           "label (gold labelling, after code freeze) or =final (the single scoring run).")
+    for tag in LOCKED:
+        try:
+            path.resolve().relative_to(_folder(tag).resolve())
+            locked = True
+        except ValueError:  # a copy elsewhere (renamed, re-uploaded) is still the held-out document
+            locked = sha is not None and sha in locked_shas(tag)
+        env = f"TATHYA_HELDOUT_{tag.upper()}"
+        if locked and os.environ.get(env) not in ("label", "final"):
+            raise HeldOutError(f"{path} is in the LOCKED held-out {tag} folder; refusing {purpose}. Set {env}="
+                               "label (gold labelling, after code freeze) or =final (the single scoring run).")
 
 
 def assert_dev_all(deals: list[str], purpose: str) -> None:
@@ -95,8 +121,8 @@ def _commit() -> str:
         return "unknown"
 
 
-def final_runs(v2: bool = False) -> list[dict[str, Any]]:
-    log = LOG_V2 if v2 else LOG
+def final_runs(v2: bool | str = False) -> list[dict[str, Any]]:
+    log = LOGS.get(v2, LOG_V2) if isinstance(v2, str) else (LOG_V2 if v2 else LOG)
     return json.loads(log.read_text()) if log.exists() else []
 
 
@@ -110,16 +136,16 @@ def tree_clean() -> bool:
     return not [ln for ln in out.splitlines() if ln.strip()]
 
 
-def record_final(results: dict[str, Any], rerun_reason: str | None = None, v2: bool = False) -> dict[str, Any]:
-    """Record a final held-out scoring. Refuses a second one without a stated reason."""
-    log = LOG_V2 if v2 else LOG
+def record_final(results: dict[str, Any], rerun_reason: str | None = None, v2: bool | str = False) -> dict[str, Any]:
+    """Record a final held-out scoring (v2=True or a set tag such as "v3"). Refuses a second one without a reason."""
+    log = LOGS.get(v2, LOG_V2) if isinstance(v2, str) else (LOG_V2 if v2 else LOG)
     runs = final_runs(v2)
     if runs and not rerun_reason:
         raise HeldOutError("The held-out set was already scored on "
                            f"{runs[0]['date']} (commit {runs[0]['commit']}). Re-scoring after seeing it would make it "
                            "a dev set; pass a reason (e.g. 'crash fix only, no tuning') to record a re-run.")
     entry = {"date": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"), "commit": _commit(),
-             "heldout": sorted(heldout_v2()) if v2 else heldout(), "rerun_reason": rerun_reason, "results": results}
+             "heldout": sorted(locked_set(v2) if isinstance(v2, str) else heldout_v2()) if v2 else heldout(), "rerun_reason": rerun_reason, "results": results}
     log.parent.mkdir(parents=True, exist_ok=True)
     log.write_text(json.dumps(runs + [entry], indent=1))
     return entry
