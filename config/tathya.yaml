@@ -3,13 +3,18 @@
 deal:
   id: TONBO-2026
   issuer: Tonbo Imaging India Limited
+  industry_group: Defence & Aerospace   # row in the internal data Exposures sheet (bank classification)
   board: mainboard          # mainboard | sme
   as_of: "2026-10-14"       # appraisal date: anchor day, before bid open (15-Oct). Later evidence is excluded.
 policy:
   file: policies/ipo_equity_v0_placeholder.yaml   # replace with the approved version when the extract arrives
 cme:
   # First match wins: a real CME summary in inputs/ (any *.xlsx classified cme_summary) beats the synthetic one
-  synthetic_file: inputs/synthetic/cme_summary_SYNTHETIC.xlsx
+  synthetic_file: inputs/synthetic/cme_summary_SYNTHETIC.xlsx   # legacy one-sheet layout (kept for tests)
+internal:
+  # bank limits + CME position (templates/internal_data_template.xlsx). Upload AU's file in the app (Internal data)
+  # or drop it in inputs/internal/: it replaces this sample with no code change.
+  synthetic_file: inputs/synthetic/internal_data_SYNTHETIC.xlsx
 templates:
   ipo_working: templates/ipo_working_template.xlsx   # replace with organiser sample to adopt its layout
   ic_note: templates/ic_note_template.docx
@@ -22,3 +27,9 @@ llm:
   max_calls_per_run: 40      # ceiling for the optional full second read (second_read: true)
   second_read: false         # re-read every cited page with the model (agreement check); off: quota and cost
   gap_fill_calls: 8          # model calls per RHP, only for mandatory fields the rules did not find
+fetch:
+  # Automated download of exchange/SEBI filings: OFF until AU confirms (14-Dec session 23:05–23:19 unclear; NSE terms
+  # prohibit automated access). Needs this AND TATHYA_EXCHANGE_FETCH=on. robots.txt is always obeyed.
+  exchange_auto: false
+  allow_hosts: [sebi.gov.in, bseindia.com]
+  min_interval_s: 5

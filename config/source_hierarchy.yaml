@@ -1,0 +1,55 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
+# Source hierarchy (AU Treasury session, 14-Dec-2026, 19:10–19:51): "the always first source of data goes to the
+# SEBI and the stock exchanges"; aggregator sites (e.g. Chittorgarh) conflict and rank lowest; the RHP is
+# authoritative for its own content. Lower rank = stronger source. Editing this file needs no code change.
+version: sh-v1
+on_conflict: rule_wins     # rule_wins: the stronger source's value is used AND the conflict is logged and shown
+                           # withhold: every disagreement withholds the value until a reviewer picks (stricter)
+                           # Two sources of EQUAL rank that disagree are always withheld, whatever this says.
+
+# Issue-process and market fields: published by the exchanges (price band, lot, dates, anchor allocation).
+# For these the exchange/SEBI documents outrank the RHP. Everything else is RHP content, where the RHP leads.
+market_fields:
+  - price_band_low
+  - price_band_high
+  - lot_size
+  - bid_open_date
+  - bid_close_date
+  - anchor_bid_date
+  - listing_date
+  - listing_exchanges
+  - "anchor_*"
+  - "subscription_*"
+
+tiers:
+  - id: exchange_sebi
+    label: SEBI / stock exchange
+    rank: 1
+    kinds: [exchange_notice, exchange_filing, issue_information, anchor_filing, bidding_centres,
+            security_parameters, nse_snapshot, price_band_ad]
+  - id: rhp
+    label: Red herring prospectus (authoritative for its own content)
+    rank: 1                  # RHP content: financials, capital structure, objects, risks, business
+    rank_market_fields: 2    # issue-process fields: behind the exchange documents
+    kinds: [rhp, rhp_copy]
+  - id: issuer_brlm
+    label: Issuer / BRLM document
+    rank: 3
+    kinds: [prospectus, abridged_prospectus, basis_of_allotment_ad, post_listing_disclosure, sample_application_form]
+  - id: internal
+    label: AU internal (policy, CME)
+    rank: 4
+    kinds: [investment_policy, cme_summary, internal_data]
+  - id: rating
+    label: Rating rationale
+    rank: 5
+    kinds: [rating_rationale]
+  - id: aggregator
+    label: Aggregator site (lowest)
+    rank: 8
+    kinds: [aggregator_snapshot, public_snapshot]
+    hosts: [chittorgarh.com, investorgain.com, ipoplatform.com, ipocentral.in, moneycontrol.com, ipowatch.in]
+  - id: other
+    label: Other / unclassified
+    rank: 9
+    kinds: []

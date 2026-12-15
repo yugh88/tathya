@@ -1,5 +1,5 @@
 # TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
-"""Command line: python -m tathya.cli {ingest|eval|outputs|all}"""
+"""Command line: python -m tathya.cli {ingest|eval|outputs|all|timing|import-pack}"""
 from __future__ import annotations
 
 import sys
@@ -47,6 +47,19 @@ def main(argv: list[str]) -> int:
             out["stages_excluded"] = argv[i] if i < len(argv) else "excluded"
         (ROOT / "eval" / "timing_study.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
         print(json.dumps({k: out[k] for k in ("manual", "review")}, indent=1, ensure_ascii=False))
+    if cmd == "import-pack":  # python -m tathya.cli import-pack <folder|zip> <deal> [as_of] [--urls urls.json]
+        import json
+        import pathlib
+
+        from tathya.ingest.dealpack import import_pack
+
+        if len(argv) < 4:
+            print("usage: import-pack <folder|zip> <deal> [YYYY-MM-DD] [--urls file.json]")
+            return 2
+        urls = json.loads(pathlib.Path(argv[argv.index("--urls") + 1]).read_text()) if "--urls" in argv else {}
+        as_of = argv[4] if len(argv) > 4 and not argv[4].startswith("--") else None
+        rep = import_pack(argv[2], argv[3], urls=urls, as_of=as_of, imported_by="cli")
+        print(json.dumps(rep.as_dict(), indent=1, ensure_ascii=False))
     if cmd in ("eval", "all"):
         from tathya.eval.harness import main as ev
 

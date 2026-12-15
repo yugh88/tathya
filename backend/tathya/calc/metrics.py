@@ -39,6 +39,9 @@ class Proposal:
     cme_limit: Decimal | None = None
     synthetic: bool = True
     source: str = ""
+    internal: dict = field(default_factory=dict)        # which internal data version (origin, sha256, synthetic)
+    notes: list = field(default_factory=list)           # how issuer / group exposures were matched
+    policy_limits: dict = field(default_factory=dict)   # rule_id → threshold override from the internal workbook
 
 
 @dataclass

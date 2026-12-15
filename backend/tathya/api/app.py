@@ -1380,3 +1380,9 @@ def eval_metrics(who: dict = Depends(current)) -> dict:
     from tathya.pipeline import _load_config
 
     return {**json.loads(p.read_text()), "deal": _load_config().get("deal", {}).get("id")}
+
+
+# External + internal data (deal packs, internal data workbook): kept in their own module
+from tathya.api.routes_data import router as _data_router  # noqa: E402
+
+app.include_router(_data_router)

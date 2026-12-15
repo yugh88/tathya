@@ -93,18 +93,15 @@ def _load_config() -> dict[str, Any]:
     return yaml.safe_load((ROOT / "config" / "tathya.yaml").read_text())
 
 
-def load_proposal(docs: list[DocumentRecord], cfg: dict[str, Any], inputs: pathlib.Path) -> Proposal:
+def _legacy_cme(docs: list[DocumentRecord], inputs: pathlib.Path) -> Proposal | None:
+    """A real CME summary in the older one-sheet layout (rows keyed cme_aggregate, annual_ipo, …) dropped in inputs/."""
     real = [d for d in docs if d.doc_type == "cme_summary" and not d.synthetic]
-    path = None
-    synthetic = True
-    if real:
-        cand = list(inputs.rglob(real[0].filename))
-        path, synthetic = (cand[0], False) if cand else (None, True)
-    if path is None:
-        path = ROOT / cfg["cme"]["synthetic_file"]
-    p = Proposal(synthetic=synthetic, source=path.name)
+    cand = list(inputs.rglob(real[0].filename)) if real else []
+    if not cand:
+        return None
+    p = Proposal(synthetic=False, source=cand[0].name)
     try:
-        ws = load_workbook(path, data_only=True).worksheets[0]
+        ws = load_workbook(cand[0], data_only=True).worksheets[0]
         rows = {str(r[0]).strip(): r for r in ws.iter_rows(values_only=True) if r and r[0]}
         g = lambda k, i: Decimal(str(rows[k][i])) if k in rows and rows[k][i] is not None else None  # noqa: E731
         ind = next((k for k in rows if k.startswith("industry_group:")), None)
@@ -116,6 +113,57 @@ def load_proposal(docs: list[DocumentRecord], cfg: dict[str, Any], inputs: pathl
             p.industry_limit, p.industry_existing = g(ind, 2), g(ind, 3)
     except Exception as e:  # noqa: BLE001 - unknown real CME layout → limits go to manual review
         p.source += f" (unparsed: {e})"
+    p.internal = {"origin": "legacy CME summary in inputs/", "version": None, "synthetic": False}
+    return p
+
+
+def load_proposal(docs: list[DocumentRecord], cfg: dict[str, Any], inputs: pathlib.Path) -> Proposal:
+    """Bank-side inputs from the internal data workbook (internal/store.py resolves which version). Nothing here is
+    ever sent to a model. Issuer and industry/group exposures are matched by name from the deal config; an issuer
+    absent from the exposure list has nil existing exposure (noted), an unconfigured industry/group goes to review."""
+    from tathya.internal.store import resolve
+    from tathya.internal.workbook import LIMIT_RULES, match_exposure
+
+    data, origin = resolve(cfg, inputs)
+    if data is None or origin.get("origin") == "synthetic sample":
+        legacy = _legacy_cme(docs, inputs)
+        if legacy is not None:
+            return legacy
+    if data is None:
+        p = Proposal(synthetic=True, source="no internal data: " + "; ".join(origin.get("errors", [])))
+        p.internal = origin
+        return p
+    p = Proposal(synthetic=data.synthetic, source=f"{pathlib.Path(data.path).name} ({data.label()})")
+    p.internal = origin
+    p.application_amount = data.proposal.get("application_amount")
+    if "cme_aggregate" in data.cme:
+        p.cme_limit, p.cme_utilised = data.cme["cme_aggregate"]
+    if "annual_ipo" in data.cme:
+        p.annual_ipo_limit, p.annual_ipo_utilised = data.cme["annual_ipo"]
+    lim = data.limits.get("max_single_issuer_inr")
+    p.issuer_limit = lim.threshold if lim else None
+    deal = cfg.get("deal", {})
+    iss = match_exposure(data, "issuer", deal.get("issuer"))
+    if iss is not None:
+        p.issuer_existing = iss.existing_inr
+        p.issuer_limit = iss.limit_inr if iss.limit_inr is not None else p.issuer_limit
+        p.notes.append(f"issuer exposure row '{iss.name}' used")
+    else:
+        p.issuer_existing = Decimal(0)
+        p.notes.append("issuer not in the exposure list: existing exposure taken as nil (reviewer to confirm)")
+    grp_name = deal.get("industry_group")
+    grp = match_exposure(data, "industry", grp_name) or match_exposure(data, "group", grp_name)
+    if grp is not None:
+        p.industry_existing = grp.existing_inr
+        gl = data.limits.get("max_group_allotment_inr")
+        p.industry_limit = grp.limit_inr if grp.limit_inr is not None else (gl.threshold if gl else None)
+    else:
+        p.notes.append(f"industry/group {'not set in deal config' if not grp_name else repr(grp_name) + ' not in exposure list'}"
+                       ": group concentration check goes to manual review")
+    for lid, rid in LIMIT_RULES.items():
+        lm = data.limits.get(lid)
+        if lm is not None and not rid.startswith("L"):
+            p.policy_limits[rid] = {"threshold": lm.threshold, "clause_ref": lm.clause_ref, "source": data.label()}
     return p
 
 
@@ -228,6 +276,9 @@ def load_deal(deal: str) -> tuple[dict[str, Any], pathlib.Path, pathlib.Path]:
     """Config, inputs folder and run folder for deals/<deal>/ (the generalisation set). The reference deal
     (config/tathya.yaml + inputs/) keeps var/ so the reviewer app and outputs are unaffected."""
     base = ROOT / "deals" / deal
+    if not (base / "deal.yaml").exists():  # a deal pack imported in the app lives under var/packs/
+        packs = pathlib.Path(os.environ.get("TATHYA_VAR", ROOT / "var")) / "packs" / deal
+        base = packs if (packs / "deal.yaml").exists() else base
     cfg = _load_config()
     over = yaml.safe_load((base / "deal.yaml").read_text())
     cfg = {**cfg, **{k: ({**cfg.get(k, {}), **v} if isinstance(v, dict) else v) for k, v in over.items()}}
@@ -377,6 +428,9 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
         if f.validation_status == ValidationStatus.VERIFIED and f.confidence < 0.7:
             book.add(ExceptionType.LOW_CONFIDENCE, Severity.MEDIUM, fid, f"Low confidence {f.confidence:.2f}")
     proposal = load_proposal(docs, cfg, inputs)
+    audit.append(actor="system:internal_data", action="internal_data_used", subject=str(proposal.internal.get("version")),
+                 after={k: proposal.internal.get(k) for k in ("origin", "sha256", "synthetic")},
+                 reason="bank limits and exposures for this run (Restricted; never sent to a model)")
     step("calculate", f"{len(facts)} fields")
     ms = compute_metrics(facts, proposal)
     for m in ms.records:
@@ -386,7 +440,7 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
                      f"{m.metric}: {m.exception_status.value}. {m.note}".strip())
     checks = certified_cross_checks(facts, ms, book)
     step("policy", cfg["policy"]["file"])
-    engine = PolicyEngine(ROOT / cfg["policy"]["file"])
+    engine = PolicyEngine(ROOT / cfg["policy"]["file"], limits=proposal.policy_limits)
     pol = engine.evaluate(policy_inputs(facts, ms, proposal), board=cfg["deal"]["board"])
     for t in pol.tests:
         if t.status == ComplianceStatus.FAIL:

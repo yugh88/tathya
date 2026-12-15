@@ -63,11 +63,22 @@ class PolicyResult:
 
 
 class PolicyEngine:
-    def __init__(self, path: str | pathlib.Path, clause_confidence: dict[str, float] | None = None):
+    def __init__(self, path: str | pathlib.Path, clause_confidence: dict[str, float] | None = None,
+                 limits: dict[str, dict[str, Any]] | None = None):
+        """`limits`: rule_id → {threshold, clause_ref, source} from the internal data workbook. A limit given there
+        replaces the YAML threshold, and the clause reference names the workbook version it came from."""
         self.path = pathlib.Path(path)
         doc = yaml.safe_load(self.path.read_text())
         self.meta: dict[str, Any] = doc["meta"]
         self.rules: list[dict[str, Any]] = doc["rules"]
+        self.limits = limits or {}
+        for r in self.rules:
+            o = self.limits.get(r["id"])
+            if o is None or r["operator"] in ("within_limit", "all_positive"):
+                continue
+            r["threshold_yaml"] = r.get("threshold")
+            r["threshold"] = o["threshold"] if r["operator"] == "rating_at_least" else Decimal(str(o["threshold"]))
+            r["clause_ref"] = f"{o.get('clause_ref') or 'clause not given'} [{o.get('source', 'internal data')}]"
         self.clause_confidence = clause_confidence or {}
         ids = [r["id"] for r in self.rules]
         if len(ids) != len(set(ids)):

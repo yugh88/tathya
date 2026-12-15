@@ -1,7 +1,7 @@
 PY := backend/.venv/bin/python
 export PYTHONPATH := backend
 
-.PHONY: test fetch-public ingest eval outputs api web lint all aws-bundle aws-up aws-down
+.PHONY: test fetch-public ingest eval outputs api web lint all aws-bundle aws-up aws-down import-pack internal-template
 
 test:
 	cd backend && .venv/bin/python -m pytest
@@ -20,6 +20,12 @@ ingest:
 
 eval:
 	$(PY) -m tathya.cli eval
+
+import-pack:  ## make import-pack PACK=<folder|zip> DEAL=<name> [AS_OF=YYYY-MM-DD]
+	$(PY) -m tathya.cli import-pack "$(PACK)" "$(DEAL)" $(AS_OF)
+
+internal-template:  ## rebuild the blank internal data template and the SYNTHETIC sample
+	$(PY) -m tathya.internal.workbook
 
 outputs:
 	$(PY) -m tathya.cli outputs

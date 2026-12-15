@@ -1,0 +1,75 @@
+# Requirements checklist: AU Treasury brief (14 Dec 2026 session)
+
+Live checklist. Each row: requirement → meeting timestamp (from `meeting_notes.md`) or brief item → where it is
+implemented → test or evidence → status. Status: ✅ done · 🟡 partial · ⛔ blocked (outside our control) · ⬜ open.
+Honest reasons for anything not ✅ are in `docs/STATUS.md`.
+
+## From the meeting (every MUST and PREFERRED in `meeting_notes.md`)
+
+| # | Mark | Requirement | Time | Implemented in | Test / evidence | Status |
+|---|---|---|---|---|---|---|
+| M1 | MUST | Board-approved investment policy binds every investment; limits cannot be exceeded | 07:36, 07:50 | `policies/*.yaml` (rule engine) + Policy_Limits sheet of the internal data workbook overrides thresholds (`internal/workbook.py`, `policy/engine.py`) | `test_workbook_limits_replace_policy_thresholds_with_their_clause` | 🟡 (RBI set in WS6) |
+| M2 | MUST | RBI compliance checked as well as the internal policy | 08:13 | | | ⬜ |
+| M3 | MUST | Accuracy paramount; audited (internal, statutory, RBI); no errors | 10:12, 10:28 | | | ⬜ |
+| M4 | MUST | One template that fits any company | 11:12 | | | ⬜ |
+| M5 | MUST | Both large (mainboard) and SME issuers | 11:19 | | | ⬜ |
+| M6 | MUST | Conflicts: SEBI and stock exchanges are the first source | 19:10 | `config/source_hierarchy.yaml`, `validate/hierarchy.py`, `validate/verify.py::reconcile` | `test_hierarchy_tiers_follow_the_meeting`; synthetic cases "hierarchy: …" (19/19) | ✅ |
+| M7 | MUST | Aggregator sites conflict; exchange/SEBI data wins | 19:38 | aggregator tier rank 8 (by kind or host); rule-resolved conflicts stay on the exception list | synthetic case "hierarchy: exchange over aggregator" | ✅ |
+| M8 | MUST | Evaluate at the upper price band | 20:21 | | | ⬜ |
+| M9 | MUST | Copilot is the only assistant the bank uses; Claude/Gemini-type services not on the bank network | 18:08 | | | ⬜ |
+| P1 | PREFERRED | Target time: half an hour or 15–20 minutes | 11:47 | | | ⬜ |
+| P2 | PREFERRED | Efficiency, accuracy, traceability | 11:56 | | | ⬜ |
+| P3 | PREFERRED | More quality, not more pages | 16:42 | | | ⬜ |
+| P4 | PREFERRED | Add short analytical lines (e.g. anchor quality) | 17:00 | | | ⬜ |
+| P5 | PREFERRED | Characterise anchors, don't just list names | 17:07 | | | ⬜ |
+| P6 | PREFERRED | Copilot preferred | 18:28, 27:47 | | | ⬜ |
+| P7 | PREFERRED | Copilot or an open-source model | 18:35 | | | ⬜ |
+| P8 | PREFERRED | Open-source model over the Gemini API | 25:36 | | | ⬜ |
+| P9 | PREFERRED | Download exchange documents manually for now | 22:55 | deal-pack import: `ingest/dealpack.py`, `POST /api/dealpacks`, `make import-pack` | `test_pack_*`, `test_dealpack_endpoint_imports_and_lists` | ✅ (UI view in 8.4) |
+| P10 | PREFERRED | Manual first; exchange APIs later | 24:49 | `ingest/fetch.py` behind `fetch.exchange_auto` + env, OFF | `test_fetcher_*` | ✅ |
+
+## From the brief (workstreams, in build order 3 → 4 → 6 → 5 → 2 → 1 → 7 → 8 → 9)
+
+| # | Requirement | Time | Implemented in | Test / evidence | Status |
+|---|---|---|---|---|---|
+| 3.1 | Deal-pack import (folder/zip; auto-classify; checksum, URL, retrieval time) | 22:55, 24:26 | `ingest/dealpack.py` (zip-slip, symlink, ratio, count guards; quarantine per file; internal data refused), `ingest/registry.py::classify` (issue info, bidding centres, security parameters, BoA ad, Reg 30), API + CLI | `test_external_internal.py` (pack tests); all 8 Tonbo filings classify correctly | ✅ (drag-and-drop UI in 8.4) |
+| 3.2 | Exchange auto-fetch behind a flag, OFF by default, robots/terms respected | 23:05–23:19 | `ingest/fetch.py`; `config/tathya.yaml fetch.exchange_auto: false`; NSE not in allow_hosts | `test_fetcher_is_off_…`, `test_fetcher_obeys_robots_hosts_and_https` | ✅ (off until AU confirms) |
+| 3.3 | Internal data module: policy limits + CME template and validator; versioned, tagged, never to a model, role-gated, zero-code swap | 13:11, 13:50 | `templates/internal_data_template.xlsx`, `internal/workbook.py` (validator), `internal/store.py` (versions), `/api/internal*` (Restricted roles), pipeline audit `internal_data_used`; SYNTHETIC sample `inputs/synthetic/internal_data_SYNTHETIC.xlsx` | `test_validator_…`, `test_store_versions_…`, `test_internal_data_endpoints_are_role_gated_and_audited`; Tonbo policy outcomes unchanged (10/10 same) | 🟡 (egress proof in 8.2; UI in 8.4; AU's real file awaited) |
+| 3.4 | Source hierarchy: SEBI/exchange first, RHP authoritative for its content, aggregators last; conflicts logged and shown | 19:10–19:51 | see M6/M7; equal-rank conflicts still withheld | synthetic set 19/19 | ✅ |
+| 4.1 | Upper band default for valuation, mcap, sizing, lot value, policy; lower alongside | 20:11–20:45 | | | ⬜ |
+| 4.2 | Lower → upper band conversion in Decimal with formula and lineage; lot rounding and odd lots tested | 20:27 | | | ⬜ |
+| 6.1 | Board-policy rule engine kept (clause-referenced, versioned YAML) | 07:36 | | | ⬜ |
+| 6.2 | RBI rule set, each rule cited to the RBI direction/paragraph/date; unverified → MANUAL_REVIEW | 08:13 | | | ⬜ |
+| 6.3 | Single compliance table (policy + RBI); BLOCKED if anything uncertain | 08:27 | | | ⬜ |
+| 5.1 | Anchor quality analytics, reference lists, 2–3 cited lines, lock-in expiry dates | 15:33, 17:07 | | | ⬜ |
+| 5.2 | Business analysis from the RHP, cited | 06:15–07:25 | | | ⬜ |
+| 5.3 | Financial analysis and capital allocation | 06:15–07:25 | | | ⬜ |
+| 5.4 | Relative valuation at the upper band; indicator with thresholds, never a recommendation | 07:00 | | | ⬜ |
+| 5.5 | Sizing calculator at the upper band; human enters the final size | 08:27–09:08 | | | ⬜ |
+| 5.6 | Concise IC note; page count vs the reference case | 16:42 | | | ⬜ |
+| 2.1 | SME clean-up stage (lakh, Indian GAAP, periods, risk factors, folios, split tables) | 11:19 | | | ⬜ |
+| 2.2 | Template auto-selects mainboard or SME | 11:12 | | | ⬜ |
+| 2.3 | Honest score on held-out SME/TMC and 2 more unseen RHPs (≥1 SME), gold labelled first | 21:27 | | | ⬜ |
+| 1.1 | Open-source 7–8B self-hosted engine behind the gateway (gap fill, second opinion, assistant only) | 25:43, 25:55 | | | ⬜ |
+| 1.2 | **Fine-tuning mandatory** (user update, 15-Dec): one multi-task LoRA/QLoRA adapter on an Apache-2.0 7–8B model, MLX on this Mac | 25:55 | | | ⬜ |
+| 1.2a | Base model permissively licensed; licence in the model card | | | | ⬜ |
+| 1.2b | Tasks: field extraction JSON / NOT_FOUND; page section+table classification; anchor classification; grounded Ask-TATHYA answers with refusal | | | | ⬜ |
+| 1.2c | Data: gold + silver (30+ public RHPs, verbatim-verified, 10% hand-checked) + labelled synthetic + hard negatives; hold out TMC, ICEL + 2 new unseen (≥1 SME), by document; datasheet | | | | ⬜ |
+| 1.2d | Training sweep (rank, LR, epochs), early stop on dev, logs; AWS spot GPU only as fallback, with $50 budget alert (needs credentials) | | | | ⬜ |
+| 1.2e | Held-out eval: rules / base / fine-tuned × coverage, wrong, precision, citation rate, NOT_FOUND, anchor accuracy, refusal, injection, latency, RAM | | | | ⬜ |
+| 1.2f | Deliverables: merged MLX + GGUF, adapter, `make finetune`, `make eval-model`, model card, deployment note; weights not in git | | | | ⬜ |
+| 1.2g | Deck slide "Fine-tuned for AU" with honest before/after | | | | ⬜ |
+| 1.3a | Ask TATHYA assistant drawer (records only, cited, role-gated, audited, red-teamed) | 18:08, 27:59 | | | ⬜ |
+| 1.3b | Microsoft 365 Copilot integration package (declarative agent, API plugin, OpenAPI, schema-validated) | 18:28, 27:47 | | | ⬜ |
+| 1.4 | Hosted demo kept; `make serve-local` with the live local model | 21:56 | | | ⬜ |
+| G1 | No Gemini/Claude/OpenAI calls anywhere in the product | 25:36, 27:47 | | | ⬜ |
+| 7.1 | Time-to-IC-ready timer per deal, every stage instrumented | 01:35, 11:47 | | | ⬜ |
+| 7.2 | Deal pipeline view, batch processing, per-deal status | 10:44 | | | ⬜ |
+| 7.3 | Timed end-to-end trial on 3 deals | 11:47 | | | ⬜ |
+| 8.1 | Tests: unit, property, golden, E2E all roles + assistant, 20-reviewer load, red team | 10:12 | | | ⬜ |
+| 8.2 | Security: egress test, CSP, rate limits, scans clean | 10:12 | | | ⬜ |
+| 8.3 | Docs: README, OpenAPI, model card, DPIA note, runbook, M365 guide | | | | ⬜ |
+| 8.4 | UI: Frosted Ledger; Ask TATHYA, Deal pipeline, Internal data, Anchor quality views | | | | ⬜ |
+| 9.1 | Outputs regenerated for Tonbo + an unseen mainboard + an SME deal | | | | ⬜ |
+| 9.2 | Deck updated (13 slides), every number from `eval/metrics.json` | | | | ⬜ |
+| 9.3 | `docs/meeting/video_changes.md` | | | | ⬜ |

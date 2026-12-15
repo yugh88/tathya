@@ -5,9 +5,11 @@ verify_citation: the cited snippet must occur verbatim (after whitespace/quote n
 page AND the extracted raw value must occur inside the snippet. Otherwise the record is REJECTED, so an
 LLM (or a bug) can never introduce a value that is not on the page.
 
-reconcile: merges per-document records by field_id using the PS source hierarchy. Agreement raises
-confidence; disagreement beyond tolerance raises a CONFLICT exception and withholds the value until a
-reviewer selects one (never silently picked). Post-decision documents are excluded by the as-of guard.
+reconcile: merges per-document records by field_id using the source hierarchy (config/source_hierarchy.yaml:
+SEBI/exchanges first, RHP authoritative for its own content, aggregators last). Agreement raises confidence. On a
+disagreement a strictly stronger source wins by rule, and the conflict is still logged for the reviewer; sources
+of equal rank that disagree withhold the value until a reviewer selects one. Nothing is picked silently.
+Post-decision documents are excluded by the as-of guard.
 """
 from __future__ import annotations
 
@@ -19,6 +21,8 @@ from rapidfuzz import fuzz
 from tathya.extract.common import Doc
 from tathya.ingest.parse import normalise
 from tathya.models import ExceptionRecord, ExceptionType, ExtractedFieldRecord, Severity, ValidationStatus
+from tathya.validate.hierarchy import effective_rank, on_conflict
+from tathya.validate.hierarchy import version as hierarchy_version
 
 
 def verify_citation(rec: ExtractedFieldRecord, doc: Doc) -> ExtractedFieldRecord:
@@ -128,7 +132,10 @@ def reconcile(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], book: Excep
                          "failed verbatim verification; value discarded.")
         if not usable:
             continue
-        usable.sort(key=lambda x: x[0].record.hierarchy_rank)
+        ranked = sorted(((effective_rank(d.record.doc_type, d.record.url, fid), d, r) for d, r in usable),
+                        key=lambda x: (x[0].rank, x[1].record.hierarchy_rank))
+        usable = [(d, r) for _, d, r in ranked]
+        tiers = {id(r): t for t, _, r in ranked}
         top_doc, top = usable[0]
         others = usable[1:]
         if top_doc.record.use == "post_decision_reference":
@@ -144,14 +151,30 @@ def reconcile(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], book: Excep
             continue
         disagree = [(d, r) for d, r in others if not _same(top, r)]
         if disagree:
+            t_top = tiers[id(top)]
             cands = [{"value": str(r.value), "source": d.record.filename, "page": r.source.page if r.source else None,
-                      "rank": d.record.hierarchy_rank} for d, r in [usable[0], *disagree]]
-            book.add(ExceptionType.CONFLICT, Severity.CRITICAL if top.criticality == "critical" else Severity.HIGH,
-                     fid, f"Sources disagree on {top.field_name}; value withheld until a reviewer selects one "
-                          "with rationale.", cands)
-            top.validation_status = ValidationStatus.CONFLICT
-            top.agreement = "disagree"
-            top.note = (top.note + " | CONFLICT: value withheld pending reviewer selection").strip(" |")
+                      "rank": tiers[id(r)].rank, "tier": tiers[id(r)].label}
+                     for d, r in [usable[0], *disagree]]
+            stronger = all(tiers[id(r)].rank > t_top.rank for _, r in disagree)
+            if stronger and on_conflict() == "rule_wins":
+                # the hierarchy decides, openly: the value is used, the conflict stays on the reviewer's list
+                losers = "; ".join(f"{d.record.filename} p.{r.source.page if r.source else '?'} ({tiers[id(r)].label}) "
+                                   f"says {r.value}" for d, r in disagree)
+                book.add(ExceptionType.CONFLICT, Severity.HIGH if top.criticality == "critical" else Severity.MEDIUM,
+                         fid, f"Sources disagree on {top.field_name}. Resolved by source-hierarchy rule "
+                              f"({hierarchy_version()}): {t_top.label} '{top_doc.record.filename}' ranks first, so its "
+                              f"value {top.value} is used; {losers}. Reviewer may override with rationale.", cands)
+                top.agreement = "disagree_resolved_by_rule"
+                top.note = (top.note + f" | CONFLICT resolved by source hierarchy: {t_top.label} outranks "
+                            + ", ".join(tiers[id(r)].label for _, r in disagree)).strip(" |")
+            else:
+                why = "sources of equal rank" if not stronger else "hierarchy set to withhold"
+                book.add(ExceptionType.CONFLICT, Severity.CRITICAL if top.criticality == "critical" else Severity.HIGH,
+                         fid, f"Sources disagree on {top.field_name} ({why}); value withheld until a reviewer selects "
+                              "one with rationale.", cands)
+                top.validation_status = ValidationStatus.CONFLICT
+                top.agreement = "disagree"
+                top.note = (top.note + " | CONFLICT: value withheld pending reviewer selection").strip(" |")
         else:
             top.agreement = "agree"
             top.confidence = min(0.99, top.confidence + 0.04 * len(others))

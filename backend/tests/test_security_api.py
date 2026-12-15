@@ -160,7 +160,8 @@ def test_document_upload_checks_content_not_just_the_name(client, monkeypatch):
     r = up("nse_issue_snapshot.pdf", _pdf(), doc_type="nse_snapshot", source_owner="NSE")
     assert r.status_code == 200, r.text
     rec = r.json()
-    assert rec["pages"] == 1 and rec["added_by"] == "asha" and rec["hierarchy_rank"] == 2
+    # exchange documents rank first (config/source_hierarchy.yaml; AU Treasury session 19:10)
+    assert rec["pages"] == 1 and rec["added_by"] == "asha" and rec["hierarchy_rank"] == 1
     assert up("ok.xlsx", _ooxml("xl/workbook.xml"), doc_type="cme_summary").status_code == 200
     docs = client.get(f"/api/documents{q}", headers=asha).json()
     assert {u["filename"] for u in docs["uploads"]} == {"nse_issue_snapshot.pdf", "ok.xlsx"}

@@ -28,15 +28,18 @@ MAX_PAGES = 1500
 ALLOWED = {".pdf": b"%PDF", ".xlsx": b"PK\x03\x04", ".docx": b"PK\x03\x04", ".html": None, ".htm": None,
            ".json": None, ".yaml": None, ".yml": None, ".png": b"\x89PNG", ".jpg": b"\xff\xd8", ".jpeg": b"\xff\xd8"}
 
-# Source hierarchy from the PS: RHP > exchange/issuer/BRLM filings > anchor filing > policy > snapshots > notes
-HIERARCHY = {"rhp": 1, "rhp_copy": 1, "prospectus": 2, "abridged_prospectus": 2, "exchange_notice": 2,
-             "exchange_filing": 2, "price_band_ad": 2, "basis_of_allotment_ad": 2, "post_listing_disclosure": 2,
-             "nse_snapshot": 2, "anchor_filing": 3, "investment_policy": 4, "cme_summary": 4,
-             "rating_rationale": 5, "public_snapshot": 5, "sample_ipo_working": 6, "sample_ic_note": 6,
-             "readme": 9, "data_document": 9, "problem_statement": 9, "other": 9}
+# Source hierarchy: config/source_hierarchy.yaml (SEBI/exchanges first, RHP for its own content, aggregators last).
+# The rank stored on a document is its tier's base rank; reconcile() refines it per field (market vs RHP content).
+def _hierarchy() -> dict[str, int]:
+    from tathya.validate.hierarchy import load
+    return {k: int(t["rank"]) for t in load()["tiers"] for k in t.get("kinds", [])}
 
-INTERNAL_KINDS = {"investment_policy", "cme_summary", "sample_ipo_working", "sample_ic_note"}
-RESTRICTED_KINDS = {"investment_policy", "cme_summary"}  # the bank's policy and exposures: Restricted roles only
+
+HIERARCHY = {**_hierarchy(), "readme": 9, "data_document": 9, "problem_statement": 9, "other": 9,
+             "sample_ipo_working": 6, "sample_ic_note": 6}
+
+INTERNAL_KINDS = {"investment_policy", "cme_summary", "internal_data", "sample_ipo_working", "sample_ic_note"}
+RESTRICTED_KINDS = {"investment_policy", "cme_summary", "internal_data"}  # the bank's policy and exposures: Restricted roles only
 
 
 class QuarantineError(Exception):
@@ -76,9 +79,16 @@ def quarantine_check(p: pathlib.Path) -> None:
                 raise QuarantineError("encrypted PDF")
 
 
-def classify(p: pathlib.Path, first_text: str) -> str:
+AGGREGATOR_NAMES = ("chittorgarh", "investorgain", "ipoplatform", "ipocentral", "moneycontrol", "ipowatch")
+
+
+def classify(p: pathlib.Path, first_text: str, pages: int | None = None) -> str:
+    """Document kind from the file name and the text of its first pages. Short exchange documents are tested before
+    the RHP, because an anchor letter or issue notice also names the red herring prospectus on its first page."""
     n, t = p.name.lower(), first_text.lower()
     if p.suffix.lower() == ".xlsx":
+        if "internal_data" in n or "internal data" in n:
+            return "internal_data"
         if "cme" in n or "exposure" in n:
             return "cme_summary"
         if "working" in n:
@@ -86,20 +96,43 @@ def classify(p: pathlib.Path, first_text: str) -> str:
         return "other"
     if p.suffix.lower() == ".docx":
         return "sample_ic_note" if ("ic" in n or "note" in n) else "other"
+    if any(a in n for a in AGGREGATOR_NAMES):
+        return "aggregator_snapshot"
     if "tasks to implement" in t or n.startswith(("uc2", "uc1", "uc3", "uc4")) or "problem statement" in n:
         return "problem_statement"
-    if "red herring prospectus" in t[:3000]:
-        return "rhp"
-    if t.lstrip().startswith("(please scan this qr code to view this prospectus)") or "\nprospectus\n" in t[:400]:
+    long_doc = pages is None or pages >= 80
+    if long_doc and t.lstrip().startswith("(please scan this qr code to view this prospectus)"):
         return "prospectus"
+    if long_doc and "red herring prospectus" in t[:3000]:
+        return "rhp"
+    if not long_doc and ("abridged prospectus" in t[:1500] or "abridged" in n):
+        return "abridged_prospectus"
+    if "basis of allotment" in t:
+        return "basis_of_allotment_ad"
+    if "regulation 30" in t or "reg 30" in t:
+        return "post_listing_disclosure"
     if "anchor investor" in t and ("allocation" in t or "allocated" in t):
         return "anchor_filing"
+    if "bidding centre" in t or "bidding center" in t or "bidding_centre" in n or "bidding_center" in n:
+        return "bidding_centres"
+    if "security parameters" in t or "security_parameters" in n or "pre-open" in t and "ipo" in t:
+        return "security_parameters"
+    if "application form" in t[:1500] or "application_form" in n:
+        return "sample_application_form"
+    if "issue information" in t or "issue_information" in n or ("issue period" in t and "price range" in t):
+        return "issue_information"
+    if "price band" in t and ("advertisement" in t or "_ad" in n or n.startswith("ad")):
+        return "price_band_ad"
+    if t.lstrip().startswith("(please scan this qr code to view this prospectus)") or "\nprospectus\n" in t[:400]:
+        return "prospectus"
+    if "notice no" in t or "notice" in n and ("bse" in n or "nse" in n):
+        return "exchange_notice"
+    if "red herring prospectus" in t[:3000]:
+        return "rhp"
     if "investment policy" in t or "policy" in n:
         return "investment_policy"
     if "rating rationale" in t or "rating" in n:
         return "rating_rationale"
-    if "price band" in t and ("advertisement" in t or "ad" in n):
-        return "price_band_ad"
     if "problem statement" in t or n.startswith("uc2"):
         return "problem_statement"
     return "other"
@@ -144,10 +177,10 @@ def scan_inputs(inputs: pathlib.Path, store: pathlib.Path) -> tuple[list[Documen
             sm = json.loads(side.read_text())
             m = {**m, "source_owner": sm.get("source_owner"), "doc_date": sm.get("version_date"),
                  "kind": sm.get("doc_type") or m.get("kind"), "declared_confidentiality": sm.get("confidentiality")}
-        kind = m.get("kind") or classify(p, first)
+        kind = m.get("kind") or classify(p, first, pages)
         rel = p.relative_to(inputs)
         synthetic = "SYNTHETIC" in p.name.upper()
-        if rel.parts[0] == "public":
+        if rel.parts[0] == "public" and kind not in INTERNAL_KINDS:  # bank data is never Public, whatever folder
             conf = Confidentiality.PUBLIC
         elif kind in INTERNAL_KINDS or synthetic:
             conf = Confidentiality.RESTRICTED if kind in RESTRICTED_KINDS else Confidentiality.INTERNAL

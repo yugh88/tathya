@@ -52,3 +52,6 @@ infra/.terraform/
 infra/*.tfstate
 infra/*.tfstate.*
 infra/*.tfplan
+
+# meeting transcript: names other participants and organisers (decision 25)
+docs/meeting/transcript_full.md
