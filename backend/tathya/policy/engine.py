@@ -142,14 +142,26 @@ class PolicyEngine:
         if op in ("gte", "gt", "lte", "lt"):
             v = Decimal(str(got[names[0]].value))
             t = Decimal(str(r["threshold"]))
-            ok = {"gte": v >= t, "gt": v > t, "lte": v <= t, "lt": v < t}[op]
+            test = lambda x: {"gte": x >= t, "gt": x > t, "lte": x <= t, "lt": x < t}[op]  # noqa: E731
+            ok = test(v)
             actual = got[names[0]].display or self._fmt(v, r.get("unit"))
             util = head = None
             if op in ("lte", "lt") and t != 0:
                 util, head = v / t, t - v
-            return out(ComplianceStatus.PASS if ok else ComplianceStatus.FAIL, actual,
-                       f"{actual} {'meets' if ok else 'does not meet'} {self._thr_text(r)}",
-                       utilisation=util, headroom=head)
+            status = ComplianceStatus.PASS if ok else ComplianceStatus.FAIL
+            reason = f"{actual} {'meets' if ok else 'does not meet'} {self._thr_text(r)}"
+            lb = inputs.get(r.get("lower_band_input") or "")
+            if r.get("lower_band_input"):  # evaluated at the upper band; the lower band is shown alongside
+                actual += " @ upper band"
+                if lb is not None and lb.value is not None:
+                    lv = Decimal(str(lb.value))
+                    actual += f" ({lb.display or self._fmt(lv, r.get('unit'))} @ lower band)"
+                    rec_inputs[r["lower_band_input"]] = lb.display or str(lv)
+                    if test(lv) != ok:
+                        status = ComplianceStatus.CONDITIONAL
+                        reason += (f" at the upper band, but {'not ' if ok else ''}at the lower band: band-sensitive, "
+                                   "the reviewer confirms at the final price")
+            return out(status, actual, reason, utilisation=util, headroom=head)
 
         if op == "all_positive":
             vals = [(n, Decimal(str(got[n].value))) for n in names]

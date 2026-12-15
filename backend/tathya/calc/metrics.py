@@ -10,6 +10,7 @@ import re
 from dataclasses import dataclass, field
 from decimal import ROUND_FLOOR, Decimal
 
+from tathya.calc import band
 from tathya.calc import engine as E
 from tathya.models import (
     CalcStatus,
@@ -20,6 +21,7 @@ from tathya.models import (
 )
 
 D = Decimal
+BAND = {"high": "upper", "low": "lower"}
 _CATS_FILE = __import__("pathlib").Path(__file__).resolve().parents[3] / "config" / "anchor_categories.yaml"
 ANCHOR_CATS: dict[str, list[str]] = __import__("yaml").safe_load(_CATS_FILE.read_text()) if _CATS_FILE.exists() else {}
 
@@ -187,49 +189,76 @@ def compute_metrics(facts: dict[str, ExtractedFieldRecord], proposal: Proposal |
             ms.add(E.growth("pat_stub_vs_fy", f"PAT {stub} vs {fys[-1]}", pat, inp(f"pat@{fys[-1]}", f"PAT {fys[-1]}")))
 
     # ---------------------------------------------------------------- offer & valuation
-    lo, hi = inp("price_band_low", "Floor price"), inp("price_band_high", "Cap price")
+    # Upper band first: the bank evaluates at the upper band (AU Treasury, 14-Dec 20:21); the lower band is shown
+    # alongside. Ids keep _high / _low; labels say upper / lower.
+    lo, hi = inp("price_band_low", "Lower band price"), inp("price_band_high", "Upper band price")
     post, ofs = inp("post_offer_shares", "Post-offer shares"), inp("ofs_shares", "OFS shares")
     fresh = inp("fresh_issue_shares", "Fresh issue shares")
+    pre, fresh_amt = inp("pre_offer_shares", "Pre-offer shares"), inp("fresh_issue_amount", "Fresh issue amount")
     latest = fys[-1] if fys else None
-    for tag, px in (("low", lo), ("high", hi)):
-        if need(f"mcap_{tag}", f"Post-issue market cap @ {tag} band", "INR", "Price × Post-offer shares", "OFFER",
-                px=px, post=post):
-            ms.add(E.product(f"mcap_{tag}", f"Post-issue market cap @ {tag} band", px, post, "INR",
+    post_at: dict[str, MetricInput | None] = {"low": post, "high": post}
+    fresh_at: dict[str, MetricInput | None] = {"low": fresh, "high": fresh}
+    if fresh is None and fresh_amt is not None:
+        # a fresh issue stated in rupees: the share count, and so post-issue shares and market cap, depend on the band
+        for tag, px in (("high", hi), ("low", lo)):
+            if px is None:
+                continue
+            ms.add(band.shares_for_amount(f"fresh_shares_{tag}", f"Fresh issue shares @ {BAND[tag]} band",
+                                          fresh_amt, px))
+            fresh_at[tag] = ms.as_input(f"fresh_shares_{tag}", f"Fresh issue shares @ {BAND[tag]} band")
+            if post is None and pre is not None:
+                ms.add(E.linear(f"post_shares_{tag}", f"Post-offer shares @ {BAND[tag]} band",
+                                [(1, pre), (1, fresh_at[tag])], "shares", "Pre-offer shares + Fresh issue shares",
+                                period="OFFER", require_same_period=False))
+                post_at[tag] = ms.as_input(f"post_shares_{tag}", f"Post-offer shares @ {BAND[tag]} band")
+    for tag, px in (("high", hi), ("low", lo)):
+        post, fresh = post_at[tag], fresh_at[tag]
+        if need(f"mcap_{tag}", f"Post-issue market cap @ {BAND[tag]} band", "INR", "Price × Post-offer shares",
+                "OFFER", px=px, post=post):
+            ms.add(E.product(f"mcap_{tag}", f"Post-issue market cap @ {BAND[tag]} band", px, post, "INR",
                              period="OFFER"))
-        if need(f"issue_size_{tag}", f"Issue size @ {tag} band", "INR", "Price × (OFS + Fresh)", "OFFER",
+        if need(f"issue_size_{tag}", f"Issue size @ {BAND[tag]} band", "INR", "Price × (OFS + Fresh)", "OFFER",
                 px=px, ofs=ofs, fresh=fresh):
-            tot = E.linear("offer_shares_total", "Total offer shares", [(1, ofs), (1, fresh)], "shares",
-                           "OFS shares + Fresh issue shares", period="OFFER", require_same_period=False)
-            if ms.get("offer_shares_total") is None:
+            # one share total when the fresh issue is in shares; per band when it is a rupee amount
+            tid = "offer_shares_total" if fresh_at["high"] is fresh_at["low"] else f"offer_shares_total_{tag}"
+            tot = E.linear(tid, "Total offer shares" + ("" if tid == "offer_shares_total" else f" @ {BAND[tag]} band"),
+                           [(1, ofs), (1, fresh)], "shares", "OFS shares + Fresh issue shares", period="OFFER",
+                           require_same_period=False)
+            if ms.get(tid) is None:
                 ms.add(tot)
-            ms.add(E.product(f"issue_size_{tag}", f"Issue size @ {tag} band", px,
-                             ms.as_input("offer_shares_total", "Total offer shares"), "INR", period="OFFER"))
+            if tid != "offer_shares_total" and tag == "high" and ms.get("offer_shares_total") is None:
+                ms.add(tot.model_copy(update={"metric_id": "offer_shares_total",
+                                               "metric": "Total offer shares (upper band)"}))
+            ms.add(E.product(f"issue_size_{tag}", f"Issue size @ {BAND[tag]} band", px,
+                             ms.as_input(tid, "Total offer shares"), "INR", period="OFFER"))
         eps = inp(f"eps_diluted@{latest}", f"Diluted EPS {latest}")
-        if need(f"pe_{tag}", f"P/E @ {tag} band (diluted {latest})", "x", "Price / Diluted EPS", "OFFER", px=px, eps=eps):
-            ms.add(E.ratio(f"pe_{tag}", f"P/E @ {tag} band (diluted EPS {latest})", px, eps, require_same_period=False))
+        if need(f"pe_{tag}", f"P/E @ {BAND[tag]} band (diluted {latest})", "x", "Price / Diluted EPS", "OFFER", px=px, eps=eps):
+            ms.add(E.ratio(f"pe_{tag}", f"P/E @ {BAND[tag]} band (diluted EPS {latest})", px, eps, require_same_period=False))
         mc = ms.as_input(f"mcap_{tag}", "Market cap")
         rev = inp(f"revenue_ops@{latest}", f"Revenue {latest}")
-        if need(f"ps_{tag}", f"Market cap / Revenue @ {tag} band", "x", "Mcap / Revenue", "OFFER", mc=mc, rev=rev):
-            ms.add(E.ratio(f"ps_{tag}", f"Market cap / Revenue @ {tag} band ({latest})", mc, rev,
+        if need(f"ps_{tag}", f"Market cap / Revenue @ {BAND[tag]} band", "x", "Mcap / Revenue", "OFFER", mc=mc, rev=rev):
+            ms.add(E.ratio(f"ps_{tag}", f"Market cap / Revenue @ {BAND[tag]} band ({latest})", mc, rev,
                            require_same_period=False))
         debt, cash = ms.as_input(f"borrowings@{latest}", "Borrowings"), inp(f"cash@{latest}", "Cash")
         eb = ms.as_input(f"ebitda@{latest}", f"EBITDA {latest}")
-        if need(f"ev_ebitda_{tag}", f"EV/EBITDA @ {tag} band", "x", "(Mcap + Debt − Cash) / EBITDA", "OFFER",
+        if need(f"ev_ebitda_{tag}", f"EV/EBITDA @ {BAND[tag]} band", "x", "(Mcap + Debt − Cash) / EBITDA", "OFFER",
                 mc=mc, debt=debt, cash=cash, eb=eb):
-            ev = E.linear(f"ev_{tag}", f"Enterprise value @ {tag} band", [(1, mc), (1, debt), (-1, cash)], "INR",
+            ev = E.linear(f"ev_{tag}", f"Enterprise value @ {BAND[tag]} band", [(1, mc), (1, debt), (-1, cash)], "INR",
                           "Market cap + Borrowings − Cash", period="OFFER", require_same_period=False)
             ms.add(ev)
-            ms.add(E.ratio(f"ev_ebitda_{tag}", f"EV/EBITDA @ {tag} band ({latest})", ms.as_input(f"ev_{tag}", "EV"), eb,
+            ms.add(E.ratio(f"ev_ebitda_{tag}", f"EV/EBITDA @ {BAND[tag]} band ({latest})", ms.as_input(f"ev_{tag}", "EV"), eb,
                            require_same_period=False))
         nav = inp(f"nav_per_share@{latest}", f"NAV per share {latest}")
-        if need(f"pb_{tag}", f"P/B @ {tag} band", "x", "Price / NAV per share", "OFFER", px=px, nav=nav):
-            ms.add(E.ratio(f"pb_{tag}", f"P/B @ {tag} band (NAV {latest})", px, nav, require_same_period=False))
-    pe_hi, peer = ms.as_input("pe_high", "P/E @ cap"), inp("peer_pe_avg", "Peer average P/E")
-    if need("pe_vs_peers", "P/E premium/(discount) vs peer average", "%", "(P/E@cap / Peer avg P/E − 1) × 100",
+        if need(f"pb_{tag}", f"P/B @ {BAND[tag]} band", "x", "Price / NAV per share", "OFFER", px=px, nav=nav):
+            ms.add(E.ratio(f"pb_{tag}", f"P/B @ {BAND[tag]} band (NAV {latest})", px, nav, require_same_period=False))
+    post, fresh = inp("post_offer_shares", "Post-offer shares"), fresh_at["high"]
+    band.convert_lower_band_facts(inp, ms)
+    pe_hi, peer = ms.as_input("pe_high", "P/E @ upper band"), inp("peer_pe_avg", "Peer average P/E")
+    if need("pe_vs_peers", "P/E premium/(discount) vs peer average", "%", "(P/E @ upper band / Peer avg P/E − 1) × 100",
             "OFFER", pe_hi=pe_hi, peer=peer):
         r = E.ratio("pe_vs_peers", "x", pe_hi, peer, require_same_period=False)
         ms.add(E.from_value("pe_vs_peers", "P/E premium/(discount) vs peer average", (r.result - 1) * 100, "%",
-                            "(P/E @ cap / Peer average P/E − 1) × 100", [pe_hi, peer], "OFFER"))
+                            "(P/E @ upper band / Peer average P/E − 1) × 100", [pe_hi, peer], "OFFER"))
     peer_rows = [inp(k) for k in sorted(facts) if k.startswith("peer_pe_row_")]
     peer_rows = [x for x in peer_rows if x is not None]
     if peer_rows:
@@ -241,11 +270,13 @@ def compute_metrics(facts: dict[str, ExtractedFieldRecord], proposal: Proposal |
         ms.add(E.ratio("ofs_pct", "OFS share of offer", ofs, ms.as_input("offer_shares_total", "Total offer shares"),
                        as_percent=True, require_same_period=False))
     if fresh is not None and hi is not None:
-        ms.add(E.product("fresh_proceeds_high", "Proceeds to company (fresh issue) @ cap", fresh, hi, "INR",
+        ms.add(E.product("fresh_proceeds_high", "Proceeds to company (fresh issue) @ upper band", fresh, hi, "INR",
                          formula="Fresh issue shares × Cap price (0 for OFS-only offers)", period="OFFER"))
     lot = inp("lot_size", "Bid lot")
-    if need("lot_value_high", "Minimum application value @ cap", "INR", "Lot × Cap price", "OFFER", lot=lot, hi=hi):
-        ms.add(E.product("lot_value_high", "Minimum application value @ cap", lot, hi, "INR", period="OFFER"))
+    if need("lot_value_high", "Minimum application value @ upper band", "INR", "Lot × Upper band", "OFFER", lot=lot, hi=hi):
+        ms.add(E.product("lot_value_high", "Minimum application value @ upper band", lot, hi, "INR", period="OFFER"))
+    if lot is not None and lo is not None:
+        ms.add(E.product("lot_value_low", "Minimum application value @ lower band", lot, lo, "INR", period="OFFER"))
 
     # ---------------------------------------------------------------- shareholding & free float
     ppre, et = inp("promoter_group_pre_shares", "Promoter & group pre-offer"), \
@@ -337,13 +368,17 @@ def compute_metrics(facts: dict[str, ExtractedFieldRecord], proposal: Proposal |
     if proposal and proposal.application_amount is not None:
         amt = MetricInput(name="Proposed application amount" + (" (SYNTHETIC)" if proposal.synthetic else ""),
                           value=proposal.application_amount, unit="INR", period="OFFER")
-        if hi and lot and post:
-            lots = (amt.value / (hi.value * lot.value)).to_integral_value(rounding=ROUND_FLOOR)
-            shares = lots * lot.value
-            ms.add(E.from_value("bank_shares", "Bank shares applied (whole lots @ cap)", shares, "shares",
-                                "floor(Amount / (Cap × Lot)) × Lot", [amt, hi, lot], "OFFER"))
-            ms.add(E.ratio("bank_holding_post_pct", "Bank holding post-issue (if fully allotted)",
-                           ms.as_input("bank_shares", "Bank shares"), post, as_percent=True, require_same_period=False))
+        for tag, px, sfx in (("high", hi, ""), ("low", lo, "_low")):  # upper band first; lower shown alongside
+            pst = post_at[tag] or post
+            if px and lot and pst:
+                lots = (amt.value / (px.value * lot.value)).to_integral_value(rounding=ROUND_FLOOR)
+                shares = lots * lot.value
+                ms.add(E.from_value(f"bank_shares{sfx}", f"Bank shares applied (whole lots @ {BAND[tag]} band)", shares,
+                                    "shares", f"floor(Amount / ({BAND[tag].capitalize()} band × Lot)) × Lot",
+                                    [amt, px, lot], "OFFER"))
+                ms.add(E.ratio(f"bank_holding_post_pct{sfx}", f"Bank holding post-issue @ {BAND[tag]} band (if fully "
+                               "allotted)", ms.as_input(f"bank_shares{sfx}", "Bank shares"), pst, as_percent=True,
+                               require_same_period=False))
         for mid, label, existing in (("industry_group_exposure_after", "Industry/group exposure after allotment",
                                       proposal.industry_existing),
                                      ("issuer_exposure_after", "Issuer exposure after allotment", proposal.issuer_existing),

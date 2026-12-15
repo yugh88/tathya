@@ -205,6 +205,7 @@ def policy_inputs(facts: dict[str, ExtractedFieldRecord], ms: MetricSet, prop: P
     inp: dict[str, PolicyInput | None] = {
         "issuer_rating": from_fact("issuer_rating"),
         "issuer_rating_outlook": from_fact("issuer_rating_outlook"),
+        "mcap_post_issue_upper": from_metric("mcap_high", ["price_band_high", "post_offer_shares"]),
         "mcap_post_issue_lower": from_metric("mcap_low", ["price_band_low", "post_offer_shares"]),
         "pat_fy_minus_1": from_fact(f"pat@{fys[-1]}") if fys else None,
         "pat_fy_minus_2": from_fact(f"pat@{fys[-2]}") if len(fys) > 1 else None,
@@ -213,6 +214,8 @@ def policy_inputs(facts: dict[str, ExtractedFieldRecord], ms: MetricSet, prop: P
         "free_float_post_pct": from_metric("free_float_post_pct", ["post_offer_shares", "promoter_group_pre_shares",
                                                                    "promoter_ofs_shares", "employee_trust_shares"]),
         "bank_holding_post_pct": from_metric("bank_holding_post_pct", ["price_band_high", "lot_size", "post_offer_shares"]),
+        "bank_holding_post_pct_lower": from_metric("bank_holding_post_pct_low",
+                                                   ["price_band_low", "lot_size", "post_offer_shares"]),
         "industry_group_exposure_after": from_metric("industry_group_exposure_after", []),
         "acquisition_price": from_fact("price_band_high"),
         "issuer_exposure_after": from_metric("issuer_exposure_after", []),
@@ -223,7 +226,7 @@ def policy_inputs(facts: dict[str, ExtractedFieldRecord], ms: MetricSet, prop: P
         "cme_limit": lim(prop.cme_limit),
     }
     for k in ("industry_group_exposure_after", "issuer_exposure_after", "annual_ipo_utilised_after",
-              "cme_utilised_after", "bank_holding_post_pct"):
+              "cme_utilised_after", "bank_holding_post_pct", "bank_holding_post_pct_lower"):
         if inp.get(k) is not None:
             inp[k].synthetic = syn
     return {k: v for k, v in inp.items() if v is not None}

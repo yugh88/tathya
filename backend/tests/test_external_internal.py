@@ -182,7 +182,7 @@ def test_workbook_limits_replace_policy_thresholds_with_their_clause():
     yaml_path = ROOT / "policies" / "ipo_equity_v0_placeholder.yaml"
     eng = PolicyEngine(yaml_path, limits={"R2_MCAP": {"threshold": "25000000000", "clause_ref": "Policy §4.2(a)",
                                                        "source": "internal data AU-v1"}})
-    res = eng.evaluate({"mcap_post_issue_lower": PolicyInput(Decimal("24000000000"))})
+    res = eng.evaluate({"mcap_post_issue_upper": PolicyInput(Decimal("24000000000"))})
     t = next(x for x in res.tests if x.rule_id == "R2_MCAP")
     assert t.status.value == "FAIL" and "2,500.00" in t.threshold and t.policy_clause == "Policy §4.2(a) [internal data AU-v1]"
     assert res.blocked  # the placeholder policy version still blocks any automated conclusion

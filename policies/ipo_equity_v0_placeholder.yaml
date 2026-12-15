@@ -34,7 +34,8 @@ rules:
     clause_ref: "PENDING – policy extract not received"
     kind: eligibility
     applies_to: [mainboard, sme]
-    inputs: [mcap_post_issue_lower]   # tested at the LOWER end of the band (conservative)
+    inputs: [mcap_post_issue_upper]   # tested at the UPPER band, as AU evaluates (14-Dec session, 20:21)
+    lower_band_input: mcap_post_issue_lower   # shown alongside; a different outcome at the lower band → CONDITIONAL
     operator: gte
     threshold: 20000000000          # ₹2,000 crore in rupees
     unit: INR
@@ -69,7 +70,8 @@ rules:
     clause_ref: "PENDING – policy extract not received"
     kind: eligibility
     applies_to: [mainboard, sme]
-    inputs: [bank_holding_post_pct]
+    inputs: [bank_holding_post_pct]          # whole lots at the upper band
+    lower_band_input: bank_holding_post_pct_lower
     operator: lt
     threshold: 1
     unit: "%"

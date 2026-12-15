@@ -403,25 +403,26 @@ def build_working(ctx: Ctx, out: pathlib.Path) -> dict:
         r += 1
 
     g = vr.get
-    for tag, px in (("low", g("price_band_low")), ("high", g("price_band_high"))):
+    for tag, px in (("high", g("price_band_high")), ("low", g("price_band_low"))):  # upper band first (AU evaluates there)
         if not px:
             continue
-        vrow(f"Market cap @ {tag} (₹ cr)", f"{px}*{g('post_offer_shares')}/10^7" if g("post_offer_shares") else None, "₹ cr", CR, f"mcap_{tag}", 1e7, "price × post-offer shares")
-        vrow(f"Issue size @ {tag} (₹ cr)", f"{px}*({g('ofs_shares')}+{g('fresh_issue_shares')})/10^7" if g("ofs_shares") and g("fresh_issue_shares") else None,
+        tag_l = {"high": "upper band", "low": "lower band"}[tag]
+        vrow(f"Market cap @ {tag_l} (₹ cr)", f"{px}*{g('post_offer_shares')}/10^7" if g("post_offer_shares") else None, "₹ cr", CR, f"mcap_{tag}", 1e7, "price × post-offer shares")
+        vrow(f"Issue size @ {tag_l} (₹ cr)", f"{px}*({g('ofs_shares')}+{g('fresh_issue_shares')})/10^7" if g("ofs_shares") and g("fresh_issue_shares") else None,
              "₹ cr", CR, f"issue_size_{tag}", 1e7, "price × (OFS + fresh)")
-        vrow(f"P/E @ {tag}", f"{px}/{g(f'eps_diluted@{fy}')}" if g(f"eps_diluted@{fy}") else None, "x", X, f"pe_{tag}", 1, "price / diluted EPS")
-        vrow(f"P/S @ {tag}", f"{g(f'mcap_{tag}')}/{g('revenue')}" if g(f"mcap_{tag}") and g("revenue") else None, "x", X, f"ps_{tag}", 1, "m-cap / revenue")
-        vrow(f"EV @ {tag} (₹ cr)", f"{g(f'mcap_{tag}')}+{g('borrowings')}-{g('cash')}" if g(f"mcap_{tag}") and g("borrowings") and g("cash") else None,
+        vrow(f"P/E @ {tag_l}", f"{px}/{g(f'eps_diluted@{fy}')}" if g(f"eps_diluted@{fy}") else None, "x", X, f"pe_{tag}", 1, "price / diluted EPS")
+        vrow(f"P/S @ {tag_l}", f"{g(f'mcap_{tag}')}/{g('revenue')}" if g(f"mcap_{tag}") and g("revenue") else None, "x", X, f"ps_{tag}", 1, "m-cap / revenue")
+        vrow(f"EV @ {tag_l} (₹ cr)", f"{g(f'mcap_{tag}')}+{g('borrowings')}-{g('cash')}" if g(f"mcap_{tag}") and g("borrowings") and g("cash") else None,
              "₹ cr", CR, f"ev_{tag}", 1e7, "m-cap + borrowings − cash")
-        vrow(f"EV/EBITDA @ {tag}", f"{g(f'ev_{tag}')}/{g('ebitda')}" if g(f"ev_{tag}") and g("ebitda") else None, "x", X, f"ev_ebitda_{tag}", 1, "EV / EBITDA")
-        vrow(f"P/B @ {tag}", f"{px}/{g(f'nav_per_share@{fy}')}" if g(f"nav_per_share@{fy}") else None, "x", X, f"pb_{tag}", 1, "price / NAV per share")
-    vrow("P/E @ cap vs peer average", f"({g('pe_high')}/{g('peer_pe_avg')}-1)*100" if g("pe_high") and g("peer_pe_avg") else None,
+        vrow(f"EV/EBITDA @ {tag_l}", f"{g(f'ev_{tag}')}/{g('ebitda')}" if g(f"ev_{tag}") and g("ebitda") else None, "x", X, f"ev_ebitda_{tag}", 1, "EV / EBITDA")
+        vrow(f"P/B @ {tag_l}", f"{px}/{g(f'nav_per_share@{fy}')}" if g(f"nav_per_share@{fy}") else None, "x", X, f"pb_{tag}", 1, "price / NAV per share")
+    vrow("P/E @ upper band vs peer average", f"({g('pe_high')}/{g('peer_pe_avg')}-1)*100" if g("pe_high") and g("peer_pe_avg") else None,
          "%", PCT, "pe_vs_peers", 1, "negative = discount to peers")
-    vrow("Lot value @ cap (₹)", f"{g('lot_size')}*{g('price_band_high')}" if g("lot_size") and g("price_band_high") else None,
+    vrow("Lot value @ upper band (₹)", f"{g('lot_size')}*{g('price_band_high')}" if g("lot_size") and g("price_band_high") else None,
          "₹", "#,##0", "lot_value_high", 1, "minimum application")
-    vrow("Check: P/E @ floor vs printed (diff)", f"ROUND({g('pe_low')},2)-{g('pe_floor_certified')}" if g("pe_low") and g("pe_floor_certified") else None,
+    vrow("Check: P/E @ lower band vs printed (diff)", f"ROUND({g('pe_low')},2)-{g('pe_floor_certified')}" if g("pe_low") and g("pe_floor_certified") else None,
          "x", "0.00", None, None, "0.00 = matches issuer's printed P/E")
-    vrow("Check: P/E @ cap vs printed (diff)", f"ROUND({g('pe_high')},2)-{g('pe_cap_certified')}" if g("pe_high") and g("pe_cap_certified") else None,
+    vrow("Check: P/E @ upper band vs printed (diff)", f"ROUND({g('pe_high')},2)-{g('pe_cap_certified')}" if g("pe_high") and g("pe_cap_certified") else None,
          "x", "0.00", None, None, "0.00 = matches issuer's printed P/E")
 
     # ---------------- Shareholding
@@ -673,16 +674,17 @@ def _sections(ctx: Ctx) -> list[dict]:
     fresh = "nil" if str(f("fresh_issue_shares")) in ("0", "0.00") else sh(f("fresh_issue_shares"))
     nar = [f"{name} proposes an initial public offering ({f('issue_type') or 'type NOT FOUND'}) of "
            f"{sh(f('ofs_shares')) if f('ofs_shares') else '[NOT FOUND]'} equity shares by way of offer for sale "
-           f"(fresh issue: {fresh}) at a price band of "
-           f"₹{f('price_band_low')}–₹{f('price_band_high')}. Issue size is {md('issue_size_low')}–{md('issue_size_high')}; post-issue market "
-           f"capitalisation is {md('mcap_low')}–{md('mcap_high')}.",
-           f"At the cap the issue is priced at {md('pe_high')} diluted {fy} EPS against a peer average of {f('peer_pe_avg')}x "
+           f"(fresh issue: {fresh}). Evaluated at the upper band of ₹{f('price_band_high')} (lower band ₹{f('price_band_low')}): "
+           f"issue size {md('issue_size_high')} ({md('issue_size_low')} at the lower band); post-issue market "
+           f"capitalisation {md('mcap_high')} ({md('mcap_low')}).",
+           f"At the upper band the issue is priced at {md('pe_high')} diluted {fy} EPS against a peer average of {f('peer_pe_avg')}x "
            f"({md('pe_vs_peers')}). {fy} revenue moved {md(f'revenue_ops_growth@{fy}')} and PAT {md(f'pat_growth@{fy}')} year on year"
            + (f"; the {per(stub)} period shows a PAT margin of {md(f'pat_margin@{stub}')} (not annualised)." if stub else "."),
            f"Policy status: {pol['conclusion']}. " + (" ".join(r.rstrip(".") + "." for r in pol["block_reasons"]) if pol["blocked"] else "")]
     S.append({"name": "Executive summary", "facts": [F("company_name", "Issuer"), F("issue_type", "Issue type"),
-              F("price_band_low", "Price band – floor (₹)"), F("price_band_high", "Price band – cap (₹)"), F("ofs_shares", "OFS shares", sh)],
-              "calcs": [M("issue_size_high", "Issue size @ cap"), M("mcap_high", "Market cap @ cap"), M("pe_high", "P/E @ cap"),
+              F("price_band_high", "Upper band (₹)"), F("price_band_low", "Lower band (₹)"), F("ofs_shares", "OFS shares", sh)],
+              "calcs": [M("issue_size_high", "Issue size @ upper band"), M("mcap_high", "Market cap @ upper band"),
+                        M("mcap_low", "Market cap @ lower band"), M("pe_high", "P/E @ upper band"),
                         M(f"revenue_ops_growth@{fy}", f"Revenue growth {fy}")], "narrative": nar})
 
     # 2 Company & industry
@@ -773,13 +775,15 @@ def _sections(ctx: Ctx) -> list[dict]:
                   if k.startswith("peer_pe_row_")]
     S.append({"name": "Valuation", "facts": [F("peer_pe_avg", "Peer average P/E – printed (x)")] + peer_facts + [
                                              F(f"nav_per_share@{fy}", f"NAV per share {fy} (₹)"),
-                                             F(f"eps_diluted@{fy}", f"Diluted EPS {fy} (₹)"), F("pe_cap_certified", "P/E at cap – printed (x)")],
-              "calcs": [M("pe_low", "P/E @ floor"), M("pe_high", "P/E @ cap"), M("ps_high", "P/S @ cap"), M("ev_ebitda_low", "EV/EBITDA @ floor"),
-                        M("ev_ebitda_high", "EV/EBITDA @ cap"), M("pb_high", "P/B @ cap"), M("pe_vs_peers", "P/E @ cap vs peers"),
+                                             F(f"eps_diluted@{fy}", f"Diluted EPS {fy} (₹)"), F("pe_cap_certified", "P/E at upper band – printed (x)")],
+              "calcs": [M("pe_high", "P/E @ upper band"), M("pe_low", "P/E @ lower band"), M("ps_high", "P/S @ upper band"),
+                        M("ev_ebitda_high", "EV/EBITDA @ upper band"), M("ev_ebitda_low", "EV/EBITDA @ lower band"),
+                        M("pb_high", "P/B @ upper band"), M("pe_vs_peers", "P/E @ upper band vs peers"),
                         M("peer_pe_avg_computed", "Peer average P/E – recomputed")],
-              "narrative": [f"At ₹{f('price_band_low')}–₹{f('price_band_high')} the issue values the company at {md('pe_low')}–{md('pe_high')} "
-                            f"diluted {fy} EPS, {md('ev_ebitda_low')}–{md('ev_ebitda_high')} EV/EBITDA and {md('pb_high')} book at the cap. "
-                            f"Computed P/E matches the issuer's printed figure ({f('pe_cap_certified')}x at cap)."]})
+              "narrative": [f"At the upper band of ₹{f('price_band_high')} the issue values the company at {md('pe_high')} diluted "
+                            f"{fy} EPS ({md('pe_low')} at the lower band ₹{f('price_band_low')}), {md('ev_ebitda_high')} EV/EBITDA "
+                            f"({md('ev_ebitda_low')}) and {md('pb_high')} book. "
+                            f"Computed P/E matches the issuer's printed figure ({f('pe_cap_certified')}x at the upper band)."]})
 
     # 8 Anchor assessment
     S.append({"name": "Anchor assessment", "facts": [F("anchor_shares", "Anchor shares allotted", sh), F("anchor_price", "Anchor price (₹)"),

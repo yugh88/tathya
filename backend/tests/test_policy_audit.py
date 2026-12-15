@@ -12,7 +12,7 @@ POL = pathlib.Path(__file__).resolve().parents[2] / "policies" / "ipo_equity_v0_
 def good_inputs(**over):
     base = dict(
         issuer_rating=PolicyInput("CRISIL BBB−"), issuer_rating_outlook=PolicyInput("Stable"),
-        mcap_post_issue_lower=PolicyInput(D("38094800000")),
+        mcap_post_issue_upper=PolicyInput(D("40097470000")), mcap_post_issue_lower=PolicyInput(D("38094800000")),
         pat_fy_minus_1=PolicyInput(D("508.80")), pat_fy_minus_2=PolicyInput(D("727.57")),
         pat_fy_minus_3=PolicyInput(D("685.43")), free_float_post_pct=PolicyInput(D("21.25")),
         bank_holding_post_pct=PolicyInput(D("0.40")), industry_group_exposure_after=PolicyInput(D("300000000")),
@@ -61,8 +61,12 @@ def test_rating_variants():
 
 def test_thresholds_and_boundaries():
     e = PolicyEngine(POL)
-    assert by_id(e.evaluate(good_inputs(mcap_post_issue_lower=PolicyInput(D("20000000000")))))["R2_MCAP"].status == S.PASS
-    assert by_id(e.evaluate(good_inputs(mcap_post_issue_lower=PolicyInput(D("19999999999")))))["R2_MCAP"].status == S.FAIL
+    both = lambda u, lo: good_inputs(mcap_post_issue_upper=PolicyInput(D(u)), mcap_post_issue_lower=PolicyInput(D(lo)))  # noqa: E731
+    assert by_id(e.evaluate(both("20000000000", "20000000000")))["R2_MCAP"].status == S.PASS
+    assert by_id(e.evaluate(both("19999999999", "19000000000")))["R2_MCAP"].status == S.FAIL
+    # tested at the upper band (AU evaluates there); a different outcome at the lower band is band-sensitive
+    t = by_id(e.evaluate(both("20500000000", "19500000000")))["R2_MCAP"]
+    assert t.status == S.CONDITIONAL and "band-sensitive" in t.reason and "@ lower band" in t.actual
     assert by_id(e.evaluate(good_inputs(bank_holding_post_pct=PolicyInput(D("1")))))["R5_BANK_HOLDING"].status == S.FAIL
     g = by_id(e.evaluate(good_inputs(industry_group_exposure_after=PolicyInput(D("500000001")))))["R6_GROUP_CONC"]
     assert g.status == S.FAIL and g.headroom < 0

@@ -15,7 +15,7 @@ Honest reasons for anything not ✅ are in `docs/STATUS.md`.
 | M5 | MUST | Both large (mainboard) and SME issuers | 11:19 | | | ⬜ |
 | M6 | MUST | Conflicts: SEBI and stock exchanges are the first source | 19:10 | `config/source_hierarchy.yaml`, `validate/hierarchy.py`, `validate/verify.py::reconcile` | `test_hierarchy_tiers_follow_the_meeting`; synthetic cases "hierarchy: …" (19/19) | ✅ |
 | M7 | MUST | Aggregator sites conflict; exchange/SEBI data wins | 19:38 | aggregator tier rank 8 (by kind or host); rule-resolved conflicts stay on the exception list | synthetic case "hierarchy: exchange over aggregator" | ✅ |
-| M8 | MUST | Evaluate at the upper price band | 20:21 | | | ⬜ |
+| M8 | MUST | Evaluate at the upper price band | 20:21 | `calc/metrics.py` (upper band computed and listed first; ids `_high`), policy R2/R5 at the upper band with lower alongside (`lower_band_input`), IC note and Working lead with the upper band | `test_upper_band.py`, `test_thresholds_and_boundaries` (band-sensitive → CONDITIONAL); Tonbo R2 "₹4,009.75 cr @ upper band (₹3,809.26 cr @ lower band)" | ✅ |
 | M9 | MUST | Copilot is the only assistant the bank uses; Claude/Gemini-type services not on the bank network | 18:08 | | | ⬜ |
 | P1 | PREFERRED | Target time: half an hour or 15–20 minutes | 11:47 | | | ⬜ |
 | P2 | PREFERRED | Efficiency, accuracy, traceability | 11:56 | | | ⬜ |
@@ -36,8 +36,8 @@ Honest reasons for anything not ✅ are in `docs/STATUS.md`.
 | 3.2 | Exchange auto-fetch behind a flag, OFF by default, robots/terms respected | 23:05–23:19 | `ingest/fetch.py`; `config/tathya.yaml fetch.exchange_auto: false`; NSE not in allow_hosts | `test_fetcher_is_off_…`, `test_fetcher_obeys_robots_hosts_and_https` | ✅ (off until AU confirms) |
 | 3.3 | Internal data module: policy limits + CME template and validator; versioned, tagged, never to a model, role-gated, zero-code swap | 13:11, 13:50 | `templates/internal_data_template.xlsx`, `internal/workbook.py` (validator), `internal/store.py` (versions), `/api/internal*` (Restricted roles), pipeline audit `internal_data_used`; SYNTHETIC sample `inputs/synthetic/internal_data_SYNTHETIC.xlsx` | `test_validator_…`, `test_store_versions_…`, `test_internal_data_endpoints_are_role_gated_and_audited`; Tonbo policy outcomes unchanged (10/10 same) | 🟡 (egress proof in 8.2; UI in 8.4; AU's real file awaited) |
 | 3.4 | Source hierarchy: SEBI/exchange first, RHP authoritative for its content, aggregators last; conflicts logged and shown | 19:10–19:51 | see M6/M7; equal-rank conflicts still withheld | synthetic set 19/19 | ✅ |
-| 4.1 | Upper band default for valuation, mcap, sizing, lot value, policy; lower alongside | 20:11–20:45 | | | ⬜ |
-| 4.2 | Lower → upper band conversion in Decimal with formula and lineage; lot rounding and odd lots tested | 20:27 | | | ⬜ |
+| 4.1 | Upper band default for valuation, mcap, sizing, lot value, policy; lower alongside | 20:11–20:45 | mcap, issue size, P/E, P/S, EV/EBITDA, P/B, lot value, bank shares and holding at both bands, upper first; R2 + R5 band-paired | `test_metrics_put_the_upper_band_first_…`, `test_thresholds_and_boundaries` | ✅ (sizing calculator itself in 5.5) |
+| 4.2 | Lower → upper band conversion in Decimal with formula and lineage; lot rounding and odd lots tested | 20:27 | `calc/band.py`: fixed-share amounts, multiples, fixed-amount fresh issues (share count and post-issue shares per band), whole-lot applications with unused remainder, odd-lot flag; any fact `<x>@lower_band` gets an `<x>@upper_band` twin | `test_upper_band.py` (Hypothesis: 4 properties × 200–300 cases; Tonbo golden lots 13,605 @ ₹700 / 14,321 @ ₹665) | ✅ |
 | 6.1 | Board-policy rule engine kept (clause-referenced, versioned YAML) | 07:36 | | | ⬜ |
 | 6.2 | RBI rule set, each rule cited to the RBI direction/paragraph/date; unverified → MANUAL_REVIEW | 08:13 | | | ⬜ |
 | 6.3 | Single compliance table (policy + RBI); BLOCKED if anything uncertain | 08:27 | | | ⬜ |
