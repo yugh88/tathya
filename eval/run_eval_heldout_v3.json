@@ -1,0 +1,638 @@
+{
+ "date": "2026-12-15T12:26:47+00:00",
+ "set": "heldout_v3",
+ "deals": [
+  "govindah_nutrition_sme",
+  "mehta_hitech"
+ ],
+ "modes": [
+  "rules"
+ ],
+ "results": {
+  "rules": {
+   "per_deal": {
+    "govindah_nutrition_sme": {
+     "metrics": {
+      "all": {
+       "gold_with_value": 99,
+       "shown": 39,
+       "correct_shown": 30,
+       "auto": 18,
+       "correct_auto": 16,
+       "precision": 0.7692307692307693,
+       "recall": 0.30303030303030304,
+       "f1": 0.43478260869565216,
+       "auto_precision": 0.8888888888888888,
+       "auto_recall": 0.16161616161616163
+      },
+      "type:text": {
+       "gold_with_value": 16,
+       "shown": 11,
+       "correct_shown": 10,
+       "auto": 11,
+       "correct_auto": 10,
+       "precision": 0.9090909090909091,
+       "recall": 0.625,
+       "f1": 0.7407407407407406,
+       "auto_precision": 0.9090909090909091,
+       "auto_recall": 0.625
+      },
+      "group:issuer": {
+       "gold_with_value": 5,
+       "shown": 3,
+       "correct_shown": 3,
+       "auto": 3,
+       "correct_auto": 3,
+       "precision": 1.0,
+       "recall": 0.6,
+       "f1": 0.7499999999999999,
+       "auto_precision": 1.0,
+       "auto_recall": 0.6
+      },
+      "group:issue": {
+       "gold_with_value": 12,
+       "shown": 7,
+       "correct_shown": 5,
+       "auto": 7,
+       "correct_auto": 5,
+       "precision": 0.7142857142857143,
+       "recall": 0.4166666666666667,
+       "f1": 0.5263157894736842,
+       "auto_precision": 0.7142857142857143,
+       "auto_recall": 0.4166666666666667
+      },
+      "type:number": {
+       "gold_with_value": 83,
+       "shown": 28,
+       "correct_shown": 20,
+       "auto": 7,
+       "correct_auto": 6,
+       "precision": 0.7142857142857143,
+       "recall": 0.24096385542168675,
+       "f1": 0.36036036036036034,
+       "auto_precision": 0.8571428571428571,
+       "auto_recall": 0.07228915662650602
+      },
+      "type:absent": {
+       "gold_with_value": 0,
+       "shown": 0,
+       "correct_shown": 0,
+       "auto": 0,
+       "correct_auto": 0,
+       "precision": null,
+       "recall": null,
+       "f1": 0.0,
+       "auto_precision": null,
+       "auto_recall": null
+      },
+      "group:capital": {
+       "gold_with_value": 3,
+       "shown": 2,
+       "correct_shown": 2,
+       "auto": 2,
+       "correct_auto": 2,
+       "precision": 1.0,
+       "recall": 0.6666666666666666,
+       "f1": 0.8,
+       "auto_precision": 1.0,
+       "auto_recall": 0.6666666666666666
+      },
+      "group:valuation": {
+       "gold_with_value": 2,
+       "shown": 2,
+       "correct_shown": 2,
+       "auto": 2,
+       "correct_auto": 2,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "auto_precision": 1.0,
+       "auto_recall": 1.0
+      },
+      "group:objects": {
+       "gold_with_value": 2,
+       "shown": 0,
+       "correct_shown": 0,
+       "auto": 0,
+       "correct_auto": 0,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "auto_precision": null,
+       "auto_recall": 0.0
+      },
+      "group:risk": {
+       "gold_with_value": 3,
+       "shown": 3,
+       "correct_shown": 3,
+       "auto": 3,
+       "correct_auto": 3,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "auto_precision": 1.0,
+       "auto_recall": 1.0
+      },
+      "group:financials": {
+       "gold_with_value": 72,
+       "shown": 22,
+       "correct_shown": 15,
+       "auto": 1,
+       "correct_auto": 1,
+       "precision": 0.6818181818181818,
+       "recall": 0.20833333333333334,
+       "f1": 0.3191489361702127,
+       "auto_precision": 1.0,
+       "auto_recall": 0.013888888888888888
+      },
+      "group:anchor": {
+       "gold_with_value": 0,
+       "shown": 0,
+       "correct_shown": 0,
+       "auto": 0,
+       "correct_auto": 0,
+       "precision": null,
+       "recall": null,
+       "f1": 0.0,
+       "auto_precision": null,
+       "auto_recall": null
+      }
+     },
+     "not_found": [
+      "face_value",
+      "ofs_shares",
+      "registrar",
+      "nii_portion_pct",
+      "rii_portion_pct",
+      "pre_offer_shares",
+      "objects_of_offer",
+      "company_receives_proceeds",
+      "ronw_reported@FY2026",
+      "ronw_reported@FY2025",
+      "ronw_reported@FY2024",
+      "business_summary",
+      "industry_summary",
+      "revenue_ops@3M-2026-06-30",
+      "revenue_ops@FY2026",
+      "revenue_ops@FY2025",
+      "revenue_ops@FY2024",
+      "other_income@3M-2026-06-30",
+      "other_income@FY2026",
+      "other_income@FY2025",
+      "other_income@FY2024",
+      "total_income@3M-2026-06-30",
+      "total_income@FY2026",
+      "total_income@FY2025",
+      "total_income@FY2024",
+      "total_expenses@3M-2026-06-30",
+      "total_expenses@FY2026",
+      "total_expenses@FY2025",
+      "total_expenses@FY2024",
+      "finance_costs@3M-2026-06-30",
+      "finance_costs@FY2026",
+      "finance_costs@FY2025",
+      "finance_costs@FY2024",
+      "dep_amort@3M-2026-06-30",
+      "dep_amort@FY2026",
+      "dep_amort@FY2025",
+      "dep_amort@FY2024",
+      "pbt@3M-2026-06-30",
+      "pbt@FY2026",
+      "pbt@FY2025",
+      "pbt@FY2024",
+      "pat@3M-2026-06-30",
+      "pat@FY2026",
+      "pat@FY2025",
+      "pat@FY2024",
+      "eps_basic@3M-2026-06-30",
+      "eps_basic@FY2026",
+      "eps_basic@FY2025",
+      "eps_basic@FY2024",
+      "eps_diluted@3M-2026-06-30",
+      "eps_diluted@FY2026",
+      "eps_diluted@FY2025",
+      "eps_diluted@FY2024",
+      "total_equity@FY2025",
+      "cash@FY2025",
+      "total_assets@FY2025",
+      "inventories@FY2025",
+      "trade_receivables@FY2025",
+      "lt_borrowings@FY2025",
+      "st_borrowings@FY2025"
+     ],
+     "wrong": [
+      {
+       "field_id": "brlms",
+       "got": "BSE Limited",
+       "status": "verified",
+       "expected": [
+        "Corpwis Advisors"
+       ]
+      },
+      {
+       "field_id": "qib_portion_pct",
+       "got": "50",
+       "status": "verified",
+       "expected": "1.06"
+      },
+      {
+       "field_id": "total_equity@FY2024",
+       "got": "266127000.00",
+       "status": "needs_review",
+       "expected": "89059000.00"
+      },
+      {
+       "field_id": "cash@FY2024",
+       "got": "135579000.00",
+       "status": "needs_review",
+       "expected": "23146000.00"
+      },
+      {
+       "field_id": "total_assets@FY2024",
+       "got": "882936000.00",
+       "status": "needs_review",
+       "expected": "646284000.00"
+      },
+      {
+       "field_id": "inventories@FY2024",
+       "got": "13264000.00",
+       "status": "needs_review",
+       "expected": "24454000.00"
+      },
+      {
+       "field_id": "trade_receivables@FY2024",
+       "got": "375402000.00",
+       "status": "needs_review",
+       "expected": "274834000.00"
+      },
+      {
+       "field_id": "lt_borrowings@FY2024",
+       "got": "95111000.00",
+       "status": "needs_review",
+       "expected": "139390000.00"
+      },
+      {
+       "field_id": "st_borrowings@FY2024",
+       "got": "374948000.00",
+       "status": "needs_review",
+       "expected": "297630000.00"
+      }
+     ],
+     "unsourced_shown": [],
+     "manual_review": 56,
+     "auto_verified_unsafe": [],
+     "usage": {
+      "calls": 0,
+      "provider": null,
+      "model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usd": null,
+      "fallback": null,
+      "models_used": null,
+      "errors": null,
+      "tokens_by_model": null,
+      "reused_llm_run": false
+     },
+     "cpu_seconds": 8.6,
+     "wall_seconds": 8.7
+    },
+    "mehta_hitech": {
+     "metrics": {
+      "all": {
+       "gold_with_value": 99,
+       "shown": 86,
+       "correct_shown": 85,
+       "auto": 84,
+       "correct_auto": 83,
+       "precision": 0.9883720930232558,
+       "recall": 0.8585858585858586,
+       "f1": 0.9189189189189189,
+       "auto_precision": 0.9880952380952381,
+       "auto_recall": 0.8383838383838383
+      },
+      "type:text": {
+       "gold_with_value": 17,
+       "shown": 15,
+       "correct_shown": 15,
+       "auto": 13,
+       "correct_auto": 13,
+       "precision": 1.0,
+       "recall": 0.8823529411764706,
+       "f1": 0.9375,
+       "auto_precision": 1.0,
+       "auto_recall": 0.7647058823529411
+      },
+      "group:issuer": {
+       "gold_with_value": 5,
+       "shown": 5,
+       "correct_shown": 5,
+       "auto": 3,
+       "correct_auto": 3,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "auto_precision": 1.0,
+       "auto_recall": 0.6
+      },
+      "group:issue": {
+       "gold_with_value": 13,
+       "shown": 8,
+       "correct_shown": 8,
+       "auto": 8,
+       "correct_auto": 8,
+       "precision": 1.0,
+       "recall": 0.6153846153846154,
+       "f1": 0.761904761904762,
+       "auto_precision": 1.0,
+       "auto_recall": 0.6153846153846154
+      },
+      "type:number": {
+       "gold_with_value": 82,
+       "shown": 71,
+       "correct_shown": 70,
+       "auto": 71,
+       "correct_auto": 70,
+       "precision": 0.9859154929577465,
+       "recall": 0.8536585365853658,
+       "f1": 0.9150326797385622,
+       "auto_precision": 0.9859154929577465,
+       "auto_recall": 0.8536585365853658
+      },
+      "type:absent": {
+       "gold_with_value": 0,
+       "shown": 0,
+       "correct_shown": 0,
+       "auto": 0,
+       "correct_auto": 0,
+       "precision": null,
+       "recall": null,
+       "f1": 0.0,
+       "auto_precision": null,
+       "auto_recall": null
+      },
+      "group:capital": {
+       "gold_with_value": 2,
+       "shown": 1,
+       "correct_shown": 1,
+       "auto": 1,
+       "correct_auto": 1,
+       "precision": 1.0,
+       "recall": 0.5,
+       "f1": 0.6666666666666666,
+       "auto_precision": 1.0,
+       "auto_recall": 0.5
+      },
+      "group:valuation": {
+       "gold_with_value": 2,
+       "shown": 0,
+       "correct_shown": 0,
+       "auto": 0,
+       "correct_auto": 0,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "auto_precision": null,
+       "auto_recall": 0.0
+      },
+      "group:objects": {
+       "gold_with_value": 2,
+       "shown": 2,
+       "correct_shown": 2,
+       "auto": 2,
+       "correct_auto": 2,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "auto_precision": 1.0,
+       "auto_recall": 1.0
+      },
+      "group:risk": {
+       "gold_with_value": 3,
+       "shown": 3,
+       "correct_shown": 3,
+       "auto": 3,
+       "correct_auto": 3,
+       "precision": 1.0,
+       "recall": 1.0,
+       "f1": 1.0,
+       "auto_precision": 1.0,
+       "auto_recall": 1.0
+      },
+      "group:financials": {
+       "gold_with_value": 72,
+       "shown": 67,
+       "correct_shown": 66,
+       "auto": 67,
+       "correct_auto": 66,
+       "precision": 0.9850746268656716,
+       "recall": 0.9166666666666666,
+       "f1": 0.949640287769784,
+       "auto_precision": 0.9850746268656716,
+       "auto_recall": 0.9166666666666666
+      },
+      "group:anchor": {
+       "gold_with_value": 0,
+       "shown": 0,
+       "correct_shown": 0,
+       "auto": 0,
+       "correct_auto": 0,
+       "precision": null,
+       "recall": null,
+       "f1": 0.0,
+       "auto_precision": null,
+       "auto_recall": null
+      }
+     },
+     "not_found": [
+      "ofs_shares",
+      "brlms",
+      "registrar",
+      "nii_portion_pct",
+      "rii_portion_pct",
+      "promoter_group_pre_shares",
+      "peer_pe_avg",
+      "peer_pe_low",
+      "nav_per_share@FY2026",
+      "eps_diluted@3M-2026-06-30",
+      "eps_diluted@FY2026",
+      "eps_diluted@FY2025",
+      "eps_diluted@FY2024"
+     ],
+     "wrong": [
+      {
+       "field_id": "eps_basic@FY2024",
+       "got": "55.12",
+       "status": "verified",
+       "expected": "3.94"
+      }
+     ],
+     "unsourced_shown": [],
+     "manual_review": 2,
+     "auto_verified_unsafe": [],
+     "usage": {
+      "calls": 0,
+      "provider": null,
+      "model": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "usd": null,
+      "fallback": null,
+      "models_used": null,
+      "errors": null,
+      "tokens_by_model": null,
+      "reused_llm_run": false
+     },
+     "cpu_seconds": 12.1,
+     "wall_seconds": 12.8
+    }
+   },
+   "pooled": {
+    "all": {
+     "gold_with_value": 198,
+     "shown": 125,
+     "correct_shown": 115,
+     "auto": 102,
+     "correct_auto": 99,
+     "precision": 0.92,
+     "recall": 0.5808080808080808,
+     "f1": 0.7120743034055728,
+     "auto_precision": 0.9705882352941176,
+     "auto_recall": 0.5
+    },
+    "group:anchor": {
+     "gold_with_value": 0,
+     "shown": 0,
+     "correct_shown": 0,
+     "auto": 0,
+     "correct_auto": 0,
+     "precision": null,
+     "recall": null,
+     "f1": 0.0,
+     "auto_precision": null,
+     "auto_recall": null
+    },
+    "group:capital": {
+     "gold_with_value": 5,
+     "shown": 3,
+     "correct_shown": 3,
+     "auto": 3,
+     "correct_auto": 3,
+     "precision": 1.0,
+     "recall": 0.6,
+     "f1": 0.7499999999999999,
+     "auto_precision": 1.0,
+     "auto_recall": 0.6
+    },
+    "group:financials": {
+     "gold_with_value": 144,
+     "shown": 89,
+     "correct_shown": 81,
+     "auto": 68,
+     "correct_auto": 67,
+     "precision": 0.9101123595505618,
+     "recall": 0.5625,
+     "f1": 0.6952789699570815,
+     "auto_precision": 0.9852941176470589,
+     "auto_recall": 0.4652777777777778
+    },
+    "group:issue": {
+     "gold_with_value": 25,
+     "shown": 15,
+     "correct_shown": 13,
+     "auto": 15,
+     "correct_auto": 13,
+     "precision": 0.8666666666666667,
+     "recall": 0.52,
+     "f1": 0.65,
+     "auto_precision": 0.8666666666666667,
+     "auto_recall": 0.52
+    },
+    "group:issuer": {
+     "gold_with_value": 10,
+     "shown": 8,
+     "correct_shown": 8,
+     "auto": 6,
+     "correct_auto": 6,
+     "precision": 1.0,
+     "recall": 0.8,
+     "f1": 0.888888888888889,
+     "auto_precision": 1.0,
+     "auto_recall": 0.6
+    },
+    "group:objects": {
+     "gold_with_value": 4,
+     "shown": 2,
+     "correct_shown": 2,
+     "auto": 2,
+     "correct_auto": 2,
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666,
+     "auto_precision": 1.0,
+     "auto_recall": 0.5
+    },
+    "group:risk": {
+     "gold_with_value": 6,
+     "shown": 6,
+     "correct_shown": 6,
+     "auto": 6,
+     "correct_auto": 6,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "auto_precision": 1.0,
+     "auto_recall": 1.0
+    },
+    "group:valuation": {
+     "gold_with_value": 4,
+     "shown": 2,
+     "correct_shown": 2,
+     "auto": 2,
+     "correct_auto": 2,
+     "precision": 1.0,
+     "recall": 0.5,
+     "f1": 0.6666666666666666,
+     "auto_precision": 1.0,
+     "auto_recall": 0.5
+    },
+    "type:absent": {
+     "gold_with_value": 0,
+     "shown": 0,
+     "correct_shown": 0,
+     "auto": 0,
+     "correct_auto": 0,
+     "precision": null,
+     "recall": null,
+     "f1": 0.0,
+     "auto_precision": null,
+     "auto_recall": null
+    },
+    "type:number": {
+     "gold_with_value": 165,
+     "shown": 99,
+     "correct_shown": 90,
+     "auto": 78,
+     "correct_auto": 76,
+     "precision": 0.9090909090909091,
+     "recall": 0.5454545454545454,
+     "f1": 0.6818181818181818,
+     "auto_precision": 0.9743589743589743,
+     "auto_recall": 0.46060606060606063
+    },
+    "type:text": {
+     "gold_with_value": 33,
+     "shown": 26,
+     "correct_shown": 25,
+     "auto": 24,
+     "correct_auto": 23,
+     "precision": 0.9615384615384616,
+     "recall": 0.7575757575757576,
+     "f1": 0.8474576271186441,
+     "auto_precision": 0.9583333333333334,
+     "auto_recall": 0.696969696969697
+    }
+   }
+  }
+ }
+}
