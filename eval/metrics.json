@@ -1,5 +1,5 @@
 {
- "run_id": "RUN-20261212T190612Z",
+ "run_id": "RUN-20261215T122336Z",
  "extraction": {
   "n": 129,
   "correct": 128,
@@ -113,8 +113,8 @@
    "pat_stub_vs_fy: non_comparable_period"
   ],
   "excel": {
-   "checks": 75,
-   "ok": 75,
+   "checks": 76,
+   "ok": 76,
    "formula_errors": 0,
    "failing": []
   }
@@ -404,22 +404,24 @@
   }
  ],
  "traceability": {
-  "material": 129,
-  "material_cited": 129,
+  "material": 155,
+  "material_cited": 155,
   "coverage": 1.0,
-  "facts": 206,
-  "verbatim_verified": 206,
-  "with_bbox": 205,
+  "facts": 249,
+  "verbatim_verified": 249,
+  "with_bbox": 248,
   "citations_rejected": 0
  },
  "policy": {
-  "rules_in_policy": 10,
-  "evaluated": 10,
-  "correct": 10,
+  "rules_in_policy": 14,
+  "evaluated": 14,
+  "correct": 14,
   "blocked": true,
   "block_reasons": [
    "Policy version 'v0-placeholder' is placeholder (source: PENDING \u2013 policy extract not received). Automated conclusion blocked.",
-   "Critical input for R2_MCAP is uncertain"
+   "Critical input for R2_MCAP is uncertain",
+   "RBI check RBI_SFB_CME_DIRECT is MANUAL_REVIEW: ceiling 20% = \u20b93,000.00 cr; headroom \u20b92,080.00 cr | rule DISCREPANCY: The amendment says '20 per cent of eligible capital base'; the consolidated SFB Concentration Risk Management Master Direction (RBI/2025-26/189, updated 01-Oct-2026, para 31A(2)) says '20 per cent of Tier I Capital'. Compliance officer to confirm the base. \u2192 manual review, never PASS",
+   "Critical input for RBI_BR_19_2 is uncertain"
   ],
   "seven_mandatory_present": true,
   "rows": [
@@ -428,14 +430,14 @@
     "expected": "MANUAL_REVIEW",
     "got": "MANUAL_REVIEW",
     "ok": true,
-    "clause": "PENDING \u2013 policy extract not received"
+    "clause": "PENDING \u2013 policy extract not received [internal data SYNTHETIC-2026-09-30-v1 (SYNTHETIC)]"
    },
    {
     "rule": "R2_MCAP",
     "expected": "MANUAL_REVIEW",
     "got": "MANUAL_REVIEW",
     "ok": true,
-    "clause": "PENDING \u2013 policy extract not received"
+    "clause": "PENDING \u2013 policy extract not received [internal data SYNTHETIC-2026-09-30-v1 (SYNTHETIC)]"
    },
    {
     "rule": "R3_PROFIT_3Y",
@@ -449,28 +451,28 @@
     "expected": "PASS",
     "got": "PASS",
     "ok": true,
-    "clause": "PENDING \u2013 policy extract not received"
+    "clause": "PENDING \u2013 policy extract not received [internal data SYNTHETIC-2026-09-30-v1 (SYNTHETIC)]"
    },
    {
     "rule": "R5_BANK_HOLDING",
     "expected": "MANUAL_REVIEW",
     "got": "MANUAL_REVIEW",
     "ok": true,
-    "clause": "PENDING \u2013 policy extract not received"
+    "clause": "PENDING \u2013 policy extract not received [internal data SYNTHETIC-2026-09-30-v1 (SYNTHETIC)]"
    },
    {
     "rule": "R6_GROUP_CONC",
     "expected": "PASS",
     "got": "PASS",
     "ok": true,
-    "clause": "PENDING \u2013 policy extract not received"
+    "clause": "PENDING \u2013 policy extract not received [internal data SYNTHETIC-2026-09-30-v1 (SYNTHETIC)]"
    },
    {
     "rule": "R7_STOP_LOSS",
     "expected": "CONDITIONAL",
     "got": "CONDITIONAL",
     "ok": true,
-    "clause": "PENDING \u2013 policy extract not received"
+    "clause": "PENDING \u2013 policy extract not received [internal data SYNTHETIC-2026-09-30-v1 (SYNTHETIC)]"
    },
    {
     "rule": "L1_ISSUER_LIMIT",
@@ -492,6 +494,34 @@
     "got": "PASS",
     "ok": true,
     "clause": "PENDING \u2013 CME summary / policy extract not received"
+   },
+   {
+    "rule": "RBI_SFB_CME_AGG",
+    "expected": "PASS",
+    "got": "PASS",
+    "ok": true,
+    "clause": "RBI (Small Finance Banks \u2013 Concentration Risk Management) Amendment Directions, 2026, para 3(3)(iv) inserting para 31A(1); RBI/2025-26/217, DOR.CRE.REC.408/07-03-002/2025-26, 13-Feb-2026"
+   },
+   {
+    "rule": "RBI_SFB_CME_DIRECT",
+    "expected": "MANUAL_REVIEW",
+    "got": "MANUAL_REVIEW",
+    "ok": true,
+    "clause": "RBI (Small Finance Banks \u2013 Concentration Risk Management) Amendment Directions, 2026, para 31A(2) (direct investment as per para 28A(1)); RBI/2025-26/217, 13-Feb-2026"
+   },
+   {
+    "rule": "RBI_SFB_INTERNAL_CEILING",
+    "expected": "PASS",
+    "got": "PASS",
+    "ok": true,
+    "clause": "RBI (Small Finance Banks \u2013 Concentration Risk Management) Directions, 2025, para 6(1) item 7 and para 32; RBI/2025-26/189, DOR.CRE.REC.108/07-03-002/2025-26, 28-Nov-2025 (updated 01-Oct-2026)"
+   },
+   {
+    "rule": "RBI_BR_19_2",
+    "expected": "MANUAL_REVIEW",
+    "got": "MANUAL_REVIEW",
+    "ok": true,
+    "clause": "Banking Regulation Act, 1949, s.19(2), as restated in RBI (Small Finance Banks \u2013 Concentration Risk Management) Directions, 2025, para 29; RBI/2025-26/189, 28-Nov-2025"
    }
   ]
  },
@@ -499,8 +529,8 @@
   "sections_system": 9,
   "sections_populated": 9,
   "ic_note_populated_pct": 100.0,
-  "items_total": 102,
-  "items_populated": 102,
+  "items_total": 121,
+  "items_populated": 121,
   "item_populated_pct": 100.0,
   "human_only_sections": [
    "Recommendation"
@@ -508,14 +538,14 @@
   "rows": [
    {
     "section": "Executive summary",
-    "items": 9,
-    "populated_items": 9,
+    "items": 10,
+    "populated_items": 10,
     "populated": true
    },
    {
     "section": "Company and industry profile",
-    "items": 7,
-    "populated_items": 7,
+    "items": 15,
+    "populated_items": 15,
     "populated": true
    },
    {
@@ -526,8 +556,8 @@
    },
    {
     "section": "Financial analysis",
-    "items": 20,
-    "populated_items": 20,
+    "items": 26,
+    "populated_items": 26,
     "populated": true
    },
    {
@@ -550,8 +580,8 @@
    },
    {
     "section": "Anchor assessment",
-    "items": 12,
-    "populated_items": 12,
+    "items": 16,
+    "populated_items": 16,
     "populated": true
    },
    {
@@ -561,12 +591,16 @@
     "populated": true
    }
   ],
-  "run_id": "RUN-20261209T115904Z"
+  "ic_note_pages_total": 13,
+  "ic_note_pages_body": 6,
+  "ic_note_page_budget": 6,
+  "ic_note_within_budget": true,
+  "run_id": "RUN-20261215T113405Z"
  },
  "timing": {
-  "rhp_cold_parse_seconds": 6.83,
+  "rhp_cold_parse_seconds": 6.85,
   "rhp_pages": 554,
-  "pipeline_warm_seconds": 4.21
+  "pipeline_warm_seconds": 7.5
  },
  "productivity": {
   "source": "team time study (eval/timing_study.json)",
@@ -586,10 +620,10 @@
    "draft IC note": "assumed"
   },
   "stages_excluded": "Samples were timed while distracted and rushed, so they are not a fair measure of manual work; to be re-timed",
-  "machine_hours_measured": 0.0031,
+  "machine_hours_measured": 0.004,
   "review_hours": 0.89,
   "review_source": "timed",
-  "reduction": 0.9135463052597612,
+  "reduction": 0.9134572980531355,
   "hours_freed": 9.44,
   "baseline_breakdown": {
    "read RHP & locate fields": 6.0,
@@ -602,7 +636,7 @@
   "superseded": {
    "what": "assumption-only estimate: 16.0 h baseline and 3.0 h review, both assumed",
    "baseline_manual_hours_ASSUMPTION": 16.0,
-   "reduction": 0.8123083333333333,
+   "reduction": 0.8122508680555556,
    "superseded_by": "the team time study above"
   }
  },
@@ -752,14 +786,12 @@
     "role": "reference (anchors developed here)"
    },
    "aj_packaging_sme": {
-    "correct": 52,
+    "correct": 88,
     "n": 107,
-    "accuracy": 0.48598130841121495,
-    "missing": 54,
+    "accuracy": 0.822429906542056,
+    "missing": 19,
     "wrong_verified": [],
-    "wrong_flagged": [
-     "business_summary"
-    ],
+    "wrong_flagged": [],
     "case": "aj_packaging_sme_RHP.pdf (sme)",
     "first_run": null,
     "role": "dev (fixed after its first run)"
@@ -843,10 +875,10 @@
     "role": "dev (fixed after its first run)"
    },
    "icel": {
-    "correct": 50,
+    "correct": 70,
     "n": 88,
-    "accuracy": 0.5681818181818182,
-    "missing": 38,
+    "accuracy": 0.7954545454545454,
+    "missing": 18,
     "wrong_verified": [],
     "wrong_flagged": [],
     "case": "IC Electricals Company Limited (SME, NSE Emerge; fresh issue only, Reg 229(2); Indian GAAP consolidated statements in \u20b9 lakh; no stub period; unrated)",
@@ -878,10 +910,10 @@
     "role": "held-out (never tuned on)"
    },
    "icel_scan": {
-    "correct": 7,
+    "correct": 11,
     "n": 88,
-    "accuracy": 0.07954545454545454,
-    "missing": 81,
+    "accuracy": 0.125,
+    "missing": 77,
     "wrong_verified": [],
     "wrong_flagged": [],
     "case": "SYNTHETIC SCAN of icel: IC Electricals Company Limited (SME, NSE Emerge; fresh issue only, Reg 229(2); Indian GAAP consolidated statements in \u20b9 lakh; no stub period; unrated)",
@@ -900,10 +932,10 @@
     "role": "dev (fixed after its first run)"
    },
    "matangi": {
-    "correct": 68,
+    "correct": 72,
     "n": 108,
-    "accuracy": 0.6296296296296297,
-    "missing": 40,
+    "accuracy": 0.6666666666666666,
+    "missing": 36,
     "wrong_verified": [],
     "wrong_flagged": [],
     "case": "matangi_RHP.pdf (mainboard)",
@@ -922,10 +954,10 @@
     "role": "dev (fixed after its first run)"
    },
    "shreyas_fabtech_sme": {
-    "correct": 78,
+    "correct": 85,
     "n": 107,
-    "accuracy": 0.7289719626168224,
-    "missing": 28,
+    "accuracy": 0.794392523364486,
+    "missing": 21,
     "wrong_verified": [],
     "wrong_flagged": [
      "industry_summary"
@@ -935,10 +967,10 @@
     "role": "dev (fixed after its first run)"
    },
    "shyamdhani": {
-    "correct": 86,
+    "correct": 95,
     "n": 107,
-    "accuracy": 0.8037383177570093,
-    "missing": 21,
+    "accuracy": 0.8878504672897196,
+    "missing": 12,
     "wrong_verified": [],
     "wrong_flagged": [],
     "case": "shyamdhani_RHP.pdf (sme)",
@@ -1165,9 +1197,9 @@
    }
   },
   "calibration": {
-   "predictions": 1439,
-   "wrong": 5,
-   "brier": 0.007162751911049342,
+   "predictions": 1518,
+   "wrong": 4,
+   "brier": 0.006487483530961793,
    "table": [
     {
      "bin": "0.70\u20130.80",
@@ -1177,25 +1209,25 @@
     },
     {
      "bin": "0.80\u20130.90",
-     "n": 95,
-     "mean_conf": 0.855157894736842,
-     "accuracy": 0.9473684210526315
+     "n": 94,
+     "mean_conf": 0.8552127659574468,
+     "accuracy": 0.9574468085106383
     },
     {
      "bin": "0.90\u20130.95",
-     "n": 340,
-     "mean_conf": 0.9215294117647058,
+     "n": 360,
+     "mean_conf": 0.9217500000000001,
      "accuracy": 1.0
     },
     {
      "bin": "0.95\u20131.00",
-     "n": 998,
-     "mean_conf": 0.9500801603206412,
+     "n": 1058,
+     "mean_conf": 0.9500756143667296,
      "accuracy": 1.0
     }
    ],
    "fit": "not fitted",
-   "note": "Only 5 wrong committed values across all RHPs: too few to fit a calibrator honestly. Confidence is reported as-is; misses surface as NOT FOUND, not as low-confidence values."
+   "note": "Only 4 wrong committed values across all RHPs: too few to fit a calibrator honestly. Confidence is reported as-is; misses surface as NOT FOUND, not as low-confidence values."
   },
   "first_run_snapshots": {
    "per_deal": {
@@ -1206,9 +1238,9 @@
      "precision": 0.8947368421052632,
      "recall": 0.17525773195876287,
      "now": {
-      "precision": 0.9767441860465116,
-      "recall": 0.4329896907216495,
-      "correct_shown": 42,
+      "precision": 1.0,
+      "recall": 0.8041237113402062,
+      "correct_shown": 78,
       "gold_with_value": 97
      }
     },
@@ -1271,9 +1303,9 @@
      "precision": 0.9444444444444444,
      "recall": 0.17346938775510204,
      "now": {
-      "precision": 0.9857142857142858,
-      "recall": 0.7040816326530612,
-      "correct_shown": 69,
+      "precision": 0.987012987012987,
+      "recall": 0.7755102040816326,
+      "correct_shown": 76,
       "gold_with_value": 98
      }
     },
@@ -7578,8 +7610,8 @@
   }
  },
  "synthetic": {
-  "n": 16,
-  "passed": 16,
+  "n": 19,
+  "passed": 19,
   "rows": [
    {
     "case": "baseline",
@@ -7673,8 +7705,29 @@
     "ok": true
    },
    {
-    "case": "source conflict",
-    "expectation": "two sources disagree on FY2026 revenue \u2192 value withheld + CONFLICT exception",
+    "case": "source conflict (equal rank)",
+    "expectation": "two RHP copies disagree on FY2026 revenue \u2192 value withheld + CONFLICT exception",
+    "expected": "True",
+    "got": "True",
+    "ok": true
+   },
+   {
+    "case": "hierarchy: exchange over aggregator",
+    "expectation": "price band 700 on a BSE notice vs 690 on an aggregator page \u2192 700 used, conflict logged",
+    "expected": "True",
+    "got": "True",
+    "ok": true
+   },
+   {
+    "case": "hierarchy: exchange over RHP (market field)",
+    "expectation": "lot size 21 on the exchange notice vs 20 in the RHP \u2192 21 used, conflict logged",
+    "expected": "True",
+    "got": "True",
+    "ok": true
+   },
+   {
+    "case": "hierarchy: RHP over aggregator (own content)",
+    "expectation": "FY2026 revenue in the RHP vs an aggregator copy \u2192 RHP value used, conflict logged",
     "expected": "True",
     "got": "True",
     "ok": true
