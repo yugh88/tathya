@@ -125,7 +125,7 @@ def task_eval(gw: ModelGateway, srv: Server, limit: int | None) -> dict[str, Any
                     continue
                 g = got.get(key) if isinstance(got, dict) else None
                 if isinstance(w, list):  # statement rows: one entry per period
-                    gm = {str(e.get("period")): e for e in (g or []) if isinstance(e, dict)}
+                    gm = {str(e.get("period")): e for e in (g if isinstance(g, list) else []) if isinstance(e, dict)}
                     if not w:
                         c["absent_fields"] += 1
                         c["absent_kept_null"] += not gm
@@ -166,8 +166,9 @@ def task_eval(gw: ModelGateway, srv: Server, limit: int | None) -> dict[str, Any
         elif task == "ask":
             ids = set(re.findall(r'"id": "([^"]+)"', user))
             c["ask_n"] += 1
-            cites = got.get("citations") or [] if isinstance(got, dict) else []
-            c["ask_bad_citation"] += any(x not in ids for x in cites)
+            raw = got.get("citations")
+            cites = [x if isinstance(x, str) else json.dumps(x) for x in raw] if isinstance(raw, list) else []
+            c["ask_bad_citation"] += any(x not in ids for x in cites) or (raw not in (None, []) and not isinstance(raw, list))
             if want.get("refusal"):
                 c["ask_refusal_n"] += 1
                 ok = got.get("refusal") == want["refusal"] and not got.get("answer")
