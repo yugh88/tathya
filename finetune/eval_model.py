@@ -114,6 +114,8 @@ def task_eval(gw: ModelGateway, srv: Server, limit: int | None) -> dict[str, Any
         except GatewayError:
             c["errors"] += 1
             got = {}
+        if not isinstance(got, dict):  # the gateway only returns objects; kept so scoring never depends on it
+            got = {}
         secs.append(time.perf_counter() - t0)
         srv.sample_rss()
         task = meta["task"]
