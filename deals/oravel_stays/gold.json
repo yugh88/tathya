@@ -1,0 +1,1347 @@
+{
+ "case": "oravel_stays_RHP.pdf (mainboard)",
+ "labelled_by": "Claude Code, transcribed from the RHP pages only (no extractor or model output was run or seen on this RHP)",
+ "reviewed_by": "pending: human verification by the team",
+ "labelled_on": "2026-12-16",
+ "status": "held-out v4 gold: labelled and frozen before any engine or model run on this RHP",
+ "split": "heldout_v4",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending",
+ "rhp_sha256": "1fd93de600c97b3e1431175939cd7f3e43b66bd7d87fc69c43002a640bda0131",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "page": 1,
+   "quote": "ORAVEL STAYS LIMITED Corporate Identity Number: U63090GJ2012PLC107088",
+   "expected_contains": [
+    "ORAVEL STAYS LIMITED"
+   ],
+   "doc": "oravel_stays_RHP.pdf"
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "page": 1,
+   "quote": "ORAVEL STAYS LIMITED Corporate Identity Number: U63090GJ2012PLC107088",
+   "expected_contains": [
+    "U63090GJ2012PLC107088"
+   ],
+   "doc": "oravel_stays_RHP.pdf"
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "page": 1,
+   "quote": "OUR PROMOTERS: RITESH AGARWAL, RA HOSPITALITY HOLDINGS (CAYMAN) AND SVF INDIA HOLDINGS (CAYMAN) LIMITED",
+   "expected_contains": [
+    "RITESH AGARWAL",
+    "RA HOSPITALITY HOLDINGS",
+    "SVF INDIA HOLDINGS"
+   ],
+   "doc": "oravel_stays_RHP.pdf"
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "page": 1,
+   "quote": "100% Book Built Issue",
+   "expected_contains": [
+    "Book Built"
+   ],
+   "doc": "oravel_stays_RHP.pdf"
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "page": 1,
+   "quote": "The face value of the Equity Shares is ₹1 each.",
+   "printed": "1",
+   "unit": "INR/share",
+   "doc": "oravel_stays_RHP.pdf",
+   "expected": "1"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "absent",
+   "note": "Fresh issue stated only as an amount (up to ₹33,500.00 million, p1); share count [●]."
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "page": 1,
+   "quote": "aggregating up to ₹ 33,500.00 million Not Applicable",
+   "printed": "Not Applicable",
+   "unit": "shares",
+   "note": "Offer for sale 'Not Applicable': entire issue is a fresh issue",
+   "doc": "oravel_stays_RHP.pdf",
+   "expected": "0"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "absent",
+   "note": "No offer for sale (Offer for Sale size 'Not Applicable', p1)."
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "page": 2,
+   "quote": "BOOK RUNNING LEAD MANAGERS Name and Logo Contact Person(s) E-mail and Telephone Axis Capital Limited",
+   "expected_contains": [
+    "Axis Capital",
+    "Citigroup Global Markets",
+    "Goldman Sachs",
+    "ICICI Securities",
+    "InCred Capital",
+    "Intensive Fiscal",
+    "JM Financial",
+    "SBI Capital Markets"
+   ],
+   "note": "eight BRLMs listed on p2",
+   "doc": "oravel_stays_RHP.pdf"
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "page": 2,
+   "quote": "REGISTRAR TO THE ISSUE Name of the Registrar Contact Person E-mail and Telephone MUFG Intime India Private Limited",
+   "expected_contains": [
+    "MUFG Intime India"
+   ],
+   "doc": "oravel_stays_RHP.pdf"
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "page": 2,
+   "quote": "Bid/Issue opens on Friday, December 11, 2026",
+   "expected_contains": [
+    "December 11, 2026"
+   ],
+   "doc": "oravel_stays_RHP.pdf"
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "page": 2,
+   "quote": "Bid/Issue closes on Tuesday, December 15, 2026",
+   "expected_contains": [
+    "December 15, 2026"
+   ],
+   "doc": "oravel_stays_RHP.pdf"
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "text",
+   "page": 2,
+   "quote": "Anchor Investor Bid/Issue Period Thursday, December 10, 2026",
+   "expected_contains": [
+    "December 10, 2026"
+   ],
+   "doc": "oravel_stays_RHP.pdf"
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "page": 1140,
+   "quote": "Not less than 75% of the Net Issue shall be available for allocation to QIB Bidders",
+   "printed": "75",
+   "unit": "%",
+   "note": "Regulation 6(2) issue; Issue Structure (p1140): QIB not less than 75% of the Net Issue, NIB not more than 15%, RIB not more than 10%",
+   "doc": "oravel_stays_RHP.pdf",
+   "expected": "75"
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "page": 1140,
+   "quote": "Not more than 15% of the Net Issue or the Issue less allocation to QIB Bidders and RIBs",
+   "printed": "15",
+   "unit": "%",
+   "note": "Regulation 6(2) issue; Issue Structure (p1140): QIB not less than 75% of the Net Issue, NIB not more than 15%, RIB not more than 10%",
+   "doc": "oravel_stays_RHP.pdf",
+   "expected": "15"
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "page": 1140,
+   "quote": "Not more than 10% of the Net Issue or the Issue less allocation to QIB Bidders and Non- Institutional Investors",
+   "printed": "10",
+   "unit": "%",
+   "note": "Regulation 6(2) issue; Issue Structure (p1140): QIB not less than 75% of the Net Issue, NIB not more than 15%, RIB not more than 10%",
+   "doc": "oravel_stays_RHP.pdf",
+   "expected": "10"
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "page": 162,
+   "quote": "B ISSUED, SUBSCRIBED AND PAID-UP CAPITAL BEFORE THE ISSUE 15,082,275,063 Equity Shares",
+   "printed": "15,082,275,063",
+   "unit": "shares",
+   "doc": "oravel_stays_RHP.pdf",
+   "expected": "15082275063"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "absent",
+   "note": "[●] Equity Shares after the Issue (p162, D)"
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "page": 301,
+   "quote": "0 0 11,172,164,167 74.07",
+   "printed": "11,172,164,167",
+   "unit": "shares",
+   "note": "row 'Total (A) Promoters and Promoter Group 6 ...' of the shareholding pattern; the first cell of the row is split across a line ('11,172,164,1 67')",
+   "doc": "oravel_stays_RHP.pdf",
+   "expected": "11172164167"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "page": 331,
+   "quote": "Average 55.44",
+   "printed": "55.44",
+   "unit": "x",
+   "doc": "oravel_stays_RHP.pdf",
+   "expected": "55.44"
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "number",
+   "page": 331,
+   "quote": "Lowest 43.22",
+   "printed": "43.22",
+   "unit": "x",
+   "doc": "oravel_stays_RHP.pdf",
+   "expected": "43.22"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "page": 312,
+   "quote": "1. Investment in our Subsidiary, Oravel Stays Singapore Pte. Ltd for repayment/prepayment, in part or full, of certain of its borrowings; and 2. General corporate purposes.",
+   "expected_contains": [
+    "Oravel Stays Singapore",
+    "borrowings"
+   ],
+   "doc": "oravel_stays_RHP.pdf"
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "page": 312,
+   "quote": "The Issue comprises a fresh issue of up to [●] Equity Shares of ₹1 each, aggregating up to ₹ 33,500 million by our Company.",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "entire issue is a fresh issue",
+   "doc": "oravel_stays_RHP.pdf"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "page": 37,
+   "quote": "1. A significant portion of our revenue from operations is derived from outside India.",
+   "expected_contains": [
+    "outside India"
+   ],
+   "doc": "oravel_stays_RHP.pdf"
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "page": 38,
+   "quote": "2. A significant portion of our revenue from operations is derived from sale of accommodation services",
+   "expected_contains": [
+    "accommodation services"
+   ],
+   "doc": "oravel_stays_RHP.pdf"
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "page": 39,
+   "quote": "3. We may not be able to successfully integrate the businesses of G6 Hospitality, LLC",
+   "expected_contains": [
+    "G6 Hospitality"
+   ],
+   "doc": "oravel_stays_RHP.pdf"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor allocation is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor allocation is not in an RHP"
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "page": 1,
+   "quote": "proposed to be listed on the stock exchanges, being National Stock Exchange of India Limited (\"NSE\") and BSE Limited",
+   "expected_contains": [
+    "National Stock Exchange",
+    "BSE"
+   ],
+   "doc": "oravel_stays_RHP.pdf"
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "page": 428,
+   "quote": "Our Company primarily operates a technology-driven hospitality platform",
+   "expected_contains": [
+    "hospitality platform"
+   ],
+   "doc": "oravel_stays_RHP.pdf"
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "page": 386,
+   "quote": "In CY25, the global market size of the travel & tourism market was ₹973.1Tn",
+   "expected_contains": [
+    "travel & tourism market",
+    "973.1"
+   ],
+   "doc": "oravel_stays_RHP.pdf"
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "absent",
+   "note": "p158: 'As the Issue is of Equity Shares, the appointment of a credit rating agency is not required.'"
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Revenue from operations 28,138.88 20,784.63 93,579.84 62,528.31 53,887.89",
+   "expected": "28138880000.00",
+   "unit": "INR",
+   "printed": "28,138.88",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@3M-2025-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Revenue from operations 28,138.88 20,784.63 93,579.84 62,528.31 53,887.89",
+   "expected": "20784630000.00",
+   "unit": "INR",
+   "printed": "20,784.63",
+   "period": "3M-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Revenue from operations 28,138.88 20,784.63 93,579.84 62,528.31 53,887.89",
+   "expected": "93579840000.00",
+   "unit": "INR",
+   "printed": "93,579.84",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Revenue from operations 28,138.88 20,784.63 93,579.84 62,528.31 53,887.89",
+   "expected": "62528310000.00",
+   "unit": "INR",
+   "printed": "62,528.31",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Revenue from operations 28,138.88 20,784.63 93,579.84 62,528.31 53,887.89",
+   "expected": "53887890000.00",
+   "unit": "INR",
+   "printed": "53,887.89",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Other income 704.53 174.28 3,399.43 730.58 1,527.96",
+   "expected": "704530000.00",
+   "unit": "INR",
+   "printed": "704.53",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@3M-2025-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Other income 704.53 174.28 3,399.43 730.58 1,527.96",
+   "expected": "174280000.00",
+   "unit": "INR",
+   "printed": "174.28",
+   "period": "3M-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Other income 704.53 174.28 3,399.43 730.58 1,527.96",
+   "expected": "3399430000.00",
+   "unit": "INR",
+   "printed": "3,399.43",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Other income 704.53 174.28 3,399.43 730.58 1,527.96",
+   "expected": "730580000.00",
+   "unit": "INR",
+   "printed": "730.58",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Other income 704.53 174.28 3,399.43 730.58 1,527.96",
+   "expected": "1527960000.00",
+   "unit": "INR",
+   "printed": "1,527.96",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Total income (I) 28,843.41 20,958.91 96,979.27 63,258.89 55,415.85",
+   "expected": "28843410000.00",
+   "unit": "INR",
+   "printed": "28,843.41",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@3M-2025-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Total income (I) 28,843.41 20,958.91 96,979.27 63,258.89 55,415.85",
+   "expected": "20958910000.00",
+   "unit": "INR",
+   "printed": "20,958.91",
+   "period": "3M-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Total income (I) 28,843.41 20,958.91 96,979.27 63,258.89 55,415.85",
+   "expected": "96979270000.00",
+   "unit": "INR",
+   "printed": "96,979.27",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Total income (I) 28,843.41 20,958.91 96,979.27 63,258.89 55,415.85",
+   "expected": "63258890000.00",
+   "unit": "INR",
+   "printed": "63,258.89",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Total income (I) 28,843.41 20,958.91 96,979.27 63,258.89 55,415.85",
+   "expected": "55415850000.00",
+   "unit": "INR",
+   "printed": "55,415.85",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Total expenses (II) 27,721.92 20,438.96 93,344.95 66,595.42 57,257.82",
+   "expected": "27721920000.00",
+   "unit": "INR",
+   "printed": "27,721.92",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@3M-2025-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Total expenses (II) 27,721.92 20,438.96 93,344.95 66,595.42 57,257.82",
+   "expected": "20438960000.00",
+   "unit": "INR",
+   "printed": "20,438.96",
+   "period": "3M-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Total expenses (II) 27,721.92 20,438.96 93,344.95 66,595.42 57,257.82",
+   "expected": "93344950000.00",
+   "unit": "INR",
+   "printed": "93,344.95",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Total expenses (II) 27,721.92 20,438.96 93,344.95 66,595.42 57,257.82",
+   "expected": "66595420000.00",
+   "unit": "INR",
+   "printed": "66,595.42",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Total expenses (II) 27,721.92 20,438.96 93,344.95 66,595.42 57,257.82",
+   "expected": "57257820000.00",
+   "unit": "INR",
+   "printed": "57,257.82",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Finance costs 3,652.85 3,307.70 14,142.47 9,591.55 8,438.18",
+   "expected": "3652850000.00",
+   "unit": "INR",
+   "printed": "3,652.85",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@3M-2025-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Finance costs 3,652.85 3,307.70 14,142.47 9,591.55 8,438.18",
+   "expected": "3307700000.00",
+   "unit": "INR",
+   "printed": "3,307.70",
+   "period": "3M-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Finance costs 3,652.85 3,307.70 14,142.47 9,591.55 8,438.18",
+   "expected": "14142470000.00",
+   "unit": "INR",
+   "printed": "14,142.47",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Finance costs 3,652.85 3,307.70 14,142.47 9,591.55 8,438.18",
+   "expected": "9591550000.00",
+   "unit": "INR",
+   "printed": "9,591.55",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Finance costs 3,652.85 3,307.70 14,142.47 9,591.55 8,438.18",
+   "expected": "8438180000.00",
+   "unit": "INR",
+   "printed": "8,438.18",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Depreciation and amortization expense 2,825.75 2,319.30 10,718.90 4,835.87 2,003.46",
+   "expected": "2825750000.00",
+   "unit": "INR",
+   "printed": "2,825.75",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@3M-2025-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Depreciation and amortization expense 2,825.75 2,319.30 10,718.90 4,835.87 2,003.46",
+   "expected": "2319300000.00",
+   "unit": "INR",
+   "printed": "2,319.30",
+   "period": "3M-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Depreciation and amortization expense 2,825.75 2,319.30 10,718.90 4,835.87 2,003.46",
+   "expected": "10718900000.00",
+   "unit": "INR",
+   "printed": "10,718.90",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Depreciation and amortization expense 2,825.75 2,319.30 10,718.90 4,835.87 2,003.46",
+   "expected": "4835870000.00",
+   "unit": "INR",
+   "printed": "4,835.87",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Depreciation and amortization expense 2,825.75 2,319.30 10,718.90 4,835.87 2,003.46",
+   "expected": "2003460000.00",
+   "unit": "INR",
+   "printed": "2,003.46",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Restated profit/(loss) before tax 1,125.94 482.39 3,989.33 (4,893.16) 2,358.20",
+   "expected": "1125940000.00",
+   "unit": "INR",
+   "printed": "1,125.94",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6; the exceptional-items row is printed with gains in brackets: FY2024 PBT = (1,740.57) + 4,098.77"
+  },
+  {
+   "field_id": "pbt@3M-2025-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Restated profit/(loss) before tax 1,125.94 482.39 3,989.33 (4,893.16) 2,358.20",
+   "expected": "482390000.00",
+   "unit": "INR",
+   "printed": "482.39",
+   "period": "3M-2025-06-30",
+   "note": "(₹ in million): value × 10^6; the exceptional-items row is printed with gains in brackets: FY2024 PBT = (1,740.57) + 4,098.77"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Restated profit/(loss) before tax 1,125.94 482.39 3,989.33 (4,893.16) 2,358.20",
+   "expected": "3989330000.00",
+   "unit": "INR",
+   "printed": "3,989.33",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6; the exceptional-items row is printed with gains in brackets: FY2024 PBT = (1,740.57) + 4,098.77"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Restated profit/(loss) before tax 1,125.94 482.39 3,989.33 (4,893.16) 2,358.20",
+   "expected": "-4893160000.00",
+   "unit": "INR",
+   "printed": "(4,893.16)",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6; the exceptional-items row is printed with gains in brackets: FY2024 PBT = (1,740.57) + 4,098.77"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Restated profit/(loss) before tax 1,125.94 482.39 3,989.33 (4,893.16) 2,358.20",
+   "expected": "2358200000.00",
+   "unit": "INR",
+   "printed": "2,358.20",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6; the exceptional-items row is printed with gains in brackets: FY2024 PBT = (1,740.57) + 4,098.77"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Restated profit/(loss) for the period/year 3,530.18 3,011.09 9,941.84 2,448.22 2,295.79",
+   "expected": "3530180000.00",
+   "unit": "INR",
+   "printed": "3,530.18",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6; total including non-controlling interest; positive despite losses before tax because of deferred-tax credits"
+  },
+  {
+   "field_id": "pat@3M-2025-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Restated profit/(loss) for the period/year 3,530.18 3,011.09 9,941.84 2,448.22 2,295.79",
+   "expected": "3011090000.00",
+   "unit": "INR",
+   "printed": "3,011.09",
+   "period": "3M-2025-06-30",
+   "note": "(₹ in million): value × 10^6; total including non-controlling interest; positive despite losses before tax because of deferred-tax credits"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Restated profit/(loss) for the period/year 3,530.18 3,011.09 9,941.84 2,448.22 2,295.79",
+   "expected": "9941840000.00",
+   "unit": "INR",
+   "printed": "9,941.84",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6; total including non-controlling interest; positive despite losses before tax because of deferred-tax credits"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Restated profit/(loss) for the period/year 3,530.18 3,011.09 9,941.84 2,448.22 2,295.79",
+   "expected": "2448220000.00",
+   "unit": "INR",
+   "printed": "2,448.22",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6; total including non-controlling interest; positive despite losses before tax because of deferred-tax credits"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 139,
+   "quote": "Restated profit/(loss) for the period/year 3,530.18 3,011.09 9,941.84 2,448.22 2,295.79",
+   "expected": "2295790000.00",
+   "unit": "INR",
+   "printed": "2,295.79",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6; total including non-controlling interest; positive despite losses before tax because of deferred-tax credits"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 140,
+   "quote": "Basic earning/(loss) per share (INR)* 0.24 0.21 0.68 0.18 0.17",
+   "expected": "0.24",
+   "unit": "INR/share",
+   "printed": "0.24",
+   "period": "3M-2026-06-30",
+   "note": "per equity and preference share; matches Basis for Issue Price (p331)"
+  },
+  {
+   "field_id": "eps_basic@3M-2025-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 140,
+   "quote": "Basic earning/(loss) per share (INR)* 0.24 0.21 0.68 0.18 0.17",
+   "expected": "0.21",
+   "unit": "INR/share",
+   "printed": "0.21",
+   "period": "3M-2025-06-30",
+   "note": "per equity and preference share; matches Basis for Issue Price (p331)"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 140,
+   "quote": "Basic earning/(loss) per share (INR)* 0.24 0.21 0.68 0.18 0.17",
+   "expected": "0.68",
+   "unit": "INR/share",
+   "printed": "0.68",
+   "period": "FY2026",
+   "note": "per equity and preference share; matches Basis for Issue Price (p331)"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 140,
+   "quote": "Basic earning/(loss) per share (INR)* 0.24 0.21 0.68 0.18 0.17",
+   "expected": "0.18",
+   "unit": "INR/share",
+   "printed": "0.18",
+   "period": "FY2025",
+   "note": "per equity and preference share; matches Basis for Issue Price (p331)"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 140,
+   "quote": "Basic earning/(loss) per share (INR)* 0.24 0.21 0.68 0.18 0.17",
+   "expected": "0.17",
+   "unit": "INR/share",
+   "printed": "0.17",
+   "period": "FY2024",
+   "note": "per equity and preference share; matches Basis for Issue Price (p331)"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 140,
+   "quote": "Diluted earning/(loss) per share (INR)* 0.22 0.19 0.63 0.17 0.16",
+   "expected": "0.22",
+   "unit": "INR/share",
+   "printed": "0.22",
+   "period": "3M-2026-06-30",
+   "note": "matches p331"
+  },
+  {
+   "field_id": "eps_diluted@3M-2025-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 140,
+   "quote": "Diluted earning/(loss) per share (INR)* 0.22 0.19 0.63 0.17 0.16",
+   "expected": "0.19",
+   "unit": "INR/share",
+   "printed": "0.19",
+   "period": "3M-2025-06-30",
+   "note": "matches p331"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 140,
+   "quote": "Diluted earning/(loss) per share (INR)* 0.22 0.19 0.63 0.17 0.16",
+   "expected": "0.63",
+   "unit": "INR/share",
+   "printed": "0.63",
+   "period": "FY2026",
+   "note": "matches p331"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 140,
+   "quote": "Diluted earning/(loss) per share (INR)* 0.22 0.19 0.63 0.17 0.16",
+   "expected": "0.17",
+   "unit": "INR/share",
+   "printed": "0.17",
+   "period": "FY2025",
+   "note": "matches p331"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 140,
+   "quote": "Diluted earning/(loss) per share (INR)* 0.22 0.19 0.63 0.17 0.16",
+   "expected": "0.16",
+   "unit": "INR/share",
+   "printed": "0.16",
+   "period": "FY2024",
+   "note": "matches p331"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Total equity 61,562.10 44,646.71 57,911.66 37,866.22 9,007.31",
+   "expected": "61562100000.00",
+   "unit": "INR",
+   "printed": "61,562.10",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6; after (negative) non-controlling interests"
+  },
+  {
+   "field_id": "total_equity@AT-2025-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Total equity 61,562.10 44,646.71 57,911.66 37,866.22 9,007.31",
+   "expected": "44646710000.00",
+   "unit": "INR",
+   "printed": "44,646.71",
+   "period": "AT-2025-06-30",
+   "note": "(₹ in million): value × 10^6; after (negative) non-controlling interests"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Total equity 61,562.10 44,646.71 57,911.66 37,866.22 9,007.31",
+   "expected": "57911660000.00",
+   "unit": "INR",
+   "printed": "57,911.66",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6; after (negative) non-controlling interests"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Total equity 61,562.10 44,646.71 57,911.66 37,866.22 9,007.31",
+   "expected": "37866220000.00",
+   "unit": "INR",
+   "printed": "37,866.22",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6; after (negative) non-controlling interests"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Total equity 61,562.10 44,646.71 57,911.66 37,866.22 9,007.31",
+   "expected": "9007310000.00",
+   "unit": "INR",
+   "printed": "9,007.31",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6; after (negative) non-controlling interests"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "(iii) Cash and cash equivalents 11,239.35 7,489.02 10,070.75 6,843.96 4,058.47",
+   "expected": "11239350000.00",
+   "unit": "INR",
+   "printed": "11,239.35",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@AT-2025-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "(iii) Cash and cash equivalents 11,239.35 7,489.02 10,070.75 6,843.96 4,058.47",
+   "expected": "7489020000.00",
+   "unit": "INR",
+   "printed": "7,489.02",
+   "period": "AT-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "(iii) Cash and cash equivalents 11,239.35 7,489.02 10,070.75 6,843.96 4,058.47",
+   "expected": "10070750000.00",
+   "unit": "INR",
+   "printed": "10,070.75",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "(iii) Cash and cash equivalents 11,239.35 7,489.02 10,070.75 6,843.96 4,058.47",
+   "expected": "6843960000.00",
+   "unit": "INR",
+   "printed": "6,843.96",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "(iii) Cash and cash equivalents 11,239.35 7,489.02 10,070.75 6,843.96 4,058.47",
+   "expected": "4058470000.00",
+   "unit": "INR",
+   "printed": "4,058.47",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@AT-2026-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Total assets 207,440.20 177,174.78 200,199.00 166,953.23 64,434.73",
+   "expected": "207440200000.00",
+   "unit": "INR",
+   "printed": "207,440.20",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6; the continuation page (p138) prints the June 2026 total as 2,07,440.20"
+  },
+  {
+   "field_id": "total_assets@AT-2025-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Total assets 207,440.20 177,174.78 200,199.00 166,953.23 64,434.73",
+   "expected": "177174780000.00",
+   "unit": "INR",
+   "printed": "177,174.78",
+   "period": "AT-2025-06-30",
+   "note": "(₹ in million): value × 10^6; the continuation page (p138) prints the June 2026 total as 2,07,440.20"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Total assets 207,440.20 177,174.78 200,199.00 166,953.23 64,434.73",
+   "expected": "200199000000.00",
+   "unit": "INR",
+   "printed": "200,199.00",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6; the continuation page (p138) prints the June 2026 total as 2,07,440.20"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Total assets 207,440.20 177,174.78 200,199.00 166,953.23 64,434.73",
+   "expected": "166953230000.00",
+   "unit": "INR",
+   "printed": "166,953.23",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6; the continuation page (p138) prints the June 2026 total as 2,07,440.20"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Total assets 207,440.20 177,174.78 200,199.00 166,953.23 64,434.73",
+   "expected": "64434730000.00",
+   "unit": "INR",
+   "printed": "64,434.73",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6; the continuation page (p138) prints the June 2026 total as 2,07,440.20"
+  },
+  {
+   "field_id": "inventories",
+   "type": "absent",
+   "note": "The summary balance sheet (p137) has no inventories line."
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "(ii) Trade receivables 7,948.62 5,193.11 6,638.80 4,877.84 2,029.54",
+   "expected": "7948620000.00",
+   "unit": "INR",
+   "printed": "7,948.62",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@AT-2025-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "(ii) Trade receivables 7,948.62 5,193.11 6,638.80 4,877.84 2,029.54",
+   "expected": "5193110000.00",
+   "unit": "INR",
+   "printed": "5,193.11",
+   "period": "AT-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "(ii) Trade receivables 7,948.62 5,193.11 6,638.80 4,877.84 2,029.54",
+   "expected": "6638800000.00",
+   "unit": "INR",
+   "printed": "6,638.80",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "(ii) Trade receivables 7,948.62 5,193.11 6,638.80 4,877.84 2,029.54",
+   "expected": "4877840000.00",
+   "unit": "INR",
+   "printed": "4,877.84",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "(ii) Trade receivables 7,948.62 5,193.11 6,638.80 4,877.84 2,029.54",
+   "expected": "2029540000.00",
+   "unit": "INR",
+   "printed": "2,029.54",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Non-current liabilities Financial liabilities (i) Borrowings 76,293.12 70,339.31 76,410.48 69,887.84 35,567.90",
+   "expected": "76293120000.00",
+   "unit": "INR",
+   "printed": "76,293.12",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2025-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Non-current liabilities Financial liabilities (i) Borrowings 76,293.12 70,339.31 76,410.48 69,887.84 35,567.90",
+   "expected": "70339310000.00",
+   "unit": "INR",
+   "printed": "70,339.31",
+   "period": "AT-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Non-current liabilities Financial liabilities (i) Borrowings 76,293.12 70,339.31 76,410.48 69,887.84 35,567.90",
+   "expected": "76410480000.00",
+   "unit": "INR",
+   "printed": "76,410.48",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Non-current liabilities Financial liabilities (i) Borrowings 76,293.12 70,339.31 76,410.48 69,887.84 35,567.90",
+   "expected": "69887840000.00",
+   "unit": "INR",
+   "printed": "69,887.84",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Non-current liabilities Financial liabilities (i) Borrowings 76,293.12 70,339.31 76,410.48 69,887.84 35,567.90",
+   "expected": "35567900000.00",
+   "unit": "INR",
+   "printed": "35,567.90",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Current liabilities Financial liabilities (i) Borrowings 1,714.14 1,051.65 1,685.08 1,552.67 461.82",
+   "expected": "1714140000.00",
+   "unit": "INR",
+   "printed": "1,714.14",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@AT-2025-06-30",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Current liabilities Financial liabilities (i) Borrowings 1,714.14 1,051.65 1,685.08 1,552.67 461.82",
+   "expected": "1051650000.00",
+   "unit": "INR",
+   "printed": "1,051.65",
+   "period": "AT-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Current liabilities Financial liabilities (i) Borrowings 1,714.14 1,051.65 1,685.08 1,552.67 461.82",
+   "expected": "1685080000.00",
+   "unit": "INR",
+   "printed": "1,685.08",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Current liabilities Financial liabilities (i) Borrowings 1,714.14 1,051.65 1,685.08 1,552.67 461.82",
+   "expected": "1552670000.00",
+   "unit": "INR",
+   "printed": "1,552.67",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "oravel_stays_RHP.pdf",
+   "page": 137,
+   "quote": "Current liabilities Financial liabilities (i) Borrowings 1,714.14 1,051.65 1,685.08 1,552.67 461.82",
+   "expected": "461820000.00",
+   "unit": "INR",
+   "printed": "461.82",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "type": "number",
+   "page": 331,
+   "quote": "As on March 31, 2026 4.51",
+   "printed": "4.51",
+   "unit": "INR/share",
+   "period": "FY2026",
+   "doc": "oravel_stays_RHP.pdf",
+   "expected": "4.51"
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "type": "number",
+   "page": 331,
+   "quote": "March 31, 2026 15.17 3",
+   "printed": "15.17",
+   "unit": "%",
+   "period": "FY2026",
+   "doc": "oravel_stays_RHP.pdf",
+   "expected": "15.17"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "page": 331,
+   "quote": "March 31, 2025 5.18 2",
+   "printed": "5.18",
+   "unit": "%",
+   "period": "FY2025",
+   "doc": "oravel_stays_RHP.pdf",
+   "expected": "5.18"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "number",
+   "page": 331,
+   "quote": "March 31, 2024 11.82 1",
+   "printed": "11.82",
+   "unit": "%",
+   "period": "FY2024",
+   "doc": "oravel_stays_RHP.pdf",
+   "expected": "11.82"
+  }
+ ]
+}

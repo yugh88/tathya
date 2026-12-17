@@ -113,6 +113,10 @@
   {
    "date": "2026-12-16",
    "change": "Held-out v4 (7 mainboard + 1 SME) downloaded and locked by folder, deal id and sha256 before any PDF was opened."
+  },
+  {
+   "date": "2026-12-17",
+   "change": "Held-out v4 gold labelled from the pages and frozen (hashes in heldout_v4.labelled) before any engine or model run."
   }
  ],
  "heldout_v1_seen": [
@@ -277,6 +281,30 @@
   },
   "procedure": "Fresh unseen set for (a) the rules-engine re-test after the v3 fixes and (b) the fine-tuned model test (brief 1.2). Mainboard: all 7 SEBI 'RHP' filings of 28 Nov-15 Dec 2026 not yet in the corpus (the 8 of the v3 draw minus Mehta Hitech): Anjali LabTech, APPL Containers, Carlsberg India, Hotel Polo Towers, Integris Medtech, Oravel Stays, UJIN Pharma. SME: book-built BSE SME issues closing in December 2026 not in the corpus (Cloud Interiors, Mother Agri Food, Vishwas Refoils & Consumer), in the order random.Random(20261216).sample(sorted, 3) = Cloud Interiors, Mother Agri Food, Vishwas Refoils; the first whose RHP is obtainable from a public source without bypassing any access control is used (BSE's issue pages refuse automated clients). Each file is sha256-checked against the whole corpus. Fixed before any PDF was downloaded; do not edit.",
   "status": "LOCKED. Gold labelled from the pages only (TATHYA_HELDOUT_V4=label), frozen with hashes before any engine or model run; then one recorded rules scoring and one recorded fine-tuned model scoring (eval/heldout_v4_log.json). No tuning, training or debugging on it.",
-  "checked_on": "2026-12-16, by sha256 only (content not opened) against every deal and corpus PDF"
+  "checked_on": "2026-12-16, by sha256 only (content not opened) against every deal and corpus PDF",
+  "labelled": {
+   "on": "2026-12-16/17",
+   "by": "Claude Code from the page text only (pymupdf text, no extractor or model run); every quote checked by code to occur verbatim on its page; human verification pending",
+   "fields": {
+    "anjali_labtech": 107,
+    "appl_containers": 107,
+    "carlsberg_india": 120,
+    "cloud_interiors_sme": 107,
+    "hotel_polo_towers": 107,
+    "integris_medtech": 124,
+    "oravel_stays": 120,
+    "ujin_pharma": 107
+   },
+   "frozen_gold_sha256": {
+    "anjali_labtech": "9cdb922d568214d48daf29638dc4e12e609836126f247aff04c55fbd4ddb5f28",
+    "appl_containers": "14b4cc90e1e7c4ea90f814532ab81871923f9b84217e685705382880e0507ce7",
+    "carlsberg_india": "206a3fa21174b1aceb5b7c06ea0e2c2de4b327c6a18137fb8b9acb0b0846d49e",
+    "cloud_interiors_sme": "4d7793241420498fe4d1d6c17c52652f1e52b6875a341bd9de9dfda329b60cd2",
+    "hotel_polo_towers": "5394fd28c5c06444b0311f6528f0cb8bc125a7b4af87285614f7c08200a0552e",
+    "integris_medtech": "ca72b26a203fe18dc6bca14550f143accc7c5acee491a325d9afbefadacffdc0",
+    "oravel_stays": "966eab6793bf0f67a8b3bc9a2424acb8edf193e0c7b01f875154120e94554e7b",
+    "ujin_pharma": "18ba9babf330f49ba2a6cd36c20177a97c1ab577743111bc4da1f5241a037aff"
+   }
+  }
  }
 }

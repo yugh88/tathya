@@ -1,0 +1,7 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
+# Corpus deal (see data/splits.json: held-out v4, LOCKED). Overrides the `deal` block of config/tathya.yaml.
+deal:
+  id: CARLSBERG-2026
+  issuer: Carlsberg India Limited
+  board: mainboard
+  as_of: "2026-12-16"   # anchor investor bidding date (p2: Wednesday, December 16, 2026)

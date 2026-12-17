@@ -1,0 +1,1202 @@
+{
+ "case": "hotel_polo_towers_RHP.pdf (mainboard)",
+ "labelled_by": "Claude Code, transcribed from the RHP pages only (no extractor or model output was run or seen on this RHP)",
+ "reviewed_by": "pending: human verification by the team",
+ "labelled_on": "2026-12-16",
+ "status": "held-out v4 gold: labelled and frozen before any engine or model run on this RHP",
+ "split": "heldout_v4",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending",
+ "rhp_sha256": "65dda3f553d7884de5c0674d7616a2f9ba1642aa99b4c7cec37531fdf8571ef9",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "page": 1,
+   "quote": "100% Book Built Offer HOTEL POLO TOWERS LIMITED CORPORATE IDENTITY NUMBER: U55101ML1986PLC002482",
+   "expected_contains": [
+    "HOTEL POLO TOWERS LIMITED"
+   ],
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "page": 1,
+   "quote": "HOTEL POLO TOWERS LIMITED CORPORATE IDENTITY NUMBER: U55101ML1986PLC002482",
+   "expected_contains": [
+    "U55101ML1986PLC002482"
+   ],
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "page": 1,
+   "quote": "PROMOTERS OF OUR COMPANY: KISHAN TIBREWALLA, PREM TIBREWALLA, DEVAL TIBREWALLA, AND KISHAN TIBREWALLA HUF",
+   "expected_contains": [
+    "KISHAN TIBREWALLA",
+    "PREM TIBREWALLA",
+    "DEVAL TIBREWALLA"
+   ],
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "page": 1,
+   "quote": "100% Book Built Offer",
+   "expected_contains": [
+    "Book Built"
+   ],
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "page": 1,
+   "quote": "The face value of the Equity Shares is ₹2 each.",
+   "printed": "2",
+   "unit": "INR/share",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "expected": "2"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "absent",
+   "note": "Fresh issue stated only as an amount (up to ₹2,500.00 million, p1); share count [●]."
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "page": 1,
+   "quote": "Up to 6,268,652 Equity Shares of face value of ₹2 each aggregating up to ₹[●] million Up to [●] Equity Shares",
+   "printed": "6,268,652",
+   "unit": "shares",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "expected": "6268652"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "number",
+   "page": 1,
+   "quote": "Kishan Tibrewalla Promoter Selling Shareholder Up to 1,460,520 Equity Shares",
+   "printed": "1,460,520",
+   "unit": "shares",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "expected": "1460520"
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "page": 2,
+   "quote": "Equirus Capital Limited (formerly Equirus Capital Private Limited) Malay Shah/ Jash Shah",
+   "expected_contains": [
+    "Equirus Capital",
+    "Motilal Oswal Investment Advisors"
+   ],
+   "note": "second BRLM on the same page: 'Motilal Oswal Investment Advisors Limited'",
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "page": 2,
+   "quote": "MUFG Intime India Private Limited (Formerly Link Intime India Private Limited) Shanti Gopalkrishnan",
+   "expected_contains": [
+    "MUFG Intime India"
+   ],
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "page": 2,
+   "quote": "BID/OFFER OPENS ON THURSDAY, DECEMBER 17, 2026",
+   "expected_contains": [
+    "DECEMBER 17, 2026"
+   ],
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "page": 2,
+   "quote": "BID/OFFER CLOSES ON# MONDAY, DECEMBER 21, 2026",
+   "expected_contains": [
+    "DECEMBER 21, 2026"
+   ],
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "text",
+   "page": 2,
+   "quote": "ANCHOR INVESTOR BIDDING DATE WEDNESDAY, DECEMBER 16, 2026",
+   "expected_contains": [
+    "DECEMBER 16, 2026"
+   ],
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "page": 521,
+   "quote": "Not more than 50% of the Net Offer shall be available for allocation to QIB Bidders",
+   "printed": "50",
+   "unit": "%",
+   "note": "Offer Structure (p521): QIB not more than 50% of the Net Offer, NIB not less than 15%, RIB not less than 35%",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "expected": "50"
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "page": 521,
+   "quote": "Not less than 15% of the Net Offer",
+   "printed": "15",
+   "unit": "%",
+   "note": "Offer Structure (p521): QIB not more than 50% of the Net Offer, NIB not less than 15%, RIB not less than 35%",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "expected": "15"
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "page": 521,
+   "quote": "Not less than 35% of the Net Offer or the Net Offer less allocation to QIB Bidders and Non- Institutional Bidders",
+   "printed": "35",
+   "unit": "%",
+   "note": "Offer Structure (p521): QIB not more than 50% of the Net Offer, NIB not less than 15%, RIB not less than 35%",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "expected": "35"
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "page": 97,
+   "quote": "B ISSUED, SUBSCRIBED AND PAID-UP SHARE CAPITAL BEFORE THE OFFER 57,873,000 equity shares",
+   "printed": "57,873,000",
+   "unit": "shares",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "expected": "57873000"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "absent",
+   "note": "[●] Equity Shares after the Offer (p97, D)"
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "page": 121,
+   "quote": "(A) Promoter and Promoter Group 4 57,872,997",
+   "printed": "57,872,997",
+   "unit": "shares",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "expected": "57872997"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "page": 162,
+   "quote": "Average 46.05",
+   "printed": "46.05",
+   "unit": "x",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "expected": "46.05"
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "number",
+   "page": 162,
+   "quote": "Lowest 33.15",
+   "printed": "33.15",
+   "unit": "x",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "expected": "33.15"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "page": 128,
+   "quote": "1. Part-financing for the cost of establishment, expansion and upgradation of our existing properties",
+   "expected_contains": [
+    "establishment, expansion and upgradation",
+    "Investment in the Subsidiaries"
+   ],
+   "note": "the list continues on p128: 2. capital expenditure at Shillong and Aizawl; 3. 'Investment in the Subsidiaries for capital expenditure requirements'",
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "page": 128,
+   "quote": "Our Company proposes to utilize the net proceeds",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "fresh issue plus OFS; the company receives the fresh-issue proceeds only",
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "page": 24,
+   "quote": "1. Our Company, certain of our Promoters and a member of our Promoter Group have, in the past, received notices and/or summons from the Serious Fraud Investigation Office",
+   "expected_contains": [
+    "Serious Fraud Investigation Office"
+   ],
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "page": 26,
+   "quote": "2. The Securities and Exchange Board of India has, in the past, passed an adjudication order against our Company",
+   "expected_contains": [
+    "adjudication order"
+   ],
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "page": 26,
+   "quote": "3. Any deterioration in the quality or reputation of our brands, including the \"Polo\" brand",
+   "expected_contains": [
+    "Polo"
+   ],
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor allocation is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor allocation is not in an RHP"
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "page": 2,
+   "quote": "proposed to be listed on the Stock Exchanges being BSE Limited (\"BSE\") and National Stock Exchange of India Limited",
+   "expected_contains": [
+    "BSE",
+    "National Stock Exchange"
+   ],
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "page": 235,
+   "quote": "We develop, own, operate and manage a chain of upscale and midscale hotels and resorts in Northeast, East and North India",
+   "expected_contains": [
+    "hotels and resorts"
+   ],
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "page": 181,
+   "quote": "India's travel & tourism sector generated USD 263.6 billion for the economy in CY25",
+   "expected_contains": [
+    "travel & tourism",
+    "263.6 billion"
+   ],
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "text",
+   "page": 59,
+   "quote": "Fiscal 2027 India Ratings and Research Long-term loans IND A/Stable October 21, 2026",
+   "expected_contains": [
+    "IND A/Stable"
+   ],
+   "note": "latest long-term bank-loan rating in the table on p59 (earlier: IND BBB+/Negative, September 22, 2026); the Offer itself has no grading (p94)",
+   "doc": "hotel_polo_towers_RHP.pdf"
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Revenue From Operations 388.89 1,312.64 1,179.73 899.33",
+   "expected": "388890000.00",
+   "unit": "INR",
+   "printed": "388.89",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Revenue From Operations 388.89 1,312.64 1,179.73 899.33",
+   "expected": "1312640000.00",
+   "unit": "INR",
+   "printed": "1,312.64",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Revenue From Operations 388.89 1,312.64 1,179.73 899.33",
+   "expected": "1179730000.00",
+   "unit": "INR",
+   "printed": "1,179.73",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Revenue From Operations 388.89 1,312.64 1,179.73 899.33",
+   "expected": "899330000.00",
+   "unit": "INR",
+   "printed": "899.33",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Other Income 15.04 58.79 56.44 68.41",
+   "expected": "15040000.00",
+   "unit": "INR",
+   "printed": "15.04",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Other Income 15.04 58.79 56.44 68.41",
+   "expected": "58790000.00",
+   "unit": "INR",
+   "printed": "58.79",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Other Income 15.04 58.79 56.44 68.41",
+   "expected": "56440000.00",
+   "unit": "INR",
+   "printed": "56.44",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Other Income 15.04 58.79 56.44 68.41",
+   "expected": "68410000.00",
+   "unit": "INR",
+   "printed": "68.41",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Total Income 403.93 1,371.43 1,236.17 967.74",
+   "expected": "403930000.00",
+   "unit": "INR",
+   "printed": "403.93",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Total Income 403.93 1,371.43 1,236.17 967.74",
+   "expected": "1371430000.00",
+   "unit": "INR",
+   "printed": "1,371.43",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Total Income 403.93 1,371.43 1,236.17 967.74",
+   "expected": "1236170000.00",
+   "unit": "INR",
+   "printed": "1,236.17",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Total Income 403.93 1,371.43 1,236.17 967.74",
+   "expected": "967740000.00",
+   "unit": "INR",
+   "printed": "967.74",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Total Expenses 262.39 1,062.43 933.14 806.90",
+   "expected": "262390000.00",
+   "unit": "INR",
+   "printed": "262.39",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Total Expenses 262.39 1,062.43 933.14 806.90",
+   "expected": "1062430000.00",
+   "unit": "INR",
+   "printed": "1,062.43",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Total Expenses 262.39 1,062.43 933.14 806.90",
+   "expected": "933140000.00",
+   "unit": "INR",
+   "printed": "933.14",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Total Expenses 262.39 1,062.43 933.14 806.90",
+   "expected": "806900000.00",
+   "unit": "INR",
+   "printed": "806.90",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Finance costs 30.94 100.89 90.13 98.70",
+   "expected": "30940000.00",
+   "unit": "INR",
+   "printed": "30.94",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Finance costs 30.94 100.89 90.13 98.70",
+   "expected": "100890000.00",
+   "unit": "INR",
+   "printed": "100.89",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Finance costs 30.94 100.89 90.13 98.70",
+   "expected": "90130000.00",
+   "unit": "INR",
+   "printed": "90.13",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Finance costs 30.94 100.89 90.13 98.70",
+   "expected": "98700000.00",
+   "unit": "INR",
+   "printed": "98.70",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Depreciation and amortization expense 39.71 167.64 158.19 98.41",
+   "expected": "39710000.00",
+   "unit": "INR",
+   "printed": "39.71",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Depreciation and amortization expense 39.71 167.64 158.19 98.41",
+   "expected": "167640000.00",
+   "unit": "INR",
+   "printed": "167.64",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Depreciation and amortization expense 39.71 167.64 158.19 98.41",
+   "expected": "158190000.00",
+   "unit": "INR",
+   "printed": "158.19",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Depreciation and amortization expense 39.71 167.64 158.19 98.41",
+   "expected": "98410000.00",
+   "unit": "INR",
+   "printed": "98.41",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Profit before tax 141.54 309.00 284.40 158.97",
+   "expected": "141540000.00",
+   "unit": "INR",
+   "printed": "141.54",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6; after exceptional items"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Profit before tax 141.54 309.00 284.40 158.97",
+   "expected": "309000000.00",
+   "unit": "INR",
+   "printed": "309.00",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6; after exceptional items"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Profit before tax 141.54 309.00 284.40 158.97",
+   "expected": "284400000.00",
+   "unit": "INR",
+   "printed": "284.40",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6; after exceptional items"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Profit before tax 141.54 309.00 284.40 158.97",
+   "expected": "158970000.00",
+   "unit": "INR",
+   "printed": "158.97",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6; after exceptional items"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Restated Profit/(loss) after tax for the period 95.75 216.73 220.88 120.04",
+   "expected": "95750000.00",
+   "unit": "INR",
+   "printed": "95.75",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6; total PAT including non-controlling interest (owners' share 84.62 / 196.81 / 200.79 / 116.61)"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Restated Profit/(loss) after tax for the period 95.75 216.73 220.88 120.04",
+   "expected": "216730000.00",
+   "unit": "INR",
+   "printed": "216.73",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6; total PAT including non-controlling interest (owners' share 84.62 / 196.81 / 200.79 / 116.61)"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Restated Profit/(loss) after tax for the period 95.75 216.73 220.88 120.04",
+   "expected": "220880000.00",
+   "unit": "INR",
+   "printed": "220.88",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6; total PAT including non-controlling interest (owners' share 84.62 / 196.81 / 200.79 / 116.61)"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Restated Profit/(loss) after tax for the period 95.75 216.73 220.88 120.04",
+   "expected": "120040000.00",
+   "unit": "INR",
+   "printed": "120.04",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6; total PAT including non-controlling interest (owners' share 84.62 / 196.81 / 200.79 / 116.61)"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Basic EPS 1.46 3.40 3.47 2.01",
+   "expected": "1.46",
+   "unit": "INR/share",
+   "printed": "1.46",
+   "period": "3M-2026-06-30",
+   "note": "matches Basis for Offer Price (p161)"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Basic EPS 1.46 3.40 3.47 2.01",
+   "expected": "3.40",
+   "unit": "INR/share",
+   "printed": "3.40",
+   "period": "FY2026",
+   "note": "matches Basis for Offer Price (p161)"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Basic EPS 1.46 3.40 3.47 2.01",
+   "expected": "3.47",
+   "unit": "INR/share",
+   "printed": "3.47",
+   "period": "FY2025",
+   "note": "matches Basis for Offer Price (p161)"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Basic EPS 1.46 3.40 3.47 2.01",
+   "expected": "2.01",
+   "unit": "INR/share",
+   "printed": "2.01",
+   "period": "FY2024",
+   "note": "matches Basis for Offer Price (p161)"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Diluted EPS 1.46 3.40 3.47 2.01",
+   "expected": "1.46",
+   "unit": "INR/share",
+   "printed": "1.46",
+   "period": "3M-2026-06-30",
+   "note": "matches p161"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Diluted EPS 1.46 3.40 3.47 2.01",
+   "expected": "3.40",
+   "unit": "INR/share",
+   "printed": "3.40",
+   "period": "FY2026",
+   "note": "matches p161"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Diluted EPS 1.46 3.40 3.47 2.01",
+   "expected": "3.47",
+   "unit": "INR/share",
+   "printed": "3.47",
+   "period": "FY2025",
+   "note": "matches p161"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 74,
+   "quote": "Diluted EPS 1.46 3.40 3.47 2.01",
+   "expected": "2.01",
+   "unit": "INR/share",
+   "printed": "2.01",
+   "period": "FY2024",
+   "note": "matches p161"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Total equity 1,380.21 1,298.23 1,130.01 1,032.34",
+   "expected": "1380210000.00",
+   "unit": "INR",
+   "printed": "1,380.21",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6; including non-controlling interest"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Total equity 1,380.21 1,298.23 1,130.01 1,032.34",
+   "expected": "1298230000.00",
+   "unit": "INR",
+   "printed": "1,298.23",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6; including non-controlling interest"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Total equity 1,380.21 1,298.23 1,130.01 1,032.34",
+   "expected": "1130010000.00",
+   "unit": "INR",
+   "printed": "1,130.01",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6; including non-controlling interest"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Total equity 1,380.21 1,298.23 1,130.01 1,032.34",
+   "expected": "1032340000.00",
+   "unit": "INR",
+   "printed": "1,032.34",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6; including non-controlling interest"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "(iii) Cash and cash equivalents 31.55 61.66 33.23 15.75",
+   "expected": "31550000.00",
+   "unit": "INR",
+   "printed": "31.55",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "(iii) Cash and cash equivalents 31.55 61.66 33.23 15.75",
+   "expected": "61660000.00",
+   "unit": "INR",
+   "printed": "61.66",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "(iii) Cash and cash equivalents 31.55 61.66 33.23 15.75",
+   "expected": "33230000.00",
+   "unit": "INR",
+   "printed": "33.23",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "(iii) Cash and cash equivalents 31.55 61.66 33.23 15.75",
+   "expected": "15750000.00",
+   "unit": "INR",
+   "printed": "15.75",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@AT-2026-06-30",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Total assets 3,294.85 3,072.33 2,693.84 2,504.71",
+   "expected": "3294850000.00",
+   "unit": "INR",
+   "printed": "3,294.85",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Total assets 3,294.85 3,072.33 2,693.84 2,504.71",
+   "expected": "3072330000.00",
+   "unit": "INR",
+   "printed": "3,072.33",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Total assets 3,294.85 3,072.33 2,693.84 2,504.71",
+   "expected": "2693840000.00",
+   "unit": "INR",
+   "printed": "2,693.84",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Total assets 3,294.85 3,072.33 2,693.84 2,504.71",
+   "expected": "2504710000.00",
+   "unit": "INR",
+   "printed": "2,504.71",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@AT-2026-06-30",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Inventories 8.27 7.78 10.00 8.32",
+   "expected": "8270000.00",
+   "unit": "INR",
+   "printed": "8.27",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Inventories 8.27 7.78 10.00 8.32",
+   "expected": "7780000.00",
+   "unit": "INR",
+   "printed": "7.78",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Inventories 8.27 7.78 10.00 8.32",
+   "expected": "10000000.00",
+   "unit": "INR",
+   "printed": "10.00",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Inventories 8.27 7.78 10.00 8.32",
+   "expected": "8320000.00",
+   "unit": "INR",
+   "printed": "8.32",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "(ii) Trade receivables 136.61 53.48 29.33 28.96",
+   "expected": "136610000.00",
+   "unit": "INR",
+   "printed": "136.61",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "(ii) Trade receivables 136.61 53.48 29.33 28.96",
+   "expected": "53480000.00",
+   "unit": "INR",
+   "printed": "53.48",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "(ii) Trade receivables 136.61 53.48 29.33 28.96",
+   "expected": "29330000.00",
+   "unit": "INR",
+   "printed": "29.33",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "(ii) Trade receivables 136.61 53.48 29.33 28.96",
+   "expected": "28960000.00",
+   "unit": "INR",
+   "printed": "28.96",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Non-current liabilities Financial liabilities (i) Borrowings 551.74 548.24 391.61 492.26",
+   "expected": "551740000.00",
+   "unit": "INR",
+   "printed": "551.74",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Non-current liabilities Financial liabilities (i) Borrowings 551.74 548.24 391.61 492.26",
+   "expected": "548240000.00",
+   "unit": "INR",
+   "printed": "548.24",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Non-current liabilities Financial liabilities (i) Borrowings 551.74 548.24 391.61 492.26",
+   "expected": "391610000.00",
+   "unit": "INR",
+   "printed": "391.61",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Non-current liabilities Financial liabilities (i) Borrowings 551.74 548.24 391.61 492.26",
+   "expected": "492260000.00",
+   "unit": "INR",
+   "printed": "492.26",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Current liabilities Financial Liabilities (i) Borrowings 173.96 163.26 91.64 75.45",
+   "expected": "173960000.00",
+   "unit": "INR",
+   "printed": "173.96",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Current liabilities Financial Liabilities (i) Borrowings 173.96 163.26 91.64 75.45",
+   "expected": "163260000.00",
+   "unit": "INR",
+   "printed": "163.26",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Current liabilities Financial Liabilities (i) Borrowings 173.96 163.26 91.64 75.45",
+   "expected": "91640000.00",
+   "unit": "INR",
+   "printed": "91.64",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "page": 73,
+   "quote": "Current liabilities Financial Liabilities (i) Borrowings 173.96 163.26 91.64 75.45",
+   "expected": "75450000.00",
+   "unit": "INR",
+   "printed": "75.45",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "type": "number",
+   "page": 162,
+   "quote": "As on March 31, 2026* 22.55",
+   "printed": "22.55",
+   "unit": "INR/share",
+   "period": "FY2026",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "expected": "22.55"
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "type": "number",
+   "page": 162,
+   "quote": "March 31, 2026 16.61 3",
+   "printed": "16.61",
+   "unit": "%",
+   "period": "FY2026",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "expected": "16.61"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "page": 162,
+   "quote": "March 31, 2025 19.70 2",
+   "printed": "19.70",
+   "unit": "%",
+   "period": "FY2025",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "expected": "19.70"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "number",
+   "page": 162,
+   "quote": "March 31, 2024 11.80 1",
+   "printed": "11.80",
+   "unit": "%",
+   "period": "FY2024",
+   "doc": "hotel_polo_towers_RHP.pdf",
+   "expected": "11.80"
+  }
+ ]
+}

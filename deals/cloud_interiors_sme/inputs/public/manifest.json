@@ -1,0 +1,13 @@
+[
+  {
+    "file": "cloud_interiors_sme_RHP.pdf",
+    "url": "https://cloudinteriors.in/Offer%20Documents/RHP_Cloud_01.12.2026.pdf",
+    "kind": "rhp",
+    "source_owner": "BSE SME issuer (company website)",
+    "content_type": "application/pdf",
+    "bytes": 10142146,
+    "sha256": "8275a33e76f5f35583b5de2d1231207ab0375a04acdcb709cf650a72e199da44",
+    "retrieved_at": "2026-12-16",
+    "note": "held-out v4 (LOCKED), chosen by the procedure in data/splits.json"
+  }
+]

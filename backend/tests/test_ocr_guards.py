@@ -145,3 +145,25 @@ def test_heldout_v3_locked_like_v2(monkeypatch, tmp_path):
     monkeypatch.setenv("TATHYA_HELDOUT_V3", "label")
     splits.assert_unlocked(tmp_path / "x.pdf")
 
+
+
+def test_heldout_v4_locked_and_gold_frozen(monkeypatch):
+    """v4 is locked by folder and id, and its gold is byte-identical to the hashes frozen before any run."""
+    import hashlib
+    import json
+
+    import pytest
+
+    from tathya.eval import splits
+    monkeypatch.delenv("TATHYA_HELDOUT_V4", raising=False)
+    monkeypatch.setenv("TATHYA_HELDOUT_V3", "final")  # unlocking another set does not unlock v4
+    with pytest.raises(splits.HeldOutError, match="v4"):
+        splits.assert_unlocked(splits.LOCKED_V4 / "x.pdf")
+    v4 = json.loads(splits.SPLITS.read_text())["heldout_v4"]
+    assert len(v4["deals"]) == 8 and sum(d["board"] == "SME" for d in v4["deals"].values()) == 1
+    for deal in v4["deals"]:
+        with pytest.raises(splits.HeldOutError):
+            splits.assert_dev(deal, "tuning")
+        assert deal not in splits.dev()
+        gold = splits.ROOT / "deals" / deal / "gold.json"
+        assert hashlib.sha256(gold.read_bytes()).hexdigest() == v4["labelled"]["frozen_gold_sha256"][deal]

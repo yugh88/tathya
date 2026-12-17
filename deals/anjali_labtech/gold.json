@@ -1,0 +1,1189 @@
+{
+ "case": "anjali_labtech_RHP.pdf (mainboard)",
+ "labelled_by": "Claude Code, transcribed from the RHP pages only (no extractor or model output was run or seen on this RHP)",
+ "reviewed_by": "pending: human verification by the team",
+ "labelled_on": "2026-12-16",
+ "status": "held-out v4 gold: labelled and frozen before any engine or model run on this RHP",
+ "split": "heldout_v4",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending",
+ "rhp_sha256": "ee68244d3cdd5cfe108c904c1ad2211e312da9c1148de00a4ff35f28697a58ac",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "page": 1,
+   "quote": "ANJALI LABTECH LIMITED (formerly known as Anjali Diamonds Private Limited) CORPORATE IDENTITY NUMBER: U32112GJ2021PLC122609",
+   "expected_contains": [
+    "ANJALI LABTECH LIMITED"
+   ],
+   "doc": "anjali_labtech_RHP.pdf"
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "page": 1,
+   "quote": "CORPORATE IDENTITY NUMBER: U32112GJ2021PLC122609",
+   "expected_contains": [
+    "U32112GJ2021PLC122609"
+   ],
+   "doc": "anjali_labtech_RHP.pdf"
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "page": 1,
+   "quote": "OUR PROMOTERS: RAJNIKANT M RADADIYA AND SANDIPKUMAR MADHUBHAI RADADIYA",
+   "expected_contains": [
+    "RAJNIKANT M RADADIYA",
+    "SANDIPKUMAR MADHUBHAI RADADIYA"
+   ],
+   "doc": "anjali_labtech_RHP.pdf"
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "page": 487,
+   "quote": "The Offer is being made through the Book Building Process",
+   "expected_contains": [
+    "Book Buil"
+   ],
+   "note": "no Book Built banner on the cover",
+   "doc": "anjali_labtech_RHP.pdf"
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "page": 1,
+   "quote": "The face value of our equity shares is ₹ 5 each",
+   "printed": "5",
+   "unit": "INR/share",
+   "doc": "anjali_labtech_RHP.pdf",
+   "expected": "5"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "absent",
+   "note": "Fresh issue stated only as an amount (up to ₹9,250.00 million, p1); share count [●]."
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "absent",
+   "note": "OFS stated only as an amount (up to ₹1,750.00 million, p1); share count [●]."
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "absent",
+   "note": "The selling shareholders are Promoter Group Selling Shareholders, each stated as an amount with [●] shares (p1)."
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "page": 2,
+   "quote": "IIFL Capital Services Limited Yogesh Malpani / Pawan Kumar Jain",
+   "expected_contains": [
+    "IIFL Capital Services",
+    "Axis Capital"
+   ],
+   "note": "second BRLM on the same page: 'Axis Capital Limited Pavan Naik'",
+   "doc": "anjali_labtech_RHP.pdf"
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "page": 2,
+   "quote": "MUFG Intime India Private Limited (Formerly Link Intime India Private Limited)",
+   "expected_contains": [
+    "MUFG Intime India"
+   ],
+   "doc": "anjali_labtech_RHP.pdf"
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "page": 2,
+   "quote": "BID/OFFER OPENS ON Friday, December 18, 2026",
+   "expected_contains": [
+    "December 18, 2026"
+   ],
+   "doc": "anjali_labtech_RHP.pdf"
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "page": 2,
+   "quote": "BID/OFFER CLOSES ON(1) Tuesday, December 22, 2026",
+   "expected_contains": [
+    "December 22, 2026"
+   ],
+   "doc": "anjali_labtech_RHP.pdf"
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "text",
+   "page": 2,
+   "quote": "ANCHOR INVESTOR BIDDING DATE Thursday, December 17, 2026",
+   "expected_contains": [
+    "December 17, 2026"
+   ],
+   "doc": "anjali_labtech_RHP.pdf"
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "page": 487,
+   "quote": "Not more than 50% of the Offer size shall be available for allocation to QIB Bidders",
+   "printed": "50",
+   "unit": "%",
+   "note": "Offer Structure (p487): QIB not more than 50% of the Offer, NIB not less than 15%, RIB not less than 35%",
+   "doc": "anjali_labtech_RHP.pdf",
+   "expected": "50"
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "page": 487,
+   "quote": "Not less than 15% of the Offer.",
+   "printed": "15",
+   "unit": "%",
+   "note": "Offer Structure (p487): QIB not more than 50% of the Offer, NIB not less than 15%, RIB not less than 35%",
+   "doc": "anjali_labtech_RHP.pdf",
+   "expected": "15"
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "page": 487,
+   "quote": "Not less than 35% of the Offer less allocation to QIB Bidders and Non-Institutional Bidders",
+   "printed": "35",
+   "unit": "%",
+   "note": "Offer Structure (p487): QIB not more than 50% of the Offer, NIB not less than 15%, RIB not less than 35%",
+   "doc": "anjali_labtech_RHP.pdf",
+   "expected": "35"
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "page": 116,
+   "quote": "B ISSUED, SUBSCRIBED AND PAID-UP SHARE CAPITAL BEFORE THE OFFER 150,000,000 equity shares",
+   "printed": "150,000,000",
+   "unit": "shares",
+   "doc": "anjali_labtech_RHP.pdf",
+   "expected": "150000000"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "absent",
+   "note": "[●] equity shares after the Offer (p116, D)"
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "page": 124,
+   "quote": "Total (A+ B) 149,295,000 99.53",
+   "printed": "149,295,000",
+   "unit": "shares",
+   "note": "Promoters (A) + Promoter Group (B); the shareholding pattern (p131) prints the same 149,295,000 split across a line",
+   "doc": "anjali_labtech_RHP.pdf",
+   "expected": "149295000"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "page": 157,
+   "quote": "Average 24.49",
+   "printed": "24.49",
+   "unit": "x",
+   "note": "one listed peer: highest = lowest = average",
+   "doc": "anjali_labtech_RHP.pdf",
+   "expected": "24.49"
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "number",
+   "page": 157,
+   "quote": "Lowest 24.49",
+   "printed": "24.49",
+   "unit": "x",
+   "doc": "anjali_labtech_RHP.pdf",
+   "expected": "24.49"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "page": 135,
+   "quote": "a. Funding capital expenditure for the manufacturing and captive installation of MPCVD Machines",
+   "expected_contains": [
+    "MPCVD Machines",
+    "Prepayment or re-payment"
+   ],
+   "note": "the list continues on the same page: b. Anjali Corporate House; c. 'Prepayment or re-payment of a portion of certain outstanding borrowings'; d. general corporate purposes",
+   "doc": "anjali_labtech_RHP.pdf"
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "page": 135,
+   "quote": "Objects of the Fresh Issue Our Company proposes to utilize the net proceeds",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "fresh issue plus OFS; the company receives the fresh-issue proceeds only",
+   "doc": "anjali_labtech_RHP.pdf"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "page": 27,
+   "quote": "1. Our Company was incorporated in Fiscal 2022 and accordingly, we have a limited operating history.",
+   "expected_contains": [
+    "limited operating history"
+   ],
+   "doc": "anjali_labtech_RHP.pdf"
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "page": 28,
+   "quote": "2. We generated 38.95%, 31.84%, 29.31% and 53.74% of our revenue from operations",
+   "expected_contains": [
+    "sale of MPCVD Machines"
+   ],
+   "quote_note": "'... respectively from the sale of MPCVD Machines' continues in the same sentence",
+   "doc": "anjali_labtech_RHP.pdf"
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "page": 29,
+   "quote": "3. We generated 65.12%, 59.37%, 60.06% and 69.80% of our revenue from operations from our top 10 customers",
+   "expected_contains": [
+    "top 10 customers"
+   ],
+   "doc": "anjali_labtech_RHP.pdf"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor allocation is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor allocation is not in an RHP"
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "page": 1,
+   "quote": "proposed to be listed on the stock exchanges being BSE Limited",
+   "expected_contains": [
+    "BSE",
+    "National Stock Exchange"
+   ],
+   "note": "continues: 'and National Stock Exchange of India Limited (the NSE ...)'",
+   "doc": "anjali_labtech_RHP.pdf"
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "page": 245,
+   "quote": "We are the first and leading vertically integrated Indian player in the lab-grown diamond (\"LGD\") industry",
+   "expected_contains": [
+    "lab-grown diamond"
+   ],
+   "doc": "anjali_labtech_RHP.pdf"
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "page": 195,
+   "quote": "The Indian rough lab grown diamond market is estimated to be at 17-19 million carats in FY 2026",
+   "expected_contains": [
+    "lab grown diamond market"
+   ],
+   "doc": "anjali_labtech_RHP.pdf"
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "absent",
+   "note": "p113: 'No credit rating agency registered with the SEBI has been appointed in respect of obtaining grading for the Offer.'"
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Revenue from operations 2,390.60 6,155.13 4,725.00 2,231.87",
+   "expected": "2390600000.00",
+   "unit": "INR",
+   "printed": "2,390.60",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Revenue from operations 2,390.60 6,155.13 4,725.00 2,231.87",
+   "expected": "6155130000.00",
+   "unit": "INR",
+   "printed": "6,155.13",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Revenue from operations 2,390.60 6,155.13 4,725.00 2,231.87",
+   "expected": "4725000000.00",
+   "unit": "INR",
+   "printed": "4,725.00",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Revenue from operations 2,390.60 6,155.13 4,725.00 2,231.87",
+   "expected": "2231870000.00",
+   "unit": "INR",
+   "printed": "2,231.87",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Other income 65.62 88.75 59.81 46.73",
+   "expected": "65620000.00",
+   "unit": "INR",
+   "printed": "65.62",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Other income 65.62 88.75 59.81 46.73",
+   "expected": "88750000.00",
+   "unit": "INR",
+   "printed": "88.75",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Other income 65.62 88.75 59.81 46.73",
+   "expected": "59810000.00",
+   "unit": "INR",
+   "printed": "59.81",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Other income 65.62 88.75 59.81 46.73",
+   "expected": "46730000.00",
+   "unit": "INR",
+   "printed": "46.73",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Total income (A) 2,456.22 6,243.88 4,784.81 2,278.60",
+   "expected": "2456220000.00",
+   "unit": "INR",
+   "printed": "2,456.22",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Total income (A) 2,456.22 6,243.88 4,784.81 2,278.60",
+   "expected": "6243880000.00",
+   "unit": "INR",
+   "printed": "6,243.88",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Total income (A) 2,456.22 6,243.88 4,784.81 2,278.60",
+   "expected": "4784810000.00",
+   "unit": "INR",
+   "printed": "4,784.81",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Total income (A) 2,456.22 6,243.88 4,784.81 2,278.60",
+   "expected": "2278600000.00",
+   "unit": "INR",
+   "printed": "2,278.60",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Total expenses (B) 1,487.96 3,830.95 3,047.50 1,175.30",
+   "expected": "1487960000.00",
+   "unit": "INR",
+   "printed": "1,487.96",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Total expenses (B) 1,487.96 3,830.95 3,047.50 1,175.30",
+   "expected": "3830950000.00",
+   "unit": "INR",
+   "printed": "3,830.95",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Total expenses (B) 1,487.96 3,830.95 3,047.50 1,175.30",
+   "expected": "3047500000.00",
+   "unit": "INR",
+   "printed": "3,047.50",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Total expenses (B) 1,487.96 3,830.95 3,047.50 1,175.30",
+   "expected": "1175300000.00",
+   "unit": "INR",
+   "printed": "1,175.30",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Finance costs 40.64 117.29 72.93 17.36",
+   "expected": "40640000.00",
+   "unit": "INR",
+   "printed": "40.64",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Finance costs 40.64 117.29 72.93 17.36",
+   "expected": "117290000.00",
+   "unit": "INR",
+   "printed": "117.29",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Finance costs 40.64 117.29 72.93 17.36",
+   "expected": "72930000.00",
+   "unit": "INR",
+   "printed": "72.93",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Finance costs 40.64 117.29 72.93 17.36",
+   "expected": "17360000.00",
+   "unit": "INR",
+   "printed": "17.36",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Depreciation and amortization expense 74.59 200.68 95.93 24.78",
+   "expected": "74590000.00",
+   "unit": "INR",
+   "printed": "74.59",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Depreciation and amortization expense 74.59 200.68 95.93 24.78",
+   "expected": "200680000.00",
+   "unit": "INR",
+   "printed": "200.68",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Depreciation and amortization expense 74.59 200.68 95.93 24.78",
+   "expected": "95930000.00",
+   "unit": "INR",
+   "printed": "95.93",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Depreciation and amortization expense 74.59 200.68 95.93 24.78",
+   "expected": "24780000.00",
+   "unit": "INR",
+   "printed": "24.78",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Profit before tax (E)=(C)+(D) 968.26 2,412.93 1,750.61 1,106.88",
+   "expected": "968260000.00",
+   "unit": "INR",
+   "printed": "968.26",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Profit before tax (E)=(C)+(D) 968.26 2,412.93 1,750.61 1,106.88",
+   "expected": "2412930000.00",
+   "unit": "INR",
+   "printed": "2,412.93",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Profit before tax (E)=(C)+(D) 968.26 2,412.93 1,750.61 1,106.88",
+   "expected": "1750610000.00",
+   "unit": "INR",
+   "printed": "1,750.61",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Profit before tax (E)=(C)+(D) 968.26 2,412.93 1,750.61 1,106.88",
+   "expected": "1106880000.00",
+   "unit": "INR",
+   "printed": "1,106.88",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Profit after tax for the period / year (G)=(E)- (F) 775.84 2,009.23 1,467.88 900.61",
+   "expected": "775840000.00",
+   "unit": "INR",
+   "printed": "775.84",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6; total PAT including non-controlling interests (owners' share 776.13 / 2,010.52 / 1,468.24 / 900.57)"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Profit after tax for the period / year (G)=(E)- (F) 775.84 2,009.23 1,467.88 900.61",
+   "expected": "2009230000.00",
+   "unit": "INR",
+   "printed": "2,009.23",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6; total PAT including non-controlling interests (owners' share 776.13 / 2,010.52 / 1,468.24 / 900.57)"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Profit after tax for the period / year (G)=(E)- (F) 775.84 2,009.23 1,467.88 900.61",
+   "expected": "1467880000.00",
+   "unit": "INR",
+   "printed": "1,467.88",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6; total PAT including non-controlling interests (owners' share 776.13 / 2,010.52 / 1,468.24 / 900.57)"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Profit after tax for the period / year (G)=(E)- (F) 775.84 2,009.23 1,467.88 900.61",
+   "expected": "900610000.00",
+   "unit": "INR",
+   "printed": "900.61",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6; total PAT including non-controlling interests (owners' share 776.13 / 2,010.52 / 1,468.24 / 900.57)"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Basic earnings /(loss) per share (INR) 5.17* 13.40 9.79 6.00",
+   "expected": "5.17",
+   "unit": "INR/share",
+   "printed": "5.17",
+   "period": "3M-2026-06-30",
+   "note": "matches Basis for Offer Price (p156); 3M not annualised"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Basic earnings /(loss) per share (INR) 5.17* 13.40 9.79 6.00",
+   "expected": "13.40",
+   "unit": "INR/share",
+   "printed": "13.40",
+   "period": "FY2026",
+   "note": "matches Basis for Offer Price (p156); 3M not annualised"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Basic earnings /(loss) per share (INR) 5.17* 13.40 9.79 6.00",
+   "expected": "9.79",
+   "unit": "INR/share",
+   "printed": "9.79",
+   "period": "FY2025",
+   "note": "matches Basis for Offer Price (p156); 3M not annualised"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Basic earnings /(loss) per share (INR) 5.17* 13.40 9.79 6.00",
+   "expected": "6.00",
+   "unit": "INR/share",
+   "printed": "6.00",
+   "period": "FY2024",
+   "note": "matches Basis for Offer Price (p156); 3M not annualised"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Diluted earnings /(loss) per share (INR) 5.17* 13.40 9.79 6.00",
+   "expected": "5.17",
+   "unit": "INR/share",
+   "printed": "5.17",
+   "period": "3M-2026-06-30",
+   "note": "matches p156; 3M not annualised"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Diluted earnings /(loss) per share (INR) 5.17* 13.40 9.79 6.00",
+   "expected": "13.40",
+   "unit": "INR/share",
+   "printed": "13.40",
+   "period": "FY2026",
+   "note": "matches p156; 3M not annualised"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Diluted earnings /(loss) per share (INR) 5.17* 13.40 9.79 6.00",
+   "expected": "9.79",
+   "unit": "INR/share",
+   "printed": "9.79",
+   "period": "FY2025",
+   "note": "matches p156; 3M not annualised"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 97,
+   "quote": "Diluted earnings /(loss) per share (INR) 5.17* 13.40 9.79 6.00",
+   "expected": "6.00",
+   "unit": "INR/share",
+   "printed": "6.00",
+   "period": "FY2024",
+   "note": "matches p156; 3M not annualised"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Total equity (C) 5,963.05 5,187.99 3,185.28 1,723.39",
+   "expected": "5963050000.00",
+   "unit": "INR",
+   "printed": "5,963.05",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6; including non-controlling interests"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Total equity (C) 5,963.05 5,187.99 3,185.28 1,723.39",
+   "expected": "5187990000.00",
+   "unit": "INR",
+   "printed": "5,187.99",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6; including non-controlling interests"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Total equity (C) 5,963.05 5,187.99 3,185.28 1,723.39",
+   "expected": "3185280000.00",
+   "unit": "INR",
+   "printed": "3,185.28",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6; including non-controlling interests"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Total equity (C) 5,963.05 5,187.99 3,185.28 1,723.39",
+   "expected": "1723390000.00",
+   "unit": "INR",
+   "printed": "1,723.39",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6; including non-controlling interests"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Cash and Cash equivalents 45.40 67.23 110.83 61.52",
+   "expected": "45400000.00",
+   "unit": "INR",
+   "printed": "45.40",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Cash and Cash equivalents 45.40 67.23 110.83 61.52",
+   "expected": "67230000.00",
+   "unit": "INR",
+   "printed": "67.23",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Cash and Cash equivalents 45.40 67.23 110.83 61.52",
+   "expected": "110830000.00",
+   "unit": "INR",
+   "printed": "110.83",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Cash and Cash equivalents 45.40 67.23 110.83 61.52",
+   "expected": "61520000.00",
+   "unit": "INR",
+   "printed": "61.52",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@AT-2026-06-30",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Total assets (A)+(B) 10,559.50 9,803.11 5,800.41 3,164.51",
+   "expected": "10559500000.00",
+   "unit": "INR",
+   "printed": "10,559.50",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Total assets (A)+(B) 10,559.50 9,803.11 5,800.41 3,164.51",
+   "expected": "9803110000.00",
+   "unit": "INR",
+   "printed": "9,803.11",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Total assets (A)+(B) 10,559.50 9,803.11 5,800.41 3,164.51",
+   "expected": "5800410000.00",
+   "unit": "INR",
+   "printed": "5,800.41",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Total assets (A)+(B) 10,559.50 9,803.11 5,800.41 3,164.51",
+   "expected": "3164510000.00",
+   "unit": "INR",
+   "printed": "3,164.51",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@AT-2026-06-30",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Inventories 1,388.83 1,288.14 1,042.76 689.31",
+   "expected": "1388830000.00",
+   "unit": "INR",
+   "printed": "1,388.83",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Inventories 1,388.83 1,288.14 1,042.76 689.31",
+   "expected": "1288140000.00",
+   "unit": "INR",
+   "printed": "1,288.14",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Inventories 1,388.83 1,288.14 1,042.76 689.31",
+   "expected": "1042760000.00",
+   "unit": "INR",
+   "printed": "1,042.76",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Inventories 1,388.83 1,288.14 1,042.76 689.31",
+   "expected": "689310000.00",
+   "unit": "INR",
+   "printed": "689.31",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Trade receivables 1,564.07 1,627.62 1,038.25 291.68",
+   "expected": "1564070000.00",
+   "unit": "INR",
+   "printed": "1,564.07",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Trade receivables 1,564.07 1,627.62 1,038.25 291.68",
+   "expected": "1627620000.00",
+   "unit": "INR",
+   "printed": "1,627.62",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Trade receivables 1,564.07 1,627.62 1,038.25 291.68",
+   "expected": "1038250000.00",
+   "unit": "INR",
+   "printed": "1,038.25",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Trade receivables 1,564.07 1,627.62 1,038.25 291.68",
+   "expected": "291680000.00",
+   "unit": "INR",
+   "printed": "291.68",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Non-current liabilities Financial liabilities Borrowings 732.30 730.81 559.96 58.91",
+   "expected": "732300000.00",
+   "unit": "INR",
+   "printed": "732.30",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Non-current liabilities Financial liabilities Borrowings 732.30 730.81 559.96 58.91",
+   "expected": "730810000.00",
+   "unit": "INR",
+   "printed": "730.81",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Non-current liabilities Financial liabilities Borrowings 732.30 730.81 559.96 58.91",
+   "expected": "559960000.00",
+   "unit": "INR",
+   "printed": "559.96",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Non-current liabilities Financial liabilities Borrowings 732.30 730.81 559.96 58.91",
+   "expected": "58910000.00",
+   "unit": "INR",
+   "printed": "58.91",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Current liabilities Financial liabilities Borrowings 729.18 647.48 559.45 130.55",
+   "expected": "729180000.00",
+   "unit": "INR",
+   "printed": "729.18",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Current liabilities Financial liabilities Borrowings 729.18 647.48 559.45 130.55",
+   "expected": "647480000.00",
+   "unit": "INR",
+   "printed": "647.48",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Current liabilities Financial liabilities Borrowings 729.18 647.48 559.45 130.55",
+   "expected": "559450000.00",
+   "unit": "INR",
+   "printed": "559.45",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "anjali_labtech_RHP.pdf",
+   "page": 96,
+   "quote": "Current liabilities Financial liabilities Borrowings 729.18 647.48 559.45 130.55",
+   "expected": "130550000.00",
+   "unit": "INR",
+   "printed": "130.55",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "type": "number",
+   "page": 157,
+   "quote": "March 31, 2026 34.60",
+   "printed": "34.60",
+   "unit": "INR/share",
+   "period": "FY2026",
+   "doc": "anjali_labtech_RHP.pdf",
+   "expected": "34.60"
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "type": "number",
+   "page": 157,
+   "quote": "March 31, 2026 48.01 3",
+   "printed": "48.01",
+   "unit": "%",
+   "period": "FY2026",
+   "doc": "anjali_labtech_RHP.pdf",
+   "expected": "48.01"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "page": 157,
+   "quote": "March 31, 2025 59.82 2",
+   "printed": "59.82",
+   "unit": "%",
+   "period": "FY2025",
+   "doc": "anjali_labtech_RHP.pdf",
+   "expected": "59.82"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "number",
+   "page": 157,
+   "quote": "March 31, 2024 70.51 1",
+   "printed": "70.51",
+   "unit": "%",
+   "period": "FY2024",
+   "doc": "anjali_labtech_RHP.pdf",
+   "expected": "70.51"
+  }
+ ]
+}

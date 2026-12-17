@@ -1,0 +1,1203 @@
+{
+ "case": "ujin_pharma_RHP.pdf (mainboard)",
+ "labelled_by": "Claude Code, transcribed from the RHP pages only (no extractor or model output was run or seen on this RHP)",
+ "reviewed_by": "pending: human verification by the team",
+ "labelled_on": "2026-12-16",
+ "status": "held-out v4 gold: labelled and frozen before any engine or model run on this RHP",
+ "split": "heldout_v4",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending",
+ "rhp_sha256": "1f2483de42c04b7ad30569ba995e2e981a89b7d9db0fbf1c98c62a6032e43358",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "page": 1,
+   "quote": "100% Book Built Offer UJIN PHARMA LIMITED Corporate Identity Number: U46691MH2024PLC425527",
+   "expected_contains": [
+    "UJIN PHARMA LIMITED"
+   ],
+   "doc": "ujin_pharma_RHP.pdf"
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "page": 1,
+   "quote": "UJIN PHARMA LIMITED Corporate Identity Number: U46691MH2024PLC425527",
+   "expected_contains": [
+    "U46691MH2024PLC425527"
+   ],
+   "doc": "ujin_pharma_RHP.pdf"
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "page": 1,
+   "quote": "OUR PROMOTERS: JINESH RASIKLAL SHETH, UMANG KETAN MEHTA AND NEHA UMANG MEHTA",
+   "expected_contains": [
+    "JINESH RASIKLAL SHETH",
+    "UMANG KETAN MEHTA",
+    "NEHA UMANG MEHTA"
+   ],
+   "doc": "ujin_pharma_RHP.pdf"
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "page": 1,
+   "quote": "100% Book Built Offer",
+   "expected_contains": [
+    "Book Built"
+   ],
+   "doc": "ujin_pharma_RHP.pdf"
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "page": 1,
+   "quote": "The face value of the Equity Shares is ₹10 each.",
+   "printed": "10",
+   "unit": "INR/share",
+   "doc": "ujin_pharma_RHP.pdf",
+   "expected": "10"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "number",
+   "page": 1,
+   "quote": "Fresh Issue and Offer for Sale Up to 11,869,100 Equity Shares",
+   "printed": "11,869,100",
+   "unit": "shares",
+   "doc": "ujin_pharma_RHP.pdf",
+   "expected": "11869100"
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "page": 1,
+   "quote": "Up to 7,282,300 Equity Shares of face value of ₹10 each aggregating up to ₹[●] million Up to 19,151,400",
+   "printed": "7,282,300",
+   "unit": "shares",
+   "doc": "ujin_pharma_RHP.pdf",
+   "expected": "7282300"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "number",
+   "page": 1,
+   "quote": "Jinesh Rasiklal Sheth Promoter Selling Shareholder Up to 3,641,150 Equity Shares",
+   "printed": "3,641,150",
+   "unit": "shares",
+   "doc": "ujin_pharma_RHP.pdf",
+   "expected": "3641150"
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "page": 2,
+   "quote": "SMC Capitals Limited Suhas Satardekar",
+   "expected_contains": [
+    "SMC Capitals",
+    "Marwadi Chandarana"
+   ],
+   "note": "second BRLM on p2: 'Marwadi Chandarana Intermediaries Brokers Private Limited' (marketing only)",
+   "doc": "ujin_pharma_RHP.pdf"
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "page": 2,
+   "quote": "REGISTRAR TO THE OFFER Name of Registrar Contact Person Telephone and Email KFin Technologies Limited",
+   "expected_contains": [
+    "KFin Technologies"
+   ],
+   "doc": "ujin_pharma_RHP.pdf"
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "page": 2,
+   "quote": "BID/ OFFER OPENS ON Thursday, December 17, 2026",
+   "expected_contains": [
+    "December 17, 2026"
+   ],
+   "doc": "ujin_pharma_RHP.pdf"
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "page": 2,
+   "quote": "BID/ OFFER CLOSES ON Monday, December 21, 2026",
+   "expected_contains": [
+    "December 21, 2026"
+   ],
+   "doc": "ujin_pharma_RHP.pdf"
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "text",
+   "page": 2,
+   "quote": "ANCHOR INVESTOR BID/ OFFER PERIOD Wednesday, December 16, 2026",
+   "expected_contains": [
+    "December 16, 2026"
+   ],
+   "doc": "ujin_pharma_RHP.pdf"
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "page": 554,
+   "quote": "Not more than 50.00% of the Offer being available for allocation to QIB Bidders",
+   "printed": "50.00",
+   "unit": "%",
+   "note": "Offer Structure (p554): QIB not more than 50.00% of the Offer, NIB not less than 15.00%, RIB not less than 35.00%",
+   "doc": "ujin_pharma_RHP.pdf",
+   "expected": "50.00"
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "page": 554,
+   "quote": "Not less than 15.00% of the Offer or the Offer less allocation to QIB Bidders and Retail Individual Investors",
+   "printed": "15.00",
+   "unit": "%",
+   "note": "Offer Structure (p554): QIB not more than 50.00% of the Offer, NIB not less than 15.00%, RIB not less than 35.00%",
+   "doc": "ujin_pharma_RHP.pdf",
+   "expected": "15.00"
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "page": 554,
+   "quote": "Not less than 35.00% of the Offer or the Offer less allocation to QIB Bidders and Non-Institutional Investors",
+   "printed": "35.00",
+   "unit": "%",
+   "note": "Offer Structure (p554): QIB not more than 50.00% of the Offer, NIB not less than 15.00%, RIB not less than 35.00%",
+   "doc": "ujin_pharma_RHP.pdf",
+   "expected": "35.00"
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "page": 156,
+   "quote": "B. ISSUED, SUBSCRIBED AND PAID-UP SHARE CAPITAL BEFORE THE OFFER 64,705,883** Equity Shares",
+   "printed": "64,705,883",
+   "unit": "shares",
+   "doc": "ujin_pharma_RHP.pdf",
+   "expected": "64705883"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "absent",
+   "note": "[●] Equity Shares after the Offer (p156, D)"
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "page": 162,
+   "quote": "Total (A) Promoter s and Promoter Group 8 5,41,75,000",
+   "printed": "5,41,75,000",
+   "unit": "shares",
+   "note": "83.72%; the summary (p113) prints the same 54,175,000 in western grouping",
+   "doc": "ujin_pharma_RHP.pdf",
+   "expected": "54175000"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "page": 214,
+   "quote": "Average 30.76",
+   "printed": "30.76",
+   "unit": "x",
+   "doc": "ujin_pharma_RHP.pdf",
+   "expected": "30.76"
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "number",
+   "page": 214,
+   "quote": "Lowest 2.41 Shiv Texchem Limited",
+   "printed": "2.41",
+   "unit": "x",
+   "doc": "ujin_pharma_RHP.pdf",
+   "expected": "2.41"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "page": 175,
+   "quote": "1. Investment in Altra Agro-Chem Private Limited, our Associate Company, by way of subscription to equity shares for making it our Subsidiary;",
+   "expected_contains": [
+    "Altra Agro-Chem",
+    "Altra Pharma-Chem",
+    "Repayment"
+   ],
+   "note": "items 2-4 on the same page: Altra Pharma-Chem; 'Repayment or pre-payment ... of certain borrowings'; general corporate purposes",
+   "doc": "ujin_pharma_RHP.pdf"
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "page": 175,
+   "quote": "Our Company proposes to utilize the Net Proceeds towards funding the following objects",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "fresh issue plus OFS; the company receives the fresh-issue proceeds only",
+   "doc": "ujin_pharma_RHP.pdf"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "page": 35,
+   "quote": "1. We derive a substantial portion of our revenue from operations from our distribution business.",
+   "expected_contains": [
+    "distribution business"
+   ],
+   "doc": "ujin_pharma_RHP.pdf"
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "page": 36,
+   "quote": "2. We import chemical products from international markets",
+   "expected_contains": [
+    "import chemical products"
+   ],
+   "doc": "ujin_pharma_RHP.pdf"
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "page": 40,
+   "quote": "3. We propose to utilise ₹617.23 million and ₹216.43 million from the Net Proceeds towards investment in Altra Agro-Chem Private Limited",
+   "expected_contains": [
+    "Altra Agro-Chem"
+   ],
+   "doc": "ujin_pharma_RHP.pdf"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor allocation is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor allocation is not in an RHP"
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "page": 2,
+   "quote": "proposed to be listed on BSE Limited (\"BSE\") and the National Stock Exchange of India Limited (\"NSE\")",
+   "expected_contains": [
+    "BSE",
+    "National Stock Exchange"
+   ],
+   "doc": "ujin_pharma_RHP.pdf"
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "page": 290,
+   "quote": "We are engaged in the distribution and supply of a diversified portfolio of solvents, specialty chemicals, acids, monomers, pharmaceutical raw materials and nutraceuticals.",
+   "expected_contains": [
+    "distribution and supply"
+   ],
+   "doc": "ujin_pharma_RHP.pdf"
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "page": 250,
+   "quote": "India's chemicals consumption market increased from USD 220 billion in FY 2023 to an estimated USD 295 billion in FY 2026",
+   "expected_contains": [
+    "chemicals consumption market",
+    "295 billion"
+   ],
+   "doc": "ujin_pharma_RHP.pdf"
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "absent",
+   "note": "p153: 'As the Offer is only of Equity Shares, credit rating' is not required; no rating of the company is stated."
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Revenue from operations 11,817.81 21,943.26 16,288.27 14,909.02",
+   "expected": "11817810000.00",
+   "unit": "INR",
+   "printed": "11,817.81",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Revenue from operations 11,817.81 21,943.26 16,288.27 14,909.02",
+   "expected": "21943260000.00",
+   "unit": "INR",
+   "printed": "21,943.26",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Revenue from operations 11,817.81 21,943.26 16,288.27 14,909.02",
+   "expected": "16288270000.00",
+   "unit": "INR",
+   "printed": "16,288.27",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Revenue from operations 11,817.81 21,943.26 16,288.27 14,909.02",
+   "expected": "14909020000.00",
+   "unit": "INR",
+   "printed": "14,909.02",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Other income 63.28 169.34 72.36 64.25",
+   "expected": "63280000.00",
+   "unit": "INR",
+   "printed": "63.28",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Other income 63.28 169.34 72.36 64.25",
+   "expected": "169340000.00",
+   "unit": "INR",
+   "printed": "169.34",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Other income 63.28 169.34 72.36 64.25",
+   "expected": "72360000.00",
+   "unit": "INR",
+   "printed": "72.36",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Other income 63.28 169.34 72.36 64.25",
+   "expected": "64250000.00",
+   "unit": "INR",
+   "printed": "64.25",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Total income 11,881.09 22,112.60 16,360.63 14,973.27",
+   "expected": "11881090000.00",
+   "unit": "INR",
+   "printed": "11,881.09",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Total income 11,881.09 22,112.60 16,360.63 14,973.27",
+   "expected": "22112600000.00",
+   "unit": "INR",
+   "printed": "22,112.60",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Total income 11,881.09 22,112.60 16,360.63 14,973.27",
+   "expected": "16360630000.00",
+   "unit": "INR",
+   "printed": "16,360.63",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Total income 11,881.09 22,112.60 16,360.63 14,973.27",
+   "expected": "14973270000.00",
+   "unit": "INR",
+   "printed": "14,973.27",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Total expenses 11,523.74 21,548.54 16,180.04 14,775.97",
+   "expected": "11523740000.00",
+   "unit": "INR",
+   "printed": "11,523.74",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Total expenses 11,523.74 21,548.54 16,180.04 14,775.97",
+   "expected": "21548540000.00",
+   "unit": "INR",
+   "printed": "21,548.54",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Total expenses 11,523.74 21,548.54 16,180.04 14,775.97",
+   "expected": "16180040000.00",
+   "unit": "INR",
+   "printed": "16,180.04",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Total expenses 11,523.74 21,548.54 16,180.04 14,775.97",
+   "expected": "14775970000.00",
+   "unit": "INR",
+   "printed": "14,775.97",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Finance costs 94.37 322.04 244.49 162.03",
+   "expected": "94370000.00",
+   "unit": "INR",
+   "printed": "94.37",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Finance costs 94.37 322.04 244.49 162.03",
+   "expected": "322040000.00",
+   "unit": "INR",
+   "printed": "322.04",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Finance costs 94.37 322.04 244.49 162.03",
+   "expected": "244490000.00",
+   "unit": "INR",
+   "printed": "244.49",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Finance costs 94.37 322.04 244.49 162.03",
+   "expected": "162030000.00",
+   "unit": "INR",
+   "printed": "162.03",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Depreciation and amortization expense 3.32 12.39 1.74 1.09",
+   "expected": "3320000.00",
+   "unit": "INR",
+   "printed": "3.32",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Depreciation and amortization expense 3.32 12.39 1.74 1.09",
+   "expected": "12390000.00",
+   "unit": "INR",
+   "printed": "12.39",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Depreciation and amortization expense 3.32 12.39 1.74 1.09",
+   "expected": "1740000.00",
+   "unit": "INR",
+   "printed": "1.74",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Depreciation and amortization expense 3.32 12.39 1.74 1.09",
+   "expected": "1090000.00",
+   "unit": "INR",
+   "printed": "1.09",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Profit before Share of Profit / (Loss) of Associates and Tax 357.35 564.06 180.59 197.30",
+   "expected": "357350000.00",
+   "unit": "INR",
+   "printed": "357.35",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6; the only pre-tax line printed (share of associates is added after tax)"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Profit before Share of Profit / (Loss) of Associates and Tax 357.35 564.06 180.59 197.30",
+   "expected": "564060000.00",
+   "unit": "INR",
+   "printed": "564.06",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6; the only pre-tax line printed (share of associates is added after tax)"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Profit before Share of Profit / (Loss) of Associates and Tax 357.35 564.06 180.59 197.30",
+   "expected": "180590000.00",
+   "unit": "INR",
+   "printed": "180.59",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6; the only pre-tax line printed (share of associates is added after tax)"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Profit before Share of Profit / (Loss) of Associates and Tax 357.35 564.06 180.59 197.30",
+   "expected": "197300000.00",
+   "unit": "INR",
+   "printed": "197.30",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6; the only pre-tax line printed (share of associates is added after tax)"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Profit after tax for the period/year 271.05 451.60 142.92 160.06",
+   "expected": "271050000.00",
+   "unit": "INR",
+   "printed": "271.05",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6; including non-controlling interest"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Profit after tax for the period/year 271.05 451.60 142.92 160.06",
+   "expected": "451600000.00",
+   "unit": "INR",
+   "printed": "451.60",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6; including non-controlling interest"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Profit after tax for the period/year 271.05 451.60 142.92 160.06",
+   "expected": "142920000.00",
+   "unit": "INR",
+   "printed": "142.92",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6; including non-controlling interest"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 131,
+   "quote": "Profit after tax for the period/year 271.05 451.60 142.92 160.06",
+   "expected": "160060000.00",
+   "unit": "INR",
+   "printed": "160.06",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6; including non-controlling interest"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 132,
+   "quote": "Basic (In Rupees) (June 30, 2026 are not annualised) 4.01 6.64 2.51 3.20",
+   "expected": "4.01",
+   "unit": "INR/share",
+   "printed": "4.01",
+   "period": "3M-2026-06-30",
+   "note": "matches Basis for Offer Price (p213)"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 132,
+   "quote": "Basic (In Rupees) (June 30, 2026 are not annualised) 4.01 6.64 2.51 3.20",
+   "expected": "6.64",
+   "unit": "INR/share",
+   "printed": "6.64",
+   "period": "FY2026",
+   "note": "matches Basis for Offer Price (p213)"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 132,
+   "quote": "Basic (In Rupees) (June 30, 2026 are not annualised) 4.01 6.64 2.51 3.20",
+   "expected": "2.51",
+   "unit": "INR/share",
+   "printed": "2.51",
+   "period": "FY2025",
+   "note": "matches Basis for Offer Price (p213)"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 132,
+   "quote": "Basic (In Rupees) (June 30, 2026 are not annualised) 4.01 6.64 2.51 3.20",
+   "expected": "3.20",
+   "unit": "INR/share",
+   "printed": "3.20",
+   "period": "FY2024",
+   "note": "matches Basis for Offer Price (p213)"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 132,
+   "quote": "Diluted (In Rupees) (June 30, 2026 are not annualised) 4.01 6.64 2.51 3.20",
+   "expected": "4.01",
+   "unit": "INR/share",
+   "printed": "4.01",
+   "period": "3M-2026-06-30",
+   "note": "matches p213"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 132,
+   "quote": "Diluted (In Rupees) (June 30, 2026 are not annualised) 4.01 6.64 2.51 3.20",
+   "expected": "6.64",
+   "unit": "INR/share",
+   "printed": "6.64",
+   "period": "FY2026",
+   "note": "matches p213"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 132,
+   "quote": "Diluted (In Rupees) (June 30, 2026 are not annualised) 4.01 6.64 2.51 3.20",
+   "expected": "2.51",
+   "unit": "INR/share",
+   "printed": "2.51",
+   "period": "FY2025",
+   "note": "matches p213"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 132,
+   "quote": "Diluted (In Rupees) (June 30, 2026 are not annualised) 4.01 6.64 2.51 3.20",
+   "expected": "3.20",
+   "unit": "INR/share",
+   "printed": "3.20",
+   "period": "FY2024",
+   "note": "matches p213"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "Total equity 2,045.48 1,774.57 1,322.88 1,085.81",
+   "expected": "2045480000.00",
+   "unit": "INR",
+   "printed": "2,045.48",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6; including non-controlling interest"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "Total equity 2,045.48 1,774.57 1,322.88 1,085.81",
+   "expected": "1774570000.00",
+   "unit": "INR",
+   "printed": "1,774.57",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6; including non-controlling interest"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "Total equity 2,045.48 1,774.57 1,322.88 1,085.81",
+   "expected": "1322880000.00",
+   "unit": "INR",
+   "printed": "1,322.88",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6; including non-controlling interest"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "Total equity 2,045.48 1,774.57 1,322.88 1,085.81",
+   "expected": "1085810000.00",
+   "unit": "INR",
+   "printed": "1,085.81",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6; including non-controlling interest"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "(ii) Cash and cash equivalents 6.76 3.35 14.40 85.79",
+   "expected": "6760000.00",
+   "unit": "INR",
+   "printed": "6.76",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "(ii) Cash and cash equivalents 6.76 3.35 14.40 85.79",
+   "expected": "3350000.00",
+   "unit": "INR",
+   "printed": "3.35",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "(ii) Cash and cash equivalents 6.76 3.35 14.40 85.79",
+   "expected": "14400000.00",
+   "unit": "INR",
+   "printed": "14.40",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "(ii) Cash and cash equivalents 6.76 3.35 14.40 85.79",
+   "expected": "85790000.00",
+   "unit": "INR",
+   "printed": "85.79",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@AT-2026-06-30",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "Total assets 10,259.61 8,534.09 6,162.90 4,835.03",
+   "expected": "10259610000.00",
+   "unit": "INR",
+   "printed": "10,259.61",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "Total assets 10,259.61 8,534.09 6,162.90 4,835.03",
+   "expected": "8534090000.00",
+   "unit": "INR",
+   "printed": "8,534.09",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "Total assets 10,259.61 8,534.09 6,162.90 4,835.03",
+   "expected": "6162900000.00",
+   "unit": "INR",
+   "printed": "6,162.90",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "Total assets 10,259.61 8,534.09 6,162.90 4,835.03",
+   "expected": "4835030000.00",
+   "unit": "INR",
+   "printed": "4,835.03",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@AT-2026-06-30",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "Inventories 1,468.63 2,058.76 526.75 736.50",
+   "expected": "1468630000.00",
+   "unit": "INR",
+   "printed": "1,468.63",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "Inventories 1,468.63 2,058.76 526.75 736.50",
+   "expected": "2058760000.00",
+   "unit": "INR",
+   "printed": "2,058.76",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "Inventories 1,468.63 2,058.76 526.75 736.50",
+   "expected": "526750000.00",
+   "unit": "INR",
+   "printed": "526.75",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "Inventories 1,468.63 2,058.76 526.75 736.50",
+   "expected": "736500000.00",
+   "unit": "INR",
+   "printed": "736.50",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "(i) Trade receivables 5,776.10 3,723.99 3,671.96 3,047.65",
+   "expected": "5776100000.00",
+   "unit": "INR",
+   "printed": "5,776.10",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "(i) Trade receivables 5,776.10 3,723.99 3,671.96 3,047.65",
+   "expected": "3723990000.00",
+   "unit": "INR",
+   "printed": "3,723.99",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "(i) Trade receivables 5,776.10 3,723.99 3,671.96 3,047.65",
+   "expected": "3671960000.00",
+   "unit": "INR",
+   "printed": "3,671.96",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "(i) Trade receivables 5,776.10 3,723.99 3,671.96 3,047.65",
+   "expected": "3047650000.00",
+   "unit": "INR",
+   "printed": "3,047.65",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "Non-current liabilities Financial liabilities (i) Borrowings 170.66 30.57 44.03 10.95",
+   "expected": "170660000.00",
+   "unit": "INR",
+   "printed": "170.66",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "Non-current liabilities Financial liabilities (i) Borrowings 170.66 30.57 44.03 10.95",
+   "expected": "30570000.00",
+   "unit": "INR",
+   "printed": "30.57",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "Non-current liabilities Financial liabilities (i) Borrowings 170.66 30.57 44.03 10.95",
+   "expected": "44030000.00",
+   "unit": "INR",
+   "printed": "44.03",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 129,
+   "quote": "Non-current liabilities Financial liabilities (i) Borrowings 170.66 30.57 44.03 10.95",
+   "expected": "10950000.00",
+   "unit": "INR",
+   "printed": "10.95",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 130,
+   "quote": "Current liabilities Financial liabilities (i) Borrowings 2,822.89 2,857.27 2,032.80 1,461.23",
+   "expected": "2822890000.00",
+   "unit": "INR",
+   "printed": "2,822.89",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 130,
+   "quote": "Current liabilities Financial liabilities (i) Borrowings 2,822.89 2,857.27 2,032.80 1,461.23",
+   "expected": "2857270000.00",
+   "unit": "INR",
+   "printed": "2,857.27",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 130,
+   "quote": "Current liabilities Financial liabilities (i) Borrowings 2,822.89 2,857.27 2,032.80 1,461.23",
+   "expected": "2032800000.00",
+   "unit": "INR",
+   "printed": "2,032.80",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "ujin_pharma_RHP.pdf",
+   "page": 130,
+   "quote": "Current liabilities Financial liabilities (i) Borrowings 2,822.89 2,857.27 2,032.80 1,461.23",
+   "expected": "1461230000.00",
+   "unit": "INR",
+   "printed": "1,461.23",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "type": "number",
+   "page": 215,
+   "quote": "As on March 31, 2026 27.42",
+   "printed": "27.42",
+   "unit": "INR/share",
+   "period": "FY2026",
+   "doc": "ujin_pharma_RHP.pdf",
+   "expected": "27.42"
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "type": "number",
+   "page": 214,
+   "quote": "March 31, 2026 29.16% 3",
+   "printed": "29.16",
+   "unit": "%",
+   "period": "FY2026",
+   "doc": "ujin_pharma_RHP.pdf",
+   "expected": "29.16"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "page": 214,
+   "quote": "March 31, 2025 11.87% 2",
+   "printed": "11.87",
+   "unit": "%",
+   "period": "FY2025",
+   "doc": "ujin_pharma_RHP.pdf",
+   "expected": "11.87"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "number",
+   "page": 214,
+   "quote": "March 31, 2024 15.85% 1",
+   "printed": "15.85",
+   "unit": "%",
+   "period": "FY2024",
+   "doc": "ujin_pharma_RHP.pdf",
+   "expected": "15.85"
+  }
+ ]
+}

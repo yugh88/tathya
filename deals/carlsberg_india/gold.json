@@ -1,0 +1,1357 @@
+{
+ "case": "carlsberg_india_RHP.pdf (mainboard)",
+ "labelled_by": "Claude Code, transcribed from the RHP pages only (no extractor or model output was run or seen on this RHP)",
+ "reviewed_by": "pending: human verification by the team",
+ "labelled_on": "2026-12-16",
+ "status": "held-out v4 gold: labelled and frozen before any engine or model run on this RHP",
+ "split": "heldout_v4",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending",
+ "rhp_sha256": "04de22df59b8721b11bbab4bd00ebc4355d9b33fc6668dcd7b49c31d48f0ece3",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "page": 1,
+   "quote": "100% Book Built Offer CARLSBERG INDIA LIMITED Corporate Identity Number: U15111DL2006PLC148579",
+   "expected_contains": [
+    "CARLSBERG INDIA LIMITED"
+   ],
+   "doc": "carlsberg_india_RHP.pdf"
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "page": 1,
+   "quote": "CARLSBERG INDIA LIMITED Corporate Identity Number: U15111DL2006PLC148579",
+   "expected_contains": [
+    "U15111DL2006PLC148579"
+   ],
+   "doc": "carlsberg_india_RHP.pdf"
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "page": 1,
+   "quote": "THE PROMOTERS OF OUR COMPANY ARE CARLSBERG A/S AND SOUTH ASIAN BREWERIES PTE. LTD",
+   "expected_contains": [
+    "CARLSBERG A/S",
+    "SOUTH ASIAN BREWERIES"
+   ],
+   "doc": "carlsberg_india_RHP.pdf"
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "page": 1,
+   "quote": "100% Book Built Offer",
+   "expected_contains": [
+    "Book Built"
+   ],
+   "doc": "carlsberg_india_RHP.pdf"
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "page": 1,
+   "quote": "The face value of each Equity Share is ₹ 1.",
+   "printed": "1",
+   "unit": "INR/share",
+   "doc": "carlsberg_india_RHP.pdf",
+   "expected": "1"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "number",
+   "page": 1,
+   "quote": "Offer for Sale Not applicable Offer for Sale of up to 86,418,887",
+   "printed": "Not applicable",
+   "unit": "shares",
+   "note": "Fresh issue 'Not applicable' (pure offer for sale)",
+   "doc": "carlsberg_india_RHP.pdf",
+   "expected": "0"
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "page": 1,
+   "quote": "Not applicable Offer for Sale of up to 86,418,887 Equity Shares",
+   "printed": "86,418,887",
+   "unit": "shares",
+   "doc": "carlsberg_india_RHP.pdf",
+   "expected": "86418887"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "number",
+   "page": 1,
+   "quote": "South Asian Breweries Pte. Ltd Promoter Selling Shareholder Up to 86,418,887 Equity Shares",
+   "printed": "86,418,887",
+   "unit": "shares",
+   "doc": "carlsberg_india_RHP.pdf",
+   "expected": "86418887"
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "page": 2,
+   "quote": "Kotak Mahindra Capital Company Limited Ganesh Rane",
+   "expected_contains": [
+    "Kotak Mahindra Capital",
+    "Citigroup Global Markets",
+    "J.P. Morgan India"
+   ],
+   "note": "all three BRLMs on p2: Kotak Mahindra Capital Company Limited, Citigroup Global Markets India Private Limited, J.P. Morgan India Private Limited",
+   "doc": "carlsberg_india_RHP.pdf"
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "page": 2,
+   "quote": "MUFG Intime India Private Limited (Formerly Link Intime India Private Limited) Shanti Gopalkrishnan",
+   "expected_contains": [
+    "MUFG Intime India"
+   ],
+   "doc": "carlsberg_india_RHP.pdf"
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "page": 2,
+   "quote": "BID/ OFFER OPENS ON Thursday, December 17, 2026",
+   "expected_contains": [
+    "December 17, 2026"
+   ],
+   "doc": "carlsberg_india_RHP.pdf"
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "page": 2,
+   "quote": "BID/ OFFER CLOSES ON Monday, December 21, 2026",
+   "expected_contains": [
+    "December 21, 2026"
+   ],
+   "doc": "carlsberg_india_RHP.pdf"
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "text",
+   "page": 2,
+   "quote": "ANCHOR INVESTOR BIDDING DATE Wednesday, December 16, 2026",
+   "expected_contains": [
+    "December 16, 2026"
+   ],
+   "doc": "carlsberg_india_RHP.pdf"
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "page": 468,
+   "quote": "Not more than 50% of the Offer shall be Allotted to QIBs",
+   "printed": "50",
+   "unit": "%",
+   "note": "Offer Structure (p468): QIB not more than 50% of the Offer, NIB not less than 15%, RIB not less than 35%",
+   "doc": "carlsberg_india_RHP.pdf",
+   "expected": "50"
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "page": 468,
+   "quote": "Not less than 15% of the Offer or the Offer less allocation to QIB Bidders and RIBs",
+   "printed": "15",
+   "unit": "%",
+   "note": "Offer Structure (p468): QIB not more than 50% of the Offer, NIB not less than 15%, RIB not less than 35%",
+   "doc": "carlsberg_india_RHP.pdf",
+   "expected": "15"
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "page": 468,
+   "quote": "Not less than 35% of the Offer or Offer less allocation to QIBs and Non-Institutional Bidders",
+   "printed": "35",
+   "unit": "%",
+   "note": "Offer Structure (p468): QIB not more than 50% of the Offer, NIB not less than 15%, RIB not less than 35%",
+   "doc": "carlsberg_india_RHP.pdf",
+   "expected": "35"
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "page": 110,
+   "quote": "B. ISSUED, SUBSCRIBED AND PAID-UP SHARE CAPITAL BEFORE THE OFFER Equity Shares comprising: - 576,125,910 Equity Shares",
+   "printed": "576,125,910",
+   "unit": "shares",
+   "doc": "carlsberg_india_RHP.pdf",
+   "expected": "576125910"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "number",
+   "page": 110,
+   "quote": "D. ISSUED, SUBSCRIBED AND PAID-UP SHARE CAPITAL AFTER THE OFFER 576,125,910 Equity Shares",
+   "printed": "576,125,910",
+   "unit": "shares",
+   "note": "pure OFS: unchanged",
+   "doc": "carlsberg_india_RHP.pdf",
+   "expected": "576125910"
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "page": 120,
+   "quote": "Total (A) Promoters and Promoter Group 7 576,125,910*",
+   "printed": "576,125,910",
+   "unit": "shares",
+   "note": "100.00% of pre-offer capital",
+   "doc": "carlsberg_india_RHP.pdf",
+   "expected": "576125910"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "page": 127,
+   "quote": "Average 87.13",
+   "printed": "87.13",
+   "unit": "x",
+   "doc": "carlsberg_india_RHP.pdf",
+   "expected": "87.13"
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "number",
+   "page": 127,
+   "quote": "Lowest 59.83",
+   "printed": "59.83",
+   "unit": "x",
+   "doc": "carlsberg_india_RHP.pdf",
+   "expected": "59.83"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "page": 123,
+   "quote": "The objects of the Offer are to (i) achieve the benefits of listing the Equity Shares on the Stock Exchanges; and (ii) carry out the Offer for Sale",
+   "expected_contains": [
+    "benefits of listing",
+    "Offer for Sale"
+   ],
+   "doc": "carlsberg_india_RHP.pdf"
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "page": 123,
+   "quote": "Our Company will not receive any proceeds from the Offer.",
+   "expected_contains": [
+    "No"
+   ],
+   "note": "pure offer for sale",
+   "doc": "carlsberg_india_RHP.pdf"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "page": 27,
+   "quote": "1. We depend on entities forming part of the Carlsberg Group for various aspects of our business",
+   "expected_contains": [
+    "Carlsberg Group"
+   ],
+   "doc": "carlsberg_india_RHP.pdf"
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "page": 30,
+   "quote": "2. Our industry is subject to extensive licensing and complex legal and tax regimes",
+   "expected_contains": [
+    "extensive licensing"
+   ],
+   "doc": "carlsberg_india_RHP.pdf"
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "page": 31,
+   "quote": "3. We may not be able to adjust the sales prices of our products as a result of state or union territory regulations",
+   "expected_contains": [
+    "sales prices"
+   ],
+   "doc": "carlsberg_india_RHP.pdf"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor allocation is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor allocation is not in an RHP"
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "page": 2,
+   "quote": "proposed to be listed on the BSE Limited (\"BSE\") and National Stock Exchange of India Limited (\"NSE\")",
+   "expected_contains": [
+    "BSE",
+    "National Stock Exchange"
+   ],
+   "doc": "carlsberg_india_RHP.pdf"
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "page": 189,
+   "quote": "We are an alcoholic beverage (\"alcobev\") company that offers a portfolio of quality internationally recognized beer brands in India.",
+   "expected_contains": [
+    "beer brands"
+   ],
+   "doc": "carlsberg_india_RHP.pdf"
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "page": 190,
+   "quote": "The Indian alcobev market presents an attractive growth opportunity as it was the world's third-largest",
+   "expected_contains": [
+    "alcobev market",
+    "third-largest"
+   ],
+   "doc": "carlsberg_india_RHP.pdf"
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "absent",
+   "note": "p107: 'As this is an Offer of Equity Shares, there is no credit rating for the Offer.'"
+  },
+  {
+   "field_id": "revenue_ops@6M-2026-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Revenue from operations 54,964.62 44,666.55 87,087.90 89,064.95 79,424.91",
+   "expected": "54964620000.00",
+   "unit": "INR",
+   "printed": "54,964.62",
+   "period": "6M-2026-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@6M-2025-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Revenue from operations 54,964.62 44,666.55 87,087.90 89,064.95 79,424.91",
+   "expected": "44666550000.00",
+   "unit": "INR",
+   "printed": "44,666.55",
+   "period": "6M-2025-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Revenue from operations 54,964.62 44,666.55 87,087.90 89,064.95 79,424.91",
+   "expected": "87087900000.00",
+   "unit": "INR",
+   "printed": "87,087.90",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Revenue from operations 54,964.62 44,666.55 87,087.90 89,064.95 79,424.91",
+   "expected": "89064950000.00",
+   "unit": "INR",
+   "printed": "89,064.95",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Revenue from operations 54,964.62 44,666.55 87,087.90 89,064.95 79,424.91",
+   "expected": "79424910000.00",
+   "unit": "INR",
+   "printed": "79,424.91",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@6M-2026-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Other income 469.14 609.05 1,061.70 1,116.51 800.51",
+   "expected": "469140000.00",
+   "unit": "INR",
+   "printed": "469.14",
+   "period": "6M-2026-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@6M-2025-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Other income 469.14 609.05 1,061.70 1,116.51 800.51",
+   "expected": "609050000.00",
+   "unit": "INR",
+   "printed": "609.05",
+   "period": "6M-2025-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Other income 469.14 609.05 1,061.70 1,116.51 800.51",
+   "expected": "1061700000.00",
+   "unit": "INR",
+   "printed": "1,061.70",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Other income 469.14 609.05 1,061.70 1,116.51 800.51",
+   "expected": "1116510000.00",
+   "unit": "INR",
+   "printed": "1,116.51",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Other income 469.14 609.05 1,061.70 1,116.51 800.51",
+   "expected": "800510000.00",
+   "unit": "INR",
+   "printed": "800.51",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@6M-2026-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Total income (I) 55,433.76 45,275.60 88,149.60 90,181.46 80,225.42",
+   "expected": "55433760000.00",
+   "unit": "INR",
+   "printed": "55,433.76",
+   "period": "6M-2026-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@6M-2025-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Total income (I) 55,433.76 45,275.60 88,149.60 90,181.46 80,225.42",
+   "expected": "45275600000.00",
+   "unit": "INR",
+   "printed": "45,275.60",
+   "period": "6M-2025-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Total income (I) 55,433.76 45,275.60 88,149.60 90,181.46 80,225.42",
+   "expected": "88149600000.00",
+   "unit": "INR",
+   "printed": "88,149.60",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Total income (I) 55,433.76 45,275.60 88,149.60 90,181.46 80,225.42",
+   "expected": "90181460000.00",
+   "unit": "INR",
+   "printed": "90,181.46",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Total income (I) 55,433.76 45,275.60 88,149.60 90,181.46 80,225.42",
+   "expected": "80225420000.00",
+   "unit": "INR",
+   "printed": "80,225.42",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@6M-2026-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Total expenses (II) 51,338.07 41,270.25 80,908.05 84,262.28 76,108.99",
+   "expected": "51338070000.00",
+   "unit": "INR",
+   "printed": "51,338.07",
+   "period": "6M-2026-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@6M-2025-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Total expenses (II) 51,338.07 41,270.25 80,908.05 84,262.28 76,108.99",
+   "expected": "41270250000.00",
+   "unit": "INR",
+   "printed": "41,270.25",
+   "period": "6M-2025-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Total expenses (II) 51,338.07 41,270.25 80,908.05 84,262.28 76,108.99",
+   "expected": "80908050000.00",
+   "unit": "INR",
+   "printed": "80,908.05",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Total expenses (II) 51,338.07 41,270.25 80,908.05 84,262.28 76,108.99",
+   "expected": "84262280000.00",
+   "unit": "INR",
+   "printed": "84,262.28",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Total expenses (II) 51,338.07 41,270.25 80,908.05 84,262.28 76,108.99",
+   "expected": "76108990000.00",
+   "unit": "INR",
+   "printed": "76,108.99",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@6M-2026-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Finance costs 21.92 61.53 98.66 156.61 134.68",
+   "expected": "21920000.00",
+   "unit": "INR",
+   "printed": "21.92",
+   "period": "6M-2026-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@6M-2025-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Finance costs 21.92 61.53 98.66 156.61 134.68",
+   "expected": "61530000.00",
+   "unit": "INR",
+   "printed": "61.53",
+   "period": "6M-2025-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Finance costs 21.92 61.53 98.66 156.61 134.68",
+   "expected": "98660000.00",
+   "unit": "INR",
+   "printed": "98.66",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Finance costs 21.92 61.53 98.66 156.61 134.68",
+   "expected": "156610000.00",
+   "unit": "INR",
+   "printed": "156.61",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Finance costs 21.92 61.53 98.66 156.61 134.68",
+   "expected": "134680000.00",
+   "unit": "INR",
+   "printed": "134.68",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@6M-2026-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Depreciation and amortization expense 448.40 393.38 777.04 735.16 751.79",
+   "expected": "448400000.00",
+   "unit": "INR",
+   "printed": "448.40",
+   "period": "6M-2026-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@6M-2025-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Depreciation and amortization expense 448.40 393.38 777.04 735.16 751.79",
+   "expected": "393380000.00",
+   "unit": "INR",
+   "printed": "393.38",
+   "period": "6M-2025-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Depreciation and amortization expense 448.40 393.38 777.04 735.16 751.79",
+   "expected": "777040000.00",
+   "unit": "INR",
+   "printed": "777.04",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Depreciation and amortization expense 448.40 393.38 777.04 735.16 751.79",
+   "expected": "735160000.00",
+   "unit": "INR",
+   "printed": "735.16",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Depreciation and amortization expense 448.40 393.38 777.04 735.16 751.79",
+   "expected": "751790000.00",
+   "unit": "INR",
+   "printed": "751.79",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pbt@6M-2026-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Restated profit before tax (V - VI = VII) 4,106.23 4,011.68 7,174.18 5,933.69 4,132.43",
+   "expected": "4106230000.00",
+   "unit": "INR",
+   "printed": "4,106.23",
+   "period": "6M-2026-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pbt@6M-2025-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Restated profit before tax (V - VI = VII) 4,106.23 4,011.68 7,174.18 5,933.69 4,132.43",
+   "expected": "4011680000.00",
+   "unit": "INR",
+   "printed": "4,011.68",
+   "period": "6M-2025-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Restated profit before tax (V - VI = VII) 4,106.23 4,011.68 7,174.18 5,933.69 4,132.43",
+   "expected": "7174180000.00",
+   "unit": "INR",
+   "printed": "7,174.18",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Restated profit before tax (V - VI = VII) 4,106.23 4,011.68 7,174.18 5,933.69 4,132.43",
+   "expected": "5933690000.00",
+   "unit": "INR",
+   "printed": "5,933.69",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Restated profit before tax (V - VI = VII) 4,106.23 4,011.68 7,174.18 5,933.69 4,132.43",
+   "expected": "4132430000.00",
+   "unit": "INR",
+   "printed": "4,132.43",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pat@6M-2026-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Restated profit for the period/year (VII + VIII = IX) 3,063.87 2,907.58 5,345.07 4,379.43 3,210.25",
+   "expected": "3063870000.00",
+   "unit": "INR",
+   "printed": "3,063.87",
+   "period": "6M-2026-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pat@6M-2025-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Restated profit for the period/year (VII + VIII = IX) 3,063.87 2,907.58 5,345.07 4,379.43 3,210.25",
+   "expected": "2907580000.00",
+   "unit": "INR",
+   "printed": "2,907.58",
+   "period": "6M-2025-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Restated profit for the period/year (VII + VIII = IX) 3,063.87 2,907.58 5,345.07 4,379.43 3,210.25",
+   "expected": "5345070000.00",
+   "unit": "INR",
+   "printed": "5,345.07",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Restated profit for the period/year (VII + VIII = IX) 3,063.87 2,907.58 5,345.07 4,379.43 3,210.25",
+   "expected": "4379430000.00",
+   "unit": "INR",
+   "printed": "4,379.43",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 93,
+   "quote": "Restated profit for the period/year (VII + VIII = IX) 3,063.87 2,907.58 5,345.07 4,379.43 3,210.25",
+   "expected": "3210250000.00",
+   "unit": "INR",
+   "printed": "3,210.25",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 127,
+   "quote": "March 31, 2026 9.28 6.75 3",
+   "expected": "9.28",
+   "unit": "INR/share",
+   "printed": "9.28",
+   "period": "FY2026",
+   "note": "the summary P&L (p93) prints no EPS; values from the Basis for Offer Price EPS table (p127), adjusted for the ₹10→₹1 split"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 127,
+   "quote": "March 31, 2025 7.60 5.44 2",
+   "expected": "7.60",
+   "unit": "INR/share",
+   "printed": "7.60",
+   "period": "FY2025",
+   "note": "the summary P&L (p93) prints no EPS; values from the Basis for Offer Price EPS table (p127), adjusted for the ₹10→₹1 split"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 127,
+   "quote": "March 31, 2024 5.57 3.91 1",
+   "expected": "5.57",
+   "unit": "INR/share",
+   "printed": "5.57",
+   "period": "FY2024",
+   "note": "the summary P&L (p93) prints no EPS; values from the Basis for Offer Price EPS table (p127), adjusted for the ₹10→₹1 split"
+  },
+  {
+   "field_id": "eps_basic@6M-2026-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 127,
+   "quote": "For the six month period ended September 30, 2026* 5.32 5.32",
+   "expected": "5.32",
+   "unit": "INR/share",
+   "printed": "5.32",
+   "period": "6M-2026-09-30",
+   "note": "the summary P&L (p93) prints no EPS; values from the Basis for Offer Price EPS table (p127), adjusted for the ₹10→₹1 split; not annualised"
+  },
+  {
+   "field_id": "eps_basic@6M-2025-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 127,
+   "quote": "For the six month period ended September 30, 2025* 5.05 3.54",
+   "expected": "5.05",
+   "unit": "INR/share",
+   "printed": "5.05",
+   "period": "6M-2025-09-30",
+   "note": "the summary P&L (p93) prints no EPS; values from the Basis for Offer Price EPS table (p127), adjusted for the ₹10→₹1 split; not annualised"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 127,
+   "quote": "March 31, 2026 9.28 6.75 3",
+   "expected": "6.75",
+   "unit": "INR/share",
+   "printed": "6.75",
+   "period": "FY2026",
+   "note": "the summary P&L (p93) prints no EPS; values from the Basis for Offer Price EPS table (p127), adjusted for the ₹10→₹1 split; diluted is the second column"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 127,
+   "quote": "March 31, 2025 7.60 5.44 2",
+   "expected": "5.44",
+   "unit": "INR/share",
+   "printed": "5.44",
+   "period": "FY2025",
+   "note": "the summary P&L (p93) prints no EPS; values from the Basis for Offer Price EPS table (p127), adjusted for the ₹10→₹1 split; diluted is the second column"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 127,
+   "quote": "March 31, 2024 5.57 3.91 1",
+   "expected": "3.91",
+   "unit": "INR/share",
+   "printed": "3.91",
+   "period": "FY2024",
+   "note": "the summary P&L (p93) prints no EPS; values from the Basis for Offer Price EPS table (p127), adjusted for the ₹10→₹1 split; diluted is the second column"
+  },
+  {
+   "field_id": "eps_diluted@6M-2026-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 127,
+   "quote": "For the six month period ended September 30, 2026* 5.32 5.32",
+   "expected": "5.32",
+   "unit": "INR/share",
+   "printed": "5.32",
+   "period": "6M-2026-09-30",
+   "note": "the summary P&L (p93) prints no EPS; values from the Basis for Offer Price EPS table (p127), adjusted for the ₹10→₹1 split; not annualised"
+  },
+  {
+   "field_id": "eps_diluted@6M-2025-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 127,
+   "quote": "For the six month period ended September 30, 2025* 5.05 3.54",
+   "expected": "3.54",
+   "unit": "INR/share",
+   "printed": "3.54",
+   "period": "6M-2025-09-30",
+   "note": "the summary P&L (p93) prints no EPS; values from the Basis for Offer Price EPS table (p127), adjusted for the ₹10→₹1 split; diluted is the second column; not annualised"
+  },
+  {
+   "field_id": "total_equity@AT-2026-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "Total equity 25,043.43 23,219.33 22,258.19 22,741.70 18,361.09",
+   "expected": "25043430000.00",
+   "unit": "INR",
+   "printed": "25,043.43",
+   "period": "AT-2026-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_equity@AT-2025-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "Total equity 25,043.43 23,219.33 22,258.19 22,741.70 18,361.09",
+   "expected": "23219330000.00",
+   "unit": "INR",
+   "printed": "23,219.33",
+   "period": "AT-2025-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "Total equity 25,043.43 23,219.33 22,258.19 22,741.70 18,361.09",
+   "expected": "22258190000.00",
+   "unit": "INR",
+   "printed": "22,258.19",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "Total equity 25,043.43 23,219.33 22,258.19 22,741.70 18,361.09",
+   "expected": "22741700000.00",
+   "unit": "INR",
+   "printed": "22,741.70",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "Total equity 25,043.43 23,219.33 22,258.19 22,741.70 18,361.09",
+   "expected": "18361090000.00",
+   "unit": "INR",
+   "printed": "18,361.09",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@AT-2026-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "ii. Cash and cash equivalents 103.89 102.31 1,011.16 706.32 1,523.63",
+   "expected": "103890000.00",
+   "unit": "INR",
+   "printed": "103.89",
+   "period": "AT-2026-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@AT-2025-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "ii. Cash and cash equivalents 103.89 102.31 1,011.16 706.32 1,523.63",
+   "expected": "102310000.00",
+   "unit": "INR",
+   "printed": "102.31",
+   "period": "AT-2025-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "ii. Cash and cash equivalents 103.89 102.31 1,011.16 706.32 1,523.63",
+   "expected": "1011160000.00",
+   "unit": "INR",
+   "printed": "1,011.16",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "ii. Cash and cash equivalents 103.89 102.31 1,011.16 706.32 1,523.63",
+   "expected": "706320000.00",
+   "unit": "INR",
+   "printed": "706.32",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "ii. Cash and cash equivalents 103.89 102.31 1,011.16 706.32 1,523.63",
+   "expected": "1523630000.00",
+   "unit": "INR",
+   "printed": "1,523.63",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@AT-2026-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "Total assets 36,036.42 36,638.92 33,505.52 32,324.91 26,420.12",
+   "expected": "36036420000.00",
+   "unit": "INR",
+   "printed": "36,036.42",
+   "period": "AT-2026-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@AT-2025-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "Total assets 36,036.42 36,638.92 33,505.52 32,324.91 26,420.12",
+   "expected": "36638920000.00",
+   "unit": "INR",
+   "printed": "36,638.92",
+   "period": "AT-2025-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "Total assets 36,036.42 36,638.92 33,505.52 32,324.91 26,420.12",
+   "expected": "33505520000.00",
+   "unit": "INR",
+   "printed": "33,505.52",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "Total assets 36,036.42 36,638.92 33,505.52 32,324.91 26,420.12",
+   "expected": "32324910000.00",
+   "unit": "INR",
+   "printed": "32,324.91",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "Total assets 36,036.42 36,638.92 33,505.52 32,324.91 26,420.12",
+   "expected": "26420120000.00",
+   "unit": "INR",
+   "printed": "26,420.12",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@AT-2026-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "Inventories 4,178.93 4,726.90 5,382.34 4,630.63 4,683.86",
+   "expected": "4178930000.00",
+   "unit": "INR",
+   "printed": "4,178.93",
+   "period": "AT-2026-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@AT-2025-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "Inventories 4,178.93 4,726.90 5,382.34 4,630.63 4,683.86",
+   "expected": "4726900000.00",
+   "unit": "INR",
+   "printed": "4,726.90",
+   "period": "AT-2025-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "Inventories 4,178.93 4,726.90 5,382.34 4,630.63 4,683.86",
+   "expected": "5382340000.00",
+   "unit": "INR",
+   "printed": "5,382.34",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "Inventories 4,178.93 4,726.90 5,382.34 4,630.63 4,683.86",
+   "expected": "4630630000.00",
+   "unit": "INR",
+   "printed": "4,630.63",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "Inventories 4,178.93 4,726.90 5,382.34 4,630.63 4,683.86",
+   "expected": "4683860000.00",
+   "unit": "INR",
+   "printed": "4,683.86",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "i. Trade receivables 4,490.74 4,358.74 6,232.09 4,825.98 4,253.02",
+   "expected": "4490740000.00",
+   "unit": "INR",
+   "printed": "4,490.74",
+   "period": "AT-2026-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@AT-2025-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "i. Trade receivables 4,490.74 4,358.74 6,232.09 4,825.98 4,253.02",
+   "expected": "4358740000.00",
+   "unit": "INR",
+   "printed": "4,358.74",
+   "period": "AT-2025-09-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "i. Trade receivables 4,490.74 4,358.74 6,232.09 4,825.98 4,253.02",
+   "expected": "6232090000.00",
+   "unit": "INR",
+   "printed": "6,232.09",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "i. Trade receivables 4,490.74 4,358.74 6,232.09 4,825.98 4,253.02",
+   "expected": "4825980000.00",
+   "unit": "INR",
+   "printed": "4,825.98",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "i. Trade receivables 4,490.74 4,358.74 6,232.09 4,825.98 4,253.02",
+   "expected": "4253020000.00",
+   "unit": "INR",
+   "printed": "4,253.02",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@AT-2025-09-30",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "i. Borrowings - 336.10 9.60 333.65 245.11",
+   "expected": "336100000.00",
+   "unit": "INR",
+   "printed": "336.10",
+   "period": "AT-2025-09-30",
+   "note": "(₹ in million): value × 10^6; current borrowings; Sep-2026 printed '-' (nil)"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "i. Borrowings - 336.10 9.60 333.65 245.11",
+   "expected": "9600000.00",
+   "unit": "INR",
+   "printed": "9.60",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6; current borrowings; Sep-2026 printed '-' (nil)"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "i. Borrowings - 336.10 9.60 333.65 245.11",
+   "expected": "333650000.00",
+   "unit": "INR",
+   "printed": "333.65",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6; current borrowings; Sep-2026 printed '-' (nil)"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "carlsberg_india_RHP.pdf",
+   "page": 91,
+   "quote": "i. Borrowings - 336.10 9.60 333.65 245.11",
+   "expected": "245110000.00",
+   "unit": "INR",
+   "printed": "245.11",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6; current borrowings; Sep-2026 printed '-' (nil)"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-09-30",
+   "type": "number",
+   "page": 91,
+   "quote": "i. Borrowings - 336.10 9.60 333.65 245.11",
+   "printed": "-",
+   "unit": "INR",
+   "period": "AT-2026-09-30",
+   "note": "printed '-' (nil) at September 30, 2026",
+   "doc": "carlsberg_india_RHP.pdf",
+   "expected": "0"
+  },
+  {
+   "field_id": "lt_borrowings",
+   "type": "absent",
+   "note": "The summary balance sheet (p91) has no non-current borrowings line; non-current financial liabilities are lease and other financial liabilities only."
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "type": "number",
+   "page": 128,
+   "quote": "As on March 31, 2026 37.31",
+   "printed": "37.31",
+   "unit": "INR/share",
+   "period": "FY2026",
+   "doc": "carlsberg_india_RHP.pdf",
+   "expected": "37.31"
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "type": "number",
+   "page": 127,
+   "quote": "March 31, 2026 24.87 3",
+   "printed": "24.87",
+   "unit": "%",
+   "period": "FY2026",
+   "doc": "carlsberg_india_RHP.pdf",
+   "expected": "24.87"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "page": 127,
+   "quote": "March 31, 2025 19.37 2",
+   "printed": "19.37",
+   "unit": "%",
+   "period": "FY2025",
+   "doc": "carlsberg_india_RHP.pdf",
+   "expected": "19.37"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "number",
+   "page": 127,
+   "quote": "March 31, 2024 17.61 1",
+   "printed": "17.61",
+   "unit": "%",
+   "period": "FY2024",
+   "doc": "carlsberg_india_RHP.pdf",
+   "expected": "17.61"
+  }
+ ]
+}

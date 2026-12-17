@@ -1,0 +1,13 @@
+[
+  {
+    "file": "anjali_labtech_RHP.pdf",
+    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797332001156.PDF",
+    "kind": "rhp",
+    "source_owner": "SEBI (issuer filing)",
+    "content_type": "application/pdf",
+    "bytes": 10157099,
+    "sha256": "ee68244d3cdd5cfe108c904c1ad2211e312da9c1148de00a4ff35f28697a58ac",
+    "retrieved_at": "2026-12-16",
+    "note": "held-out v4 (LOCKED), chosen by the procedure in data/splits.json"
+  }
+]

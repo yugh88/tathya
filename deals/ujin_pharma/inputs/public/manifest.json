@@ -1,0 +1,13 @@
+[
+  {
+    "file": "ujin_pharma_RHP.pdf",
+    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797245465831.pdf",
+    "kind": "rhp",
+    "source_owner": "SEBI (issuer filing)",
+    "content_type": "application/pdf",
+    "bytes": 9552753,
+    "sha256": "1f2483de42c04b7ad30569ba995e2e981a89b7d9db0fbf1c98c62a6032e43358",
+    "retrieved_at": "2026-12-16",
+    "note": "held-out v4 (LOCKED), chosen by the procedure in data/splits.json"
+  }
+]

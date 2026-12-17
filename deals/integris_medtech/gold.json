@@ -1,0 +1,1405 @@
+{
+ "case": "integris_medtech_RHP.pdf (mainboard)",
+ "labelled_by": "Claude Code, transcribed from the RHP pages only (no extractor or model output was run or seen on this RHP)",
+ "reviewed_by": "pending: human verification by the team",
+ "labelled_on": "2026-12-16",
+ "status": "held-out v4 gold: labelled and frozen before any engine or model run on this RHP",
+ "split": "heldout_v4",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending",
+ "rhp_sha256": "ced6a44acfbfe465eca3158b91635b6a6b695da2b0cde1e49d9f8473ccecd379",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "page": 1,
+   "quote": "100% Book Built Offer INTEGRIS MEDTECH LIMITED (FORMERLY KNOWN AS INTEGRIS HEALTH PRIVATE LIMITED)",
+   "expected_contains": [
+    "INTEGRIS MEDTECH LIMITED"
+   ],
+   "doc": "integris_medtech_RHP.pdf"
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "page": 1,
+   "quote": "Corporate Identity Number: U85110DL2008PLC177230",
+   "expected_contains": [
+    "U85110DL2008PLC177230"
+   ],
+   "doc": "integris_medtech_RHP.pdf"
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "page": 1,
+   "quote": "THE PROMOTERS OF OUR COMPANY: EVERCURE HOLDINGS PTE. LTD., MEDICORE HOLDINGS PTE. LTD., GURMIT SINGH CHUGH AND PUNITA SHARMA",
+   "expected_contains": [
+    "EVERCURE HOLDINGS",
+    "MEDICORE HOLDINGS",
+    "GURMIT SINGH CHUGH",
+    "PUNITA SHARMA"
+   ],
+   "doc": "integris_medtech_RHP.pdf"
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "page": 1,
+   "quote": "100% Book Built Offer",
+   "expected_contains": [
+    "Book Built"
+   ],
+   "doc": "integris_medtech_RHP.pdf"
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "page": 1,
+   "quote": "The face value of Equity Shares is ₹1 each.",
+   "printed": "1",
+   "unit": "INR/share",
+   "doc": "integris_medtech_RHP.pdf",
+   "expected": "1"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "absent",
+   "note": "Fresh issue stated only as an amount (up to ₹6,000.00 million, p1); share count [●]."
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "page": 1,
+   "quote": "Up to 10,837,266 Equity Shares of face value ₹1 each aggregating up to ₹[●] million Up to [●]",
+   "printed": "10,837,266",
+   "unit": "shares",
+   "doc": "integris_medtech_RHP.pdf",
+   "expected": "10837266"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "number",
+   "page": 1,
+   "quote": "Evercure Holdings Pte. Ltd. Promoter Selling Shareholder Up to 10,837,266 Equity Shares",
+   "printed": "10,837,266",
+   "unit": "shares",
+   "doc": "integris_medtech_RHP.pdf",
+   "expected": "10837266"
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "page": 2,
+   "quote": "ICICI SECURITIES LIMITED Tanya Tiwari/ Ramesh Vaswana",
+   "expected_contains": [
+    "ICICI SECURITIES",
+    "AXIS CAPITAL",
+    "CITIGROUP GLOBAL MARKETS",
+    "IIFL CAPITAL SERVICES"
+   ],
+   "note": "four BRLMs on p2",
+   "doc": "integris_medtech_RHP.pdf"
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "page": 2,
+   "quote": "KFin Technologies Limited Williams R",
+   "expected_contains": [
+    "KFin Technologies"
+   ],
+   "doc": "integris_medtech_RHP.pdf"
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "page": 2,
+   "quote": "BID/OFFER OPENS ON Friday, December 4, 2026",
+   "expected_contains": [
+    "December 4, 2026"
+   ],
+   "doc": "integris_medtech_RHP.pdf"
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "page": 2,
+   "quote": "BID/OFFER CLOSES ON^ Tuesday, December 8, 2026",
+   "expected_contains": [
+    "December 8, 2026"
+   ],
+   "doc": "integris_medtech_RHP.pdf"
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "text",
+   "page": 2,
+   "quote": "ANCHOR INVESTOR BID/OFFER PERIOD Thursday, December 3, 2026",
+   "expected_contains": [
+    "December 3, 2026"
+   ],
+   "doc": "integris_medtech_RHP.pdf"
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "page": 628,
+   "quote": "Not less than 75% of the Offer shall be available for allocation to QIBs",
+   "printed": "75",
+   "unit": "%",
+   "note": "Regulation 6(2) offer; Offer Structure (p628): QIB not less than 75%, NIB not more than 15%, RIB not more than 10%",
+   "doc": "integris_medtech_RHP.pdf",
+   "expected": "75"
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "page": 628,
+   "quote": "Not more than 15% of the Offer, or the Offer less allocation to QIB Bidders and RIBs",
+   "printed": "15",
+   "unit": "%",
+   "note": "Regulation 6(2) offer; Offer Structure (p628): QIB not less than 75%, NIB not more than 15%, RIB not more than 10%",
+   "doc": "integris_medtech_RHP.pdf",
+   "expected": "15"
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "page": 628,
+   "quote": "Not more than 10% of the Offer or the Offer less allocation to QIBs and NIBs",
+   "printed": "10",
+   "unit": "%",
+   "note": "Regulation 6(2) offer; Offer Structure (p628): QIB not less than 75%, NIB not more than 15%, RIB not more than 10%",
+   "doc": "integris_medtech_RHP.pdf",
+   "expected": "10"
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "page": 113,
+   "quote": "B. ISSUED, SUBSCRIBED AND PAID-UP SHARE CAPITAL (BEFORE THE OFFER) 108,338,049 Equity Shares",
+   "printed": "108,338,049",
+   "unit": "shares",
+   "doc": "integris_medtech_RHP.pdf",
+   "expected": "108338049"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "absent",
+   "note": "[●] Equity Shares after the Offer (p113, D)"
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "page": 131,
+   "quote": "Total (A) Promoter and Promoter Group 4 91,050,774",
+   "printed": "91,050,774",
+   "unit": "shares",
+   "doc": "integris_medtech_RHP.pdf",
+   "expected": "91050774"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "page": 172,
+   "quote": "Average 43.81",
+   "printed": "43.81",
+   "unit": "x",
+   "note": "the RHP says it perceives no comparable listed peer but discloses Poly Medicure and Laxmi Dental",
+   "doc": "integris_medtech_RHP.pdf",
+   "expected": "43.81"
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "number",
+   "page": 172,
+   "quote": "Lowest 36.06",
+   "printed": "36.06",
+   "unit": "x",
+   "doc": "integris_medtech_RHP.pdf",
+   "expected": "36.06"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "page": 140,
+   "quote": "1. Repayment/ prepayment, in full or in part, of certain outstanding borrowings",
+   "expected_contains": [
+    "Repayment/ prepayment",
+    "General corporate purposes"
+   ],
+   "note": "'2. General corporate purposes.' follows on the same page",
+   "doc": "integris_medtech_RHP.pdf"
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "page": 140,
+   "quote": "Our Company proposes to utilize the Net Proceeds from the Fresh Issue",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "fresh issue plus OFS; the company receives the fresh-issue proceeds only",
+   "doc": "integris_medtech_RHP.pdf"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "page": 26,
+   "quote": "1. We incurred a restated loss in Fiscal 2024.",
+   "expected_contains": [
+    "restated loss"
+   ],
+   "doc": "integris_medtech_RHP.pdf"
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "page": 28,
+   "quote": "2. We generated 72.69%, 66.12%, 71.44%, 64.91%, and 60.40% of our revenue from operations",
+   "expected_contains": [
+    "outside India"
+   ],
+   "quote_note": "'... respectively from jurisdictions outside India' continues the sentence",
+   "doc": "integris_medtech_RHP.pdf"
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "page": 29,
+   "quote": "3. Some of our Material Approvals have expired.",
+   "expected_contains": [
+    "Material Approvals"
+   ],
+   "doc": "integris_medtech_RHP.pdf"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor allocation is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor allocation is not in an RHP"
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "page": 2,
+   "quote": "proposed to be listed on the Stock Exchanges being BSE Limited (\"BSE\") and National Stock Exchange of India Limited",
+   "expected_contains": [
+    "BSE",
+    "National Stock Exchange"
+   ],
+   "doc": "integris_medtech_RHP.pdf"
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "page": 290,
+   "quote": "We are a diversified India-based global medical products and laboratory solutions company.",
+   "expected_contains": [
+    "medical products"
+   ],
+   "doc": "integris_medtech_RHP.pdf"
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "page": 251,
+   "quote": "The interventional coronary devices market in India was valued at USD 530 million in 2025",
+   "expected_contains": [
+    "interventional coronary devices market",
+    "530 million"
+   ],
+   "doc": "integris_medtech_RHP.pdf"
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "absent",
+   "note": "p68: 'neither our Company nor any of our Subsidiaries other than CPC Diagnostics ... has obtained a credit rating'; the Company itself is unrated (the [ICRA]BBB+ belongs to a step-down subsidiary)."
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Revenue from operations 7,342.31 4,852.54 25,786.00 19,024.66 15,533.82",
+   "expected": "7342310000.00",
+   "unit": "INR",
+   "printed": "7,342.31",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@3M-2025-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Revenue from operations 7,342.31 4,852.54 25,786.00 19,024.66 15,533.82",
+   "expected": "4852540000.00",
+   "unit": "INR",
+   "printed": "4,852.54",
+   "period": "3M-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Revenue from operations 7,342.31 4,852.54 25,786.00 19,024.66 15,533.82",
+   "expected": "25786000000.00",
+   "unit": "INR",
+   "printed": "25,786.00",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Revenue from operations 7,342.31 4,852.54 25,786.00 19,024.66 15,533.82",
+   "expected": "19024660000.00",
+   "unit": "INR",
+   "printed": "19,024.66",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Revenue from operations 7,342.31 4,852.54 25,786.00 19,024.66 15,533.82",
+   "expected": "15533820000.00",
+   "unit": "INR",
+   "printed": "15,533.82",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Other income 97.99 236.73 781.62 571.18 288.76",
+   "expected": "97990000.00",
+   "unit": "INR",
+   "printed": "97.99",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@3M-2025-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Other income 97.99 236.73 781.62 571.18 288.76",
+   "expected": "236730000.00",
+   "unit": "INR",
+   "printed": "236.73",
+   "period": "3M-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Other income 97.99 236.73 781.62 571.18 288.76",
+   "expected": "781620000.00",
+   "unit": "INR",
+   "printed": "781.62",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Other income 97.99 236.73 781.62 571.18 288.76",
+   "expected": "571180000.00",
+   "unit": "INR",
+   "printed": "571.18",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Other income 97.99 236.73 781.62 571.18 288.76",
+   "expected": "288760000.00",
+   "unit": "INR",
+   "printed": "288.76",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Total income 7,440.30 5,089.27 26,567.62 19,595.84 15,822.58",
+   "expected": "7440300000.00",
+   "unit": "INR",
+   "printed": "7,440.30",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@3M-2025-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Total income 7,440.30 5,089.27 26,567.62 19,595.84 15,822.58",
+   "expected": "5089270000.00",
+   "unit": "INR",
+   "printed": "5,089.27",
+   "period": "3M-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Total income 7,440.30 5,089.27 26,567.62 19,595.84 15,822.58",
+   "expected": "26567620000.00",
+   "unit": "INR",
+   "printed": "26,567.62",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Total income 7,440.30 5,089.27 26,567.62 19,595.84 15,822.58",
+   "expected": "19595840000.00",
+   "unit": "INR",
+   "printed": "19,595.84",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Total income 7,440.30 5,089.27 26,567.62 19,595.84 15,822.58",
+   "expected": "15822580000.00",
+   "unit": "INR",
+   "printed": "15,822.58",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Total expenses 6,819.11 4,711.33 24,769.80 18,267.71 15,369.34",
+   "expected": "6819110000.00",
+   "unit": "INR",
+   "printed": "6,819.11",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@3M-2025-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Total expenses 6,819.11 4,711.33 24,769.80 18,267.71 15,369.34",
+   "expected": "4711330000.00",
+   "unit": "INR",
+   "printed": "4,711.33",
+   "period": "3M-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Total expenses 6,819.11 4,711.33 24,769.80 18,267.71 15,369.34",
+   "expected": "24769800000.00",
+   "unit": "INR",
+   "printed": "24,769.80",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Total expenses 6,819.11 4,711.33 24,769.80 18,267.71 15,369.34",
+   "expected": "18267710000.00",
+   "unit": "INR",
+   "printed": "18,267.71",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Total expenses 6,819.11 4,711.33 24,769.80 18,267.71 15,369.34",
+   "expected": "15369340000.00",
+   "unit": "INR",
+   "printed": "15,369.34",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Finance costs 150.96 159.96 614.28 686.60 633.98",
+   "expected": "150960000.00",
+   "unit": "INR",
+   "printed": "150.96",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@3M-2025-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Finance costs 150.96 159.96 614.28 686.60 633.98",
+   "expected": "159960000.00",
+   "unit": "INR",
+   "printed": "159.96",
+   "period": "3M-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Finance costs 150.96 159.96 614.28 686.60 633.98",
+   "expected": "614280000.00",
+   "unit": "INR",
+   "printed": "614.28",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Finance costs 150.96 159.96 614.28 686.60 633.98",
+   "expected": "686600000.00",
+   "unit": "INR",
+   "printed": "686.60",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Finance costs 150.96 159.96 614.28 686.60 633.98",
+   "expected": "633980000.00",
+   "unit": "INR",
+   "printed": "633.98",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Depreciation and amortisation expenses 569.25 356.25 2,004.95 1,345.46 1,039.77",
+   "expected": "569250000.00",
+   "unit": "INR",
+   "printed": "569.25",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@3M-2025-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Depreciation and amortisation expenses 569.25 356.25 2,004.95 1,345.46 1,039.77",
+   "expected": "356250000.00",
+   "unit": "INR",
+   "printed": "356.25",
+   "period": "3M-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Depreciation and amortisation expenses 569.25 356.25 2,004.95 1,345.46 1,039.77",
+   "expected": "2004950000.00",
+   "unit": "INR",
+   "printed": "2,004.95",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Depreciation and amortisation expenses 569.25 356.25 2,004.95 1,345.46 1,039.77",
+   "expected": "1345460000.00",
+   "unit": "INR",
+   "printed": "1,345.46",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Depreciation and amortisation expenses 569.25 356.25 2,004.95 1,345.46 1,039.77",
+   "expected": "1039770000.00",
+   "unit": "INR",
+   "printed": "1,039.77",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Restated profit/ (Loss) before tax 605.84 2,780.00 3,536.13 1,145.51 256.16",
+   "expected": "605840000.00",
+   "unit": "INR",
+   "printed": "605.84",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6; the exceptional-items line is printed with the opposite sign convention (gains in brackets), so PBT = 618.56 + 2,362.18 for 3M-2025"
+  },
+  {
+   "field_id": "pbt@3M-2025-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Restated profit/ (Loss) before tax 605.84 2,780.00 3,536.13 1,145.51 256.16",
+   "expected": "2780000000.00",
+   "unit": "INR",
+   "printed": "2,780.00",
+   "period": "3M-2025-06-30",
+   "note": "(₹ in million): value × 10^6; the exceptional-items line is printed with the opposite sign convention (gains in brackets), so PBT = 618.56 + 2,362.18 for 3M-2025"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Restated profit/ (Loss) before tax 605.84 2,780.00 3,536.13 1,145.51 256.16",
+   "expected": "3536130000.00",
+   "unit": "INR",
+   "printed": "3,536.13",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6; the exceptional-items line is printed with the opposite sign convention (gains in brackets), so PBT = 618.56 + 2,362.18 for 3M-2025"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Restated profit/ (Loss) before tax 605.84 2,780.00 3,536.13 1,145.51 256.16",
+   "expected": "1145510000.00",
+   "unit": "INR",
+   "printed": "1,145.51",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6; the exceptional-items line is printed with the opposite sign convention (gains in brackets), so PBT = 618.56 + 2,362.18 for 3M-2025"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Restated profit/ (Loss) before tax 605.84 2,780.00 3,536.13 1,145.51 256.16",
+   "expected": "256160000.00",
+   "unit": "INR",
+   "printed": "256.16",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6; the exceptional-items line is printed with the opposite sign convention (gains in brackets), so PBT = 618.56 + 2,362.18 for 3M-2025"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Restated profit/(loss) for the period/year 438.98 2,675.67 2,916.48 706.84 (48.84)",
+   "expected": "438980000.00",
+   "unit": "INR",
+   "printed": "438.98",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in million): value × 10^6; total including non-controlling interest; FY2024 a loss"
+  },
+  {
+   "field_id": "pat@3M-2025-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Restated profit/(loss) for the period/year 438.98 2,675.67 2,916.48 706.84 (48.84)",
+   "expected": "2675670000.00",
+   "unit": "INR",
+   "printed": "2,675.67",
+   "period": "3M-2025-06-30",
+   "note": "(₹ in million): value × 10^6; total including non-controlling interest; FY2024 a loss"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Restated profit/(loss) for the period/year 438.98 2,675.67 2,916.48 706.84 (48.84)",
+   "expected": "2916480000.00",
+   "unit": "INR",
+   "printed": "2,916.48",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6; total including non-controlling interest; FY2024 a loss"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Restated profit/(loss) for the period/year 438.98 2,675.67 2,916.48 706.84 (48.84)",
+   "expected": "706840000.00",
+   "unit": "INR",
+   "printed": "706.84",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6; total including non-controlling interest; FY2024 a loss"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 92,
+   "quote": "Restated profit/(loss) for the period/year 438.98 2,675.67 2,916.48 706.84 (48.84)",
+   "expected": "-48840000.00",
+   "unit": "INR",
+   "printed": "(48.84)",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6; total including non-controlling interest; FY2024 a loss"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 93,
+   "quote": "Basic (₹) 3.82 28.00 27.16 5.82 (1.38) Diluted (₹) 3.81 27.61 27.03 5.73 (1.38)",
+   "expected": "3.82",
+   "unit": "INR/share",
+   "printed": "3.82",
+   "period": "3M-2026-06-30",
+   "note": "matches Basis for Offer Price (p172); quarters not annualised"
+  },
+  {
+   "field_id": "eps_basic@3M-2025-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 93,
+   "quote": "Basic (₹) 3.82 28.00 27.16 5.82 (1.38) Diluted (₹) 3.81 27.61 27.03 5.73 (1.38)",
+   "expected": "28.00",
+   "unit": "INR/share",
+   "printed": "28.00",
+   "period": "3M-2025-06-30",
+   "note": "matches Basis for Offer Price (p172); quarters not annualised"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 93,
+   "quote": "Basic (₹) 3.82 28.00 27.16 5.82 (1.38) Diluted (₹) 3.81 27.61 27.03 5.73 (1.38)",
+   "expected": "27.16",
+   "unit": "INR/share",
+   "printed": "27.16",
+   "period": "FY2026",
+   "note": "matches Basis for Offer Price (p172); quarters not annualised"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 93,
+   "quote": "Basic (₹) 3.82 28.00 27.16 5.82 (1.38) Diluted (₹) 3.81 27.61 27.03 5.73 (1.38)",
+   "expected": "5.82",
+   "unit": "INR/share",
+   "printed": "5.82",
+   "period": "FY2025",
+   "note": "matches Basis for Offer Price (p172); quarters not annualised"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 93,
+   "quote": "Basic (₹) 3.82 28.00 27.16 5.82 (1.38) Diluted (₹) 3.81 27.61 27.03 5.73 (1.38)",
+   "expected": "-1.38",
+   "unit": "INR/share",
+   "printed": "(1.38)",
+   "period": "FY2024",
+   "note": "matches Basis for Offer Price (p172); quarters not annualised"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 93,
+   "quote": "Diluted (₹) 3.81 27.61 27.03 5.73 (1.38)",
+   "expected": "3.81",
+   "unit": "INR/share",
+   "printed": "3.81",
+   "period": "3M-2026-06-30",
+   "note": "matches p172"
+  },
+  {
+   "field_id": "eps_diluted@3M-2025-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 93,
+   "quote": "Diluted (₹) 3.81 27.61 27.03 5.73 (1.38)",
+   "expected": "27.61",
+   "unit": "INR/share",
+   "printed": "27.61",
+   "period": "3M-2025-06-30",
+   "note": "matches p172"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 93,
+   "quote": "Diluted (₹) 3.81 27.61 27.03 5.73 (1.38)",
+   "expected": "27.03",
+   "unit": "INR/share",
+   "printed": "27.03",
+   "period": "FY2026",
+   "note": "matches p172"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 93,
+   "quote": "Diluted (₹) 3.81 27.61 27.03 5.73 (1.38)",
+   "expected": "5.73",
+   "unit": "INR/share",
+   "printed": "5.73",
+   "period": "FY2025",
+   "note": "matches p172"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 93,
+   "quote": "Diluted (₹) 3.81 27.61 27.03 5.73 (1.38)",
+   "expected": "-1.38",
+   "unit": "INR/share",
+   "printed": "(1.38)",
+   "period": "FY2024",
+   "note": "matches p172"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Total Equity 23,405.34 23,997.79 23,084.58 13,213.24 15,721.38",
+   "expected": "23405340000.00",
+   "unit": "INR",
+   "printed": "23,405.34",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6; including non-controlling interest"
+  },
+  {
+   "field_id": "total_equity@AT-2025-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Total Equity 23,405.34 23,997.79 23,084.58 13,213.24 15,721.38",
+   "expected": "23997790000.00",
+   "unit": "INR",
+   "printed": "23,997.79",
+   "period": "AT-2025-06-30",
+   "note": "(₹ in million): value × 10^6; including non-controlling interest"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Total Equity 23,405.34 23,997.79 23,084.58 13,213.24 15,721.38",
+   "expected": "23084580000.00",
+   "unit": "INR",
+   "printed": "23,084.58",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6; including non-controlling interest"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Total Equity 23,405.34 23,997.79 23,084.58 13,213.24 15,721.38",
+   "expected": "13213240000.00",
+   "unit": "INR",
+   "printed": "13,213.24",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6; including non-controlling interest"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Total Equity 23,405.34 23,997.79 23,084.58 13,213.24 15,721.38",
+   "expected": "15721380000.00",
+   "unit": "INR",
+   "printed": "15,721.38",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6; including non-controlling interest"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "(iii) Cash and cash equivalents 2,892.03 1,864.99 2,260.06 1,928.30 1,867.16",
+   "expected": "2892030000.00",
+   "unit": "INR",
+   "printed": "2,892.03",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@AT-2025-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "(iii) Cash and cash equivalents 2,892.03 1,864.99 2,260.06 1,928.30 1,867.16",
+   "expected": "1864990000.00",
+   "unit": "INR",
+   "printed": "1,864.99",
+   "period": "AT-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "(iii) Cash and cash equivalents 2,892.03 1,864.99 2,260.06 1,928.30 1,867.16",
+   "expected": "2260060000.00",
+   "unit": "INR",
+   "printed": "2,260.06",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "(iii) Cash and cash equivalents 2,892.03 1,864.99 2,260.06 1,928.30 1,867.16",
+   "expected": "1928300000.00",
+   "unit": "INR",
+   "printed": "1,928.30",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "(iii) Cash and cash equivalents 2,892.03 1,864.99 2,260.06 1,928.30 1,867.16",
+   "expected": "1867160000.00",
+   "unit": "INR",
+   "printed": "1,867.16",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@AT-2026-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Total assets 41,820.38 40,196.24 41,968.89 36,413.35 29,891.98",
+   "expected": "41820380000.00",
+   "unit": "INR",
+   "printed": "41,820.38",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@AT-2025-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Total assets 41,820.38 40,196.24 41,968.89 36,413.35 29,891.98",
+   "expected": "40196240000.00",
+   "unit": "INR",
+   "printed": "40,196.24",
+   "period": "AT-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Total assets 41,820.38 40,196.24 41,968.89 36,413.35 29,891.98",
+   "expected": "41968890000.00",
+   "unit": "INR",
+   "printed": "41,968.89",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Total assets 41,820.38 40,196.24 41,968.89 36,413.35 29,891.98",
+   "expected": "36413350000.00",
+   "unit": "INR",
+   "printed": "36,413.35",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Total assets 41,820.38 40,196.24 41,968.89 36,413.35 29,891.98",
+   "expected": "29891980000.00",
+   "unit": "INR",
+   "printed": "29,891.98",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@AT-2026-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Inventories 5,372.47 4,495.38 5,198.22 3,164.69 2,970.38",
+   "expected": "5372470000.00",
+   "unit": "INR",
+   "printed": "5,372.47",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@AT-2025-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Inventories 5,372.47 4,495.38 5,198.22 3,164.69 2,970.38",
+   "expected": "4495380000.00",
+   "unit": "INR",
+   "printed": "4,495.38",
+   "period": "AT-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Inventories 5,372.47 4,495.38 5,198.22 3,164.69 2,970.38",
+   "expected": "5198220000.00",
+   "unit": "INR",
+   "printed": "5,198.22",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Inventories 5,372.47 4,495.38 5,198.22 3,164.69 2,970.38",
+   "expected": "3164690000.00",
+   "unit": "INR",
+   "printed": "3,164.69",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Inventories 5,372.47 4,495.38 5,198.22 3,164.69 2,970.38",
+   "expected": "2970380000.00",
+   "unit": "INR",
+   "printed": "2,970.38",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "(ii) Trade receivables 7,240.62 6,936.46 7,386.05 5,333.63 4,897.88",
+   "expected": "7240620000.00",
+   "unit": "INR",
+   "printed": "7,240.62",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@AT-2025-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "(ii) Trade receivables 7,240.62 6,936.46 7,386.05 5,333.63 4,897.88",
+   "expected": "6936460000.00",
+   "unit": "INR",
+   "printed": "6,936.46",
+   "period": "AT-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "(ii) Trade receivables 7,240.62 6,936.46 7,386.05 5,333.63 4,897.88",
+   "expected": "7386050000.00",
+   "unit": "INR",
+   "printed": "7,386.05",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "(ii) Trade receivables 7,240.62 6,936.46 7,386.05 5,333.63 4,897.88",
+   "expected": "5333630000.00",
+   "unit": "INR",
+   "printed": "5,333.63",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "(ii) Trade receivables 7,240.62 6,936.46 7,386.05 5,333.63 4,897.88",
+   "expected": "4897880000.00",
+   "unit": "INR",
+   "printed": "4,897.88",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Non-Current liabilities Financial Liabilities (i) Borrowings 4,637.10 4,896.70 4,974.36 4,914.50 4,024.17",
+   "expected": "4637100000.00",
+   "unit": "INR",
+   "printed": "4,637.10",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2025-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Non-Current liabilities Financial Liabilities (i) Borrowings 4,637.10 4,896.70 4,974.36 4,914.50 4,024.17",
+   "expected": "4896700000.00",
+   "unit": "INR",
+   "printed": "4,896.70",
+   "period": "AT-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Non-Current liabilities Financial Liabilities (i) Borrowings 4,637.10 4,896.70 4,974.36 4,914.50 4,024.17",
+   "expected": "4974360000.00",
+   "unit": "INR",
+   "printed": "4,974.36",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Non-Current liabilities Financial Liabilities (i) Borrowings 4,637.10 4,896.70 4,974.36 4,914.50 4,024.17",
+   "expected": "4914500000.00",
+   "unit": "INR",
+   "printed": "4,914.50",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Non-Current liabilities Financial Liabilities (i) Borrowings 4,637.10 4,896.70 4,974.36 4,914.50 4,024.17",
+   "expected": "4024170000.00",
+   "unit": "INR",
+   "printed": "4,024.17",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Current liabilities Financial Liabilities (i) Borrowings 3,674.28 3,037.48 3,350.23 12,380.08 4,106.86",
+   "expected": "3674280000.00",
+   "unit": "INR",
+   "printed": "3,674.28",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@AT-2025-06-30",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Current liabilities Financial Liabilities (i) Borrowings 3,674.28 3,037.48 3,350.23 12,380.08 4,106.86",
+   "expected": "3037480000.00",
+   "unit": "INR",
+   "printed": "3,037.48",
+   "period": "AT-2025-06-30",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Current liabilities Financial Liabilities (i) Borrowings 3,674.28 3,037.48 3,350.23 12,380.08 4,106.86",
+   "expected": "3350230000.00",
+   "unit": "INR",
+   "printed": "3,350.23",
+   "period": "FY2026",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Current liabilities Financial Liabilities (i) Borrowings 3,674.28 3,037.48 3,350.23 12,380.08 4,106.86",
+   "expected": "12380080000.00",
+   "unit": "INR",
+   "printed": "12,380.08",
+   "period": "FY2025",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "integris_medtech_RHP.pdf",
+   "page": 90,
+   "quote": "Current liabilities Financial Liabilities (i) Borrowings 3,674.28 3,037.48 3,350.23 12,380.08 4,106.86",
+   "expected": "4106860000.00",
+   "unit": "INR",
+   "printed": "4,106.86",
+   "period": "FY2024",
+   "note": "(₹ in million): value × 10^6"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "type": "number",
+   "page": 173,
+   "quote": "As on March 31, 2026 363.77",
+   "printed": "363.77",
+   "unit": "INR/share",
+   "period": "FY2026",
+   "doc": "integris_medtech_RHP.pdf",
+   "expected": "363.77"
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "type": "number",
+   "page": 172,
+   "quote": "March 31, 2026 7.47 3",
+   "printed": "7.47",
+   "unit": "%",
+   "period": "FY2026",
+   "doc": "integris_medtech_RHP.pdf",
+   "expected": "7.47"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "page": 172,
+   "quote": "March 31, 2025 1.84 2",
+   "printed": "1.84",
+   "unit": "%",
+   "period": "FY2025",
+   "doc": "integris_medtech_RHP.pdf",
+   "expected": "1.84"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "number",
+   "page": 172,
+   "quote": "March 31, 2024 (0.44) 1",
+   "printed": "(0.44)",
+   "unit": "%",
+   "period": "FY2024",
+   "doc": "integris_medtech_RHP.pdf",
+   "expected": "-0.44"
+  }
+ ]
+}

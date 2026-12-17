@@ -1,0 +1,13 @@
+[
+  {
+    "file": "appl_containers_RHP.pdf",
+    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796980920845.pdf",
+    "kind": "rhp",
+    "source_owner": "SEBI (issuer filing)",
+    "content_type": "application/pdf",
+    "bytes": 6347145,
+    "sha256": "7846b01501029d41cd566520694556c4e39842700612526358b5a90f355d139a",
+    "retrieved_at": "2026-12-16",
+    "note": "held-out v4 (LOCKED), chosen by the procedure in data/splits.json"
+  }
+]

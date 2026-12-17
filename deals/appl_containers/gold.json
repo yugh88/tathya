@@ -1,0 +1,1208 @@
+{
+ "case": "appl_containers_RHP.pdf (mainboard)",
+ "labelled_by": "Claude Code, transcribed from the RHP pages only (no extractor or model output was run or seen on this RHP)",
+ "reviewed_by": "pending: human verification by the team",
+ "labelled_on": "2026-12-16",
+ "status": "held-out v4 gold: labelled and frozen before any engine or model run on this RHP",
+ "split": "heldout_v4",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "spot_check": "pending",
+ "rhp_sha256": "7846b01501029d41cd566520694556c4e39842700612526358b5a90f355d139a",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "page": 1,
+   "quote": "100% Book Built Offer APPL CONTAINERS LIMITED Corporate Identity Number: U28129GJ2021PLC126531",
+   "expected_contains": [
+    "APPL CONTAINERS LIMITED"
+   ],
+   "doc": "appl_containers_RHP.pdf"
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "page": 1,
+   "quote": "APPL CONTAINERS LIMITED Corporate Identity Number: U28129GJ2021PLC126531",
+   "expected_contains": [
+    "U28129GJ2021PLC126531"
+   ],
+   "doc": "appl_containers_RHP.pdf"
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "page": 1,
+   "quote": "THE PROMOTERS OF OUR COMPANY ARE HASMUKHBHAI MEGHJIBHAI VIRADIYA, VALLABHBHAI MEGHJIBHAI VIRADIYA",
+   "expected_contains": [
+    "HASMUKHBHAI MEGHJIBHAI VIRADIYA",
+    "VALLABHBHAI MEGHJIBHAI VIRADIYA"
+   ],
+   "note": "eight promoters listed on p1; the two named first are required",
+   "doc": "appl_containers_RHP.pdf"
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "page": 1,
+   "quote": "100% Book Built Offer",
+   "expected_contains": [
+    "Book Built"
+   ],
+   "doc": "appl_containers_RHP.pdf"
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "page": 1,
+   "quote": "The face value of each Equity Share is ₹ 10.",
+   "printed": "10",
+   "unit": "INR/share",
+   "doc": "appl_containers_RHP.pdf",
+   "expected": "10"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "number",
+   "page": 1,
+   "quote": "Fresh issue of up to 12,30,000 Equity Shares",
+   "printed": "12,30,000",
+   "unit": "shares",
+   "doc": "appl_containers_RHP.pdf",
+   "expected": "1230000"
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "page": 1,
+   "quote": "Offer for Sale of up to 25,15,000 Equity Shares",
+   "printed": "25,15,000",
+   "unit": "shares",
+   "doc": "appl_containers_RHP.pdf",
+   "expected": "2515000"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "number",
+   "page": 1,
+   "quote": "Hasmukhbhai Meghjibhai Viradiya Promoter Selling Shareholder Up to 5,22,500 Equity Shares",
+   "printed": "5,22,500",
+   "unit": "shares",
+   "doc": "appl_containers_RHP.pdf",
+   "expected": "522500"
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "page": 1,
+   "quote": "BOOK RUNNING LEAD MANAGERS Names and Logos of the Book Running Lead Managers Contact Person E-mail and Telephone Cumulative Capital Private Limited",
+   "expected_contains": [
+    "Cumulative Capital",
+    "Shannon Advisors"
+   ],
+   "note": "second BRLM on the same page: 'Shannon Advisors Private Limited'",
+   "doc": "appl_containers_RHP.pdf"
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "page": 1,
+   "quote": "REGISTRAR TO THE OFFER Name of the Registrar Contact Person E-mail and Telephone Bigshare Services Private Limited",
+   "expected_contains": [
+    "Bigshare Services"
+   ],
+   "doc": "appl_containers_RHP.pdf"
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "page": 1,
+   "quote": "BID/ OFFER OPENS ON December 17, 2026",
+   "expected_contains": [
+    "December 17, 2026"
+   ],
+   "doc": "appl_containers_RHP.pdf"
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "page": 1,
+   "quote": "BID/ OFFER CLOSES ON December 21 2026^",
+   "expected_contains": [
+    "December 21"
+   ],
+   "note": "printed without the comma before 2026",
+   "doc": "appl_containers_RHP.pdf"
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "text",
+   "page": 1,
+   "quote": "ANCHOR INVESTOR BID/ OFFER PERIOD OPENS AND CLOSES ON* December 16, 2026",
+   "expected_contains": [
+    "December 16, 2026"
+   ],
+   "doc": "appl_containers_RHP.pdf"
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "page": 509,
+   "quote": "Not more than 50% of the Offer Size shall be available for allocation to QIBs",
+   "printed": "50",
+   "unit": "%",
+   "note": "Offer Structure (p509): QIB not more than 50% of the Offer, NIB not less than 15%, RIB not less than 35%",
+   "doc": "appl_containers_RHP.pdf",
+   "expected": "50"
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "page": 509,
+   "quote": "Not less than 15% of the Offer will be available for allocation subject to the following",
+   "printed": "15",
+   "unit": "%",
+   "note": "Offer Structure (p509): QIB not more than 50% of the Offer, NIB not less than 15%, RIB not less than 35%",
+   "doc": "appl_containers_RHP.pdf",
+   "expected": "15"
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "page": 509,
+   "quote": "Not less than 35% of the Offer will be available for allocation.",
+   "printed": "35",
+   "unit": "%",
+   "note": "Offer Structure (p509): QIB not more than 50% of the Offer, NIB not less than 15%, RIB not less than 35%",
+   "doc": "appl_containers_RHP.pdf",
+   "expected": "35"
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "page": 111,
+   "quote": "B. ISSUED, SUBSCRIBED AND PAID-UP SHARE CAPITAL AS ON THE DATE OF THIS RHP (BEFORE THE OFFER) (1) 1,37,28,570 Equity Shares",
+   "printed": "1,37,28,570",
+   "unit": "shares",
+   "doc": "appl_containers_RHP.pdf",
+   "expected": "13728570"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "number",
+   "page": 111,
+   "quote": "D. ISSUED, SUBSCRIBED AND PAID-UP CAPITAL AFTER THE OFFER Up to 1,49,78,570 Equity Shares",
+   "printed": "1,49,78,570",
+   "unit": "shares",
+   "note": "= 1,37,28,570 pre-offer + 12,30,000 fresh",
+   "doc": "appl_containers_RHP.pdf",
+   "expected": "14978570"
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "page": 117,
+   "quote": "(A) Promoter & Promoter Group 8 13195420 0 0 13195420 96.12",
+   "printed": "13195420",
+   "unit": "shares",
+   "doc": "appl_containers_RHP.pdf",
+   "expected": "13195420"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "page": 153,
+   "quote": "Average 44.79",
+   "printed": "44.79",
+   "unit": "x",
+   "doc": "appl_containers_RHP.pdf",
+   "expected": "44.79"
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "number",
+   "page": 153,
+   "quote": "Lowest 40.94 Kalyani Cast-Tech Limited",
+   "printed": "40.94",
+   "unit": "x",
+   "doc": "appl_containers_RHP.pdf",
+   "expected": "40.94"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "page": 127,
+   "quote": "1. Funding of incremental working capital requirements of the Company; 2. Pre-payment or re-payment",
+   "expected_contains": [
+    "working capital",
+    "re-payment"
+   ],
+   "doc": "appl_containers_RHP.pdf"
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "page": 127,
+   "quote": "Our Company proposes to utilise the Net Proceeds from the Fresh Issue",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "fresh issue plus OFS; the company receives the fresh-issue proceeds only",
+   "doc": "appl_containers_RHP.pdf"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "page": 31,
+   "quote": "1. Our business largely depends upon our top ten customer",
+   "expected_contains": [
+    "top ten customer"
+   ],
+   "doc": "appl_containers_RHP.pdf"
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "page": 33,
+   "quote": "2. We depend on a certain limited set of suppliers for the supply of raw materials",
+   "expected_contains": [
+    "limited set of suppliers"
+   ],
+   "doc": "appl_containers_RHP.pdf"
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "page": 35,
+   "quote": "3. Our Subsidiary had undertaken container manufacturing and trading activities which were ultra vires",
+   "expected_contains": [
+    "ultra vires"
+   ],
+   "doc": "appl_containers_RHP.pdf"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor allocation is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor allocation is not in an RHP"
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "page": 1,
+   "quote": "proposed to be listed on the BSE Limited (\"BSE\") and National Stock Exchange of India Limited (\"NSE\")",
+   "expected_contains": [
+    "BSE",
+    "National Stock Exchange"
+   ],
+   "doc": "appl_containers_RHP.pdf"
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "page": 252,
+   "quote": "OVERVIEW We are a manufacturing company with a primary focus on container manufactur",
+   "expected_contains": [
+    "container manufactur"
+   ],
+   "doc": "appl_containers_RHP.pdf"
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "page": 208,
+   "quote": "India shipping container market reached a value of USD 396.7 Million in FY2026",
+   "expected_contains": [
+    "shipping container market",
+    "396.7"
+   ],
+   "doc": "appl_containers_RHP.pdf"
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "absent",
+   "note": "p107: 'IPO GRADING No credit rating agency registered with SEBI has been appointed for grading the Offer.'"
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Revenue from Operations 2,750.26 11,756.38 32,581.96 24,394.14",
+   "expected": "275026000.00",
+   "unit": "INR",
+   "printed": "2,750.26",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Revenue from Operations 2,750.26 11,756.38 32,581.96 24,394.14",
+   "expected": "1175638000.00",
+   "unit": "INR",
+   "printed": "11,756.38",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Revenue from Operations 2,750.26 11,756.38 32,581.96 24,394.14",
+   "expected": "3258196000.00",
+   "unit": "INR",
+   "printed": "32,581.96",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Revenue from Operations 2,750.26 11,756.38 32,581.96 24,394.14",
+   "expected": "2439414000.00",
+   "unit": "INR",
+   "printed": "24,394.14",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Other Income 143.89 366.54 311.61 83.32",
+   "expected": "14389000.00",
+   "unit": "INR",
+   "printed": "143.89",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Other Income 143.89 366.54 311.61 83.32",
+   "expected": "36654000.00",
+   "unit": "INR",
+   "printed": "366.54",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Other Income 143.89 366.54 311.61 83.32",
+   "expected": "31161000.00",
+   "unit": "INR",
+   "printed": "311.61",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Other Income 143.89 366.54 311.61 83.32",
+   "expected": "8332000.00",
+   "unit": "INR",
+   "printed": "83.32",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Total Income 2,894.16 12,122.92 32,893.57 24,477.47",
+   "expected": "289416000.00",
+   "unit": "INR",
+   "printed": "2,894.16",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Total Income 2,894.16 12,122.92 32,893.57 24,477.47",
+   "expected": "1212292000.00",
+   "unit": "INR",
+   "printed": "12,122.92",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Total Income 2,894.16 12,122.92 32,893.57 24,477.47",
+   "expected": "3289357000.00",
+   "unit": "INR",
+   "printed": "32,893.57",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Total Income 2,894.16 12,122.92 32,893.57 24,477.47",
+   "expected": "2447747000.00",
+   "unit": "INR",
+   "printed": "24,477.47",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Total Expenses 2,461.62 10,078.69 26,357.64 21,192.92",
+   "expected": "246162000.00",
+   "unit": "INR",
+   "printed": "2,461.62",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Total Expenses 2,461.62 10,078.69 26,357.64 21,192.92",
+   "expected": "1007869000.00",
+   "unit": "INR",
+   "printed": "10,078.69",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Total Expenses 2,461.62 10,078.69 26,357.64 21,192.92",
+   "expected": "2635764000.00",
+   "unit": "INR",
+   "printed": "26,357.64",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Total Expenses 2,461.62 10,078.69 26,357.64 21,192.92",
+   "expected": "2119292000.00",
+   "unit": "INR",
+   "printed": "21,192.92",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Finance Cost 46.44 190.65 322.21 303.34",
+   "expected": "4644000.00",
+   "unit": "INR",
+   "printed": "46.44",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Finance Cost 46.44 190.65 322.21 303.34",
+   "expected": "19065000.00",
+   "unit": "INR",
+   "printed": "190.65",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Finance Cost 46.44 190.65 322.21 303.34",
+   "expected": "32221000.00",
+   "unit": "INR",
+   "printed": "322.21",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Finance Cost 46.44 190.65 322.21 303.34",
+   "expected": "30334000.00",
+   "unit": "INR",
+   "printed": "303.34",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Depreciation and Amortization Expenses 90.93 408.65 607.86 483.72",
+   "expected": "9093000.00",
+   "unit": "INR",
+   "printed": "90.93",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Depreciation and Amortization Expenses 90.93 408.65 607.86 483.72",
+   "expected": "40865000.00",
+   "unit": "INR",
+   "printed": "408.65",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Depreciation and Amortization Expenses 90.93 408.65 607.86 483.72",
+   "expected": "60786000.00",
+   "unit": "INR",
+   "printed": "607.86",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "Depreciation and Amortization Expenses 90.93 408.65 607.86 483.72",
+   "expected": "48372000.00",
+   "unit": "INR",
+   "printed": "483.72",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "PROFIT BEFORE TAX 432.54 2,044.23 6,535.93 3,284.55",
+   "expected": "43254000.00",
+   "unit": "INR",
+   "printed": "432.54",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "PROFIT BEFORE TAX 432.54 2,044.23 6,535.93 3,284.55",
+   "expected": "204423000.00",
+   "unit": "INR",
+   "printed": "2,044.23",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "PROFIT BEFORE TAX 432.54 2,044.23 6,535.93 3,284.55",
+   "expected": "653593000.00",
+   "unit": "INR",
+   "printed": "6,535.93",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "PROFIT BEFORE TAX 432.54 2,044.23 6,535.93 3,284.55",
+   "expected": "328455000.00",
+   "unit": "INR",
+   "printed": "3,284.55",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "PROFIT/(LOSS) FOR THE PERIOD 332.98 1,573.92 5,191.53 2,619.48",
+   "expected": "33298000.00",
+   "unit": "INR",
+   "printed": "332.98",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "PROFIT/(LOSS) FOR THE PERIOD 332.98 1,573.92 5,191.53 2,619.48",
+   "expected": "157392000.00",
+   "unit": "INR",
+   "printed": "1,573.92",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "PROFIT/(LOSS) FOR THE PERIOD 332.98 1,573.92 5,191.53 2,619.48",
+   "expected": "519153000.00",
+   "unit": "INR",
+   "printed": "5,191.53",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "PROFIT/(LOSS) FOR THE PERIOD 332.98 1,573.92 5,191.53 2,619.48",
+   "expected": "261948000.00",
+   "unit": "INR",
+   "printed": "2,619.48",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "(1) Basic 2.43 11.74 41.53 20.96",
+   "expected": "2.43",
+   "unit": "INR/share",
+   "printed": "2.43",
+   "period": "3M-2026-06-30",
+   "note": "matches Basis for Offer Price (p152)"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "(1) Basic 2.43 11.74 41.53 20.96",
+   "expected": "11.74",
+   "unit": "INR/share",
+   "printed": "11.74",
+   "period": "FY2026",
+   "note": "matches Basis for Offer Price (p152)"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "(1) Basic 2.43 11.74 41.53 20.96",
+   "expected": "41.53",
+   "unit": "INR/share",
+   "printed": "41.53",
+   "period": "FY2025",
+   "note": "matches Basis for Offer Price (p152)"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "(1) Basic 2.43 11.74 41.53 20.96",
+   "expected": "20.96",
+   "unit": "INR/share",
+   "printed": "20.96",
+   "period": "FY2024",
+   "note": "matches Basis for Offer Price (p152)"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "(2) Diluted 2.43 11.74 41.53 20.96",
+   "expected": "2.43",
+   "unit": "INR/share",
+   "printed": "2.43",
+   "period": "3M-2026-06-30",
+   "note": "matches p152"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "(2) Diluted 2.43 11.74 41.53 20.96",
+   "expected": "11.74",
+   "unit": "INR/share",
+   "printed": "11.74",
+   "period": "FY2026",
+   "note": "matches p152"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "(2) Diluted 2.43 11.74 41.53 20.96",
+   "expected": "41.53",
+   "unit": "INR/share",
+   "printed": "41.53",
+   "period": "FY2025",
+   "note": "matches p152"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 88,
+   "quote": "(2) Diluted 2.43 11.74 41.53 20.96",
+   "expected": "20.96",
+   "unit": "INR/share",
+   "printed": "20.96",
+   "period": "FY2024",
+   "note": "matches p152"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "Total Equity (D) 9,670.22 9,347.79 2,453.46 -2,738.20",
+   "expected": "967022000.00",
+   "unit": "INR",
+   "printed": "9,670.22",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5; FY2024 negative"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "Total Equity (D) 9,670.22 9,347.79 2,453.46 -2,738.20",
+   "expected": "934779000.00",
+   "unit": "INR",
+   "printed": "9,347.79",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5; FY2024 negative"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "Total Equity (D) 9,670.22 9,347.79 2,453.46 -2,738.20",
+   "expected": "245346000.00",
+   "unit": "INR",
+   "printed": "2,453.46",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5; FY2024 negative"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "Total Equity (D) 9,670.22 9,347.79 2,453.46 -2,738.20",
+   "expected": "-273820000.00",
+   "unit": "INR",
+   "printed": "-2,738.20",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5; FY2024 negative"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "(iii) Cash and Cash Equivalents 1.43 6.24 124.36 82.04",
+   "expected": "143000.00",
+   "unit": "INR",
+   "printed": "1.43",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "(iii) Cash and Cash Equivalents 1.43 6.24 124.36 82.04",
+   "expected": "624000.00",
+   "unit": "INR",
+   "printed": "6.24",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "(iii) Cash and Cash Equivalents 1.43 6.24 124.36 82.04",
+   "expected": "12436000.00",
+   "unit": "INR",
+   "printed": "124.36",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "(iii) Cash and Cash Equivalents 1.43 6.24 124.36 82.04",
+   "expected": "8204000.00",
+   "unit": "INR",
+   "printed": "82.04",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@AT-2026-06-30",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "Total (C = A+B) 15,387.87 13,485.04 13,502.22 9,659.39",
+   "expected": "1538787000.00",
+   "unit": "INR",
+   "printed": "15,387.87",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5; total assets row; total equity and liabilities (p87) prints FY2024 9,659.38"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "Total (C = A+B) 15,387.87 13,485.04 13,502.22 9,659.39",
+   "expected": "1348504000.00",
+   "unit": "INR",
+   "printed": "13,485.04",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5; total assets row; total equity and liabilities (p87) prints FY2024 9,659.38"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "Total (C = A+B) 15,387.87 13,485.04 13,502.22 9,659.39",
+   "expected": "1350222000.00",
+   "unit": "INR",
+   "printed": "13,502.22",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5; total assets row; total equity and liabilities (p87) prints FY2024 9,659.38"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "Total (C = A+B) 15,387.87 13,485.04 13,502.22 9,659.39",
+   "expected": "965939000.00",
+   "unit": "INR",
+   "printed": "9,659.39",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5; total assets row; total equity and liabilities (p87) prints FY2024 9,659.38"
+  },
+  {
+   "field_id": "inventories@AT-2026-06-30",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "(a) Inventories 3,666.33 2,406.59 1,657.95 2,383.03",
+   "expected": "366633000.00",
+   "unit": "INR",
+   "printed": "3,666.33",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "(a) Inventories 3,666.33 2,406.59 1,657.95 2,383.03",
+   "expected": "240659000.00",
+   "unit": "INR",
+   "printed": "2,406.59",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "(a) Inventories 3,666.33 2,406.59 1,657.95 2,383.03",
+   "expected": "165795000.00",
+   "unit": "INR",
+   "printed": "1,657.95",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "(a) Inventories 3,666.33 2,406.59 1,657.95 2,383.03",
+   "expected": "238303000.00",
+   "unit": "INR",
+   "printed": "2,383.03",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "(ii) Trade Receivables 1,423.34 1,503.25 1,999.03 993.95",
+   "expected": "142334000.00",
+   "unit": "INR",
+   "printed": "1,423.34",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "(ii) Trade Receivables 1,423.34 1,503.25 1,999.03 993.95",
+   "expected": "150325000.00",
+   "unit": "INR",
+   "printed": "1,503.25",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "(ii) Trade Receivables 1,423.34 1,503.25 1,999.03 993.95",
+   "expected": "199903000.00",
+   "unit": "INR",
+   "printed": "1,999.03",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "(ii) Trade Receivables 1,423.34 1,503.25 1,999.03 993.95",
+   "expected": "99395000.00",
+   "unit": "INR",
+   "printed": "993.95",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "Non-Current Liabilities (a) Financial Liabilities (i) Borrowings 1,059.66 1,168.05 1,583.28 1,767.46",
+   "expected": "105966000.00",
+   "unit": "INR",
+   "printed": "1,059.66",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "Non-Current Liabilities (a) Financial Liabilities (i) Borrowings 1,059.66 1,168.05 1,583.28 1,767.46",
+   "expected": "116805000.00",
+   "unit": "INR",
+   "printed": "1,168.05",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "Non-Current Liabilities (a) Financial Liabilities (i) Borrowings 1,059.66 1,168.05 1,583.28 1,767.46",
+   "expected": "158328000.00",
+   "unit": "INR",
+   "printed": "1,583.28",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "Non-Current Liabilities (a) Financial Liabilities (i) Borrowings 1,059.66 1,168.05 1,583.28 1,767.46",
+   "expected": "176746000.00",
+   "unit": "INR",
+   "printed": "1,767.46",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "Current Liabilities (a) Financial Liabilities (i) Borrowings 1,147.63 1,254.05 727.87 1,835.85",
+   "expected": "114763000.00",
+   "unit": "INR",
+   "printed": "1,147.63",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "Current Liabilities (a) Financial Liabilities (i) Borrowings 1,147.63 1,254.05 727.87 1,835.85",
+   "expected": "125405000.00",
+   "unit": "INR",
+   "printed": "1,254.05",
+   "period": "FY2026",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "Current Liabilities (a) Financial Liabilities (i) Borrowings 1,147.63 1,254.05 727.87 1,835.85",
+   "expected": "72787000.00",
+   "unit": "INR",
+   "printed": "727.87",
+   "period": "FY2025",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "appl_containers_RHP.pdf",
+   "page": 86,
+   "quote": "Current Liabilities (a) Financial Liabilities (i) Borrowings 1,147.63 1,254.05 727.87 1,835.85",
+   "expected": "183585000.00",
+   "unit": "INR",
+   "printed": "1,835.85",
+   "period": "FY2024",
+   "note": "(₹ in lakhs): value × 10^5"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "type": "number",
+   "page": 153,
+   "quote": "As on March 31, 2026 69.74",
+   "printed": "69.74",
+   "unit": "INR/share",
+   "period": "FY2026",
+   "doc": "appl_containers_RHP.pdf",
+   "expected": "69.74"
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "type": "number",
+   "page": 153,
+   "quote": "March 31, 2026 16.84% 3",
+   "printed": "16.84",
+   "unit": "%",
+   "period": "FY2026",
+   "doc": "appl_containers_RHP.pdf",
+   "expected": "16.84"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "page": 153,
+   "quote": "March 31, 2025 211.60% 2",
+   "printed": "211.60",
+   "unit": "%",
+   "period": "FY2025",
+   "doc": "appl_containers_RHP.pdf",
+   "expected": "211.60"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "number",
+   "page": 153,
+   "quote": "March 31, 20244 (95.66) % 1",
+   "printed": "(95.66)",
+   "unit": "%",
+   "period": "FY2024",
+   "note": "the RHP prints the year as '20244' (typo for 2024); negative RoNW",
+   "doc": "appl_containers_RHP.pdf",
+   "expected": "-95.66"
+  }
+ ]
+}

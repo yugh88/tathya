@@ -1,0 +1,13 @@
+[
+  {
+    "file": "oravel_stays_RHP.pdf",
+    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796628228140.PDF",
+    "kind": "rhp",
+    "source_owner": "SEBI (issuer filing)",
+    "content_type": "application/pdf",
+    "bytes": 12794086,
+    "sha256": "1fd93de600c97b3e1431175939cd7f3e43b66bd7d87fc69c43002a640bda0131",
+    "retrieved_at": "2026-12-16",
+    "note": "held-out v4 (LOCKED), chosen by the procedure in data/splits.json"
+  }
+]

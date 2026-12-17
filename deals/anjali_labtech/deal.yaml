@@ -1,0 +1,7 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
+# Corpus deal (see data/splits.json: held-out v4, LOCKED). Overrides the `deal` block of config/tathya.yaml.
+deal:
+  id: ANJALI-2026
+  issuer: Anjali LabTech Limited
+  board: mainboard
+  as_of: "2026-12-17"   # anchor investor bidding date (p2: Thursday, December 17, 2026)

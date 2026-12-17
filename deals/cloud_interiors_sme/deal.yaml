@@ -1,0 +1,7 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
+# Corpus deal (see data/splits.json: held-out v4, LOCKED). Overrides the `deal` block of config/tathya.yaml.
+deal:
+  id: CLOUD-2026
+  issuer: Cloud Interiors Limited
+  board: sme
+  as_of: "2026-12-04"   # no anchor date in the issue programme: the working day before bid open (Monday, December 07, 2026)

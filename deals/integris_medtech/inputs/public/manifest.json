@@ -1,0 +1,13 @@
+[
+  {
+    "file": "integris_medtech_RHP.pdf",
+    "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796106339237.PDF",
+    "kind": "rhp",
+    "source_owner": "SEBI (issuer filing)",
+    "content_type": "application/pdf",
+    "bytes": 12159073,
+    "sha256": "ced6a44acfbfe465eca3158b91635b6a6b695da2b0cde1e49d9f8473ccecd379",
+    "retrieved_at": "2026-12-16",
+    "note": "held-out v4 (LOCKED), chosen by the procedure in data/splits.json"
+  }
+]

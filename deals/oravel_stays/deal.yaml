@@ -1,0 +1,7 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
+# Corpus deal (see data/splits.json: held-out v4, LOCKED). Overrides the `deal` block of config/tathya.yaml.
+deal:
+  id: ORAVEL-2026
+  issuer: Oravel Stays Limited
+  board: mainboard
+  as_of: "2026-12-10"   # anchor investor bid/issue period (p2: Thursday, December 10, 2026)
