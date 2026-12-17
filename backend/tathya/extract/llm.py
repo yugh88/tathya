@@ -378,6 +378,28 @@ def _locate_regex(doc: Doc, locator: str) -> list[int]:
     return []
 
 
+def fields_spec(fids: list[str]) -> str:
+    """The request for cover / capital / holding / basis / objects / industry fields (shared with finetune/)."""
+    items = "\n".join(f'  "{k}": {GAP_FIELDS[k][1]} ({GAP_FIELDS[k][2]})' for k in fids)
+    return ("Return a JSON object with exactly these keys; each value is null or "
+            '{"value": "<as printed>", "quote": "<verbatim>", "page": <n>}:\n' + items)
+
+
+def statement_spec(kind: str, keys: list[str]) -> str:
+    """The request for rows of the restated P&L ("pl") or balance sheet ("bs") (shared with finetune/)."""
+    rows = STATEMENT_ROWS[kind]
+    per_rule = ("FY<yyyy> for a year ended March 31, <yyyy>; <n>M-<yyyy>-<mm>-<dd> for an n-month stub period"
+                if kind == "pl" else "AT-<yyyy>-<mm>-<dd> for the balance-sheet date of each column")
+    items = "\n".join(f'  "{k}": {rows[k]}' for k in keys)
+    return ("This is the restated summary " + ("statement of profit and loss" if kind == "pl" else
+                                                "statement of assets and liabilities")
+            + '. Return "_unit": the unit declaration printed above the table, verbatim (for example '
+            '"(₹ in lakhs)" or "(All figures in ₹ million)"). For each row key return a list with one entry per '
+            'column: {"period": "<id>", "value": "<number exactly as printed, keep brackets; never convert '
+            'units>", "quote": "<the row label and its numbers, verbatim>", "page": <n>}. Period ids: '
+            + per_rule + ". Keys:\n" + items)
+
+
 def _gap_prompt(doc: Doc, pages: list[int], spec: str) -> str:
     body = "\n".join(f"<document_page number=\"{p}\">\n{doc.page(p).norm()[:MAX_PAGE_CHARS]}\n</document_page>"
                      for p in pages)
@@ -408,10 +430,7 @@ def llm_gap_fill(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], have: se
         for loc, fids in groups.items():
             pages = _locate(doc, loc)
             if pages:
-                items = "\n".join(f'  "{k}": {GAP_FIELDS[k][1]} ({GAP_FIELDS[k][2]})' for k in fids)
-                spec = ("Return a JSON object with exactly these keys; each value is null or "
-                        '{"value": "<as printed>", "quote": "<verbatim>", "page": <n>}:\n' + items)
-                jobs.append((pages, spec, ("fields", fids)))
+                jobs.append((pages, fields_spec(fids), ("fields", fids)))
         for kind, rows in ({} if only is not None else STATEMENT_ROWS).items():
             if all(any(h.startswith(k + "@") for h in have) for k in rows) and sum(
                     h.split("@")[0] in rows for h in have) >= 3 * len(rows):
@@ -420,17 +439,7 @@ def llm_gap_fill(per_doc: list[tuple[Doc, list[ExtractedFieldRecord]]], have: se
             if not pages:
                 continue
             pages = [p for p in (pages[0], pages[0] + 1) if p <= len(doc.pages)]
-            per_rule = ("FY<yyyy> for a year ended March 31, <yyyy>; <n>M-<yyyy>-<mm>-<dd> for an n-month stub period"
-                        if kind == "pl" else "AT-<yyyy>-<mm>-<dd> for the balance-sheet date of each column")
-            items = "\n".join(f'  "{k}": {v}' for k, v in rows.items())
-            spec = ("This is the restated summary " + ("statement of profit and loss" if kind == "pl" else
-                                                        "statement of assets and liabilities")
-                    + '. Return "_unit": the unit declaration printed above the table, verbatim (for example '
-                    '"(₹ in lakhs)" or "(All figures in ₹ million)"). For each row key return a list with one entry per '
-                    'column: {"period": "<id>", "value": "<number exactly as printed, keep brackets; never convert '
-                    'units>", "quote": "<the row label and its numbers, verbatim>", "page": <n>}. Period ids: '
-                    + per_rule + ". Keys:\n" + items)
-            jobs.append((pages, spec, ("rows", kind)))
+            jobs.append((pages, statement_spec(kind, list(rows)), ("rows", kind)))
         for pages, spec, (mode, arg) in jobs[:max_calls]:
             stats.setdefault("pages_sent", []).extend(pages)  # pages offered to the model (public RHP), for the audit
             try:

@@ -55,3 +55,10 @@ infra/*.tfplan
 
 # meeting transcript: names other participants and organisers (decision 25)
 docs/meeting/transcript_full.md
+
+# workstream 1: model weights and training data are never committed (make finetune rebuilds them)
+models/base/
+models/tathya-qwen2.5-7b-au*/
+finetune/data/
+finetune/runs/
+finetune/llama.cpp/

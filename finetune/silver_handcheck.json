@@ -1,0 +1,652 @@
+{
+ "reviewer": "AI coding assistant during the dataset build (not a human)",
+ "human_confirmed": false,
+ "human_confirmation_needed": "a person should re-read finetune/data/silver_cards.txt (regenerate with `silver_check.py cards`) and set human_confirmed, reviewer and date here",
+ "reviewed_on": "2026-12-17",
+ "method": "seeded 10% sample of silver extraction examples (finetune/silver_check.py cards); each target read against its quote and, for statement rows, the column position against the page's own period header",
+ "sample": "sample 15 examples, 112 targets, hash 31b7d576d46dc940",
+ "examples": [
+  {
+   "example": "armee_infotech / cover",
+   "targets": [
+    {
+     "field": "company_name",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "cin",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "promoters",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "issue_type",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "face_value",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "brlms",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "bid_close_date",
+     "period": null,
+     "verdict": "correct"
+    }
+   ]
+  },
+  {
+   "example": "varmora_granito / basis",
+   "targets": [
+    {
+     "field": "peer_pe_avg",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "peer_pe_low",
+     "period": null,
+     "verdict": "correct"
+    }
+   ]
+  },
+  {
+   "example": "milky_mist_dairy_food / cover",
+   "targets": [
+    {
+     "field": "company_name",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "cin",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "promoters",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "issue_type",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "face_value",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "registrar",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "anchor_bid_date",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "bid_open_date",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "bid_close_date",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "qib_portion_pct",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "nii_portion_pct",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "rii_portion_pct",
+     "period": null,
+     "verdict": "correct"
+    }
+   ]
+  },
+  {
+   "example": "purple_style_labs / bs",
+   "targets": [
+    {
+     "field": "total_equity",
+     "period": "AT-2026-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "total_equity",
+     "period": "AT-2025-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "total_equity",
+     "period": "AT-2024-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "lt_borrowings",
+     "period": "AT-2026-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "lt_borrowings",
+     "period": "AT-2025-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "lt_borrowings",
+     "period": "AT-2024-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "st_borrowings",
+     "period": "AT-2026-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "st_borrowings",
+     "period": "AT-2025-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "st_borrowings",
+     "period": "AT-2024-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "cash",
+     "period": "AT-2026-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "cash",
+     "period": "AT-2025-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "cash",
+     "period": "AT-2024-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "total_assets",
+     "period": "AT-2026-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "total_assets",
+     "period": "AT-2025-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "total_assets",
+     "period": "AT-2024-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "inventories",
+     "period": "AT-2026-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "inventories",
+     "period": "AT-2025-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "inventories",
+     "period": "AT-2024-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "trade_receivables",
+     "period": "AT-2026-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "trade_receivables",
+     "period": "AT-2025-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "trade_receivables",
+     "period": "AT-2024-03-31",
+     "verdict": "correct"
+    }
+   ]
+  },
+  {
+   "example": "annu_projects / bs",
+   "targets": [
+    {
+     "field": "total_equity",
+     "period": "AT-2026-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "total_equity",
+     "period": "AT-2025-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "total_equity",
+     "period": "AT-2024-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "lt_borrowings",
+     "period": "AT-2026-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "lt_borrowings",
+     "period": "AT-2025-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "lt_borrowings",
+     "period": "AT-2024-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "st_borrowings",
+     "period": "AT-2026-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "st_borrowings",
+     "period": "AT-2025-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "st_borrowings",
+     "period": "AT-2024-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "cash",
+     "period": "AT-2026-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "cash",
+     "period": "AT-2025-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "cash",
+     "period": "AT-2024-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "total_assets",
+     "period": "AT-2026-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "total_assets",
+     "period": "AT-2025-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "total_assets",
+     "period": "AT-2024-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "inventories",
+     "period": "AT-2026-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "inventories",
+     "period": "AT-2025-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "inventories",
+     "period": "AT-2024-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "trade_receivables",
+     "period": "AT-2026-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "trade_receivables",
+     "period": "AT-2025-03-31",
+     "verdict": "correct"
+    },
+    {
+     "field": "trade_receivables",
+     "period": "AT-2024-03-31",
+     "verdict": "correct"
+    }
+   ]
+  },
+  {
+   "example": "manika_plastech / cover",
+   "targets": [
+    {
+     "field": "cin",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "promoters",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "face_value",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "ofs_shares",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "listing_exchanges",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "brlms",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "anchor_bid_date",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "bid_open_date",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "bid_close_date",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "qib_portion_pct",
+     "period": null,
+     "verdict": "correct"
+    }
+   ]
+  },
+  {
+   "example": "priority_jewels / capital",
+   "targets": [
+    {
+     "field": "pre_offer_shares",
+     "period": null,
+     "verdict": "correct"
+    }
+   ]
+  },
+  {
+   "example": "hy_tech_engineers / basis",
+   "targets": [
+    {
+     "field": "peer_pe_avg",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "peer_pe_low",
+     "period": null,
+     "verdict": "correct"
+    }
+   ]
+  },
+  {
+   "example": "adroit_industries / holding",
+   "targets": [
+    {
+     "field": "promoter_group_pre_shares",
+     "period": null,
+     "verdict": "correct"
+    }
+   ]
+  },
+  {
+   "example": "milky_mist_dairy_food / basis",
+   "targets": [
+    {
+     "field": "peer_pe_avg",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "peer_pe_low",
+     "period": null,
+     "verdict": "correct"
+    }
+   ]
+  },
+  {
+   "example": "adroit_industries / objects",
+   "targets": [
+    {
+     "field": "objects_of_offer",
+     "period": null,
+     "verdict": "wrong",
+     "note": "truncated stub, not the objects passage"
+    }
+   ]
+  },
+  {
+   "example": "annu_projects / objects",
+   "targets": [
+    {
+     "field": "objects_of_offer",
+     "period": null,
+     "verdict": "correct"
+    }
+   ]
+  },
+  {
+   "example": "prasol_chemicals / objects",
+   "targets": [
+    {
+     "field": "objects_of_offer",
+     "period": null,
+     "verdict": "correct"
+    }
+   ]
+  },
+  {
+   "example": "ss_retail / basis",
+   "targets": [
+    {
+     "field": "peer_pe_avg",
+     "period": null,
+     "verdict": "correct"
+    },
+    {
+     "field": "peer_pe_low",
+     "period": null,
+     "verdict": "correct"
+    }
+   ]
+  },
+  {
+   "example": "priority_jewels / pl",
+   "targets": [
+    {
+     "field": "revenue_ops",
+     "period": "3M-2026-06-30",
+     "verdict": "correct"
+    },
+    {
+     "field": "revenue_ops",
+     "period": "FY2026",
+     "verdict": "correct"
+    },
+    {
+     "field": "revenue_ops",
+     "period": "FY2025",
+     "verdict": "correct"
+    },
+    {
+     "field": "revenue_ops",
+     "period": "FY2024",
+     "verdict": "correct"
+    },
+    {
+     "field": "other_income",
+     "period": "3M-2026-06-30",
+     "verdict": "correct"
+    },
+    {
+     "field": "other_income",
+     "period": "FY2026",
+     "verdict": "correct"
+    },
+    {
+     "field": "other_income",
+     "period": "FY2025",
+     "verdict": "correct"
+    },
+    {
+     "field": "other_income",
+     "period": "FY2024",
+     "verdict": "correct"
+    },
+    {
+     "field": "finance_costs",
+     "period": "3M-2026-06-30",
+     "verdict": "correct"
+    },
+    {
+     "field": "finance_costs",
+     "period": "FY2026",
+     "verdict": "correct"
+    },
+    {
+     "field": "finance_costs",
+     "period": "FY2025",
+     "verdict": "correct"
+    },
+    {
+     "field": "finance_costs",
+     "period": "FY2024",
+     "verdict": "correct"
+    },
+    {
+     "field": "dep_amort",
+     "period": "3M-2026-06-30",
+     "verdict": "correct"
+    },
+    {
+     "field": "dep_amort",
+     "period": "FY2026",
+     "verdict": "correct"
+    },
+    {
+     "field": "dep_amort",
+     "period": "FY2025",
+     "verdict": "correct"
+    },
+    {
+     "field": "dep_amort",
+     "period": "FY2024",
+     "verdict": "correct"
+    },
+    {
+     "field": "total_expenses",
+     "period": "3M-2026-06-30",
+     "verdict": "correct"
+    },
+    {
+     "field": "total_expenses",
+     "period": "FY2026",
+     "verdict": "correct"
+    },
+    {
+     "field": "total_expenses",
+     "period": "FY2025",
+     "verdict": "correct"
+    },
+    {
+     "field": "total_expenses",
+     "period": "FY2024",
+     "verdict": "correct"
+    },
+    {
+     "field": "pbt",
+     "period": "3M-2026-06-30",
+     "verdict": "correct"
+    },
+    {
+     "field": "pbt",
+     "period": "FY2026",
+     "verdict": "correct"
+    },
+    {
+     "field": "pbt",
+     "period": "FY2025",
+     "verdict": "correct"
+    },
+    {
+     "field": "pbt",
+     "period": "FY2024",
+     "verdict": "correct"
+    },
+    {
+     "field": "pat",
+     "period": "3M-2026-06-30",
+     "verdict": "correct"
+    },
+    {
+     "field": "pat",
+     "period": "FY2026",
+     "verdict": "correct"
+    },
+    {
+     "field": "pat",
+     "period": "FY2025",
+     "verdict": "correct"
+    },
+    {
+     "field": "pat",
+     "period": "FY2024",
+     "verdict": "correct"
+    }
+   ]
+  }
+ ],
+ "result": {
+  "targets": 112,
+  "correct": 111,
+  "wrong": 1
+ },
+ "action": "silver examples whose objects_of_offer target is shorter than 40 characters are dropped (build_dataset.py STUB rule), applied to the built files too"
+}

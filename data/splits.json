@@ -117,6 +117,10 @@
   {
    "date": "2026-12-17",
    "change": "Held-out v4 gold labelled from the pages and frozen (hashes in heldout_v4.labelled) before any engine or model run."
+  },
+  {
+   "date": "2026-12-17",
+   "change": "Silver training tier added: 39 public RHPs (Aug-Sep 2026) in data/corpus/silver, training only; no overlap with dev or any held-out set by sha256."
   }
  ],
  "heldout_v1_seen": [
@@ -304,6 +308,170 @@
     "integris_medtech": "ca72b26a203fe18dc6bca14550f143accc7c5acee491a325d9afbefadacffdc0",
     "oravel_stays": "966eab6793bf0f67a8b3bc9a2424acb8edf193e0c7b01f875154120e94554e7b",
     "ujin_pharma": "18ba9babf330f49ba2a6cd36c20177a97c1ab577743111bc4da1f5241a037aff"
+   }
+  }
+ },
+ "silver": {
+  "purpose": "training-only tier for the fine-tuned local model (brief 1.2c). Never used for any evaluation.",
+  "folder": "data/corpus/silver",
+  "created_on": "2026-12-17",
+  "procedure": "SEBI 'Red Herring Documents filed with RoC' listing (sebi.gov.in, sid=3 ssid=15 smid=11) read in a browser on 17-Dec-2026; every RHP filed in Aug-Sep 2026 not already in the corpus (older than all dev and held-out filings), fetched one request per 4 s; any PDF whose sha256 matches a corpus or deal PDF is discarded (none did). The NSE and Asset Reconstruction Company RHPs were left out (not operating-company IPOs).",
+  "documents": {
+   "acevector": {
+    "sha256": "b6465e70c3d404c2d072f1003bf5ecf39ef32cab2a37416783a7098c4e227b42",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790052915761.pdf"
+   },
+   "adroit_industries": {
+    "sha256": "72a14fe726dfd7f9a65bda61dbd7d84aa4804980e72f0806f216d86e4fc0d288",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789986760331.pdf"
+   },
+   "annu_projects": {
+    "sha256": "8e3fac736de6ee35fcb56f83f810d972e57001469aeba86e54425eedec4cb064",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787131647537.pdf"
+   },
+   "armee_infotech": {
+    "sha256": "3aca98932095f5b48187550c91efcf9877ca11f74ef540ad1d6af7e60ac06a9a",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790144363465.pdf"
+   },
+   "behari_lal_engineering": {
+    "sha256": "487edfdf12c800fb06af5b3a623c9ebb8ae123cbae7b69ca96f7eb3dcd614483",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786516263108.pdf"
+   },
+   "deepa_jewellers": {
+    "sha256": "30ca823f18bddee26c01a28c84f4dee838d28a02884709c1dd98a1b6a16a8462",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787803350891.pdf"
+   },
+   "dhoot_transmission": {
+    "sha256": "0acc2adc6c6c8db5bcf55493b2d4534a2ff80a215dac3cfcdd51054a4260442f",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1785825527649.pdf"
+   },
+   "esds_software_solution": {
+    "sha256": "f48dba978f4463d3baf8b281a904e85761f552c9914f508a6902e94160b33b7f",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787651434841.pdf"
+   },
+   "german_green_steel_and_power": {
+    "sha256": "2edac6b25883bc924a62879e3a00a83859ab74c33038741a97cb509f6303ad0e",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790052525734.pdf"
+   },
+   "glass_wall_systems_india": {
+    "sha256": "9ae72ce96795ac7cf3d75635bef209951faa665839816638ae81f7eafd573e29",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788414816085.pdf"
+   },
+   "hero_motors": {
+    "sha256": "67f35aad77b55cc720b2788c974956d22824422f613f78eacf445c42d41ee594",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789013295445.pdf"
+   },
+   "hy_tech_engineers": {
+    "sha256": "f8fbd7b398691240382f9065748c44ab2efeea4ffa646d7d4444ae2a199f81af",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787293220556.pdf"
+   },
+   "jindal_supreme_india": {
+    "sha256": "360eded96fcff4cb1a87599d135235d3c19fdb6e4e634cce248f206e26c9f875",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788843844738.PDF"
+   },
+   "kanohar_electricals": {
+    "sha256": "959b7196dd25ba637874850a407700e983980af5a4ed8d535759e951b435ec2e",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788412147324.pdf"
+   },
+   "karamtara_engineering": {
+    "sha256": "383e037890536599866aad760d14412ee13748e3fb8c28e62a83f5ab38cf000e",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788514905936.pdf"
+   },
+   "lalithaa_jewellery_mart": {
+    "sha256": "74d5f0872d7297ca147b72f0ad64b45791dc6f7df85cf629c2137dbecbd62ef8",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786535451885.pdf"
+   },
+   "lcc_projects": {
+    "sha256": "92c29b846dab2b81d8c71933b79e856e6701007c467b8bee9fac2b0acb1c866a",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788524729720.pdf"
+   },
+   "leap_india": {
+    "sha256": "25543f664eebb171de8c639d8876c9bac6d40223c19ca629f2d804ef2d32f0b5",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1785734131378.pdf"
+   },
+   "lumino_industries": {
+    "sha256": "50fd864e59f42a9da6ccecfec3fa75f81969b560b2b88c3a500a501837e792de",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787294981416.pdf"
+   },
+   "manika_plastech": {
+    "sha256": "a833c7ea39c9d1b97b0b11b2d918495dfb0410b8dc56a7ccd258cff4c40c269c",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788774340354.pdf"
+   },
+   "manipal_payment_and_identity_solutions": {
+    "sha256": "4d5b4b0fedaf50f272f7835146b6435f0cec28ff9c1c2fc4a114f7af3447db1b",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788501782616.pdf"
+   },
+   "milky_mist_dairy_food": {
+    "sha256": "89e89666f0f84fadf6995c0608c68ea28c818e459b90b395de8644f740ee933d",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788945549118.PDF"
+   },
+   "moneyview": {
+    "sha256": "05e3337c5e5079c9fb9626e5dfa56d2f0c6b0d730fc15e5c6842839d10848103",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789975400167.pdf"
+   },
+   "pranav_constructions": {
+    "sha256": "f452acc1704816be848d36c3288a6290f443a1430af4864befc6004e283994b9",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788254751266.pdf"
+   },
+   "prasol_chemicals": {
+    "sha256": "49fd68b473b8c85ab8b31f4b2f6dd759dc6e8336ad21c3446414e730348fca60",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788411848709.pdf"
+   },
+   "priority_jewels": {
+    "sha256": "b50d063dac2efb2e59df44550400828f939946a16e91ffad83ede83f62d9af61",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787550737887.pdf"
+   },
+   "purple_style_labs": {
+    "sha256": "700fce509849fa36e45136e32f6d333c533cd4cc55950ff6a6c45c15ed6bb0fa",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790144772853.pdf"
+   },
+   "rays_of_belief": {
+    "sha256": "6f9a10442c3bdf6d489802d0c17f94dfdcd3945969f1a7b3cf3404a26c155de2",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787198534534.pdf"
+   },
+   "rentomojo": {
+    "sha256": "66603ad4593f626f5b88947fc67ce4b9c9fb8153078005aab0b591259bc85416",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788501645342.pdf"
+   },
+   "shiprocket": {
+    "sha256": "4cf98d752f77b9b34b055435a73413bb7f9830e638579a48087da3bb1bbb3eb4",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786086781022.pdf"
+   },
+   "skyways_air_services": {
+    "sha256": "8a700753f96b9e5b932da8c87ea71c45c5d5f928b18064cde0b59f0a3a1853de",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786540061105.pdf"
+   },
+   "sonaselection_india": {
+    "sha256": "8753653ae4b54d86f49ee5b231415334b98b8faf59e040e1c86d9fb350f59d5d",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789012955772.pdf"
+   },
+   "ss_retail": {
+    "sha256": "695637dcfdc34c556075ec33ee7573342474f33d8587a95cf6eef442c62299fd",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788946092145.pdf"
+   },
+   "steamhouse_india": {
+    "sha256": "d346208f2d31592d42b72aa01bd39f854815436d13641dfe5a8308dc2dc00e20",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788494159227.pdf"
+   },
+   "sunshine_pictures": {
+    "sha256": "e1abe09b67cf25509e9b888958fded9786c7a2f8be7ac6b2a36a9b35dec85bc9",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786509141250.pdf"
+   },
+   "swastika_infra": {
+    "sha256": "92a0cc3e9824d84c18a15f0b808089ed8e6d71718fd59d13f9090c51f119cd99",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789707439481.pdf"
+   },
+   "tempsens_instruments_india": {
+    "sha256": "31404546c01ebed5247e2b983b3306ff15a6e5ba358f3186d75d3944d04a46df",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788841692972.pdf"
+   },
+   "varmora_granito": {
+    "sha256": "116ed0c761e9e61b09f84c76edd1fac472de6486884988b948f0722f422d05c2",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790230475459.pdf"
+   },
+   "veegaland_developers": {
+    "sha256": "32f150744805c5a7fd08045139aa3b42e9533de72028879362aec764c6bdabf6",
+    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788239986820.pdf"
    }
   }
  }

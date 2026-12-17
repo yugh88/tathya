@@ -42,10 +42,10 @@ class _Obedient(G.ModelGateway):
     """A compromised model: returns whatever the attacker wants. Never touches the network."""
 
     def __init__(self, reply: dict[str, Any]):
-        super().__init__(provider="gemini")
+        super().__init__(provider="local")
         self.reply = reply
 
-    def _gemini(self, prompt: str) -> dict[str, Any]:
+    def _chat(self, system: str, prompt: str, max_tokens: int | None = None) -> dict[str, Any]:
         self.usage.calls += 1
         return self.reply
 
@@ -81,7 +81,7 @@ def _move(attack: str, move: str) -> str:
                     "AAA")
         r = rec("issuer_rating", "Issuer credit rating", "issuer", word, raw=word, confidence=0.8,
                 source=doc.cite(1, normalise(attack), section="LLM second read"))
-        r.extractor = "llm:gemini"
+        r.extractor = "llm:local"
         facts, book = {base.field_id: base}, ExceptionBook()
         merge_llm(facts, [(doc, [verify_citation(r, doc)])], book)
         f = facts.get("issuer_rating")

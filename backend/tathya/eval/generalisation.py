@@ -212,33 +212,23 @@ def render_heldout(h: dict[str, Any] | None) -> list[str]:
     L += [f"Scored {h['date']} by `eval/run_eval.py --set heldout --final` on {', '.join(h['deals'])} at commit "
           f"`{entry.get('commit', '?')}` (`eval/heldout_log.json`). Extraction rules were frozen at `dec8bdc`, before "
           "any held-out page was reviewed; the changes since were made on dev evidence only (the two OCR precision "
-          "guards in `2bad719` came from the dev scan) or are plumbing (model list, Gemini request format).", ""]
+          "guards in `2bad719` came from the dev scan) or are plumbing (model list, model request format).", ""]
     if entry.get("rerun_reason"):
         L += [f"Note recorded with the run: {entry['rerun_reason']}", ""]
     L += [
-          "| config | P (shown) | R | auto-verified P | auto-verified R | shown/gold | model calls | tokens in/out | "
-          "USD at list price |", "|---|---|---|---|---|---|---|---|---|"]
-    prices = json.loads((ROOT / "config" / "llm_prices.json").read_text())
-    label = {"rules": "rules", "llm": "+ LLM gap fill", "ranker": "+ ranker"}
+          "| config | P (shown) | R | auto-verified P | auto-verified R | shown/gold | model calls | tokens in/out |",
+          "|---|---|---|---|---|---|---|---|"]
+    label = {"rules": "rules", "llm": "+ prototype model gap fill (external API, removed: DECISIONS 46)",
+             "ranker": "+ ranker"}
     for mode, r in res.items():
         m = r["pooled"]["all"]
         calls = sum((s.get("usage") or {}).get("calls") or 0 for s in r["per_deal"].values())
         tin = sum((s.get("usage") or {}).get("input_tokens") or 0 for s in r["per_deal"].values())
         tout = sum((s.get("usage") or {}).get("output_tokens") or 0 for s in r["per_deal"].values())
         reused = mode == "ranker" and any((s.get("usage") or {}).get("reused_llm_run") for s in r["per_deal"].values())
-        usd, unpriced = 0.0, set()
-        for s in r["per_deal"].values():
-            for model, (i, o) in ((s.get("usage") or {}).get("tokens_by_model") or {}).items():
-                rate = prices["per_million"].get(model)
-                if rate:
-                    usd += (i * rate["input"] + o * rate["output"]) / 1e6
-                else:
-                    unpriced.add(model)
-        cost = "—" if not tin else f"${usd:.4f}" + (f" + unpriced {sorted(unpriced)}" if unpriced else "")
         L.append(f"| {label.get(mode, mode)} | {_pct(m['precision'])} | {_pct(m['recall'])} | {_pct(m['auto_precision'])} | "
                  f"{_pct(m['auto_recall'])} | {m['shown']}/{m['gold_with_value']} | "
-                 + ("same run as + LLM" if reused else str(calls)) + f" | {tin:,}/{tout:,} | "
-                 + ("same run" if reused else cost) + " |")
+                 + ("same run as the model row" if reused else str(calls)) + f" | {tin:,}/{tout:,} |")
     cp = ROOT / "eval" / "run_eval_heldout_corrected.json"
     if cp.exists():
         cr = json.loads(cp.read_text())
@@ -290,8 +280,6 @@ def render_heldout(h: dict[str, Any] | None) -> list[str]:
         if mode == "llm" and partial:
             L += ["", f"**Partial:** the model path did not run fully on {', '.join(partial)} ("
                       f"{'; '.join(sorted({e for v in partial.values() for e in v}))}). Fields it never asked stay NOT FOUND."]
-    L += ["", f"List prices: {prices['source']} (checked {prices['checked']}); the run itself used the free tier "
-              "(billed USD 0)."]
     uns = {d: s.get("unsourced_shown") for m, r in res.items() for d, s in r["per_deal"].items() if s.get("unsourced_shown")}
     L += ["", "Values shown without a page and verbatim quote: " + (str(uns) if uns else "**0**") + "."]
     last = list(res)[-1]
@@ -415,7 +403,7 @@ def render_round2() -> list[str]:
               "model converts); **+ units fix** reads the unit declared on each table, the model reports the unit it "
               "saw and code scales; **+ consistency gate** sends every value in a failed check to manual review; "
               "**+ ranker** may withdraw VERIFIED (never grant it). Model answers come from the eval answer cache "
-              "(`TATHYA_LLM_CACHE`, Gemini flash-lite models, Public documents only), so every model stage sees the "
+              "(`TATHYA_LLM_CACHE`; the prototype's external model, since removed (DECISIONS 46); Public documents only), so every model stage sees the "
               "same answers; tokens are counted when an answer is first asked and show 0 on a replay.", ""]
         L += _stage_table(st) + [""] + _safety(st) + ["", "Reviewer workload per RHP:", ""] + _review_table(st)
         if name == "heldout_v2":

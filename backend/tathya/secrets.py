@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import os
 
-NAMES = ("TATHYA_JWT_SECRET", "TATHYA_JWT_SECRET_PREVIOUS", "TATHYA_DEMO_PASSWORD", "GEMINI_API_KEY", "OPENAI_API_KEY")
+NAMES = ("TATHYA_JWT_SECRET", "TATHYA_JWT_SECRET_PREVIOUS", "TATHYA_DEMO_PASSWORD")
 
 
 def load_secrets(names: tuple[str, ...] = NAMES) -> list[str]:

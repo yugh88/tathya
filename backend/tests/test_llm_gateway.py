@@ -1,6 +1,6 @@
 # TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
-"""LLM gateway rules: public-only egress, deterministic fallback, verbatim verification, agreement scoring.
-No network: urlopen is replaced so any real call fails the test."""
+"""Model gateway rules: local model only (loopback), Public-only by default, deterministic fallback, verbatim
+verification, agreement scoring. No network: urlopen is replaced so any real call fails the test."""
 from decimal import Decimal as D
 
 import pytest
@@ -38,17 +38,17 @@ def det_fact(doc):
 
 class FakeGW(G.ModelGateway):
     def __init__(self, reply):
-        super().__init__(provider="gemini")
+        super().__init__(provider="local")
         self.reply = reply
 
-    def _gemini(self, prompt):
+    def _chat(self, system, prompt, max_tokens=None):
         self.usage.calls += 1
         assert "<document_page>" in prompt and "UNTRUSTED" not in prompt  # data delimited; policy lives in system text
         return self.reply
 
 
 def test_confidential_documents_never_leave():
-    gw = G.ModelGateway(provider="gemini")
+    gw = G.ModelGateway(provider="local")
     for conf in (Confidentiality.INTERNAL, Confidentiality.CONFIDENTIAL, Confidentiality.RESTRICTED):
         with pytest.raises(G.EgressBlocked):
             gw.extract_json([mkdoc(conf).record], "x")
@@ -59,14 +59,18 @@ def test_synthetic_documents_never_leave():
     d = mkdoc()
     d.record.synthetic = True
     with pytest.raises(G.EgressBlocked):
-        G.ModelGateway(provider="gemini").extract_json([d.record], "x")
+        G.ModelGateway(provider="local").extract_json([d.record], "x")
 
 
-def test_missing_key_falls_back_to_deterministic(monkeypatch):
-    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+def test_no_local_server_falls_back_to_deterministic(monkeypatch):
+    import urllib.error
+
+    def refused(*a, **k):
+        raise urllib.error.URLError("connection refused")
+    monkeypatch.setattr(G.urllib.request, "urlopen", refused)
     doc = mkdoc()
-    out, stats = llm_pass([(doc, [det_fact(doc)])], gateway=G.ModelGateway(provider="gemini"), log=lambda *a: None)
-    assert out == [] and "GEMINI_API_KEY" in stats["fallback"]
+    out, stats = llm_pass([(doc, [det_fact(doc)])], gateway=G.ModelGateway(provider="local"), log=lambda *a: None)
+    assert out == [] and "URLError" in stats["fallback"]
 
 
 def test_internal_doc_not_planned_even_if_enabled():
@@ -113,17 +117,18 @@ def test_injection_text_is_flagged():
     assert not scan_injection(mkdoc())
 
 
-def test_provider_stubs_fail_closed_and_values_carry_provenance(monkeypatch):
-    """Bedrock / Ollama / Anthropic are stubs: selecting one falls back to deterministic, never errors out."""
+def test_only_the_local_model_exists_and_stubs_fail_closed():
     from tathya.llm.gateway import PROMPT_VERSION, PROVIDERS, GatewayError, ModelGateway
 
-    assert {p for p, (st, _) in PROVIDERS.items() if st == "stub"} >= {"bedrock", "ollama", "anthropic"}
-    assert {p for p, (st, _) in PROVIDERS.items() if st == "active"} == {"gemini", "openai", "mlx"}
-    for p in ("bedrock", "ollama"):
+    assert {p for p, (st, _) in PROVIDERS.items() if st == "active"} == {"local"}
+    assert {p for p, (st, _) in PROVIDERS.items() if st == "stub"} == {"bedrock", "self_hosted"}
+    for p in ("bedrock", "self_hosted"):
         gw = ModelGateway(provider=p, model="m")
         with pytest.raises(GatewayError, match="stub"):
             gw.extract_json([], "x")
         assert gw.tag == f"llm:{p}/m@{PROMPT_VERSION}"
+    with pytest.raises(GatewayError, match="disabled"):
+        ModelGateway(provider="gemini").extract_json([], "x")  # an unknown name is simply off
 
 
 class _Resp:
@@ -140,60 +145,39 @@ class _Resp:
         return self._b
 
 
-def test_openai_without_key_fails_closed_and_key_never_leaks(monkeypatch):
-    import urllib.error
-
-    from tathya.llm.gateway import GatewayError, ModelGateway
-    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
-    monkeypatch.delenv("TATHYA_SSM_OPENAI_API_KEY", raising=False)
-    with pytest.raises(GatewayError, match="OPENAI_API_KEY not set"):
-        ModelGateway(provider="openai").extract_json([], "x")
-
-    secret = "sk-test-SECRET-123"  # noqa: S105 - a fake key for the leak test
-    monkeypatch.setenv("OPENAI_API_KEY", secret)
-
-    def boom(req, timeout=0):
-        raise urllib.error.HTTPError(req.full_url, 401, f"bad key {secret}", {"Authorization": secret}, None)
-    monkeypatch.setattr("urllib.request.urlopen", boom)
-    gw = ModelGateway(provider="openai")
-    with pytest.raises(GatewayError) as ei:
-        gw.extract_json([], "x")
-    assert secret not in str(ei.value) and all(secret not in e for e in gw.usage.errors)
+@pytest.mark.parametrize("url", ["https://api.example.com/v1", "http://10.0.0.5:8081/v1", "http://127.0.0.1.evil.io/v1",
+                                 "http://localhost.example.com/v1", "ftp://127.0.0.1/v1"])
+def test_non_loopback_endpoints_are_refused_before_any_call(monkeypatch, url):
+    monkeypatch.setenv("TATHYA_LOCAL_URL", url)
+    with pytest.raises(G.GatewayError, match="loopback"):
+        G.ModelGateway(provider="local").extract_json([], "p")  # the autouse fixture fails on any network call
 
 
-def test_openai_reply_parsed_tokens_counted_and_chain_falls_back(monkeypatch):
-    import json as _json
-    import urllib.error
-
-    from tathya.llm.gateway import ModelGateway
-    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
-    monkeypatch.setenv("TATHYA_PRICE_IN_PER_M", "1.0")
-    monkeypatch.setenv("TATHYA_PRICE_OUT_PER_M", "2.0")
+def test_local_reply_parsed_tokens_counted_no_credentials_sent(monkeypatch):
     seen = {}
 
     def ok(req, timeout=0):
-        seen["body"] = _json.loads(req.data)
-        return _Resp({"choices": [{"message": {"content": '```json\n{"face_value": {"value": "10"}}\n```'}}],
-                      "usage": {"prompt_tokens": 1000, "completion_tokens": 500}})
-    monkeypatch.setattr("urllib.request.urlopen", ok)
-    gw = ModelGateway(provider="openai", model="gpt-x")
-    assert gw.extract_json([], "p", schema={"type": "object"}) == {"face_value": {"value": "10"}}
-    assert seen["body"]["temperature"] == 0 and seen["body"]["response_format"]["type"] == "json_schema"
-    assert (gw.usage.input_tokens, gw.usage.output_tokens) == (1000, 500)
-    assert gw.usage.usd == pytest.approx(0.002)
-
-    # chain: openai fails hard (401) -> gemini answers; the record says which provider produced the value
-    monkeypatch.setenv("GEMINI_API_KEY", "g-test")
-
-    def route(req, timeout=0):
-        if "openai" in req.full_url:
-            raise urllib.error.HTTPError(req.full_url, 401, "x", {}, None)
-        return _Resp({"candidates": [{"content": {"parts": [{"text": '{"a": 1}'}]}}],
-                      "usageMetadata": {"promptTokenCount": 7, "candidatesTokenCount": 3}})
-    monkeypatch.setattr("urllib.request.urlopen", route)
-    gw = ModelGateway(provider="openai,gemini", min_interval=0)
+        seen["url"], seen["headers"] = req.full_url, dict(req.headers)
+        return _Resp({"choices": [{"message": {"content": '```json\n{"a": 1}\n```'}}],
+                      "usage": {"prompt_tokens": 7, "completion_tokens": 3}})
+    monkeypatch.setattr(G.urllib.request, "urlopen", ok)
+    monkeypatch.setenv("TATHYA_LOCAL_URL", "http://127.0.0.1:8081/v1")
+    gw = G.ModelGateway(provider="local")
     assert gw.extract_json([], "p") == {"a": 1}
-    assert gw.provider == "gemini" and gw.usage.calls == 2 and gw.usage.errors == ["HTTP 401"]
+    assert seen["url"] == "http://127.0.0.1:8081/v1/chat/completions"
+    assert not any(k.lower() == "authorization" for k in seen["headers"])
+    assert (gw.usage.input_tokens, gw.usage.output_tokens, gw.usage.usd) == (7, 3, None)
+
+
+def test_confidentiality_switch_never_admits_restricted(monkeypatch):
+    for conf, default, switched in ((Confidentiality.PUBLIC, True, True), (Confidentiality.INTERNAL, False, True),
+                                    (Confidentiality.CONFIDENTIAL, False, True),
+                                    (Confidentiality.RESTRICTED, False, False)):
+        d = mkdoc(conf).record
+        monkeypatch.delenv("TATHYA_LOCAL_CONFIDENTIAL", raising=False)
+        assert G.allowed(d) is default
+        monkeypatch.setenv("TATHYA_LOCAL_CONFIDENTIAL", "on")
+        assert G.allowed(d) is switched
 
 
 def test_parse_json_reply_tolerates_prose_but_not_garbage():
@@ -205,49 +189,17 @@ def test_parse_json_reply_tolerates_prose_but_not_garbage():
         parse_json_reply("[1, 2]")
 
 
-def test_gemini_model_list_moves_on_when_a_model_quota_is_spent(monkeypatch):
-    import urllib.error
-
-    from tathya.llm import gateway as G
-    monkeypatch.setenv("GEMINI_API_KEY", "g-test")
-    monkeypatch.setattr(G.time, "sleep", lambda s: None)
-    asked = []
-
-    def route(req, timeout=0):
-        model = req.full_url.split("/models/")[1].split(":")[0]
-        asked.append(model)
-        if model == "m-one":
-            raise urllib.error.HTTPError(req.full_url, 429, "quota", {}, None)
-        return _Resp({"candidates": [{"content": {"parts": [{"text": '{"a": 1}'}]}}], "usageMetadata": {}})
-    monkeypatch.setattr("urllib.request.urlopen", route)
-    gw = G.ModelGateway(provider="gemini", model="m-one, m-two", min_interval=0)
-    assert gw.extract_json([], "p") == {"a": 1}
-    assert asked == ["m-one", "m-one", "m-two"]  # one retry on the spent model, then the next model
-    assert gw.usage.models_used == {"m-two": 1} and gw.usage.model == "m-two"
-    assert gw.usage.tokens_by_model == {"m-two": [0, 0]}
-    assert gw.extract_json([], "p") == {"a": 1} and asked[-1] == "m-two"  # the spent model is not asked again
-
-
-def test_gemini_thinking_setting_matches_the_model_generation():
-    from tathya.llm.gateway import _thinking
-    assert _thinking("gemini-2.5-flash-lite") == {"thinkingBudget": 0}
-    assert _thinking("gemini-3.5-flash-lite") == {"thinkingLevel": "low"}  # 3.x answers HTTP 400 to thinkingBudget
-    assert _thinking("gemini-flash-latest") == {"thinkingLevel": "low"}
-
-
 def test_eval_cache_replays_answers_without_calling(monkeypatch, tmp_path):
-    from tathya.llm import gateway as G
-    monkeypatch.setenv("GEMINI_API_KEY", "g-test")
     monkeypatch.setenv("TATHYA_LLM_CACHE", str(tmp_path))
     calls = []
 
     def ok(req, timeout=0):
         calls.append(1)
-        return _Resp({"candidates": [{"content": {"parts": [{"text": '{"a": 1}'}]}}], "usageMetadata": {}})
-    monkeypatch.setattr("urllib.request.urlopen", ok)
-    assert G.ModelGateway(provider="gemini", model="m", min_interval=0).extract_json([], "p") == {"a": 1}
-    gw = G.ModelGateway(provider="gemini", model="m", min_interval=0)
+        return _Resp({"choices": [{"message": {"content": '{"a": 1}'}}], "usage": {}})
+    monkeypatch.setattr(G.urllib.request, "urlopen", ok)
+    assert G.ModelGateway(provider="local", model="m").extract_json([], "p") == {"a": 1}
+    gw = G.ModelGateway(provider="local", model="m")
     assert gw.extract_json([], "p") == {"a": 1} and len(calls) == 1 and gw.usage.cache_hits == 1
     monkeypatch.delenv("TATHYA_LLM_CACHE")
-    G.ModelGateway(provider="gemini", model="m", min_interval=0).extract_json([], "p")
+    G.ModelGateway(provider="local", model="m").extract_json([], "p")
     assert len(calls) == 2  # no cache outside evaluation
