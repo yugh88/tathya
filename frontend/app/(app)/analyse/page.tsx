@@ -20,34 +20,54 @@ const secs = (n: number) => (n < 60 ? `${n.toFixed(n < 10 ? 1 : 0)} s` : `${Math
 
 function Upload({ onStarted }: { onStarted: (id: string) => void }) {
   const { user } = useSession();
-  const [file, setFile] = useState<File | null>(null);
+  const [files, setFiles] = useState<File[]>([]);
+  const [queued, setQueued] = useState<{ name: string; id?: string; err?: string }[]>([]);
   const [board, setBoard] = useState("mainboard");
   const [asOf, setAsOf] = useState("");
   const [conf, setConf] = useState("Public");
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const can = user!.role === "analyst" || user!.role === "reviewer";
+  const send = (f: File) => {
+    const fd = new FormData(); fd.append("file", f); fd.append("board", board); fd.append("as_of", asOf); fd.append("confidentiality", conf);
+    return api("/api/analyses", { method: "POST", body: fd });
+  };
   const start = async () => {
-    if (!file) return;
+    if (!files.length) return;
     setErr(null); setBusy(true);
-    const fd = new FormData(); fd.append("file", file); fd.append("board", board); fd.append("as_of", asOf); fd.append("confidentiality", conf);
-    try { const j = await api("/api/analyses", { method: "POST", body: fd }); onStarted(j.id); } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
+    if (files.length === 1) {
+      try { const j = await send(files[0]); onStarted(j.id); } catch (e: any) { setErr(e.message); } finally { setBusy(false); }
+      return;
+    }
+    // Batch: each file is checked and queued in turn; the server parses at most a few at once, the rest wait.
+    const done: { name: string; id?: string; err?: string }[] = [];
+    for (const f of files) {
+      try { const j = await send(f); done.push({ name: f.name, id: j.id }); } catch (e: any) { done.push({ name: f.name, err: e.message }); }
+      setQueued([...done]);
+    }
+    setBusy(false);
   };
   return (
     <section className="card" aria-labelledby="up-h">
       <div className="card-h"><h2 id="up-h">Upload the RHP</h2><span className="sub">PDF only, up to 64 MB and 1,200 pages; checked by content before anything is read</span></div>
       <div className="card-b stack">
         <div className="grid g4">
-          <Field label="RHP (PDF)"><input type="file" accept="application/pdf,.pdf" onChange={(e) => setFile(e.target.files?.[0] || null)} data-testid="rhp-file" /></Field>
+          <Field label="RHP (PDF)" hint="choose several for a batch"><input type="file" multiple accept="application/pdf,.pdf" onChange={(e) => { setFiles(Array.from(e.target.files || [])); setQueued([]); }} data-testid="rhp-file" /></Field>
           <Field label="Board"><select value={board} onChange={(e) => setBoard(e.target.value)}><option value="mainboard">Mainboard</option><option value="sme">SME</option></select></Field>
           <Field label="Appraisal as-of" hint="documents dated after this are excluded"><input type="date" value={asOf} onChange={(e) => setAsOf(e.target.value)} /></Field>
           <Field label="Confidentiality"><select value={conf} onChange={(e) => setConf(e.target.value)}>{["Public", "Internal", "Confidential", "Restricted"].map((c) => <option key={c}>{c}</option>)}</select></Field>
         </div>
         {err && <p className="err" role="alert">{err}</p>}
-        <p className="small muted">A new appraisal is a new run: existing appraisals are untouched. Only a Public RHP can ever be sent to an external model. Limits and the proposal for an uploaded RHP are SYNTHETIC test values.</p>
+        {queued.length > 0 && (
+          <div role="status" data-testid="batch">
+            <p className="small"><b>{queued.filter((q) => q.id).length} of {files.length} queued.</b> Each one appears on the <Link href="/">deal pipeline</Link> as it is read; at most a few are read at once.</p>
+            <ul className="small">{queued.map((q) => <li key={q.name}>{q.name}: {q.id ? "queued" : <span className="err">{q.err}</span>}</li>)}</ul>
+          </div>
+        )}
+        <p className="small muted">A new appraisal is a new run: existing appraisals are untouched. Only a Public RHP is given to the local model by default; nothing is sent to an external model. Limits and the proposal for an uploaded RHP are SYNTHETIC test values.</p>
       </div>
       <div className="card-f row"><span className="right" />
-        <button className="btn primary" onClick={start} disabled={!file || !can || busy} title={can ? undefined : "Analyst or reviewer role only"} data-testid="start">{busy ? "Checking the file…" : "Start appraisal"}</button></div>
+        <button className="btn primary" onClick={start} disabled={!files.length || !can || busy} title={can ? undefined : "Analyst or reviewer role only"} data-testid="start">{busy ? "Checking the files…" : files.length > 1 ? `Start ${files.length} appraisals` : "Start appraisal"}</button></div>
     </section>
   );
 }

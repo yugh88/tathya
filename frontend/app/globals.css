@@ -219,3 +219,12 @@ dl.kv dd { font-size: var(--fs-3); margin: 0; }
 .drawer-ask { display: flex; gap: 8px; align-items: flex-end; padding: 12px 16px; border-top: 1px solid var(--line-2); }
 .drawer-ask textarea { flex: 1; resize: vertical; min-height: 44px; font: inherit; padding: 6px 8px; border: 1px solid var(--line);
   border-radius: 6px; background: var(--surface); }
+
+/* Deal pipeline (brief 7.2) */
+.pipe { display: grid; gap: 12px; overflow-x: auto; }
+.pipe-col { display: flex; flex-direction: column; gap: 8px; min-width: 150px; }
+.pipe-col h3 { font-size: var(--fs-2); font-weight: 600; margin: 0; }
+.pipe-card { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface); color: var(--ink); text-decoration: none; }
+.pipe-card:hover { border-color: var(--accent); text-decoration: none; }
+.pipe-card .warn { color: #9A5B13; }

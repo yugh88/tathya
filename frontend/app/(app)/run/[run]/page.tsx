@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { metricOf, PageLink, useFact } from "@/components/Facts";
+import { DealClock } from "@/components/DealClock";
 import { timeSaved } from "@/components/Productivity";
 import { shortDate } from "@/lib/format";
 import { useRun } from "@/components/RunContext";
@@ -144,6 +145,7 @@ export default function Overview() {
         </section>
 
         <div className="stack">
+          <DealClock runId={runId} />
           <section className="card" aria-labelledby="open-h">
             <div className="card-h"><h2 id="open-h">Open items</h2><span className="sub">by severity</span></div>
             {exc.isPending ? <div className="card-b"><div className="sk sk-line" /><div className="sk sk-line" /></div>

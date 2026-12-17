@@ -350,3 +350,44 @@ def test_ask_tathya_answers_from_records_only_and_is_audited(client, monkeypatch
     aud = client.get(f"/api/audit{q}", headers=tok(client, "audit")).json()
     events = [e for e in aud["items"] if e["action"] == "ask_tathya"]  # newest first
     assert aud["intact"] and len(events) == 2 and events[0]["after"]["refusal"] == "unverified"
+
+
+def test_clock_and_pipeline_views(client):
+    a, q = tok(client, "asha"), f"?run={client.run_id}"
+    c = client.get(f"/api/clock{q}", headers=a).json()
+    assert c["state"] == "running" and c["machine_seconds"] > 0 and {s["stage"] for s in c["human_stages"]} == {
+        "evidence", "exceptions", "analysis", "review"}
+    p = client.get("/api/pipeline", headers=tok(client, "audit")).json()
+    d = next(x for x in p["deals"] if x["run_id"] == client.run_id)
+    assert d["stage"] in p["stages"] and d["clock"]["state"] == "running"
+
+
+def test_batch_analyses_queue_behind_the_worker_limit(client, monkeypatch):
+    import threading
+
+    from tathya.api import app as A
+
+    gate = threading.Event()
+    started = []
+
+    def slow(job, inputs, cfg):
+        started.append(job["id"])
+        gate.wait(5)
+        job["status"] = "done"
+
+    monkeypatch.setattr(A, "ANALYSIS_SLOTS", threading.BoundedSemaphore(1))
+    monkeypatch.setattr(A, "_analyse_now", slow)
+    jobs = [{"id": f"J{i}", "created": "2026-12-17T09:00:00+00:00", "status": "running"} for i in range(2)]
+    monkeypatch.setattr(A, "_save_job", lambda job: None)
+    ts = [threading.Thread(target=A._analyse, args=(j, None, {})) for j in jobs]
+    for t in ts:
+        t.start()
+    for _ in range(100):
+        if started and any(j["status"] == "queued" for j in jobs):
+            break
+        threading.Event().wait(0.02)
+    assert len(started) == 1 and sum(j["status"] == "queued" for j in jobs) == 1  # one runs, one waits
+    gate.set()
+    for t in ts:
+        t.join(5)
+    assert len(started) == 2 and all(j["status"] == "done" for j in jobs)

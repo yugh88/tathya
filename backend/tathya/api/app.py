@@ -496,9 +496,10 @@ def runs(who: dict = Depends(current)) -> list[dict]:
                  approved=approved, status="Approved" if approved else "In review")
         out.append(s)
     for job in list(JOBS.values()):  # uploads still being read show as their own deal, "Extracting"
-        if job.get("status") == "running":
+        if job.get("status") in ("running", "queued"):
             out.append({"run_id": None, "job_id": job["id"], "deal_id": job["id"], "issuer": job["file"],
-                        "board": job["board"], "as_of": job["as_of"], "status": "Extracting", "stage": job.get("stage"),
+                        "board": job["board"], "as_of": job["as_of"],
+                        "status": "Extracting" if job["status"] == "running" else "Queued", "stage": job.get("stage"),
                         "started_at": job["created"]})
     return sorted(out, key=lambda s: s.get("run_id") or "~", reverse=True)
 
@@ -832,6 +833,54 @@ def find_with_model(field_id: str, run: str | None = None, who: dict = Depends(c
     return {"field_id": field_id, "suggestion": answer, "action": act["seq"]}
 
 
+def _job_for_run(run_id: str) -> dict | None:
+    """The analysis job that produced a run (uploaded RHPs only), for its upload time and stage timings."""
+    for j in JOBS.values():
+        if j.get("run_id") == run_id:
+            return j
+    d = VAR / "analyses"
+    for f in d.glob("*/job.json") if d.exists() else []:
+        j = json.loads(f.read_text())
+        if j.get("run_id") == run_id:
+            return j
+    return None
+
+
+@app.get("/api/clock")
+def clock(run: str | None = None, who: dict = Depends(current)) -> dict:
+    """Time to IC-ready for one deal (DECISIONS 54): upload to first approval of the current version, machine stage
+    times, and active reviewer time per stage from the action log."""
+    from tathya.review.clock import deal_clock
+
+    r = _load(run)
+    acts = _store().actions(r["run_id"])
+    return {"run_id": r["run_id"], **deal_clock(r, acts, _job_for_run(r["run_id"]),
+                                                current_version=state.current_version(acts))}
+
+
+@app.get("/api/pipeline")
+def pipeline_view(who: dict = Depends(current)) -> dict:
+    """Every deal with its journey stage (the first stage not done), open exceptions and its IC-ready clock (brief 7.2)."""
+    from tathya.review.clock import deal_clock
+
+    order = ["documents", "evidence", "exceptions", "analysis", "policy", "outputs", "review"]
+    deals = []
+    for d in runs(who):
+        if not d.get("run_id"):
+            deals.append({**d, "stage": "queued" if d["status"] == "Queued" else "extracting", "clock": None})
+            continue
+        s = summary_of(_view(d["run_id"], None, who))
+        acts = _store().actions(d["run_id"])
+        c = deal_clock(_load(d["run_id"]), acts, _job_for_run(d["run_id"]), current_version=state.current_version(acts))
+        stage = next((k for k in order if not s["stages"][k]["done"]), "ic_ready")
+        deals.append({"run_id": d["run_id"], "issuer": s["issuer"], "board": s["board"], "version": s["version"],
+                      "status": d["status"], "stage": stage, "open_exceptions": s["stages"]["exceptions"]["count"],
+                      "needs_review": s["stages"]["evidence"]["needs_review"], "conclusion": s["conclusion"],
+                      "clock": {k: c[k] for k in ("state", "started_at", "ic_ready_at", "elapsed_seconds",
+                                                   "machine_seconds", "review_active_seconds")}})
+    return {"stages": ["queued", "extracting", *order, "ic_ready"], "deals": deals}
+
+
 class AskIn(BaseModel):
     question: str = Field(min_length=3, max_length=500)
 
@@ -954,6 +1003,8 @@ STAGES = ["register", "parse", "locate", "extract", "verify", "calculate", "poli
 class Cancelled(Exception):
     pass
 JOBS: dict[str, dict] = {}
+# Batch processing (brief 7.2): at most this many analyses parse at once; the rest wait as "queued" in upload order.
+ANALYSIS_SLOTS = threading.BoundedSemaphore(max(1, int(os.environ.get("TATHYA_ANALYSIS_WORKERS", "2"))))
 _SAFE_NAME = re.compile(r"[^A-Za-z0-9._ -]+")
 
 
@@ -991,6 +1042,19 @@ def _draft_outputs(run_id: str) -> None:
 
 
 def _analyse(job: dict, inputs: pathlib.Path, cfg: dict) -> None:
+    job["status"] = "queued"
+    _save_job(job)
+    with ANALYSIS_SLOTS:
+        if job.get("cancel"):
+            job.update(status="cancelled", error="cancelled while queued; nothing was read")
+            _save_job(job)
+            return
+        job["status"] = "running"
+        job["queued_s"] = round(time.time() - dt.datetime.fromisoformat(job["created"]).timestamp(), 1)
+        _analyse_now(job, inputs, cfg)
+
+
+def _analyse_now(job: dict, inputs: pathlib.Path, cfg: dict) -> None:
     from tathya.pipeline import run as run_pipeline
 
     t0 = time.perf_counter()
@@ -1342,12 +1406,12 @@ async def analyse(request: Request, file: UploadFile = File(...), board: str = F
 
 @app.post("/api/analyses/{job_id}/cancel")
 def cancel_analysis(job_id: str, who: dict = Depends(current)) -> dict:
-    """Stop a running analysis at the next stage boundary. Nothing is saved as a run."""
+    """Stop a queued analysis before it starts, or a running one at the next stage boundary. Nothing is saved as a run."""
     _role(who, "analyst", "reviewer")
     job = JOBS.get(job_id)
     if not job:
         raise HTTPException(404, "unknown or finished analysis")
-    if job["status"] != "running":
+    if job["status"] not in ("running", "queued"):
         raise HTTPException(409, f"analysis is {job['status']}")
     job["cancel"] = True
     AuditChain(VAR / "audit" / "audit.jsonl").append(actor=f"user:{who['user']}", action="analysis_cancelled",

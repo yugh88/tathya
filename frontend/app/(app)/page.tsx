@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Frame } from "@/components/Frame";
+import { Pipeline } from "@/components/Pipeline";
 import { useSession } from "@/components/Session";
 import { Card, ErrorState, Loading, PageHead, ShowMore } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -20,6 +21,7 @@ export default function Workspaces() {
         <PageHead title="IPO workspaces" purpose="One workspace per IPO run. Open one to review its evidence, calculations, policy checks and outputs.">
           {canAnalyse && <Link className="btn primary" href="/analyse">Analyse a new RHP</Link>}
         </PageHead>
+        <Pipeline />
         {err ? <ErrorState msg={err} /> : !ws ? <Loading /> : (
           <Card title="Workspaces" purpose="The newest run of each deal. Earlier runs of the same deal stay in the audit trail." flush>
             <table>
