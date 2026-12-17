@@ -3,8 +3,9 @@
 
   sweep   each config trains SWEEP_ITERS steps on the 4-bit base and is scored by validation loss on the three dev
           deals held out for validation (finetune/data/valid.jsonl, chosen by a seeded draw in build_dataset.py);
-  final   the best config trains FINAL_ITERS steps, saving an adapter every EVAL_EVERY steps with its validation loss;
-          the adapter kept is the one with the lowest validation loss (early stopping).
+  final   the best config trains for up to FINAL_EPOCHS epochs over the training set, saving an adapter and measuring
+          dev validation loss every EVAL_EVERY steps; training stops once PATIENCE checks in a row have not improved
+          on the best, and the adapter kept is the one with the lowest validation loss (early stopping on dev).
 
 Logs: finetune/runs/<name>/train.log (not in git); summary: finetune/sweep.json (in git).
     finetune/.venv/bin/python finetune/train.py sweep | final | all
@@ -36,11 +37,24 @@ SWEEP = [  # (name, rank, learning rate)
     ("r16_lr2e-4", 16, 2e-4),
 ]
 SWEEP_ITERS = 150
-FINAL_ITERS = 900
-EVAL_EVERY = 100
+FINAL_EPOCHS = 2  # batch size 1: one epoch = one step per training example
+EVAL_EVERY = 150
+PATIENCE = 2
 
 
-def run(name: str, rank: int, lr: float, iters: int, save_every: int) -> dict:
+def should_stop(val: list[tuple[int, float]], patience: int) -> dict | None:
+    """Early stopping on dev: stop once the last `patience` validation checks after training began (iteration > 1)
+    are all worse than the best so far. The best checkpoint is already on disk (saved at every check)."""
+    v = [(i, x) for i, x in val if i > 1]
+    if not v:
+        return None
+    best = min(range(len(v)), key=lambda k: (v[k][1], k))
+    if len(v) - 1 - best >= patience:
+        return {"at_iteration": v[-1][0], "best_iteration": v[best][0], "best_val_loss": v[best][1], "patience": patience}
+    return None
+
+
+def run(name: str, rank: int, lr: float, iters: int, save_every: int, patience: int | None = None) -> dict:
     out = RUNS / name
     if out.exists():
         shutil.rmtree(out)
@@ -52,11 +66,19 @@ def run(name: str, rank: int, lr: float, iters: int, save_every: int) -> dict:
                                         "self_attn.o_proj", "mlp.gate_proj", "mlp.up_proj", "mlp.down_proj"]}}
     (out / "config.yaml").write_text(json.dumps(cfg, indent=1))  # JSON is valid YAML
     t0 = time.time()
+    stopped = None
     with (out / "train.log").open("w") as log:
-        p = subprocess.run([sys.executable, "-m", "mlx_lm", "lora", "-c", str(out / "config.yaml")],
-                           check=False, stdout=log, stderr=subprocess.STDOUT)
+        p = subprocess.Popen([sys.executable, "-m", "mlx_lm", "lora", "-c", str(out / "config.yaml")],
+                             stdout=log, stderr=subprocess.STDOUT)
+        while p.poll() is None:
+            time.sleep(30)
+            if patience:
+                stopped = should_stop(parse_log(out / "train.log")[0], patience)
+                if stopped:
+                    p.terminate()
+                    p.wait(timeout=300)
     val, train, peak, tps = parse_log(out / "train.log")
-    return {"name": name, "rank": rank, "learning_rate": lr, "iters": iters, "exit": p.returncode,
+    return {"name": name, "rank": rank, "learning_rate": lr, "iters": iters, "exit": p.returncode, "early_stop": stopped,
             "val_loss": val, "train_loss": train[-5:], "peak_mem_gb": max(peak) if peak else None,
             "answer_tokens_per_sec": round(sum(tps) / len(tps), 1) if tps else None,
             "wall_minutes": round((time.time() - t0) / 60, 1)}
@@ -121,7 +143,8 @@ def main(what: str) -> None:
     if what in ("final", "all"):
         ok = [r for r in s["sweep"] if r["exit"] == 0 and r["val_loss"]]
         best = min(ok, key=lambda r: r["val_loss"][-1][1])
-        r = run("final", best["rank"], best["learning_rate"], FINAL_ITERS, EVAL_EVERY)
+        n_train = s["data"]["train"]["kept"]
+        r = run("final", best["rank"], best["learning_rate"], FINAL_EPOCHS * n_train, EVAL_EVERY, PATIENCE)
         it, loss = min(((i, v) for i, v in r["val_loss"] if i > 0), key=lambda x: x[1])
         src = RUNS / "final" / "adapter" / f"{it:07d}_adapters.safetensors"
         if not src.exists():  # the last step is saved as adapters.safetensors
