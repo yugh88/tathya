@@ -315,3 +315,38 @@ def test_health_names_the_owner(client):
         h = client.get(path).json()
         assert h["owner"] == "Yugh Juneja" and h["source"] == "https://github.com/yugh88/tathya"
         assert h["copyright"].startswith("TATHYA (c) 2026 Yugh Juneja")
+
+
+def test_ask_tathya_answers_from_records_only_and_is_audited(client, monkeypatch):
+    from tathya.api import app as A
+
+    a, q = tok(client, "asha"), f"?run={client.run_id}"
+    assert client.post(f"/api/ask{q}", headers=a, json={"question": "What is the lot size?"}).status_code == 503
+    seen = []
+
+    class Fake:
+        enabled, provider, model = True, "local", "fake-ask"
+
+        def __init__(self, reply):
+            self.reply = reply
+
+        def complete_json(self, system, prompt, docs, max_tokens=None):
+            assert all(d.confidentiality.value == "Public" for d in docs)  # never a Restricted document
+            seen.append(prompt)
+            return self.reply
+
+    run = client.get(f"/api/run{q}", headers=a).json()
+    fid = next(k for k, f in run["facts"].items() if f.get("validation_status") == "verified" and f.get("raw_text"))
+    f = run["facts"][fid]
+    good = {"answer": f"{f['field_name']}: {f['raw_text']}.", "citations": [fid]}
+    monkeypatch.setattr(A, "_gateway", lambda: Fake(good))
+    r = client.post(f"/api/ask{q}", headers=a, json={"question": f"What is the {f['field_name']}?"})
+    assert r.status_code == 200 and r.json()["citations"][0]["id"] == fid, r.json()
+    assert "•••" not in seen[-1] and "cme" not in seen[-1].lower()  # masked or Restricted values are never sent
+    monkeypatch.setattr(A, "_gateway", lambda: Fake({"answer": "It grew 37.25%.", "citations": [fid]}))
+    r = client.post(f"/api/ask{q}", headers=a, json={"question": f"growth of {f['field_name']}"}).json()
+    assert r["refusal"] == "unverified" and r["answer"] is None  # a number the records do not hold: withheld
+    assert client.post(f"/api/ask{q}", headers=a, json={"question": "x" * 501}).status_code == 422
+    aud = client.get(f"/api/audit{q}", headers=tok(client, "audit")).json()
+    events = [e for e in aud["items"] if e["action"] == "ask_tathya"]  # newest first
+    assert aud["intact"] and len(events) == 2 and events[0]["after"]["refusal"] == "unverified"

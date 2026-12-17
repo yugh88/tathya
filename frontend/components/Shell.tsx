@@ -8,6 +8,7 @@ import { logout } from "@/lib/api";
 import { day, issuerName } from "@/lib/format";
 import { LEGEND } from "@/lib/status";
 import { prefetchStage, useRuns } from "@/lib/store";
+import { AskDrawer } from "./AskDrawer";
 import { Modal } from "./Modal";
 import { OwnerMark } from "./OwnerMark";
 import { Status } from "./Status";
@@ -96,7 +97,7 @@ function useRunSafe() {
   try { return useRun(); } catch { return null; }
 }
 
-export function TopBar({ onHelp }: { onHelp: () => void }) {
+export function TopBar({ onHelp, onAsk }: { onHelp: () => void; onAsk?: () => void }) {
   const ctx = useRunSafe();
   const { health } = useSession();
   const s = ctx?.summary;
@@ -116,6 +117,7 @@ export function TopBar({ onHelp }: { onHelp: () => void }) {
       <span className="env" title="Where this instance runs and what data it may hold">
         {env} · public filings{synthetic ? " + synthetic limits" : ""}
       </span>
+      {ctx && onAsk && <button className="btn" onClick={onAsk} aria-haspopup="dialog">Ask TATHYA</button>}
       <Link href="/analyse" className="btn">New appraisal</Link>
       <UserMenu onHelp={onHelp} />
     </header>
@@ -198,6 +200,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const ctx = useRunSafe();
   const router = useRouter();
   const [help, setHelp] = useState(false);
+  const [ask, setAsk] = useState(false);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
@@ -214,7 +217,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const s = ctx?.summary;
   return (
     <div className="app">
-      <TopBar onHelp={() => setHelp(true)} />
+      <TopBar onHelp={() => setHelp(true)} onAsk={() => setAsk(true)} />
       <Rail />
       <main className="main" id="main" tabIndex={-1}>
         {s?.viewing_old && (
@@ -232,6 +235,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </footer>
       </main>
       {help && <Shortcuts onClose={() => setHelp(false)} />}
+      {ask && ctx && <AskDrawer onClose={() => setAsk(false)} />}
     </div>
   );
 }

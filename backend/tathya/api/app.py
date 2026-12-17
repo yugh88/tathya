@@ -807,7 +807,7 @@ def find_with_model(field_id: str, run: str | None = None, who: dict = Depends(c
         raise HTTPException(422, "the model path does not cover this field; locate it in the RHP by hand")
     rhps = [d for d in r["documents"] if d["doc_type"] == "rhp" and d["confidentiality"] == "Public"]
     if not rhps:
-        raise HTTPException(403, "only Public documents can be sent to an external model; this run has no Public RHP")
+        raise HTTPException(403, "only Public documents are given to the model; this run has no Public RHP")
     gw = _gateway()
     if not gw.enabled:
         raise HTTPException(503, "the model path is off in this environment; nothing was sent")
@@ -830,6 +830,37 @@ def find_with_model(field_id: str, run: str | None = None, who: dict = Depends(c
               "pages_sent": sorted(set(stats.get("pages_sent", []))), "error": stats.get("fallback")}
     act = _act(_store().suggest, r, field_id, answer, who["user"], who["role"])
     return {"field_id": field_id, "suggestion": answer, "action": act["seq"]}
+
+
+class AskIn(BaseModel):
+    question: str = Field(min_length=3, max_length=500)
+
+
+@app.post("/api/ask")
+def ask_tathya(body: AskIn, run: str | None = None, who: dict = Depends(current)) -> dict:
+    """Ask TATHYA (DECISIONS 52): a question about this deal, answered only from its verified facts and computed
+    metrics, with record citations, or refused. The model never calculates, decides or changes a value; code checks
+    every answer's citations and numbers before it is shown. Records come from the view this role may see."""
+    from tathya.llm.ask import ask
+    from tathya.models import DocumentRecord
+
+    r = _view(run, None, who)
+    gw = _gateway()
+    if not gw.enabled:
+        raise HTTPException(503, "the model path is off in this environment; nothing was sent")
+    LIMITER.take(f"model:{who['user']}", *LIMITS["model"])
+    docs = [DocumentRecord.model_validate(d) for d in r["documents"] if not d.get("masked")]
+    try:
+        out = ask(body.question, r, gw, docs)
+    except Exception as e:  # noqa: BLE001 - a model failure is reported, never a 500
+        out = {"refusal": "unavailable", "answer": None, "citations": [], "why": type(e).__name__}
+    AuditChain(VAR / "audit" / "audit.jsonl").append(
+        actor=f"user:{who['user']}", action="ask_tathya", subject=r["run_id"], page_or_section="Ask TATHYA",
+        after={"question": body.question, "refusal": out.get("refusal"),
+               "citations": [c["id"] for c in out.get("citations", [])], "model": gw.model,
+               "prompt_version": out.get("prompt_version"), "records_sent": out.get("records_sent")},
+        reason="question answered from the deal's records only; no value changed", version=1)
+    return out
 
 
 # ---------------------------------------------------------------- IC note, regenerate & outputs (stamped)
