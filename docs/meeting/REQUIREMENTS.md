@@ -68,7 +68,7 @@ Honest reasons for anything not ✅ are in `docs/STATUS.md`.
 | 7.3 | Timed end-to-end trial on 3 deals | 11:47 | | | ⬜ |
 | 8.1 | Tests: unit, property, golden, E2E all roles + assistant, 20-reviewer load, red team | 10:12 | | | ⬜ |
 | 8.2 | Security: egress test, CSP, rate limits, scans clean | 10:12 | | | ⬜ |
-| 8.3 | Docs: README, OpenAPI, model card, DPIA note, runbook, M365 guide | | | | ⬜ |
+| 8.3 | Docs: README, OpenAPI, model card, DPIA note, runbook, M365 guide | | README; `docs/api/openapi.json` (`make openapi`); `docs/model_card.md`; `docs/dpia_note.md`; `docs/runbook.md`; `m365/README.md` | `test_openapi_doc.py` (committed OpenAPI = code) | 🟡 model card waits for the fine-tuned results |
 | 8.4 | UI: Frosted Ledger; Ask TATHYA, Deal pipeline, Internal data, Anchor quality views | | | | ⬜ |
 | 9.1 | Outputs regenerated for Tonbo + an unseen mainboard + an SME deal | | | | ⬜ |
 | 9.2 | Deck updated (13 slides), every number from `eval/metrics.json` | | | | ⬜ |

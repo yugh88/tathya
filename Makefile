@@ -1,7 +1,7 @@
 PY := backend/.venv/bin/python
 export PYTHONPATH := backend
 
-.PHONY: test fetch-public ingest eval outputs api web lint all aws-bundle aws-up aws-down import-pack internal-template finetune finetune-data eval-model export-models serve-local aws-check aws-cost aws-leftovers infra-test m365
+.PHONY: test fetch-public ingest eval outputs api web lint all aws-bundle aws-up aws-down import-pack internal-template finetune finetune-data eval-model export-models serve-local aws-check aws-cost aws-leftovers infra-test m365 openapi
 
 test:
 	cd backend && .venv/bin/python -m pytest
@@ -34,6 +34,9 @@ api:
 	cd backend && .venv/bin/uvicorn tathya.api.app:app --reload --port 8000
 
 all: ingest outputs eval
+
+openapi:  ## the API's OpenAPI description -> docs/api/openapi.json (a test fails if it is out of date)
+	$(PY) -c "import json; from tathya.api.app import app; print(json.dumps(app.openapi(), indent=1, sort_keys=True))" > docs/api/openapi.json
 
 m365:  ## Microsoft 365 Copilot package: validate against Microsoft's schemas, then zip (fill the env vars first: m365/README.md)
 	$(PY) m365/build.py package

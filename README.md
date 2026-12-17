@@ -26,7 +26,7 @@ An optional model path does a second read and **fills gaps**, through a swappabl
 
 ## Deployment
 
-**Prototype deployed on Vercel (UI) + Render (API)**, using public data and SYNTHETIC limits only: https://tathya-red.vercel.app. Pick a role and click: the accounts are fictional and the demo password is public, so nothing personal is asked. The first click after idle can take about a minute while the free API server wakes up. **AWS ap-south-1 (Mumbai):** Terraform in `infra/` (`make aws-up` / `make aws-down`: one t4g.small, Caddy HTTPS, private S3, Parameter Store, Session Manager); validated and planned, not yet applied. Step-by-step for both the hosted demo and a local setup: [`docs/INSTRUCTIONS_TO_RUN.md`](docs/INSTRUCTIONS_TO_RUN.md).
+**Prototype deployed on Vercel (UI) + Render (API)**, using public data and SYNTHETIC limits only: https://tathya-red.vercel.app. Pick a role and click: the accounts are fictional and the demo password is public, so nothing personal is asked. The first click after idle can take about a minute while the free API server wakes up. **AWS ap-south-1 (Mumbai):** Terraform in `infra/` (`make aws-up` / `make aws-down`: one t4g.small, Caddy HTTPS, private S3, Parameter Store, Session Manager); validated and planned, not yet applied. Step-by-step for both the hosted demo and a local setup: [`docs/INSTRUCTIONS_TO_RUN.md`](docs/INSTRUCTIONS_TO_RUN.md). Operations: [`docs/runbook.md`](docs/runbook.md). API: [`docs/api/openapi.json`](docs/api/openapi.json). Data protection: [`docs/dpia_note.md`](docs/dpia_note.md). Microsoft 365 Copilot: [`m365/README.md`](m365/README.md).
 
 | Model provider | Status |
 |---|---|
