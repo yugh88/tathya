@@ -144,7 +144,7 @@ Every digital dev RHP is unchanged. Pooled dev: R 86.0% → 89.5%, P 99.7%, auto
 
 Done so far:
 - **No external model API.** The gateway's only active provider is `local` (loopback URLs only; anything else is refused, tested). Gemini and OpenAI code, keys and prices are gone from code, config, `.env.example`, the README, the run instructions, `infra/`, the threat model and the deck (`187994f`; DECISIONS 46). Historical eval records keep their original wording.
-- **Data** (DECISIONS 48): 1,057 training and 101 dev examples across four tasks. Hard negatives: 324 null targets in training, 20 in dev. Held out by document: TMC, ICEL and both SYNTHETIC scans; held-out v4 is still locked.
+- **Data** (DECISIONS 48; rebuilt 2026-12-17 after the Ask fix of DECISIONS 52): 1,055 training examples (page 432, extract 245, ask 238, anchor 140) and 101 dev examples across four tasks; anchor eval set 19. Hard negatives: 324 null targets in training, 20 in dev. Held out by document: TMC, ICEL and both SYNTHETIC scans; held-out v4 is still locked.
 - **Silver:** 39 public SEBI RHPs, of which 34 are usable. The 10% sample check found 111 of 112 targets correct; the one stub led to a new rule. That check was done by the build tool: `human_confirmed: false` until a person re-reads `finetune/data/silver_cards.txt`.
 - **Training** (DECISIONS 49): the QLoRA sweep is running on MLX on this Mac. The AWS GPU fallback is not used.
 - **GGUF tooling** (DECISIONS 50): `llama-export-lora` is built from llama.cpp at the installed commit (with the owner's approval), and the official Q4_K_M base has been downloaded.
