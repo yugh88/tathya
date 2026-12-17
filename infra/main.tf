@@ -313,7 +313,7 @@ resource "aws_instance" "app" {
   }
 
   tags        = { Name = local.name }
-  volume_tags = { Name = local.name, Owner = var.owner, Project = "tathya" }
+  volume_tags = { Name = local.name, Owner = var.owner, Project = var.project, App = "tathya" }
 
   # destroyed before the log group, so the log agent cannot re-create the group after `terraform destroy`
   depends_on = [aws_cloudwatch_log_group.app, aws_iam_role_policy.app, aws_ssm_parameter.jwt, aws_vpc_endpoint.s3]

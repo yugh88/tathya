@@ -20,7 +20,8 @@ provider "aws" {
   default_tags {
     tags = {
       Owner   = var.owner
-      Project = "tathya"
+      Project = var.project
+      App     = "tathya"
     }
   }
 }

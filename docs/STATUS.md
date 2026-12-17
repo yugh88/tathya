@@ -11,7 +11,7 @@ Every figure below comes from a run, from `eval/metrics.json` or from an eval fi
 - 🟡 **partial**: works, but something is missing, unverified or waiting for an input.
 - ⛔ **blocked**: needs something only someone else can supply.
 
-Last updated: 2026-12-16.
+Last updated: 2026-12-17.
 
 ## Summary
 
@@ -22,7 +22,7 @@ Last updated: 2026-12-16.
 | 6: Board policy and RBI rules | ✅ (rules not yet verified stay MANUAL_REVIEW by design) | `52e0215` | `test_rbi_rules.py` (8 tests); Tonbo harness policy 14/14 |
 | 5: Investment case | ✅ with 1 partial item (5.6) | `7b8c861`, `939c042` | `test_anchor_quality.py`, `test_investment_case.py`; Tonbo IC note: 9/9 sections, 121/121 items, 76 Excel checks |
 | 2: Any company | 🟡 | `af793fa`, `94fc1e8`, `84d6992`, `fb86627`, `0ffefd8` | see below |
-| 1: Model stack and fine-tuning | ⬜ not started | | |
+| 1: Model stack and fine-tuning | 🟡 in progress (training running) | `187994f` | see below |
 | 7: Timer, pipeline view, timed trial | ⬜ | | |
 | 8: Tests, security, docs, UI | ⬜ | | |
 | 9: Outputs, deck, video notes | ⬜ | | |
@@ -140,7 +140,25 @@ Every digital dev RHP is unchanged. Pooled dev: R 86.0% → 89.5%, P 99.7%, auto
 - Both scans are SYNTHETIC (clean renders). No real scanned RHP is in dev, and the SME scan in held-out v2 stays locked.
 - `eval/metrics.json` keeps the earlier scan figures until it is regenerated in workstream 9.
 
-## Cross-cutting items still open
+## Workstream 1: model stack and fine-tuning (in progress)
 
-- **Remove every external-model trace** (Gemini) from code, config, `.env.example`, docs and the deck: planned in workstream 1.
+Done so far:
+- **No external model API.** The gateway's only active provider is `local` (loopback URLs only; anything else is refused, tested). Gemini and OpenAI code, keys and prices are gone from code, config, `.env.example`, the README, the run instructions, `infra/`, the threat model and the deck (`187994f`; DECISIONS 46). Historical eval records keep their original wording.
+- **Data** (DECISIONS 48): 1,057 training and 101 dev examples across four tasks. Hard negatives: 324 null targets in training, 20 in dev. Held out by document: TMC, ICEL and both SYNTHETIC scans; held-out v4 is still locked.
+- **Silver:** 39 public SEBI RHPs, of which 34 are usable. The 10% sample check found 111 of 112 targets correct; the one stub led to a new rule. That check was done by the build tool: `human_confirmed: false` until a person re-reads `finetune/data/silver_cards.txt`.
+- **Training** (DECISIONS 49): the QLoRA sweep is running on MLX on this Mac. The AWS GPU fallback is not used.
+- **GGUF tooling** (DECISIONS 50): `llama-export-lora` is built from llama.cpp at the installed commit (with the owner's approval), and the official Q4_K_M base has been downloaded.
+
+Still to do: the final run, `make eval-model` (rules / base / fine-tuned), the exports and parity check, the model card and deployment note, 1.3a Ask drawer, 1.3b M365 Copilot package, 1.4 `serve-local` check, and the v4 recorded scorings.
+
+## Hackathon AWS team account (organisers' guide, 17 Dec)
+
+✅ Code and docs follow the guide (DECISIONS 51):
+- SSO-only preflight (`make aws-check`), which refuses static keys, other roles and other regions.
+- `make aws-cost` reads team spend against the USD 100 budget; `aws-up` is refused at USD 80.
+- `make aws-leftovers` covers the cleanup checklist and runs after every `aws-down`.
+- Terraform validates the region, allowed instance types, the Owner / Project tags and log retention: `make infra-test`, 7/7 pass offline.
+- Nothing has been created in the account yet: `aws-up` needs the owner's SSO sign-in and go-ahead.
+
+## Cross-cutting items still open
 - **Unpushed commits:** the user decides when to push.

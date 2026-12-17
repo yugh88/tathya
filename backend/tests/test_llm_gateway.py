@@ -128,7 +128,7 @@ def test_only_the_local_model_exists_and_stubs_fail_closed():
             gw.extract_json([], "x")
         assert gw.tag == f"llm:{p}/m@{PROMPT_VERSION}"
     with pytest.raises(GatewayError, match="disabled"):
-        ModelGateway(provider="gemini").extract_json([], "x")  # an unknown name is simply off
+        ModelGateway(provider="some_external_api").extract_json([], "x")  # an unknown name is simply off
 
 
 class _Resp:

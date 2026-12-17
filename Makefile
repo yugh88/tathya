@@ -1,7 +1,7 @@
 PY := backend/.venv/bin/python
 export PYTHONPATH := backend
 
-.PHONY: test fetch-public ingest eval outputs api web lint all aws-bundle aws-up aws-down import-pack internal-template
+.PHONY: test fetch-public ingest eval outputs api web lint all aws-bundle aws-up aws-down import-pack internal-template finetune finetune-data eval-model export-models serve-local aws-check aws-cost aws-leftovers infra-test
 
 test:
 	cd backend && .venv/bin/python -m pytest
@@ -35,10 +35,47 @@ api:
 
 all: ingest outputs eval
 
+# ---------------------------------------------------------------- local model (Apple Silicon, MLX; nothing leaves the machine)
+FT := finetune/.venv/bin/python
+LOCAL_PORT ?= 8081
+
+finetune-data:  ## training/dev/held-out task files from gold + silver + SYNTHETIC (finetune/data, git-ignored)
+	$(PY) -I finetune/build_dataset.py
+
+finetune: finetune-data  ## QLoRA sweep (rank x LR), then the final run; best dev val-loss adapter -> models/
+	$(FT) finetune/train.py all
+
+eval-model:  ## rules vs base vs fine-tuned on the held-out tasks, injection and end-to-end -> eval/model_eval.json
+	$(PY) finetune/eval_model.py
+
+export-models:  ## fused MLX weights, merged GGUF Q4_K_M, MLX-vs-GGUF parity -> finetune/export_parity.json
+	$(FT) finetune/export_models.py all
+
+serve-local:  ## the fine-tuned model on 127.0.0.1:$(LOCAL_PORT) (OpenAI-style API) for TATHYA_LLM_PROVIDER=local
+	$(FT) -m mlx_lm server --model models/tathya-qwen2.5-7b-au-mlx --host 127.0.0.1 --port $(LOCAL_PORT)
+
 # ---------------------------------------------------------------- AWS ap-south-1 (infra/, Terraform)
-# One command up, one command down. OWNER is the Owner tag (a team or role name, not an email address).
-OWNER ?= tathya-team
+# The hackathon team account (organisers' participant guide; DECISIONS 51): SSO only, Mumbai only, USD 100 team budget.
+#   aws configure sso            (once; profile name e.g. team)   then   aws sso login --profile team
+#   make aws-up AWS_PROFILE=team OWNER="<your name>" PROJECT=<team name, e.g. AU-SFB-TeamNN>
+# OWNER and PROJECT become the Owner / Project tags on every resource.
+OWNER ?=
+PROJECT ?=
 AWS_BUILD := build/aws
+TF_VARS = -var owner="$(OWNER)" -var project="$(PROJECT)"
+
+aws-check:  ## SSO TeamDeveloper session on the team account, ap-south-1, no static keys
+	scripts/aws_guard.sh preflight
+
+aws-cost:  ## team spend vs the USD 100 budget (billing lags by hours; plan to finish well under USD 90)
+	scripts/aws_guard.sh spend
+
+aws-leftovers:  ## anything still billable (cleanup checklist); run after aws-down, and again the next day
+	scripts/aws_guard.sh leftovers
+
+infra-test:  ## the account guards (region, instance types, tags, log retention), offline with mock providers
+	terraform -chdir=infra init -input=false -backend=false >/dev/null
+	terraform -chdir=infra test
 
 aws-bundle:  ## source (git archive of HEAD + the public filings + retriever weights) and the Next.js standalone build
 	mkdir -p $(AWS_BUILD)
@@ -51,9 +88,13 @@ aws-bundle:  ## source (git archive of HEAD + the public filings + retriever wei
 	tar -czf $(AWS_BUILD)/web.tar.gz -C frontend/.next/standalone .
 	@ls -lh $(AWS_BUILD)
 
-aws-up: aws-bundle  ## create or update the deployment; prints the HTTPS URL
+aws-up: aws-check aws-bundle  ## create or update the deployment; prints the HTTPS URL. Refused at USD 80 spent
+	@[ -n "$(OWNER)" ] && [ -n "$(PROJECT)" ] || { echo 'set OWNER="<your name>" PROJECT=<team name>'; exit 2; }
+	scripts/aws_guard.sh spend
 	terraform -chdir=infra init -input=false
-	terraform -chdir=infra apply -input=false -var owner="$(OWNER)" -var commit="$$(git rev-parse --short=12 HEAD)"
+	terraform -chdir=infra apply -input=false $(TF_VARS) -var commit="$$(git rev-parse --short=12 HEAD)"
 
-aws-down:  ## destroy everything the deployment created (the bucket is emptied first)
-	terraform -chdir=infra destroy -input=false -var owner="$(OWNER)"
+aws-down: aws-check  ## destroy everything the deployment created (the bucket is emptied first), then list leftovers
+	@[ -n "$(OWNER)" ] && [ -n "$(PROJECT)" ] || { echo 'set OWNER="<your name>" PROJECT=<team name>'; exit 2; }
+	terraform -chdir=infra destroy -input=false $(TF_VARS)
+	scripts/aws_guard.sh leftovers

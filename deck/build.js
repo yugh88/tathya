@@ -421,9 +421,9 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     const Cy = 4.38, CH = 0.8, xExtract = 0.55 + 2 * (BW + GAP) + BW / 2;
     box(2.45, Cy, 2.35, CH, "Model gateway", "egress guard · logs model + prompt · falls back to rules on error", { dark: true });
     arrow(xExtract, B + BH + 0.25, 0, Cy - (B + BH + 0.25), { color: BLUE });
-    box(0.55, Cy, 1.6, CH, "Amazon Bedrock", "VPC endpoint · Guardrails (today Gemini)", { line: BLUE, lw: 2 });
+    box(0.55, Cy, 1.6, CH, "Local AU model", "Qwen2.5-7B fine-tuned · same host · loopback only", { line: BLUE, lw: 2 });
     arrow(2.15, Cy + CH / 2, 0.3, 0, { flipH: true, color: RED, dash: "dash" });
-    lbl("Public docs only", 0.55, Cy + CH + 0.03, 2.4, { color: RED, bold: true });
+    lbl("Never leaves the host · no Restricted docs", 0.55, Cy + CH + 0.03, 2.4, { color: RED, bold: true });
     const DS = [["S3 Object Lock", "originals, write-once"], ["PostgreSQL", "facts · reviews · versions"], ["Audit chain", "SHA-256 linked events"]];
     DS.forEach(([t, sub], i) => box(5.2 + i * 1.3, Cy, 1.2, CH, t, sub, { ts: 10 }));
     arrow(6.6, B + BH + 0.25, 0, Cy - (B + BH + 0.25));
@@ -448,7 +448,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     text(s, "Why it is built this way", 9.5, 1.42, 3.2, 0.4, { size: 13, bold: true, color: C.background1 });
     const WHY = [["Deterministic core, AI at the edges", "Models only read text. Arithmetic, policy and decisions are code, so every result can be reproduced and explained to an inspector."],
       ["Verify before trust", "A value survives only if its quote is on the cited page: a hallucination is rejected, not left for a reviewer to catch."],
-      ["One egress gateway", "Only Public documents leave. Gemini → Bedrock or AU's LLM hub is a config change, not a rewrite."],
+      ["No external model", "The fine-tuned open-weight model runs on the same host behind one gateway. No document leaves; Restricted ones never reach a model."],
       ["Append-only, hash-chained", "Each edit is a new version with a reason; any tampering breaks the chain."],
       ["Queue per page batch", "A 554-page RHP parses in parallel; a failed stage retries alone; nothing is parsed twice."],
       ["AU's account in Mumbai", "RBI data localisation, and AU already runs Bedrock for loan origination."]];
@@ -457,7 +457,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
         { text: b, options: { color: "E6EAF3", fontSize: 10, breakLine: i < WHY.length - 1, paraSpaceAfter: 7 } }]),
       { x: 9.5, y: 1.85, w: 3.2, h: 4.6, valign: "top", margin: 0, isTextBox: true });
   }
-  note(s, "Read it top to bottom. People sign in through AU's SSO with MFA, use the reviewer app, and every request goes through one API that enforces four roles and maker-checker. A run flows through seven stages: quarantine, parse and OCR, extract, verify the quote, compute, policy, draft; the draft and its exceptions go back to people. Blue boxes are the only places a neural model works: OCR and extraction gap fill. The green box is the guardrail: a value is kept only if its quote is found verbatim on its cited page. The model sits behind one gateway: only Public documents may cross it, it logs model and prompt version, and on error falls back to rules. Data: originals write-once in S3 Object Lock, facts and reviews in Postgres, and a SHA-256 hash-chained audit log. Today this runs as Next.js on Vercel and FastAPI on Render with an in-process pipeline, Tesseract and Gemini, on public data only; the dashed boundary, AU's own AWS account in Mumbai, is the target deployment, and we have no AWS access today. Why: a deterministic core so results are reproducible; verify-before-trust so hallucinations are rejected; one egress point so the model is swappable and data cannot leak; append-only audit for inspection; queues so long RHPs scale; Mumbai for RBI data localisation. Hard question, 'does data leave the bank?': in the PoC, Bedrock runs inside AU's account over a VPC endpoint; in the prototype only public documents reach an external model.");
+  note(s, "Read it top to bottom. People sign in through AU's SSO with MFA, use the reviewer app, and every request goes through one API that enforces four roles and maker-checker. A run flows through seven stages: quarantine, parse and OCR, extract, verify the quote, compute, policy, draft; the draft and its exceptions go back to people. Blue boxes are the only places a neural model works: OCR and extraction gap fill. The green box is the guardrail: a value is kept only if its quote is found verbatim on its cited page. The model sits behind one gateway: only Public documents may cross it, it logs model and prompt version, and on error falls back to rules. Data: originals write-once in S3 Object Lock, facts and reviews in Postgres, and a SHA-256 hash-chained audit log. Today this runs as Next.js on Vercel and FastAPI on Render with an in-process pipeline and Tesseract, on public data only, and the fine-tuned model runs locally on the same machine; the dashed boundary, AU's own AWS account in Mumbai, is the target deployment, and we have no AWS access today. Why: a deterministic core so results are reproducible; verify-before-trust so hallucinations are rejected; one egress point so the model is swappable and data cannot leak; append-only audit for inspection; queues so long RHPs scale; Mumbai for RBI data localisation. Hard question, 'does data leave the bank?': in the PoC, Bedrock runs inside AU's account over a VPC endpoint; in the prototype only public documents reach an external model.");
 
   // ============================================================== 11 DEEP LEARNING + GUARDRAILS + SECURITY
   s = add("CONTENT", "Architecture & trust");
@@ -465,7 +465,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   const TODAY = (t) => ({ text: t, options: { fontSize: 9.5, bold: true, color: HEX.lt1, fill: { color: HEX.accent3 }, align: "center", valign: "middle" } });
   const NEXT = (t) => ({ text: t, options: { fontSize: 9.5, bold: true, color: HEX.lt1, fill: { color: HEX.accent6 }, align: "center", valign: "middle" } });
   const dl = [["Scanned pages (policy extract, Hindi ad)", "Tesseract 5 LSTM OCR (eng + hin) → Amazon Textract / TrOCR fine-tuned on Indian filings", TODAY("USED TODAY"), "Low OCR confidence → manual review with the page image"],
-    ["Second-opinion extraction, gap fill", "Transformer LLM (Gemini today, Public docs only) → Amazon Bedrock", TODAY("USED TODAY"), "Quote must be verbatim on the page; model-only values go to a reviewer"],
+    ["Second-opinion extraction, gap fill", "Qwen2.5-7B fine-tuned for AU (QLoRA, runs locally) → AU's own GPU host", TODAY("USED TODAY"), "Quote must be verbatim on the page; model-only values go to a reviewer"],
     ["Financial and anchor tables", "Table Transformer (DETR-based table structure recognition)", NEXT("PROPOSED"), "Cells still verified against the page text"],
     ["Layout-aware field reading", "LayoutLMv3 / Donut fine-tuned on our labelled RHP gold sets", NEXT("PROPOSED"), "Scored on held-out IPOs before use"],
     ["Finding the right section on new layouts (SME)", "Sentence-embedding retrieval (e5 / bge) + cross-encoder reranker", NEXT("PROPOSED"), "Targets our weakest result: SME risk factors"],

@@ -55,15 +55,37 @@ def run(name: str, rank: int, lr: float, iters: int, save_every: int) -> dict:
     with (out / "train.log").open("w") as log:
         p = subprocess.run([sys.executable, "-m", "mlx_lm", "lora", "-c", str(out / "config.yaml")],
                            check=False, stdout=log, stderr=subprocess.STDOUT)
-    text = (out / "train.log").read_text()
-    val = [(int(i), float(v)) for i, v in re.findall(r"Iter (\d+): Val loss ([\d.]+)", text)]
-    train = [(int(i), float(v)) for i, v in re.findall(r"Iter (\d+): Train loss ([\d.]+)", text)]
-    peak = [float(x) for x in re.findall(r"Peak mem ([\d.]+) GB", text)]
-    tps = [float(x) for x in re.findall(r"Tokens/sec ([\d.]+)", text)]
+    val, train, peak, tps = parse_log(out / "train.log")
     return {"name": name, "rank": rank, "learning_rate": lr, "iters": iters, "exit": p.returncode,
             "val_loss": val, "train_loss": train[-5:], "peak_mem_gb": max(peak) if peak else None,
-            "tokens_per_sec": round(sum(tps) / len(tps), 1) if tps else None,
+            "answer_tokens_per_sec": round(sum(tps) / len(tps), 1) if tps else None,
             "wall_minutes": round((time.time() - t0) / 60, 1)}
+
+
+ANSI = re.compile(r"\x1b\[[0-9;]*m")
+
+
+def parse_log(path: pathlib.Path) -> tuple[list, list, list, list]:
+    """mlx-lm 0.32 table log: '<iter> val <loss> <secs>s' and '<iter> <train loss> [▼▲] <tok/s> <tokens>' rows
+    (tok/s counts trained answer tokens only: prompts are masked). Older 'Iter N: Val loss' lines also parse."""
+    text = ANSI.sub("", path.read_text()) if path.exists() else ""
+    val = [(int(i), float(v)) for i, v in re.findall(r"(?m)^\s*(\d+)\s+val\s+([\d.]+)", text)]
+    val += [(int(i), float(v)) for i, v in re.findall(r"Iter (\d+): Val loss ([\d.]+)", text)]
+    train = [(int(i), float(v)) for i, v in re.findall(r"(?m)^\s*(\d+)\s+([\d.]+)\s*[▼▲=]?\s+\d+\s+[\d.]+k?\s*$", text)]
+    tps = [float(x) for x in re.findall(r"(?m)^\s*\d+\s+[\d.]+\s*[▼▲=]?\s+(\d+)\s+[\d.]+k?\s*$", text)]
+    peak = [float(x) for x in re.findall(r"[Pp]eak mem(?:ory)?[:\s]+([\d.]+)\s*GB", text)]
+    return val, train, peak, tps
+
+
+def reparse() -> None:
+    """Rebuild the sweep summary's losses from the run logs (after a log-format change)."""
+    s = load()
+    for r in s.get("sweep", []) + ([s["final"]] if s.get("final") else []):
+        val, train, peak, tps = parse_log(RUNS / r["name"] / "train.log")
+        r.update({"val_loss": val, "train_loss": train[-5:], "peak_mem_gb": max(peak) if peak else None,
+                  "answer_tokens_per_sec": round(sum(tps) / len(tps), 1) if tps else None})
+        r.pop("tokens_per_sec", None)
+    SUMMARY.write_text(json.dumps(s, indent=1))
 
 
 def fit_to_length(limit: int) -> dict:
@@ -114,4 +136,7 @@ def main(what: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "all")
+    if sys.argv[1:] == ["reparse"]:
+        reparse()
+    else:
+        main(sys.argv[1] if len(sys.argv) > 1 else "all")

@@ -2,12 +2,35 @@
 
 One small, always-on instance in Mumbai, so the demo is warm during judging. Public filings and SYNTHETIC limits only.
 
+It is built for the **hackathon team account** and its rules (the organisers' participant guide; DECISIONS 51): sign-in through IAM Identity Center with MFA only, Mumbai only, a USD 100 budget for the whole team, and no IAM users or access keys.
+
+### Sign in (once per machine, then every 8 hours)
+
 ```sh
-make aws-up      # bundle HEAD + build the web app, then terraform apply; prints the HTTPS URL
-make aws-down    # terraform destroy: removes everything below, bucket emptied first
+aws configure sso
+#   SSO session name: au-hackathon     SSO start URL: the access portal URL in the organisers' guide
+#   SSO region: ap-south-1             scopes: Enter (default)
+#   account / role: your team account, TeamDeveloper
+#   client region: ap-south-1          output: json        profile name: team
+aws sso login --profile team
+export AWS_PROFILE=team
+make aws-check                         # refuses static keys, other roles and other regions
 ```
 
-Needs Terraform ≥ 1.11, the AWS CLI with credentials for the target account (region ap-south-1), Node and the backend virtualenv. `OWNER=<team or role>` sets the Owner tag; the default is `tathya-team`. Do not use an email address there.
+Never `aws configure` with access keys: the team account blocks them, and `make aws-check` refuses any profile that is not SSO.
+
+### Up, check, down
+
+```sh
+make aws-cost                                                    # team spend vs USD 100 (lags by hours)
+make aws-up   OWNER="<your name>" PROJECT=<team name, e.g. AU-SFB-TeamNN>
+make aws-down OWNER="<your name>" PROJECT=<team name>             # destroy, then list anything still billable
+make aws-leftovers                                               # again the next day: spend should have stopped
+```
+
+`aws-up` runs `aws-check` and refuses once the team has spent USD 80 (the guide: freeze new experiments at 80%, treat 90% as the real limit). Billing lags usage by several hours, so the real figure can be higher than the check shows. `OWNER` and `PROJECT` are required: they become the `Owner` and `Project` tags on every resource (no email addresses). `make infra-test` checks the guards offline (region, instance types, tags, log retention).
+
+Needs Terraform ≥ 1.11, AWS CLI v2, Node and the backend virtualenv.
 
 ## What it creates (26 resources)
 
@@ -22,9 +45,29 @@ Needs Terraform ≥ 1.11, the AWS CLI with credentials for the target account (r
 | **Instance role (least privilege)** | Read `bundle/*`, read and write `outputs/*`, read `/tathya/prod/*` parameters (KMS decrypt only through SSM), write to its own log group, plus `AmazonSSMManagedInstanceCore` for **Session Manager** |
 | **CloudWatch log group** `/tathya/app`, **7-day retention** | API, web, Caddy and bootstrap logs |
 
-Every resource carries the tags `Owner` and `Project=tathya` (provider `default_tags`, plus volume tags).
+Every resource carries the tags `Owner=<your name>`, `Project=<team name>` and `App=tathya` (provider `default_tags`, plus volume tags).
 
-Not created, by design: NAT gateway, load balancer, Elastic IP, EKS, SageMaker, OpenSearch.
+Not created, by design: NAT gateway, load balancer, Elastic IP, EKS, SageMaker, OpenSearch, RDS, IAM users or access keys.
+
+## Team-account rules this follows
+
+| Rule (organisers' guide) | How TATHYA meets it |
+|---|---|
+| Mumbai (ap-south-1) only | `region` is validated to ap-south-1; `make aws-check` checks the profile region |
+| SSO with MFA; no IAM users, access keys or console passwords | `make aws-check` accepts only an SSO `TeamDeveloper` session and refuses `AWS_ACCESS_KEY_ID`; Terraform creates one instance **role**, no users or keys |
+| EC2 only t2 / t3 / t3a / t4g, or m5 / m6i / c5 large or xlarge; no GPU | `instance_type` is validated against that list (default t4g.small). No GPU is needed: the model is fine-tuned on a Mac (DECISIONS 49) |
+| Tag every resource with Owner and Project | required `OWNER` and `PROJECT`, applied through `default_tags` |
+| Short log retention (3–7 days) | 7 days; validated to 1–7 |
+| Secrets in Parameter Store or Secrets Manager, never in code | JWT secret is a SecureString written with a write-only argument (never in state); no model API key exists any more (DECISIONS 46) |
+| S3 private, Block Public Access on, pre-signed URLs | all four blocks on, TLS-only policy, 5-minute pre-signed URLs |
+| No 0.0.0.0/0 on SSH, RDP or database ports | only 80 and 443 are open; port 22 closed, Session Manager instead |
+| Synthetic or public data only | the bundle is `git archive HEAD` plus the public filings; internal data is SYNTHETIC |
+| Bedrock provisioned throughput and fine-tuning blocked | not used: no external or Bedrock model is called (DECISIONS 46) |
+| Stop or delete resources after each session; cleanup checklist | `make aws-down` destroys everything and runs `make aws-leftovers` (instances, volumes, snapshots, Elastic IPs, NAT gateways, load balancers, RDS, SageMaker endpoints, `tathya-*` buckets, `/tathya/` parameters and log groups) |
+| Check spend twice a day | `make aws-cost` reads the team budget (read-only; the budget itself cannot be changed) |
+| Keep code in your own Git repository | the source of truth is the Git repository; the instance only holds a bundle |
+
+The always-on t4g.small with a public IPv4 costs about USD 0.45 a day at Mumbai list prices (`docs/cost_plan.md`), about USD 13.7 of the USD 100 team budget for a full month. If the demo is not needed overnight, run `make aws-down` and bring it back with `make aws-up`.
 
 ## Host name and HTTPS
 
@@ -35,8 +78,7 @@ Without `-var domain=…`, the site is served at `https://<public-ip-with-dashes
 - Shell: `aws ssm start-session --target $(terraform -chdir=infra output -raw instance_id)` (no SSH).
 - Health: `https://<host>/health` (JSON) and `https://<host>/status` (page).
 - Logs: CloudWatch, group `/tathya/app`, one stream per service.
-- Model path: off (`TATHYA_LLM_PROVIDER=none`), as on the public demo. To turn it on, add your own key yourself:
-  `aws ssm put-parameter --name /tathya/prod/GEMINI_API_KEY --type SecureString --value …` (only Public documents are ever sent).
+- Model path: off (`TATHYA_LLM_PROVIDER=none`), as on the public demo: a t4g.small cannot hold a 7B model. The largest instance the team account allows is m5 / m6i / c5 `xlarge` (16 GB on m5 / m6i, CPU only). The GGUF Q4_K_M build would fit there under `llama-server`, bound to 127.0.0.1 on the same host, with `TATHYA_LLM_PROVIDER=local` (the gateway refuses any non-loopback URL). Not set up, and not costed against the team budget: CPU-only latency for 7B is not yet measured.
 - New code: commit, then `make aws-up`. A new bundle replaces the instance; review state on the demo is not kept, as on the previous host.
 
 ## Cost

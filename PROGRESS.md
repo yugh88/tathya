@@ -10,7 +10,7 @@
 | 1 | Audit hash chain | done | tests/test_policy_audit.py |
 | 1 | Cited deterministic extraction, verbatim verifier, cross-source reconcile, exceptions | done | eval/report.md (128/129 fields, 124/124 citations) |
 | 2 | Outputs: IPO Working (live formulas), IC Note docx/pdf, exception report, audit trail | done | eval/report.md (Excel formulas = engine; 9/9 sections) |
-| 2 | Gemini second-read extractor, public-only egress | done | tests/test_llm_gateway.py |
+| 2 | Gemini second-read extractor, public-only egress (removed 17 Dec: replaced by the local model, DECISIONS 46) | done | tests/test_llm_gateway.py |
 | 3 | Reviewer API (JWT roles, maker-checker, WORM, regenerate, audit verify/export) | done | tests/test_api.py |
 | 3 | Next.js reviewer app, 10 screens, Playwright journey | done | docs/screenshots/, journey_result.txt |
 | 4 | Prompt-injection red team: dev + held-out sets, real-filing FP scan, obedient-model containment | done | eval/redteam/, tests/test_redteam.py; 0/120 landed, tripwire 4/15 held-out |

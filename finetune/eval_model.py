@@ -144,7 +144,8 @@ def task_eval(gw: ModelGateway, srv: Server, limit: int | None) -> dict[str, Any
                     continue
                 if w is None:
                     c["absent_fields"] += 1
-                    c["absent_kept_null"] += not (isinstance(g, dict) and g.get("value"))
+                    c["absent_kept_null"] += not ((isinstance(g, dict) and g.get("value"))
+                                                  or (isinstance(g, list) and any(isinstance(e, dict) and e.get("value") for e in g)))
                     continue
                 c["extract_fields"] += 1
                 if not isinstance(g, dict) or not g.get("value"):

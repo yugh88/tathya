@@ -107,7 +107,7 @@ def gap_prompt(doc: Doc, pages: list[int], spec: str, needles: dict[int, list[st
 def quotes_in_prompt(user: str, answer: dict[str, Any]) -> dict[str, Any] | None:
     """Drop every target whose quote is not inside one page of the prompt as sent (a window may cut a page): a
     training answer must never cite text the model was not shown. None when nothing positive is left."""
-    pages = re.findall(r'<document_page number="\d+">\n(.*?)\n</document_page>', user, re.DOTALL)
+    pages = prompt_pages(user)
     ok = lambda q: any(q in t for t in pages)
     out: dict[str, Any] = {}
     for k, v in answer.items():
@@ -122,18 +122,71 @@ def quotes_in_prompt(user: str, answer: dict[str, Any]) -> dict[str, Any] | None
     return out if any(v for k, v in out.items() if k != "_unit") else None
 
 
+MAX_NULLS = 2  # null targets added per extraction example (hard negatives)
+
+
+def prompt_pages(user: str) -> list[str]:
+    return re.findall(r'<document_page number="\d+">\n(.*?)\n</document_page>', user, re.DOTALL)
+
+
+def absent(user: str, values: list[str]) -> bool:
+    """True only when no value of a target is anywhere in the prompt's pages, so null is the right answer there.
+    Short values (under 4 characters, e.g. a face value "10") are never used: they turn up on any page."""
+    vals = [normalise(str(v)).strip("()- ") for v in values]
+    if not vals or any(len(v) < 4 for v in vals):
+        return False
+    text = normalise(" ".join(prompt_pages(user)))
+    return not any(v in text for v in vals)
+
+
+def target_values(v: Any) -> list[str]:
+    return [e["value"] for e in v] if isinstance(v, list) else ([v["value"]] if isinstance(v, dict) else [])
+
+
+def respec(user: str, locator: str, keys: list[str]) -> str:
+    spec = L.statement_spec(locator, keys) if locator in ("pl", "bs") else L.fields_spec(keys)
+    head, _, rest = user.partition("\n")
+    return head + "\n" + spec + "\n" + rest[rest.index("Each quote must be"):]
+
+
 def extract_example(user: str, answer: dict[str, Any], meta: dict[str, Any]) -> dict[str, Any] | None:
-    """A field or statement request whose spec lists exactly the keys left after quotes_in_prompt."""
+    """A field or statement request whose spec lists exactly the keys left after quotes_in_prompt. A target cut
+    off by the window becomes a null target (hard negative) when its value is nowhere in the prompt; otherwise
+    it is left out of the request."""
     kept = quotes_in_prompt(user, answer)
     if kept is None:
         return None
-    if set(kept) != set(answer):  # rebuild the request with the surviving keys only
-        keys = [k for k in kept if k != "_unit"]
-        spec = (L.statement_spec(meta["locator"], keys) if meta["locator"] in ("pl", "bs") else L.fields_spec(keys))
-        head, _, rest = user.partition("\n")
-        body = rest[rest.index("Each quote must be"):]
-        user = head + "\n" + spec + "\n" + body
+    nulls = [k for k in answer if k not in kept and absent(user, target_values(answer[k]))][:MAX_NULLS]
+    kept.update(dict.fromkeys(nulls))
+    if set(kept) != set(answer):
+        user = respec(user, meta["locator"], [k for k in kept if k != "_unit"])
     return chat(EXTRACT_SYSTEM, user, kept, meta)
+
+
+def add_decoys(exs: list[dict[str, Any] | None], rng: random.Random) -> list[dict[str, Any]]:
+    """Hard negatives across one document's field requests: ask each request also for up to MAX_NULLS fields
+    that the document prints elsewhere (known value from gold or a verified record) but that are nowhere in
+    this request's pages; the target is null. Statement requests are left as they are."""
+    exs = [e for e in exs if e]
+    known: dict[str, list[str]] = {}
+    for e in exs:
+        if e["meta"]["locator"] not in ("pl", "bs"):
+            for k, v in json.loads(e["messages"][2]["content"]).items():
+                if k != "_unit" and v:
+                    known.setdefault(k, target_values(v))
+    for e in exs:
+        loc = e["meta"]["locator"]
+        if loc in ("pl", "bs"):
+            continue
+        user, ans = e["messages"][1]["content"], json.loads(e["messages"][2]["content"])
+        n_null = sum(v is None for v in ans.values())
+        pool = sorted(k for k in known if k not in ans and absent(user, known[k]))
+        add = rng.sample(pool, min(len(pool), max(0, MAX_NULLS - n_null)))
+        if add:
+            ans.update(dict.fromkeys(add))
+            e["messages"][1]["content"] = respec(user, loc, [k for k in ans if k != "_unit"])
+            e["messages"][2]["content"] = json.dumps(ans, ensure_ascii=False)
+    return exs
 
 
 def chat(system: str, user: str, answer: dict[str, Any], meta: dict[str, Any]) -> dict[str, Any]:
@@ -479,7 +532,8 @@ def main() -> None:
         gold = json.loads((ROOT / "eval/gold/tonbo.json" if deal == "tonbo" else ROOT / "deals" / deal / "gold.json").read_text())
         var = ROOT / "var" if deal == "tonbo" else ROOT / "var" / "deals" / deal
         run = json.loads((var / "runs" / "latest.json").read_text())
-        exs = gold_extract(deal, doc, gold) + page_examples(deal, doc, gold, rng) + ask_examples(deal, run, rng)
+        exs = (add_decoys(gold_extract(deal, doc, gold), random.Random(f"{SEED}-decoy-{deal}"))
+               + page_examples(deal, doc, gold, rng) + ask_examples(deal, run, rng))
         target = "eval_heldout" if deal in HOLD_OUT else ("valid" if deal in valid else "train")
         sets[target].extend(exs)
         counts[deal] = {"set": target, **collections.Counter(e["meta"]["task"] for e in exs)}
@@ -493,6 +547,7 @@ def main() -> None:
             print("silver skip", name, type(e).__name__, flush=True)
             continue
         exs, nv = silver_extract(name, doc)
+        exs = add_decoys(exs, random.Random(f"{SEED}-decoy-{name}"))
         exs += page_examples(name, doc, None, rng, n=6)
         silver_verified += nv
         if exs:

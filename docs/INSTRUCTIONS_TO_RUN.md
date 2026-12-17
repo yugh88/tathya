@@ -94,17 +94,30 @@ cd frontend && npx tsc --noEmit -p .
 # see docs/ui/README.md for the commands (e2e/stale_flow.py, journey.py, appraise.py, width.py, lighthouse.mjs)
 ```
 
-### Optional: the model path (Public documents only)
+### Optional: the local model path (Apple Silicon)
 
-Put `TATHYA_LLM_PROVIDER=gemini` and your own `GEMINI_API_KEY` in `.env`, then run `make ingest-llm`. Only documents classed Public are ever sent. Model values must pass the same verbatim check and always go to human review. The free tier allows about 20 requests per model per day.
-
-### Optional: deploy to your own AWS account (ap-south-1)
+The model runs on the same machine; nothing is sent anywhere. Weights are not in git: build them with `make finetune && make export-models` (about 7 hours on an M3 Pro 18 GB), or copy the `models/tathya-qwen2.5-7b-au-*` folders from whoever built them.
 
 ```bash
-aws configure                 # credentials for the target account, region ap-south-1
-make aws-up                   # ≈ 26 resources; prints the HTTPS URL (about $13.7 a month if left running)
-make aws-down                 # removes everything it created
+python3.11 -m venv finetune/.venv && finetune/.venv/bin/pip install mlx-lm   # once
+make serve-local              # the fine-tuned model on 127.0.0.1:8081 (loopback only)
+TATHYA_LLM_PROVIDER=local make ingest-llm
 ```
+
+Without the confidentiality switch only Public documents reach the model; `TATHYA_LOCAL_CONFIDENTIAL=on` also admits Internal and Confidential ones (the model is on the same machine), never Restricted. Model values must pass the same verbatim check and always go to human review. A GGUF build of the same model runs on `llama-server` (CPU or GPU, Linux included): see `docs/model_card.md`.
+
+### Optional: deploy to the hackathon team AWS account (ap-south-1)
+
+```bash
+aws configure sso             # once: the access portal URL from the organisers' guide, team account, TeamDeveloper
+aws sso login --profile team && export AWS_PROFILE=team
+make aws-check                # SSO TeamDeveloper session, ap-south-1, no static keys
+make aws-cost                 # team spend vs the USD 100 budget
+make aws-up   OWNER="<your name>" PROJECT=<team name>   # ≈ 26 resources; prints the HTTPS URL; refused at USD 80 spent
+make aws-down OWNER="<your name>" PROJECT=<team name>   # removes everything, then lists anything still billable
+```
+
+Never use access keys with the team account. Billing lags usage by hours: plan to finish well under USD 90.
 
 Details: `infra/README.md`. Controls: `docs/security/checklist.md`. Cost: `docs/cost_plan.md`.
 

@@ -30,12 +30,11 @@ An optional model path does a second read and **fills gaps**, through a swappabl
 
 | Model provider | Status |
 |---|---|
-| Gemini API | enabled in the prototype, Public documents only |
-| Amazon Bedrock in AU's AWS account (ap-south-1, VPC endpoints) | stub, disabled by config (target deployment) |
-| OpenAI-compatible endpoint, e.g. AU's enterprise multi-model LLM hub | stub, disabled by config (designed to plug into) |
-| Self-hosted open-weight model via Ollama (air-gapped) | stub, disabled by config (target deployment) |
+| `local`: TATHYA's fine-tuned open-weight model (Qwen2.5-7B-Instruct + AU adapter, Apache-2.0) on the same machine, loopback address only | the only active provider ([model card](docs/model_card.md)) |
+| Amazon Bedrock in AU's AWS account (ap-south-1, VPC endpoints) | stub, fails closed (target deployment) |
+| AU's self-hosted endpoint inside the bank network | stub, fails closed (target deployment) |
 
-Switching provider is one setting: `TATHYA_LLM_PROVIDER` (+ `TATHYA_LLM_MODEL`).
+No external model API is called anywhere in the product (DECISIONS 46). Switching provider is one setting: `TATHYA_LLM_PROVIDER`.
 
 ## Run it
 
@@ -49,7 +48,7 @@ make api                       # reviewer API on :8000 (demo users: asha / ravi 
 cd frontend && npm install && npm run dev   # reviewer app on :3000
 ```
 
-To run another IPO, put its public RHP under `deals/<id>/inputs/public/` with a `deal.yaml`, then call `run(deal="<id>")`. Model gap fill: set `TATHYA_LLM_PROVIDER=gemini` and `GEMINI_API_KEY` in `.env` and run `make ingest-llm`.
+To run another IPO, put its public RHP under `deals/<id>/inputs/public/` with a `deal.yaml`, then call `run(deal="<id>")`. Model gap fill: `make serve-local` in one terminal (the fine-tuned model on 127.0.0.1:8081), then `TATHYA_LLM_PROVIDER=local make ingest-llm`.
 
 ## Measured (see `eval/report.md`)
 
