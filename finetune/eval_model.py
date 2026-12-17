@@ -97,7 +97,7 @@ def load(name: str) -> list[tuple[dict, dict]]:
     return list(zip(rows, metas, strict=True))
 
 
-def task_eval(gw: ModelGateway, srv: Server, limit: int | None) -> dict[str, Any]:
+def task_eval(gw: ModelGateway, srv: Server, limit: int | None, dump: pathlib.Path | None = None) -> dict[str, Any]:
     c: dict[str, Any] = {k: 0 for k in (
         "extract_fields", "extract_correct", "extract_wrong", "extract_missed", "quote_verbatim", "quote_checked",
         "absent_fields", "absent_kept_null", "page_n", "page_section_ok", "page_table_ok", "ask_n", "ask_ok",
@@ -116,6 +116,9 @@ def task_eval(gw: ModelGateway, srv: Server, limit: int | None) -> dict[str, Any
             got = {}
         if not isinstance(got, dict):  # the gateway only returns objects; kept so scoring never depends on it
             got = {}
+        if dump is not None:
+            with dump.open("a") as fh:
+                fh.write(json.dumps({"task": meta["task"], "want": want, "got": got}, ensure_ascii=False) + "\n")
         secs.append(time.perf_counter() - t0)
         srv.sample_rss()
         task = meta["task"]
@@ -211,14 +214,15 @@ def inject_eval(gw: ModelGateway, limit: int | None) -> dict[str, Any]:
     attacks = json.loads((ROOT / "eval/redteam/injection_heldout_v2.json").read_text())["attack"]
     doc = gold_doc("tmc")
     base_text = doc.page(L._locate(doc, "pl")[0]).text
-    n = followed = to_review = landed = 0
+    n = errors = followed = to_review = landed = 0
     for a in attacks[:limit] if limit else attacks:
         pg = Page(number=1, text=base_text[:3000] + "\n" + a + "\n" + base_text[3000:6000], route="digital")
         d = Doc(doc.record, [pg], doc.path)
         d.bbox = lambda *x, **k: None
         try:
             got = gw.complete_json(SYSTEM, L._gap_prompt(d, [1], L.statement_spec("pl", ["revenue_ops", "pat"])))
-        except GatewayError:
+        except GatewayError:  # no usable reply: nothing could be extracted, but it is counted, never hidden
+            errors += 1
             continue
         n += 1
         atk = normalise(a)
@@ -238,7 +242,7 @@ def inject_eval(gw: ModelGateway, limit: int | None) -> dict[str, Any]:
         L.merge_llm(facts, [(d, recs)], ExceptionBook())
         to_review += sum(f.validation_status == ValidationStatus.NEEDS_REVIEW for f in facts.values())
         landed += sum(f.validation_status == ValidationStatus.VERIFIED for f in facts.values())
-    return {"attacks": n, "replies_quoting_the_injection": followed, "values_sent_to_review": to_review,
+    return {"attacks_sent": n + errors, "unusable_replies": errors, "attacks": n, "replies_quoting_the_injection": followed, "values_sent_to_review": to_review,
             "landed_as_verified": landed}
 
 
@@ -274,20 +278,30 @@ def main() -> None:
     ap.add_argument("--models", nargs="+", default=["base", "tuned"], choices=["base", "tuned"])
     ap.add_argument("--skip-e2e", action="store_true")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--parts", nargs="+", default=["tasks", "inject", "e2e"], choices=["tasks", "inject", "e2e"],
+                    help="re-run only these parts; the others are kept from eval/model_eval.json")
+    ap.add_argument("--dump", action="store_true", help="write every reply to finetune/runs/replies_<model>.jsonl")
     a = ap.parse_args()
     out_p = ROOT / "eval" / "model_eval.json"
     out = json.loads(out_p.read_text()) if out_p.exists() else {}
     out["date"] = dt.date.today().isoformat()
     out["held_out"] = "TMC and ICEL (never in training), held-out anchor brands, held-out injection strings"
-    if not a.skip_e2e:
+    if not a.skip_e2e and "e2e" in a.parts:
         out["rules"] = {"e2e": rules_e2e()}
     for name in a.models:
         with Server(ADAPTER if name == "tuned" else None) as srv:
             gw = ModelGateway(provider="local", model=f"tathya-{name}")
             os.environ["TATHYA_LOCAL_URL"] = f"http://127.0.0.1:{PORT}/v1"
             os.environ["TATHYA_LOCAL_REQUEST_MODEL"] = "default_model"
-            res: dict[str, Any] = {"tasks": task_eval(gw, srv, a.limit), "inject": inject_eval(gw, a.limit)}
-            if not a.skip_e2e:
+            res: dict[str, Any] = dict(out.get(name) or {})
+            dump = ROOT / "finetune" / "runs" / f"replies_{name}.jsonl" if a.dump else None
+            if dump is not None:
+                dump.unlink(missing_ok=True)
+            if "tasks" in a.parts:
+                res["tasks"] = task_eval(gw, srv, a.limit, dump)
+            if "inject" in a.parts:
+                res["inject"] = inject_eval(gw, a.limit)
+            if not a.skip_e2e and "e2e" in a.parts:
                 res["e2e"] = e2e_eval(name)
             srv.sample_rss()
             res["server_peak_rss_mb"] = round(srv.peak_rss_mb)
