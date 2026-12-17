@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.19",
+  "version": "1.0.0",
+  "id": "${{TEAMS_APP_ID}}",
+  "developer": {
+    "name": "Yugh Juneja",
+    "websiteUrl": "https://github.com/yugh88/tathya",
+    "privacyUrl": "https://github.com/yugh88/tathya/blob/main/docs/threat_model.md",
+    "termsOfUseUrl": "https://github.com/yugh88/tathya/blob/main/README.md"
+  },
+  "name": {
+    "short": "TATHYA",
+    "full": "TATHYA IPO appraisal for Microsoft 365 Copilot"
+  },
+  "description": {
+    "short": "Cited answers from TATHYA IPO appraisals, read-only.",
+    "full": "Ask Microsoft 365 Copilot about IPO appraisals in TATHYA: which deals are in review, what is still open, and figures from each deal's verified RHP facts and computed metrics, every one with its RHP page. Read-only: it never calculates, recommends, approves or changes a value, and it sees only what your TATHYA role may see. Prototype for the AU Bank hackathon; not an official AU Bank product."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#2F4A7A",
+  "copilotAgents": {
+    "declarativeAgents": [
+      { "id": "tathyaAgent", "file": "declarativeAgent.json" }
+    ]
+  },
+  "permissions": ["identity"],
+  "validDomains": ["${{TATHYA_API_HOST}}"]
+}

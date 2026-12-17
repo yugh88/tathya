@@ -1,0 +1,30 @@
+{
+ "rendered_with": "SAMPLE values (not real identifiers)",
+ "schemas": {
+  "manifest.json": {
+   "schema": "https://developer.microsoft.com/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
+   "sha256": "cd5815382f0810ff947f94debd4d03a3a3f62a2a671b090ef2b8c12e761de961",
+   "checked_as": "JSON Schema 2020-12 + formats",
+   "valid": true
+  },
+  "declarativeAgent.json": {
+   "schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.5/schema.json",
+   "sha256": "908c952274e6ccd394c25fafa75f74fa8b923db75a87eed02db90b8e908dacc4",
+   "checked_as": "JSON Schema 2020-12 + formats",
+   "valid": true
+  },
+  "tathya-plugin.json": {
+   "schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.2/schema.json",
+   "sha256": "cfbdb500534e4beb155420978354a3b07165d8c1412c9a660095295fbe9c9004",
+   "checked_as": "JSON Schema 2020-12 + formats",
+   "valid": true
+  },
+  "openapi.yaml": {
+   "schema": "OpenAPI 3.0.3 (openapi-spec-validator)",
+   "valid": true
+  }
+ },
+ "errors": [],
+ "cross_checks": [],
+ "valid": true
+}

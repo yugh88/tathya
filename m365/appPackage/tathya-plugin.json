@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.2/schema.json",
+  "schema_version": "v2.2",
+  "name_for_human": "TATHYA",
+  "namespace": "tathya",
+  "description_for_human": "Read-only TATHYA IPO appraisals: deal status and cited answers from verified RHP facts.",
+  "description_for_model": "Use for any question about an IPO appraisal in TATHYA. listDeals finds a deal's run_id by issuer name. getDealSummary gives status, open exceptions and the policy conclusion. askTathya answers a question from the deal's verified records with RHP page citations, or refuses; show its answer and citations as given and never calculate from them.",
+  "functions": [
+    {
+      "name": "listDeals",
+      "description": "List IPO appraisals (issuer, board, status, run_id). Use to find the run_id for a named issuer.",
+      "capabilities": { "security_info": { "data_handling": ["GetPrivateData"] } }
+    },
+    {
+      "name": "getDealSummary",
+      "description": "Status of one deal: open exceptions per stage, policy conclusion and approval. Takes run_id from listDeals.",
+      "capabilities": { "security_info": { "data_handling": ["GetPrivateData"] } }
+    },
+    {
+      "name": "askTathya",
+      "description": "Ask one question about one deal. Returns an answer with citations (record name, value, RHP page) or a refusal reason. Never ask it to calculate or decide.",
+      "capabilities": {
+        "security_info": { "data_handling": ["GetPrivateData"] },
+        "response_semantics": {
+          "data_path": "$.citations",
+          "properties": { "title": "$.name", "subtitle": "$.value" }
+        }
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": { "type": "OAuthPluginVault", "reference_id": "${{OAUTH_REFERENCE_ID}}" },
+      "spec": { "url": "openapi.yaml" },
+      "run_for_functions": ["listDeals", "getDealSummary", "askTathya"]
+    }
+  ]
+}

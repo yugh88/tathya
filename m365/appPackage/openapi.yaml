@@ -1,0 +1,133 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
+# The three read-only TATHYA operations Microsoft 365 Copilot may call (DECISIONS 53). Every response is the
+# role-masked view the signed-in user may see; Restricted values never appear.
+openapi: 3.0.3
+info:
+  title: TATHYA IPO appraisal (read-only)
+  description: Deal status, and questions answered from a deal's verified facts and computed metrics with RHP page citations.
+  version: "1.0.0"
+servers:
+  - url: ${{TATHYA_API_URL}}
+security:
+  - entra: []
+paths:
+  /api/runs:
+    get:
+      operationId: listDeals
+      summary: IPO appraisals in TATHYA, newest run of each deal, with status.
+      responses:
+        "200":
+          description: Deals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Deal"
+  /api/summary:
+    get:
+      operationId: getDealSummary
+      summary: One deal's status, open exceptions per stage, policy conclusion and approval.
+      parameters:
+        - $ref: "#/components/parameters/run"
+      responses:
+        "200":
+          description: Deal summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Summary"
+        "404":
+          description: Unknown run
+  /api/ask:
+    post:
+      operationId: askTathya
+      summary: Ask a question about one deal. Answered only from its verified records, with citations, or refused.
+      description: >-
+        TATHYA never calculates, recommends or changes a value. Code checks every answer: cited records must exist,
+        and every number must appear in a cited record. A failed check is returned as refusal "unverified".
+      parameters:
+        - $ref: "#/components/parameters/run"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [question]
+              properties:
+                question:
+                  type: string
+                  minLength: 3
+                  maxLength: 500
+                  description: The user's question, as asked.
+      responses:
+        "200":
+          description: Answer with citations, or a refusal
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AskReply"
+        "429":
+          description: Too many model questions this hour
+        "503":
+          description: The local model is off in this environment
+components:
+  securitySchemes:
+    entra:
+      type: oauth2
+      description: Microsoft Entra ID sign-in, registered in the Teams Developer Portal (OAuth client registration).
+      flows:
+        authorizationCode:
+          authorizationUrl: https://login.microsoftonline.com/${{AAD_TENANT_ID}}/oauth2/v2.0/authorize
+          tokenUrl: https://login.microsoftonline.com/${{AAD_TENANT_ID}}/oauth2/v2.0/token
+          scopes:
+            api://tathya/Deals.Read: Read TATHYA deals as the signed-in user
+  parameters:
+    run:
+      name: run
+      in: query
+      required: false
+      description: Run ID from listDeals. Omit for the reference deal.
+      schema:
+        type: string
+  schemas:
+    Deal:
+      type: object
+      properties:
+        run_id: { type: string, nullable: true }
+        issuer: { type: string }
+        board: { type: string, description: "mainboard or sme" }
+        status: { type: string, description: "In review, Approved or Extracting" }
+        version: { type: integer }
+        as_of: { type: string }
+    Summary:
+      type: object
+      properties:
+        run_id: { type: string }
+        issuer: { type: string }
+        board: { type: string }
+        as_of: { type: string }
+        version: { type: integer }
+        conclusion: { type: string, description: "Policy conclusion computed by code; the decision is the committee's." }
+        blocked: { type: boolean }
+        block_reasons: { type: array, items: { type: string } }
+        stages: { type: object, additionalProperties: true }
+        approval: { type: object, nullable: true, additionalProperties: true }
+    Citation:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        value: { type: string }
+        page: { type: integer, nullable: true, description: "RHP PDF page" }
+    AskReply:
+      type: object
+      properties:
+        answer: { type: string, nullable: true }
+        citations: { type: array, items: { $ref: "#/components/schemas/Citation" } }
+        refusal:
+          type: string
+          enum: [not_in_records, calculation, decision, instruction, unverified, unavailable]
+        why: { type: string }
+        model: { type: string }
