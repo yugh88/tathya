@@ -11,15 +11,17 @@
 
 ## Provider and version
 
-- Prototype: Google Gemini via REST (`GEMINI_MODEL`, default `gemini-flash-latest`; the response on 9-Dec reported `gemini-3.8-flash`). Temperature 0, JSON output, thinking disabled, 180 s timeout, 3 attempts with back-off, then a deterministic fallback.
-- Target deployments, behind the same `ModelGateway` interface (stubs in this build, disabled by config; not integrated): Amazon Bedrock in AU's AWS account (ap-south-1, VPC endpoints, no training on bank data); AU's enterprise multi-model LLM hub through an OpenAI-compatible adapter; a self-hosted open-weight model via Ollama for air-gapped use.
+- **Only provider: `local`** (DECISIONS 46). TATHYA's fine-tuned open-weight model is Qwen2.5-7B-Instruct (Apache-2.0) with an AU adapter (DECISIONS 47–50), served on the same machine by `mlx_lm.server` or `llama-server` (GGUF). The gateway refuses any URL that is not a loopback address (`127.0.0.1`, `localhost`, `[::1]`), so no document text can leave the host. Temperature 0, JSON output.
+- Stubs that fail closed (not integrated): Amazon Bedrock in AU's AWS account, and an AU self-hosted endpoint inside the bank network.
+- Training data, the sweep, held-out results (rules / base / fine-tuned), latency and memory: the **fine-tuned model** section below, filled from `eval/model_eval.json` once training finishes.
 - Prompt version: `PROMPT_VERSION` (`extract-v1.<sha256 of the system prompt, 8 chars>`), so any prompt change gets a new version. Every model-extracted value stores `llm:<provider>/<model>@<prompt version>`, and the audit trail records one `llm_extract` event per value with that tag, file and page.
 - The provider, model and call statistics of each run are written to the run file and the audit chain.
+- History: until 17 Dec the prototype called an external API provider for Public documents only. Those runs stay in `eval/` exactly as recorded.
 
 ## Data rules
 
-- Only documents classified **Public** and not synthetic may be sent (`assert_public`). Internal, Confidential and Restricted documents raise `EgressBlocked` (tested).
-- The API key is read from the environment and is never logged or written to disk.
+- By default only documents classified **Public** and not synthetic are given to the model. `TATHYA_LOCAL_CONFIDENTIAL=on` also admits Internal and Confidential ones, because the model is on the same machine. **Restricted** documents are never given to it. Anything else raises `EgressBlocked` (tested).
+- No model API key exists.
 
 ## Prompt (system)
 
@@ -36,5 +38,4 @@ User prompts list field keys with plain descriptions plus the page text (`backen
 ## Known limitations
 
 - On wide statements the model can quote the right row but report the wrong column; the quote check cannot catch this, so such values are never auto-verified.
-- On 9-Dec latency was 58–110 s per call, even for trivial prompts.
-- Free-tier terms may allow the provider to use inputs; acceptable only for public filings.
+- Latency and memory of the local model: to be measured by `make eval-model`.

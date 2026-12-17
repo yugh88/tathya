@@ -16,15 +16,15 @@ Honest reasons for anything not ✅ are in `docs/STATUS.md`.
 | M6 | MUST | Conflicts: SEBI and stock exchanges are the first source | 19:10 | `config/source_hierarchy.yaml`, `validate/hierarchy.py`, `validate/verify.py::reconcile` | `test_hierarchy_tiers_follow_the_meeting`; synthetic cases "hierarchy: …" (19/19) | ✅ |
 | M7 | MUST | Aggregator sites conflict; exchange/SEBI data wins | 19:38 | aggregator tier rank 8 (by kind or host); rule-resolved conflicts stay on the exception list | synthetic case "hierarchy: exchange over aggregator" | ✅ |
 | M8 | MUST | Evaluate at the upper price band | 20:21 | `calc/metrics.py` (upper band computed and listed first; ids `_high`), policy R2/R5 at the upper band with lower alongside (`lower_band_input`), IC note and Working lead with the upper band | `test_upper_band.py`, `test_thresholds_and_boundaries` (band-sensitive → CONDITIONAL); Tonbo R2 "₹4,009.75 cr @ upper band (₹3,809.26 cr @ lower band)" | ✅ |
-| M9 | MUST | Copilot is the only assistant the bank uses; Claude/Gemini-type services not on the bank network | 18:08 | | | ⬜ |
+| M9 | MUST | Copilot is the only assistant the bank uses; Claude/Gemini-type services not on the bank network | 18:08 | no external model in the product (`llm/gateway.py`: `local` only, loopback only); M365 Copilot package in `m365/` (DECISIONS 46, 53) | `test_llm_gateway.py` (non-loopback refused, stubs fail closed); `m365/validation.json`; `test_m365_package.py` | 🟡 package schema-valid, not yet run in AU's tenant |
 | P1 | PREFERRED | Target time: half an hour or 15–20 minutes | 11:47 | | | ⬜ |
 | P2 | PREFERRED | Efficiency, accuracy, traceability | 11:56 | | | ⬜ |
 | P3 | PREFERRED | More quality, not more pages | 16:42 | concise IC note (`outputs.ic_note.mode`): key figures per section, all cited facts and formulas in Appendix A, compliance clauses in Appendix B; Tonbo body 6 pages (was 11 pages in all) | `make outputs` prints body/total pages | ✅ |
 | P4 | PREFERRED | Add short analytical lines (e.g. anchor quality) | 17:00 | 2–3 cited anchor lines in the IC note (see 5.1) | `test_categories_amcs_allocators_…` | ✅ |
 | P5 | PREFERRED | Characterise anchors, don't just list names | 17:07 | category mix incl. pension; top-15 AMC and global-allocator tags per allottee | `test_anchor_quality.py` | ✅ |
-| P6 | PREFERRED | Copilot preferred | 18:28, 27:47 | | | ⬜ |
-| P7 | PREFERRED | Copilot or an open-source model | 18:35 | | | ⬜ |
-| P8 | PREFERRED | Open-source model over the Gemini API | 25:36 | | | ⬜ |
+| P6 | PREFERRED | Copilot preferred | 18:28, 27:47 | `m365/` declarative agent + API plugin (read-only, role-masked, Ask answers code-checked) | `m365/validation.json`, `test_m365_package.py` (4) | 🟡 needs Entra registration in AU's tenant |
+| P7 | PREFERRED | Copilot or an open-source model | 18:35 | both: Qwen2.5-7B-Instruct (Apache-2.0) fine-tuned locally (DECISIONS 47–50) and the Copilot package (DECISIONS 53) | see 1.2 and 1.3b | 🟡 fine-tuning in progress |
+| P8 | PREFERRED | Open-source model over the Gemini API | 25:36 | Gemini removed; local open-weight model only (DECISIONS 46) | `test_llm_gateway.py` | ✅ |
 | P9 | PREFERRED | Download exchange documents manually for now | 22:55 | deal-pack import: `ingest/dealpack.py`, `POST /api/dealpacks`, `make import-pack` | `test_pack_*`, `test_dealpack_endpoint_imports_and_lists` | ✅ (UI view in 8.4) |
 | P10 | PREFERRED | Manual first; exchange APIs later | 24:49 | `ingest/fetch.py` behind `fetch.exchange_auto` + env, OFF | `test_fetcher_*` | ✅ |
 
@@ -59,10 +59,10 @@ Honest reasons for anything not ✅ are in `docs/STATUS.md`.
 | 1.2e | Held-out eval: rules / base / fine-tuned × coverage, wrong, precision, citation rate, NOT_FOUND, anchor accuracy, refusal, injection, latency, RAM | | | | ⬜ |
 | 1.2f | Deliverables: merged MLX + GGUF, adapter, `make finetune`, `make eval-model`, model card, deployment note; weights not in git | | | | ⬜ |
 | 1.2g | Deck slide "Fine-tuned for AU" with honest before/after | | | | ⬜ |
-| 1.3a | Ask TATHYA assistant drawer (records only, cited, role-gated, audited, red-teamed) | 18:08, 27:59 | | | ⬜ |
-| 1.3b | Microsoft 365 Copilot integration package (declarative agent, API plugin, OpenAPI, schema-validated) | 18:28, 27:47 | | | ⬜ |
+| 1.3a | Ask TATHYA assistant drawer (records only, cited, role-gated, audited, red-teamed) | 18:08, 27:59 | `llm/ask.py`, `POST /api/ask`, `components/AskDrawer.tsx` (DECISIONS 52) | `test_ask.py` (10: Restricted never sent, unknown citation / uncited / stray number withheld), `test_api.py::test_ask_tathya_…` (503 when off, audit chain) | 🟡 red team on the live model and browser E2E pending |
+| 1.3b | Microsoft 365 Copilot integration package (declarative agent, API plugin, OpenAPI, schema-validated) | 18:28, 27:47 | `m365/` (DECISIONS 53) | `m365/validation.json` (Microsoft schemas, checked as 2020-12; OpenAPI 3.0.3), `test_m365_package.py` (incl. negative cases) | 🟡 Entra token check in the API and tenant upload need AU |
 | 1.4 | Hosted demo kept; `make serve-local` with the live local model | 21:56 | | | ⬜ |
-| G1 | No Gemini/Claude/OpenAI calls anywhere in the product | 25:36, 27:47 | | | ⬜ |
+| G1 | No Gemini/Claude/OpenAI calls anywhere in the product | 25:36, 27:47 | provider code, keys, prices and docs removed (`187994f`, `105b8ab`); historical eval records keep their wording | `test_llm_gateway.py`; `git grep -i gemini` hits only historical records and meeting notes | ✅ |
 | 7.1 | Time-to-IC-ready timer per deal, every stage instrumented | 01:35, 11:47 | | | ⬜ |
 | 7.2 | Deal pipeline view, batch processing, per-deal status | 10:44 | | | ⬜ |
 | 7.3 | Timed end-to-end trial on 3 deals | 11:47 | | | ⬜ |

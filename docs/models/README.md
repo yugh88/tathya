@@ -1,6 +1,6 @@
 # Models in TATHYA
 
-No large language model is trained or fine-tuned. Small models are trained only on **DEV** RHPs, and deployed inference is CPU-only (t4g/t3.small).
+Small models are trained only on **DEV** RHPs. Since 17 Dec one 7B model is also fine-tuned (QLoRA on the Mac), on dev, silver and SYNTHETIC data only (DECISIONS 47–50). The server's own inference stays CPU-only (t4g/t3.small); the 7B model runs where there is memory for it (`make serve-local`).
 
 | model | role | kept? | card |
 |---|---|---|---|
@@ -9,8 +9,7 @@ No large language model is trained or fine-tuned. Small models are trained only 
 | logistic regression (scikit-learn, JSON coefficients) | candidate ranker: auto-accept vs NEEDS REVIEW | trained and measured; not on by default | [ranker.md](ranker.md) |
 | LightGBM (CPU) | candidate ranker alternative | no: 22.3% auto-accepted at 99% precision vs 32.5% for logistic | [ranker.md](ranker.md) |
 | layout classifier (page type from page image) | optional in the plan | **skipped** (see below) | — |
-| Qwen2.5-7B-Instruct 4-bit (MLX, local) | drafting gold labels for human review; dev experiments | dev only, never deployed, never in a scored run | — |
-| Gemini (API, free tier) | model gap fill for fields the rules did not find (Public documents only) | runtime provider for the prototype; OpenAI provider built and mock-tested | `backend/tathya/llm/gateway.py` |
+| Qwen2.5-7B-Instruct 4-bit + AU adapter (QLoRA, MLX; GGUF Q4_K_M export) | gap fill, page and anchor classification, Ask TATHYA | **the only model provider** (DECISIONS 46); training in progress | [../model_card.md](../model_card.md) |
 
 ## Layout classifier: skipped
 
