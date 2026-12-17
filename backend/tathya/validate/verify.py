@@ -3,7 +3,8 @@
 
 verify_citation: the cited snippet must occur verbatim (after whitespace/quote normalisation) on the cited
 page AND the extracted raw value must occur inside the snippet. Otherwise the record is REJECTED, so an
-LLM (or a bug) can never introduce a value that is not on the page.
+LLM (or a bug) can never introduce a value that is not on the page. A value cited from a scanned (OCR) page is at
+most NEEDS_REVIEW: the check proves only what the OCR read.
 
 reconcile: merges per-document records by field_id using the source hierarchy (config/source_hierarchy.yaml:
 SEBI/exchanges first, RHP authoritative for its own content, aggregators last). Agreement raises confidence. On a
@@ -56,6 +57,13 @@ def verify_citation(rec: ExtractedFieldRecord, doc: Doc) -> ExtractedFieldRecord
         verify_units(rec, doc)
         if held is not None:
             rec.validation_status = held
+        pg = doc.page(rec.source.page)
+        if pg.route == "ocr" and rec.validation_status == ValidationStatus.VERIFIED:
+            # the quote matched the OCR text, which proves only what the OCR read: a misread ("ILFL" for "IIFL")
+            # passes the same check. A person confirms it against the page image; never auto-accepted.
+            rec.validation_status = ValidationStatus.NEEDS_REVIEW
+            conf = f" {pg.ocr_confidence:.2f}" if pg.ocr_confidence is not None else ""
+            rec.note = (rec.note + f" | read by OCR (confidence{conf}): confirm against the page image").strip(" |")
     return rec
 
 

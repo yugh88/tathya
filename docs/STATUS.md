@@ -105,9 +105,40 @@ Nothing partial.
 | Mainboard | 99.7% | 93.5% | 100% |
 | SME | 99.7% | 82.0% | 100% |
 
-**What is still needed for 2.3:**
-- A fresh unseen set (v4) for both the rules re-test and the fine-tuned model test.
-- Better scanned-PDF recall: mainboard scans 20.4%, SME scans 8.4%.
+**Held-out v4** (built 2026-12-16/17, commits `62bd071`, `db80801`):
+- 7 mainboard RHPs and 1 SME RHP;
+- selection recorded and the set locked before any PDF was opened;
+- 906 gold fields, labelled from the pages and frozen by hash before any run;
+- not yet scored. It is reserved for one rules re-test and one fine-tuned model test.
+
+**Scanned PDFs: OCR improvement pass** (step 3, 2026-12-17; DECISIONS 45; `eval/ocr_compare.json`; rerun: `python eval/ocr_eval.py`).
+
+Measured on the **dev SYNTHETIC scans only** (travelstack_scan, mainboard; icel_scan, SME). No locked set was read.
+
+| Page measure (22 gold pages) | v1 | v2 |
+|---|---|---|
+| Figures found (vs the digital twin) | 98.9% | 99.1% |
+| Gold figure on the same line as its row label | 53.5% | 77.8% |
+| Figures found, pages SYNTHETICALLY rotated 1.5° + 2% noise | 71.9% | 99.4% |
+
+| Rules pipeline on the two scans (137 gold values) | Shown / correct | Recall | Precision | Auto-accepted |
+|---|---|---|---|---|
+| Before this pass | 18 / 18 | 13.1% | 100% | 18 |
+| v1 OCR + the new same-line row reader | 40 / 40 | 29.2% | 100% | 0 |
+| **v2 OCR (now the default)** | 88 / 87 | **63.5%** | 98.9% | **0** |
+
+Per scan under v2:
+- travelstack_scan (mainboard): R 68.5% (37/54).
+- icel_scan (SME): R 60.2% (50/83).
+
+The one wrong value is an OCR misread of a BRLM name ("ILFL" for "IIFL"). It is shown as needs_review, never auto-accepted.
+
+Every digital dev RHP is unchanged. Pooled dev: R 86.0% → 89.5%, P 99.7%, auto-accepted precision 100% (`eval/run_eval_dev.json`).
+
+**Partial:**
+- Scans still miss covers and prose (BRLM names, share counts) and unlabelled subtotal rows.
+- Both scans are SYNTHETIC (clean renders). No real scanned RHP is in dev, and the SME scan in held-out v2 stays locked.
+- `eval/metrics.json` keeps the earlier scan figures until it is regenerated in workstream 9.
 
 ## Cross-cutting items still open
 

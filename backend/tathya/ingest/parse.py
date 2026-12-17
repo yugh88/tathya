@@ -2,7 +2,8 @@
 """Page-level parsing with coordinates. Every token keeps page number + bbox.
 
 Router per page: digital text (PyMuPDF) vs scanned (OCR via Tesseract; eng, +hin if installed).
-Results are cached by document SHA-256, so re-ingesting the same bytes is a cache hit.
+The OCR profile (v1 first path, v2 improvement pass) comes from config `ocr:`; see tathya/ingest/ocr.py.
+Results are cached by document SHA-256 and OCR profile, so re-ingesting the same bytes is a cache hit.
 """
 from __future__ import annotations
 
@@ -108,29 +109,54 @@ def parse_pdf(path: str | pathlib.Path, cache_dir: str | pathlib.Path | None = N
               ocr: bool = True, keep_words: bool = True) -> list[Page]:
     path = pathlib.Path(path)
     from tathya.eval.splits import assert_unlocked
+    from tathya.ingest import ocr as O
     assert_unlocked(path, "parsing", sha256)
+    s = O.settings()
     cache = None
     if cache_dir and sha256:
-        cache = pathlib.Path(cache_dir) / f"{sha256}.pages.json"
-        if cache.exists():
-            raw = json.loads(cache.read_text())
+        v1_cache = pathlib.Path(cache_dir) / f"{sha256}.pages.json"
+        cache = v1_cache if s["name"] == "v1" else pathlib.Path(cache_dir) / f"{sha256}.pages.{O.cache_tag(s)}.json"
+        hit = cache if cache.exists() else None
+        if hit is None and v1_cache.exists():
+            raw = json.loads(v1_cache.read_text())
+            if not any(p["route"] == "ocr" for p in raw):
+                hit = v1_cache  # a digital document reads the same under every OCR profile
+        if hit is not None:
+            raw = json.loads(hit.read_text())
             # the folio is re-read from the cached text, so a better folio rule applies without re-parsing
             return [Page(**{**p, "printed_folio": _folio(p["text"]) or p.get("printed_folio"),
                             "words": [Word(**w) for w in p["words"]]}) for p in raw]
     doc = pymupdf.open(path)
-    pages: list[Page] = []
+    pages: list[Page | None] = []
+    todo: list[int] = []
     for i, pg in enumerate(doc):
         text = pg.get_text()
         words = [Word(w[4], w[0], w[1], w[2], w[3]) for w in pg.get_text("words")] if keep_words else []
         if len(text.strip()) >= SCANNED_MIN_CHARS:
             pages.append(Page(i + 1, text, "digital", _folio(text), None, words))
-            continue
-        if ocr and pg.get_images():
-            t, conf, ws = ocr_page(pg)
-            pages.append(Page(i + 1, t, "ocr", _folio(t), conf, ws if keep_words else []))
+        elif ocr and pg.get_images():
+            pages.append(None)
+            todo.append(i)
         else:
             pages.append(Page(i + 1, text, "empty", None, None, words))
+    if todo and s["name"] == "v1":
+        for i in todo:
+            t, conf, ws = ocr_page(doc[i])
+            pages[i] = Page(i + 1, t, "ocr", _folio(t), conf, ws if keep_words else [])
+    elif todo:
+        available = O.langs_available()
+        langs = "+".join(lang for lang in ("eng", "hin") if lang in available) or "eng"
+        scale = 72.0 / s["dpi"]
+        from concurrent.futures import ThreadPoolExecutor  # tesseract runs as a subprocess, so threads run in parallel
+        with ThreadPoolExecutor(max_workers=s["workers"]) as ex:
+            results = list(ex.map(lambda i: O.ocr_pdf_page(str(path), i, s, langs), todo)) if available else []
+        for i, (t, conf, ows, _info) in zip(todo, results, strict=False):
+            ws = [Word(w.text, w.x0 * scale, w.y0 * scale, w.x1 * scale, w.y1 * scale) for w in ows]
+            pages[i] = Page(i + 1, t, "ocr", _folio(t), conf, ws if keep_words else [])
+        for i in todo:
+            if pages[i] is None:
+                pages[i] = Page(i + 1, "", "ocr", None, 0.0, [])
     if cache:
         cache.parent.mkdir(parents=True, exist_ok=True)
         cache.write_text(json.dumps([asdict(p) for p in pages]))
-    return pages
+    return pages  # type: ignore[return-value]

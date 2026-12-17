@@ -1,0 +1,128 @@
+{
+ "date": "2026-12-17",
+ "set": "dev scans only (SYNTHETIC)",
+ "deals": {
+  "travelstack_scan": "travelstack",
+  "icel_scan": "icel"
+ },
+ "profiles": {
+  "v1": {
+   "dpi": 300,
+   "grey": false,
+   "denoise": false,
+   "deskew": false,
+   "binarise": false,
+   "oem": null,
+   "psm": null,
+   "table_psm": null,
+   "table_layout": false
+  },
+  "v2": {
+   "dpi": 400,
+   "grey": true,
+   "denoise": true,
+   "deskew": true,
+   "binarise": true,
+   "oem": 1,
+   "psm": 3,
+   "table_psm": null,
+   "table_layout": true
+  }
+ },
+ "pages": {
+  "v1": {
+   "fig_recall": 0.9889,
+   "word_recall": 0.9853,
+   "row_recall": 0.5354,
+   "fig_n": 540,
+   "word_n": 9078,
+   "row_n": 99,
+   "pages": 22,
+   "wall_seconds": 17.1
+  },
+  "v2": {
+   "fig_recall": 0.9907,
+   "word_recall": 0.9814,
+   "row_recall": 0.7778,
+   "fig_n": 540,
+   "word_n": 9078,
+   "row_n": 99,
+   "pages": 22,
+   "wall_seconds": 23.8
+  }
+ },
+ "degraded": {
+  "v1": {
+   "fig_recall": 0.7185,
+   "word_recall": 0.9726,
+   "row_recall": 0.3838,
+   "fig_n": 540,
+   "word_n": 9078,
+   "row_n": 99,
+   "pages": 22,
+   "wall_seconds": 20.8
+  },
+  "v2": {
+   "fig_recall": 0.9944,
+   "word_recall": 0.9814,
+   "row_recall": 0.7778,
+   "fig_n": 540,
+   "word_n": 9078,
+   "row_n": 99,
+   "pages": 22,
+   "wall_seconds": 25.6
+  }
+ },
+ "rules": {
+  "v1": {
+   "travelstack_scan": {
+    "gold_with_value": 54,
+    "shown": 15,
+    "correct_shown": 15,
+    "precision": 1.0,
+    "recall": 0.2777777777777778,
+    "wall_seconds": 3.6
+   },
+   "icel_scan": {
+    "gold_with_value": 83,
+    "shown": 25,
+    "correct_shown": 25,
+    "precision": 1.0,
+    "recall": 0.30120481927710846,
+    "wall_seconds": 2.8
+   },
+   "pooled": {
+    "gold_with_value": 137,
+    "shown": 40,
+    "correct_shown": 40,
+    "precision": 1.0,
+    "recall": 0.292
+   }
+  },
+  "v2": {
+   "travelstack_scan": {
+    "gold_with_value": 54,
+    "shown": 38,
+    "correct_shown": 37,
+    "precision": 0.9736842105263158,
+    "recall": 0.6851851851851852,
+    "wall_seconds": 3.5
+   },
+   "icel_scan": {
+    "gold_with_value": 83,
+    "shown": 50,
+    "correct_shown": 50,
+    "precision": 1.0,
+    "recall": 0.6024096385542169,
+    "wall_seconds": 2.9
+   },
+   "pooled": {
+    "gold_with_value": 137,
+    "shown": 88,
+    "correct_shown": 87,
+    "precision": 0.9886,
+    "recall": 0.635
+   }
+  }
+ }
+}

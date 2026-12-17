@@ -14,7 +14,7 @@ from typing import Any
 
 from tathya.eval import splits
 from tathya.extract import deterministic as D
-from tathya.extract.common import Doc, statement_periods, table_row
+from tathya.extract.common import Doc, has_note_column, statement_periods, table_row
 from tathya.ingest.parse import normalise, parse_pdf
 from tathya.models import Confidentiality, DocumentRecord
 
@@ -71,7 +71,8 @@ def diagnose(doc: Doc, kind: str) -> dict[str, Any]:
             continue
         for p in (pno, pno + 1):
             if p <= len(doc.pages) and table_row(views.get(p) or doc.page(p), rx if not rx.startswith("^") else D.ROW + rx[1:],
-                                                 len(periods), after_rx=spec[5] if len(spec) > 5 else None):
+                                                 len(periods), after_rx=spec[5] if len(spec) > 5 else None,
+                                                 note_col=has_note_column(pg.text)):
                 rows[fid] = p
                 break
     out["rows_found"] = len(rows)

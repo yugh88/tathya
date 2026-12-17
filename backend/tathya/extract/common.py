@@ -122,6 +122,23 @@ def table_row(page: Page, label_rx: str, ncols: int, max_label_lines: int = 2, o
         seen += 1
         if seen < occurrence:
             continue
+        if page.route == "ocr":
+            # OCR v2 rebuilds table rows: the figures follow the label on the same line ("Revenue from operations
+            # 2,333.48 9,681.22 ..."). Read only when the row carries exactly the header's column count (after a note
+            # number); any other count is ambiguous and the row is not read (NOT FOUND, no guess).
+            row = " ".join(x.strip() for x in lines[i: i + label_lines])
+            m = rx.search(normalise(row))
+            tail = normalise(row)[m.end():].split() if m else []
+            k = len(tail)
+            while k > 0 and try_num(tail[k - 1]) is not None:
+                k -= 1
+            figs = tail[k:]
+            if note_col and len(figs) == ncols + 1 and re.fullmatch(r"\d{1,2}(?:\.\d)?", figs[0]):
+                figs = figs[1:]
+            if figs:
+                if len(figs) != ncols:
+                    return None
+                return [try_num(x) for x in figs], row, row  # type: ignore[misc]
         nums: list[ParsedNumber] = []
         used = lines[i: i + label_lines]
         skipped = 0

@@ -48,8 +48,8 @@
     "AT-2025-03-31",
     "AT-2024-03-31"
    ],
-   "rows_found": 7,
-   "rows_on_next_page": 1,
+   "rows_found": 8,
+   "rows_on_next_page": 2,
    "reason": "found"
   }
  },
@@ -104,7 +104,7 @@
     "AT-2025-03-31",
     "AT-2024-03-31"
    ],
-   "rows_found": 7,
+   "rows_found": 8,
    "rows_on_next_page": 0,
    "reason": "found"
   }
@@ -160,8 +160,8 @@
     "AT-2025-03-31",
     "AT-2024-03-31"
    ],
-   "rows_found": 7,
-   "rows_on_next_page": 0,
+   "rows_found": 8,
+   "rows_on_next_page": 1,
    "reason": "found"
   }
  },
@@ -212,9 +212,11 @@
    "heading_line": 1,
    "periods": [
     "AT-2026-06-30",
-    "AT-2026-03-31"
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
    ],
-   "rows_found": 7,
+   "rows_found": 8,
    "rows_on_next_page": 0,
    "reason": "found"
   }
@@ -272,8 +274,8 @@
     "AT-2025-03-31",
     "AT-2024-03-31"
    ],
-   "rows_found": 7,
-   "rows_on_next_page": 1,
+   "rows_found": 8,
+   "rows_on_next_page": 2,
    "reason": "found"
   }
  },
@@ -328,8 +330,8 @@
     "FY2025",
     "FY2024"
    ],
-   "rows_found": 5,
-   "rows_on_next_page": 0,
+   "rows_found": 6,
+   "rows_on_next_page": 1,
    "reason": "found"
   }
  },
@@ -441,7 +443,7 @@
     "AT-2025-03-31",
     "AT-2024-03-31"
    ],
-   "rows_found": 6,
+   "rows_found": 7,
    "rows_on_next_page": 0,
    "reason": "found"
   }
@@ -553,8 +555,8 @@
     "AT-2025-03-31",
     "AT-2024-03-31"
    ],
-   "rows_found": 7,
-   "rows_on_next_page": 0,
+   "rows_found": 8,
+   "rows_on_next_page": 1,
    "reason": "found"
   }
  },
@@ -607,8 +609,8 @@
     "AT-2025-03-31",
     "AT-2024-03-31"
    ],
-   "rows_found": 6,
-   "rows_on_next_page": 0,
+   "rows_found": 7,
+   "rows_on_next_page": 1,
    "reason": "found"
   }
  },
@@ -688,13 +690,14 @@
    "route": "ocr",
    "heading_line": null,
    "periods": [
+    "3M-2026-06-30",
     "FY2026",
     "FY2025",
     "FY2024"
    ],
-   "rows_found": 0,
+   "rows_found": 9,
    "rows_on_next_page": 0,
-   "reason": "rows: header parsed but no row label matched (OCR page)"
+   "reason": "found"
   },
   "bs": {
    "section_pages": [
@@ -718,9 +721,9 @@
     "AT-2025-03-31",
     "AT-2024-03-31"
    ],
-   "rows_found": 0,
-   "rows_on_next_page": 0,
-   "reason": "rows: header parsed but no row label matched (OCR page)"
+   "rows_found": 3,
+   "rows_on_next_page": 1,
+   "reason": "found"
   }
  },
  "atomberg": {
@@ -776,8 +779,8 @@
     "AT-2025-03-31",
     "AT-2024-03-31"
    ],
-   "rows_found": 7,
-   "rows_on_next_page": 0,
+   "rows_found": 8,
+   "rows_on_next_page": 1,
    "reason": "found"
   }
  },
@@ -886,7 +889,7 @@
     "AT-2025-03-31",
     "AT-2024-03-31"
    ],
-   "rows_found": 6,
+   "rows_found": 7,
    "rows_on_next_page": 1,
    "reason": "found"
   }
@@ -936,7 +939,7 @@
     "FY2024",
     "FY2023"
    ],
-   "rows_found": 4,
+   "rows_found": 5,
    "rows_on_next_page": 0,
    "reason": "found"
   }
@@ -990,7 +993,7 @@
     "AT-2025-03-31",
     "AT-2024-03-31"
    ],
-   "rows_found": 7,
+   "rows_found": 8,
    "rows_on_next_page": 0,
    "reason": "found"
   }
@@ -1015,8 +1018,9 @@
    "heading_line": 1,
    "periods": [
     "3M-2026-06-30",
-    "3M-2025-06-30",
-    "3M-2024-06-30"
+    "FY2026",
+    "FY2025",
+    "FY2024"
    ],
    "rows_found": 9,
    "rows_on_next_page": 0,
@@ -1045,7 +1049,7 @@
     "AT-2025-03-31",
     "AT-2024-03-31"
    ],
-   "rows_found": 7,
+   "rows_found": 8,
    "rows_on_next_page": 0,
    "reason": "found"
   }
@@ -1063,14 +1067,19 @@
    "heading_pages": [],
    "generic_page": [
     87,
-    82
+    6
    ],
    "page": 87,
    "route": "ocr",
-   "heading_line": 82,
-   "periods": [],
-   "header_text": "CONSOLIDATED FINANCIAL STATEMENT OF PROFIT & LOSS AS RESTATED 1,260.98 900.51 2,648.56 1,285.03 15,289.98 13,344.51 16,004.21 14,389.14 (Amount in Lakhs) FY 24-25 FY 23-24 12,188.59 9,924.92 50.29 49.94 12,238.88 9,974.8",
-   "reason": "period header: no period parsed (OCR page)"
+   "heading_line": 6,
+   "periods": [
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 7,
+   "rows_on_next_page": 0,
+   "reason": "found"
   },
   "bs": {
    "section_pages": [
@@ -1090,11 +1099,236 @@
    "route": "ocr",
    "heading_line": 2,
    "periods": [
+    "FY2026",
+    "FY2025",
     "FY2024"
    ],
-   "rows_found": 0,
+   "rows_found": 3,
    "rows_on_next_page": 0,
-   "reason": "rows: header parsed but no row label matched (OCR page)"
+   "reason": "found"
+  }
+ },
+ "aj_packaging_sme": {
+  "pl": {
+   "section_pages": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    61,
+    1
+   ],
+   "page": 61,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "3M-2026-06-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 6,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    60,
+    8
+   ],
+   "page": 60,
+   "route": "digital",
+   "heading_line": 8,
+   "periods": [
+    "AT-2026-06-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 3,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  }
+ },
+ "shreyas_fabtech_sme": {
+  "pl": {
+   "section_pages": [
+    71,
+    72,
+    73,
+    74,
+    75,
+    76
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    72,
+    4
+   ],
+   "page": 72,
+   "route": "digital",
+   "heading_line": 4,
+   "periods": [
+    "3M-2026-06-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 8,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    71,
+    72,
+    73,
+    74,
+    75,
+    76
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    71,
+    6
+   ],
+   "page": 71,
+   "route": "digital",
+   "heading_line": 6,
+   "periods": [
+    "AT-2026-06-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 5,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  }
+ },
+ "mehta_hitech": {
+  "pl": {
+   "section_pages": [
+    96,
+    97,
+    98,
+    99,
+    100,
+    101
+   ],
+   "heading_pages": [
+    99
+   ],
+   "generic_page": null,
+   "page": 99,
+   "route": "digital",
+   "heading_line": null,
+   "periods": [
+    "3M-2026-06-30",
+    "FY2026",
+    "FY2025",
+    "FY2024"
+   ],
+   "rows_found": 10,
+   "rows_on_next_page": 2,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    96,
+    97,
+    98,
+    99,
+    100,
+    101
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    97,
+    1
+   ],
+   "page": 97,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "AT-2026-06-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 8,
+   "rows_on_next_page": 1,
+   "reason": "found"
+  }
+ },
+ "govindah_nutrition_sme": {
+  "pl": {
+   "section_pages": [
+    81,
+    82,
+    83,
+    84,
+    85,
+    86
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    83,
+    1
+   ],
+   "page": 83,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "AT-2026-06-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 10,
+   "rows_on_next_page": 0,
+   "reason": "found"
+  },
+  "bs": {
+   "section_pages": [
+    81,
+    82,
+    83,
+    84,
+    85,
+    86
+   ],
+   "heading_pages": [],
+   "generic_page": [
+    82,
+    1
+   ],
+   "page": 82,
+   "route": "digital",
+   "heading_line": 1,
+   "periods": [
+    "AT-2026-06-30",
+    "AT-2026-03-31",
+    "AT-2025-03-31",
+    "AT-2024-03-31"
+   ],
+   "rows_found": 8,
+   "rows_on_next_page": 0,
+   "reason": "found"
   }
  }
 }
