@@ -6,18 +6,50 @@
 #   scripts/aws_guard.sh preflight   SSO session on the team account, TeamDeveloper role, ap-south-1, no static keys
 #   scripts/aws_guard.sh spend       actual and forecast spend against the team budget; exit 3 at or above FREEZE_USD
 #   scripts/aws_guard.sh leftovers   anything still running or billable after `make aws-down` (cleanup checklist)
+#   scripts/aws_guard.sh budget      ACCOUNT_MODE=own only: create the USD 100 budget if it is missing (the one write)
 #
 # Profile: AWS_PROFILE (from `aws configure sso`). Budget name: TEAM_BUDGET (default Team-Budget-100USD).
+#
+# ACCOUNT_MODE=own (DECISIONS 55): the owner's own AWS account under the team account's rules. The same region, budget,
+# freeze, instance-type, tag and log-retention limits apply; the difference is the sign-in: an IAM user's keys are
+# accepted, but only for the account in OWN_ACCOUNT_ID, never the root user. Budget: Tathya-Budget-100USD.
 set -euo pipefail
 
 REGION=ap-south-1
-TEAM_BUDGET=${TEAM_BUDGET:-Team-Budget-100USD}
+ACCOUNT_MODE=${ACCOUNT_MODE:-team}
+if [ "$ACCOUNT_MODE" = own ]; then TEAM_BUDGET=${TEAM_BUDGET:-Tathya-Budget-100USD}; else TEAM_BUDGET=${TEAM_BUDGET:-Team-Budget-100USD}; fi
 FREEZE_USD=${FREEZE_USD:-80}   # the guide: at 80% stop non-essential resources and freeze new experiments
 export AWS_REGION=$REGION AWS_PAGER=""
 
 die() { echo "aws_guard: $*" >&2; exit 2; }
 
+preflight_own() {
+  [ -n "${OWN_ACCOUNT_ID:-}" ] || die "ACCOUNT_MODE=own needs OWN_ACCOUNT_ID (the 12-digit account the deployment may use)."
+  [ -n "${AWS_ACCESS_KEY_ID:-}" ] && die "AWS_ACCESS_KEY_ID is set: use a named AWS_PROFILE instead of keys in the environment."
+  local id arn acct
+  id=$(aws sts get-caller-identity --output json 2>/dev/null) || die "no valid credentials for profile '${AWS_PROFILE:-default}'."
+  arn=$(printf '%s' "$id" | python3 -c 'import json,sys; print(json.load(sys.stdin)["Arn"])')
+  acct=$(printf '%s' "$id" | python3 -c 'import json,sys; print(json.load(sys.stdin)["Account"])')
+  [ "$acct" = "$OWN_ACCOUNT_ID" ] || die "credentials are for a different account than OWN_ACCOUNT_ID."
+  case "$arn" in
+    *:root) die "signed in as the root user. Use an IAM user or role.";;
+  esac
+  echo "aws_guard: own account (IAM identity $(printf '%s' "$arn" | sed -E 's/.*:(user|assumed-role)\//\1 /')), region $REGION, team-account rules"
+}
+
+budget() {
+  [ "$ACCOUNT_MODE" = own ] || die "the team account's budget is set by the organisers; nothing to create."
+  local acct
+  acct=$(aws sts get-caller-identity --query Account --output text)
+  if aws budgets describe-budget --account-id "$acct" --budget-name "$TEAM_BUDGET" >/dev/null 2>&1; then
+    echo "aws_guard: budget $TEAM_BUDGET already exists"; return
+  fi
+  aws budgets create-budget --account-id "$acct" --budget "{\"BudgetName\":\"$TEAM_BUDGET\",\"BudgetLimit\":{\"Amount\":\"100\",\"Unit\":\"USD\"},\"TimeUnit\":\"MONTHLY\",\"BudgetType\":\"COST\"}"
+  echo "aws_guard: created budget $TEAM_BUDGET (USD 100 a month). Email alerts are added only with the owner's address and consent."
+}
+
 preflight() {
+  if [ "$ACCOUNT_MODE" = own ]; then preflight_own; return; fi
   [ -n "${AWS_ACCESS_KEY_ID:-}" ] && die "AWS_ACCESS_KEY_ID is set. The team account allows SSO sessions only: unset it and use AWS_PROFILE."
   [ -n "${AWS_PROFILE:-}" ] || die "set AWS_PROFILE to the profile made by 'aws configure sso' (see infra/README.md)."
   aws configure get sso_session >/dev/null 2>&1 || aws configure get sso_start_url >/dev/null 2>&1 \
@@ -88,5 +120,6 @@ case "${1:-}" in
   preflight) preflight ;;
   spend) preflight >/dev/null; spend ;;
   leftovers) preflight >/dev/null; leftovers ;;
-  *) echo "usage: $0 preflight|spend|leftovers" >&2; exit 64 ;;
+  budget) preflight >/dev/null; budget ;;
+  *) echo "usage: $0 preflight|spend|leftovers|budget" >&2; exit 64 ;;
 esac

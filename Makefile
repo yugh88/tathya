@@ -1,7 +1,7 @@
 PY := backend/.venv/bin/python
 export PYTHONPATH := backend
 
-.PHONY: test fetch-public ingest eval outputs api web lint all aws-bundle aws-up aws-down import-pack internal-template finetune finetune-data eval-model export-models serve-local aws-check aws-cost aws-leftovers infra-test m365 openapi
+.PHONY: test fetch-public ingest eval outputs api web lint all aws-bundle aws-up aws-down import-pack internal-template finetune finetune-data eval-model export-models serve-local aws-check aws-cost aws-leftovers aws-budget infra-test m365 openapi
 
 test:
 	cd backend && .venv/bin/python -m pytest
@@ -65,6 +65,8 @@ serve-local:  ## the fine-tuned model on 127.0.0.1:$(LOCAL_PORT) (OpenAI-style A
 #   aws configure sso            (once; profile name e.g. team)   then   aws sso login --profile team
 #   make aws-up AWS_PROFILE=team OWNER="<your name>" PROJECT=<team name, e.g. AU-SFB-TeamNN>
 # OWNER and PROJECT become the Owner / Project tags on every resource.
+# The owner's own account under the same rules (DECISIONS 55): add ACCOUNT_MODE=own OWN_ACCOUNT_ID=<12 digits>
+# AWS_PROFILE=<IAM user profile> to every aws-* target, and run `make aws-budget` once first.
 OWNER ?=
 PROJECT ?=
 AWS_BUILD := build/aws
@@ -78,6 +80,9 @@ aws-cost:  ## team spend vs the USD 100 budget (billing lags by hours; plan to f
 
 aws-leftovers:  ## anything still billable (cleanup checklist); run after aws-down, and again the next day
 	scripts/aws_guard.sh leftovers
+
+aws-budget:  ## ACCOUNT_MODE=own only: create the USD 100 monthly budget the spend gate reads (no email without consent)
+	scripts/aws_guard.sh budget
 
 infra-test:  ## the account guards (region, instance types, tags, log retention), offline with mock providers
 	terraform -chdir=infra init -input=false -backend=false >/dev/null
