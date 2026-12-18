@@ -76,11 +76,12 @@ import json, os, sys
 b = json.load(sys.stdin)["Budget"]
 lim = float(b["BudgetLimit"]["Amount"]); spent = b.get("CalculatedSpend", {})
 act = float(spent.get("ActualSpend", {}).get("Amount", 0)); fc = spent.get("ForecastedSpend", {}).get("Amount")
-print(f"team budget {b[\"BudgetName\"]}: spent USD {act:.2f} of {lim:.0f} ({act / lim:.0%})"
+name, freeze = b["BudgetName"], float(os.environ["FREEZE_USD"])
+print(f"budget {name}: spent USD {act:.2f} of {lim:.0f} ({act / lim:.0%})"
       + (f", forecast USD {float(fc):.2f}" if fc else ""))
 print("note: AWS billing lags usage by several hours; the real figure can be higher.")
-if act >= float(os.environ["FREEZE_USD"]):
-    print(f"at or above USD {os.environ[\"FREEZE_USD\"]}: no new resources (guide: freeze new experiments at 80%).")
+if act >= freeze:
+    print(f"at or above USD {freeze:.0f}: no new resources (guide: freeze new experiments at 80%).")
     sys.exit(3)'
 }
 
