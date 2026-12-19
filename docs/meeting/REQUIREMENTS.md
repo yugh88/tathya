@@ -66,7 +66,7 @@ Honest reasons for anything not ✅ are in `docs/STATUS.md`.
 | 7.1 | Time-to-IC-ready timer per deal, every stage instrumented | 01:35, 11:47 | | | ⬜ |
 | 7.2 | Deal pipeline view, batch processing, per-deal status | 10:44 | | | ⬜ |
 | 7.3 | Timed end-to-end trial on 3 deals | 11:47 | | | ⬜ |
-| 8.1 | Tests: unit, property, golden, E2E all roles + assistant, 20-reviewer load, red team | 10:12 | | | ⬜ |
+| 8.1 | Tests: unit, property, golden, E2E all roles + assistant, 20-reviewer load, red team | 10:12 | 223 backend tests (unit, Hypothesis properties, golden); `frontend/e2e/journey.py` 6/6 and `frontend/e2e/assistant.py` 13/13 (all four roles, 2026-12-19); `scripts/load_test.py` 20 users × 120 s: 1,822 requests, 0 errors, p50 44 ms, p95 145 ms (`eval/load_test.json`) | the load test found `/api/documents` re-parsing 858 MB of page caches per call (p95 4.8 s); fixed by counting once per cache file | 🟡 red team on Ask with the live model to run |
 | 8.2 | Security: egress test, CSP, rate limits, scans clean | 10:12 | | | ⬜ |
 | 8.3 | Docs: README, OpenAPI, model card, DPIA note, runbook, M365 guide | | README; `docs/api/openapi.json` (`make openapi`); `docs/model_card.md`; `docs/dpia_note.md`; `docs/runbook.md`; `m365/README.md` | `test_openapi_doc.py` (committed OpenAPI = code) | 🟡 model card waits for the fine-tuned results |
 | 8.4 | UI: Frosted Ledger; Ask TATHYA, Deal pipeline, Internal data, Anchor quality views | | | | ⬜ |

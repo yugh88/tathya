@@ -401,9 +401,18 @@ def _parse_stats(d: dict) -> dict | None:
     if d.get("masked"):
         return None
     p = VAR / "cache" / f"{d['sha256']}.pages.json"
-    if not p.exists():
+    try:
+        st = p.stat()
+    except FileNotFoundError:
         return None
-    pages = json.loads(p.read_text())
+    return dict(_page_routes(str(p), st.st_mtime_ns, st.st_size))  # a copy: callers never touch the cached counts
+
+
+@functools.lru_cache(maxsize=256)
+def _page_routes(path: str, _mtime_ns: int, _size: int) -> dict:
+    """Counted once per cache file: the file is named by the document's SHA-256, and mtime/size key any rewrite.
+    Re-reading a 554-page parse on every Documents request made it the slowest endpoint under load (eval/load_test.json)."""
+    pages = json.loads(pathlib.Path(path).read_text())
     ocr = [x for x in pages if x.get("route") == "ocr"]
     return {"text": sum(1 for x in pages if x.get("route") == "digital"), "ocr": len(ocr),
             "empty": sum(1 for x in pages if x.get("route") == "empty"),

@@ -62,7 +62,7 @@ def clock(page, _user):
     card = page.get_by_test_id("deal-clock")
     expect(card).to_be_visible(timeout=20_000)
     for label in ("Elapsed (wall clock)", "Active review"):
-        expect(card.get_by_text(label)).to_be_visible()
+        expect(card.get_by_text(label, exact=True).first).to_be_visible()
     return card.locator("b.num").first.inner_text()
 
 

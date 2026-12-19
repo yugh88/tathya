@@ -1,0 +1,82 @@
+{
+ "users": 20,
+ "seconds": 120,
+ "requests": 1822,
+ "errors": 0,
+ "throughput_rps": 15.2,
+ "p50_ms": 43.7,
+ "p95_ms": 144.7,
+ "p99_ms": 249.8,
+ "mean_ms": 56.4,
+ "per_endpoint": {
+  "/api/audit": {
+   "n": 203,
+   "p50_ms": 73.9,
+   "p95_ms": 132.9,
+   "errors": 0
+  },
+  "/api/clock": {
+   "n": 177,
+   "p50_ms": 22.0,
+   "p95_ms": 115.8,
+   "errors": 0
+  },
+  "/api/docs/DOC-85e1fde8bb/pages/<page>.png": {
+   "n": 192,
+   "p50_ms": 12.0,
+   "p95_ms": 76.0,
+   "errors": 0
+  },
+  "/api/documents": {
+   "n": 220,
+   "p50_ms": 36.9,
+   "p95_ms": 147.2,
+   "errors": 0
+  },
+  "/api/exceptions": {
+   "n": 197,
+   "p50_ms": 42.1,
+   "p95_ms": 126.7,
+   "errors": 0
+  },
+  "/api/pipeline": {
+   "n": 213,
+   "p50_ms": 80.9,
+   "p95_ms": 185.5,
+   "errors": 0
+  },
+  "/api/run": {
+   "n": 203,
+   "p50_ms": 44.1,
+   "p95_ms": 129.6,
+   "errors": 0
+  },
+  "/api/runs": {
+   "n": 209,
+   "p50_ms": 18.1,
+   "p95_ms": 88.3,
+   "errors": 0
+  },
+  "/api/summary": {
+   "n": 208,
+   "p50_ms": 42.8,
+   "p95_ms": 186.4,
+   "errors": 0
+  }
+ },
+ "think_time_s": [
+  0.5,
+  2.0
+ ],
+ "note": "reads only; one machine runs both the load and the API",
+ "date": "2026-12-19",
+ "before_fix": {
+  "requests": 738,
+  "errors": 0,
+  "p50_ms": 980.4,
+  "p95_ms": 4828.3,
+  "p99_ms": 6156.7,
+  "cause": "/api/documents re-parsed every document's page cache (858 MB across 41 files) on each call; p50 3.9 s under load, 1.0-1.3 s alone"
+ },
+ "setup": "scratch API (one uvicorn worker) and the load generator on the same M3 Pro, while the model evaluation used the GPU; TATHYA_RL_LOGIN_IP=200/300"
+}
