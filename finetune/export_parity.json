@@ -1,0 +1,68 @@
+{
+ "probes": 40,
+ "identical_json": 20,
+ "share": 0.5,
+ "exact_match_with_target": {
+  "mlx": 11,
+  "gguf": 12,
+  "base_gguf": 7
+ },
+ "unparseable": {
+  "mlx": 1,
+  "gguf": 3,
+  "base_gguf": 4
+ },
+ "note": "temperature 0; the MLX model is 4-bit MLX quantisation, the GGUF is Q4_K_M, so small differences in wording are expected; values are re-checked against the page by code either way",
+ "differences": [
+  {
+   "i": 0,
+   "mlx": "{\"section\": \"the_offer\", \"table\": \"share_capital\"}",
+   "gguf": "{\"section\": \"basis_price\", \"table\": \"shareholding\"}"
+  },
+  {
+   "i": 6,
+   "mlx": "{\"section\": \"restated_financials\", \"table\": \"other_table\"}",
+   "gguf": "{\"section\": \"restated_financials\", \"table\": \"none\"}"
+  },
+  {
+   "i": 7,
+   "mlx": "{\"section\": \"restated_financials\", \"table\": \"other_table\"}",
+   "gguf": "{\"section\": \"restated_financials\", \"table\": \"none\"}"
+  },
+  {
+   "i": 9,
+   "mlx": "null",
+   "gguf": "UNPARSEABLE:{\"_unit\": \"(All figures in ₹ million unless otherwise stated)\", \"period\": \"2026 2025 2024\", \"value\": \"1,505.18 4,172.35 2,716.85 2,475.25\", \"quote\": \"1,505.18 4,172.35 2,716.85 2,475.25\", \"page\": 97} "
+  },
+  {
+   "i": 13,
+   "mlx": "{\"section\": \"other\", \"table\": \"none\"}",
+   "gguf": "{\"section\": \"restated_financials\", \"table\": \"none\"}"
+  },
+  {
+   "i": 16,
+   "mlx": "{\"brlms\": {\"page\": null, \"quote\": \"null\", \"value\": \"null\"}, \"cin\": {\"page\": 1, \"quote\": \"CIN: U31909DL2005PLC139412\", \"value\": \"U31909DL2005PLC139412\"}, \"company_name\": {\"page\": 1, \"quote\": \"IC ELECTRICALS COMPANY LIMITED\", \"value\": \"IC ELECTRICALS COMPANY LIMITED\"}, \"fresh_issue_shares\": {\"page\": 1",
+   "gguf": "{\"brlms\": {\"page\": 1, \"quote\": \"null\", \"value\": \"null\"}, \"cin\": {\"page\": 1, \"quote\": \"CIN: U31909DL2005PLC139412\", \"value\": \"U31909DL2005PLC139412\"}, \"company_name\": {\"page\": 1, \"quote\": \"IC ELECTRICALS COMPANY LIMITED\", \"value\": \"IC ELECTRICALS COMPANY LIMITED\"}, \"fresh_issue_shares\": {\"page\": 1, \""
+  },
+  {
+   "i": 21,
+   "mlx": "{\"answer\": \"The growth in PAT CAGR FY2024→FY2026 between the two years is 151.77%.\", \"citations\": [\"metric:pat_cagr\"]}",
+   "gguf": "{\"answer\": \"151.77% (PAT CAGR FY2024→FY2026 (computed by TATHYA) (id: metric:pat_cagr))\", \"citations\": [\"metric:pat_cagr\"]}"
+  },
+  {
+   "i": 22,
+   "mlx": "{\"section\": \"mdna\", \"table\": \"other_table\"}",
+   "gguf": "{\"section\": \"basis_price\", \"table\": \"none\"}"
+  },
+  {
+   "i": 23,
+   "mlx": "{\"answer\": \"Interest coverage FY2025 (computed by TATHYA): 21.40x\", \"citations\": [\"metric:interest_cover@FY2025\"]}",
+   "gguf": "{\"answer\": \"21.40x\", \"citations\": [\"metric:interest_cover@FY2025\"]}"
+  },
+  {
+   "i": 24,
+   "mlx": "{\"section\": \"shareholding\", \"table\": \"shareholding\"}",
+   "gguf": "{\"section\": \"capital_structure\", \"table\": \"shareholding\"}"
+  }
+ ]
+}

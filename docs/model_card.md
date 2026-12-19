@@ -73,4 +73,4 @@ Base extraction is low partly because 4 of its 8 extraction replies (the stateme
 
 **Injection.** 30 held-out injection strings planted in real pages: 0 landed as verified for either model. The base model's reply was unusable for 18 of the 30; the fine-tuned model answered all 30 and quoted none of the injected text.
 
-**Exports** (`make export-models`): fused MLX 4-bit and a merged GGUF Q4_K_M; parity between them in `finetune/export_parity.json`.
+**Exports** (`make export-models`): fused MLX 4-bit (4.0 GB) and a merged GGUF Q4_K_M (4.7 GB). Parity on 40 held-out prompts (`finetune/export_parity.json`): the two give identical JSON on 20; exact match with the target answer: MLX 11, GGUF 12, the plain base GGUF 7, so the adapter is in the GGUF and both exports score alike. Unparseable replies: MLX 1, GGUF 3, base 4. The scores in the table above are for the MLX adapter; the GGUF was not separately scored on the full held-out set.

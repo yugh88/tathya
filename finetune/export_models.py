@@ -143,11 +143,16 @@ def parity(n: int = 40) -> None:
     rows = [json.loads(x) for x in (ROOT / "finetune/data/eval_heldout.jsonl").read_text().splitlines()]
     rows += [json.loads(x) for x in (ROOT / "finetune/data/eval_anchor.jsonl").read_text().splitlines()]
     probes = [(r["messages"][0]["content"], r["messages"][1]["content"]) for r in rows[:n]]
+    targets = [_canon(r["messages"][2]["content"]) for r in rows[:n]]
+    base_gguf = BASE_GGUF_DIR / "qwen2.5-7b-instruct-q4_k_m.gguf"
     res = {}
+    # base_gguf is the reference: the merged GGUF should score like the fused MLX model and unlike the plain base
     for name, cmd, port in (
             ("mlx", [PY, "-m", "mlx_lm", "server", "--model", str(FUSED), "--host", "127.0.0.1", "--port", "8093"], 8093),
             ("gguf", ["llama-server", "-m", str(GGUF), "--host", "127.0.0.1", "--port", "8094", "-c", "8192",
-                      "-ngl", "99", "--temp", "0"], 8094)):
+                      "-ngl", "99", "--temp", "0"], 8094),
+            ("base_gguf", ["llama-server", "-m", str(base_gguf), "--host", "127.0.0.1", "--port", "8095", "-c", "8192",
+                           "-ngl", "99", "--temp", "0"], 8095)):
         p = _serve(cmd, port)
         try:
             res[name] = [_canon(_ask(port, s, u)) for s, u in probes]
@@ -155,13 +160,16 @@ def parity(n: int = 40) -> None:
             p.terminate()
             p.wait(timeout=60)
     same = sum(a == b for a, b in zip(res["mlx"], res["gguf"], strict=True))
+    match = {k: sum(a == t for a, t in zip(v, targets, strict=True)) for k, v in res.items()}
     out = {"probes": len(probes), "identical_json": same, "share": round(same / len(probes), 3),
+           "exact_match_with_target": match,
+           "unparseable": {k: sum(a.startswith("UNPARSEABLE:") for a in v) for k, v in res.items()},
            "note": "temperature 0; the MLX model is 4-bit MLX quantisation, the GGUF is Q4_K_M, so small differences "
                    "in wording are expected; values are re-checked against the page by code either way",
            "differences": [{"i": i, "mlx": a[:300], "gguf": b[:300]} for i, (a, b) in
                            enumerate(zip(res["mlx"], res["gguf"], strict=True)) if a != b][:10]}
     (ROOT / "finetune/export_parity.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
-    print({k: out[k] for k in ("probes", "identical_json", "share")})
+    print({k: out[k] for k in ("probes", "identical_json", "share", "exact_match_with_target", "unparseable")})
 
 
 if __name__ == "__main__":

@@ -34,8 +34,8 @@ The API talks to the model only through `backend/tathya/llm/gateway.py`, provide
 - **Apple silicon (prototype):** `make export-models` once, then `make serve-local` (mlx_lm server on 127.0.0.1:8081).
 - **AU server (PoC):** `llama-server -m tathya-qwen2.5-7b-au-q4_k_m.gguf --host 127.0.0.1 --port 8081` on the API host
   or a sidecar sharing its network namespace. Size the host from the measured server memory in `eval/model_eval.json`
-  (`server_peak_rss_mb`, on Apple silicon); GPU and CPU-only speeds on Linux have not been measured. `make export-models` also checks that the GGUF and MLX models give the same answers
-  (`finetune/export_parity.json`).
+  (`server_peak_rss_mb`, on Apple silicon); GPU and CPU-only speeds on Linux have not been measured. `make export-models` also compares the GGUF with the MLX model (`finetune/export_parity.json`:
+  identical JSON on 20 of 40 prompts; exact match with the target 12 GGUF, 11 MLX, 7 plain base).
 - The hosted demo (one small CPU host) runs with the model path off; the rules engine does all of its work.
 
 ## Updating the model
