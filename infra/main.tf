@@ -99,7 +99,7 @@ resource "aws_vpc_security_group_ingress_rule" "http" {
 }
 
 resource "aws_vpc_security_group_egress_rule" "all" {
-  description       = "Outbound: package mirrors, Let's Encrypt, SSM and CloudWatch endpoints"
+  description       = "Outbound: package mirrors, Lets Encrypt, SSM and CloudWatch endpoints"
   security_group_id = aws_security_group.web.id
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "-1"
@@ -174,17 +174,17 @@ resource "aws_s3_bucket_lifecycle_configuration" "this" {
 }
 
 resource "aws_s3_object" "source" {
-  bucket = aws_s3_bucket.this.id
-  key    = "bundle/source.tar.gz"
-  source = var.source_bundle
-  etag   = filemd5(var.source_bundle)
+  bucket      = aws_s3_bucket.this.id
+  key         = "bundle/source.tar.gz"
+  source      = var.source_bundle
+  source_hash = filemd5(var.source_bundle) # not etag: S3 gives multipart uploads a different ETag, a perpetual diff
 }
 
 resource "aws_s3_object" "web" {
-  bucket = aws_s3_bucket.this.id
-  key    = "bundle/web.tar.gz"
-  source = var.web_bundle
-  etag   = filemd5(var.web_bundle)
+  bucket      = aws_s3_bucket.this.id
+  key         = "bundle/web.tar.gz"
+  source      = var.web_bundle
+  source_hash = filemd5(var.web_bundle)
 }
 
 # ------------------------------------------------------------------ secrets: SecureString, generated, never in the state
@@ -283,6 +283,12 @@ resource "aws_instance" "app" {
   ebs_optimized               = true
   user_data_replace_on_change = true
 
+  lifecycle {
+    # The AMI comes from the "latest AL2023" parameter; a newer image must not rebuild the running demo on the next
+    # apply. A new bundle (user_data) still replaces it; take a new image with `terraform apply -replace=aws_instance.app`.
+    ignore_changes = [ami]
+  }
+
   user_data = templatefile("${path.module}/user_data.sh.tftpl", {
     bucket        = aws_s3_bucket.this.id
     region        = var.region
@@ -292,8 +298,8 @@ resource "aws_instance" "app" {
     commit        = var.commit
     caddy_version = var.caddy_version
     caddy_arch    = var.ami_arch == "arm64" ? "arm64" : "amd64"
-    source_etag   = aws_s3_object.source.etag # a new bundle replaces the instance
-    web_etag      = aws_s3_object.web.etag
+    source_etag   = filemd5(var.source_bundle) # a new bundle replaces the instance (known at plan time)
+    web_etag      = filemd5(var.web_bundle)
   })
 
   metadata_options {
