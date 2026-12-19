@@ -1,0 +1,43 @@
+[
+ {
+  "date": "2026-12-19T11:42:04+00:00",
+  "commit": "c8c9eda",
+  "heldout": [
+   "anjali_labtech",
+   "appl_containers",
+   "carlsberg_india",
+   "cloud_interiors_sme",
+   "hotel_polo_towers",
+   "integris_medtech",
+   "oravel_stays",
+   "ujin_pharma"
+  ],
+  "rerun_reason": null,
+  "results": {
+   "rules": {
+    "gold_with_value": 834,
+    "shown": 704,
+    "correct_shown": 674,
+    "auto": 693,
+    "correct_auto": 665,
+    "precision": 0.9573863636363636,
+    "recall": 0.8081534772182254,
+    "f1": 0.8764629388816645,
+    "auto_precision": 0.9595959595959596,
+    "auto_recall": 0.7973621103117506
+   },
+   "llm": {
+    "gold_with_value": 834,
+    "shown": 724,
+    "correct_shown": 689,
+    "auto": 693,
+    "correct_auto": 665,
+    "precision": 0.9516574585635359,
+    "recall": 0.8261390887290168,
+    "f1": 0.8844672657252889,
+    "auto_precision": 0.9595959595959596,
+    "auto_recall": 0.7973621103117506
+   }
+  }
+ }
+]
