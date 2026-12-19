@@ -12,7 +12,7 @@ Dependency and secret scans re-run locally on 2026-12-17 against the current cod
 | Software bill of materials | CycloneDX 1.6 | backend lockfile | `docs/security/sbom-backend.cdx.json` (69 components) |
 | Prompt injection (OWASP LLM01) | own red team | see `eval/report.md` | 0/315 injected values verified; tripwire 29/30 on held-out v2 |
 | Infrastructure as code | `terraform validate`, `terraform test` (7 guard tests), plan review | `infra/` | Valid; 7/7 tests pass; plan reviewed in `docs/security/evidence.md` (tags, IMDSv2, encryption, no port 22) |
-| IaC, secrets, lockfiles | Trivy 0.77 `fs` (misconfig, secret, vuln) | repo, excluding dependency folders, models, filings and `var/` | 7 IaC findings, triaged below; 1 fixed (outbound limited to TCP 80/443), 6 accepted. Secret: a Vercel CLI token in `frontend/.env.local`, git-ignored and never committed (gitleaks agrees). Vulnerabilities: only the deck's `image-size` (above). Vulnerability database from 2026-11-18 (the registry download hung on 2026-12-19); pip-audit and npm audit above are the current vulnerability sources (2026-12-19) |
+| IaC, secrets, lockfiles | Trivy 0.77 `fs` (misconfig, secret, vuln) | repo, excluding dependency folders, models, filings and `var/` | 7 IaC finding types, triaged below: outbound narrowed to TCP 80/443 (still flagged, as any 0.0.0.0/0 destination is), the rest accepted. Secret: a Vercel CLI token in `frontend/.env.local`, git-ignored and never committed (gitleaks agrees). Vulnerabilities: only the deck's `image-size` (above). Vulnerability database of 2026-12-19 (fetched with curl and checked against its OCI digest, because Trivy's own download hung) |
 
 ## Accepted residual risk
 
@@ -22,7 +22,7 @@ Dependency and secret scans re-run locally on 2026-12-17 against the current cod
 
 | Finding | Severity | Decision |
 |---|---|---|
-| AWS-0104 unrestricted egress | CRITICAL | **Fixed**: outbound is TCP 443 (AWS endpoints, Let's Encrypt, registries) and TCP 80 (Ubuntu mirrors) only. A destination allow-list needs a NAT or proxy, out of scope for one demo host |
+| AWS-0104 unrestricted egress | CRITICAL | **Narrowed, still flagged**: was all protocols and ports; now TCP 443 (AWS endpoints, Let's Encrypt, registries) and TCP 80 (Ubuntu mirrors) only. Trivy flags any 0.0.0.0/0 destination; a destination allow-list needs VPC endpoints or an egress proxy, listed for the PoC |
 | AWS-0164 public IP on launch | HIGH | Accepted for the demo: the single host serves HTTPS itself; no load balancer or NAT keeps it near USD 0.60/day (assumption). Only 80/443 are open inbound; no SSH. The PoC plan puts the app behind AU's own ingress |
 | AWS-0132 S3 without a customer-managed key | HIGH | Accepted: SSE-S3 (AES-256) encrypts every object; the bucket blocks public access and holds deploy bundles and public filings only. AU would use its own KMS key |
 | AWS-0090 S3 versioning off | MEDIUM | Accepted: the bucket is rebuilt from git on every deploy; nothing in it is the only copy |
