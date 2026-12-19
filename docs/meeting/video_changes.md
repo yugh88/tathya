@@ -14,6 +14,7 @@ Every figure to show comes from a run or an eval file; do not read numbers from 
 | Evidence workspace, narration | "only Public documents ever reach the external model" | "No external model is called. The fine-tuned model runs on the same host; Restricted documents never reach it." (DECISIONS 46) |
 | Any mention of Gemini | Gemini as the second-opinion extractor | Qwen2.5-7B fine-tuned for AU (QLoRA), served locally with `make serve-local` |
 | Price band | Any figure computed at the lower band | Upper band first everywhere (workstream 4): show the Calculations tab with the band label |
+| Policy tab, narration | "10 tiles", "all ten policy tests" | 14 checks today: the bank's 10 rules plus 4 RBI rules (SFB capital-market exposure caps, BR Act s.19(2)). Say "all fourteen policy checks run" |
 
 ## Add (new since the first video)
 
