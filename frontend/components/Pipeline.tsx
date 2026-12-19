@@ -23,7 +23,7 @@ export function Pipeline() {
     <section className="card" aria-labelledby="pipe-h" data-testid="pipeline">
       <div className="card-h">
         <h2 id="pipe-h">Deal pipeline</h2>
-        <span className="sub">{deals.length} deals · each in the first stage it has not finished · refreshes every 15 s</span>
+        <span className="sub">{deals.length} deal{deals.length === 1 ? "" : "s"} by stage</span>
       </div>
       <div className="card-b pipe" style={{ gridTemplateColumns: `repeat(${Math.max(used.length, 1)}, minmax(150px, 1fr))` }}>
         {used.map((s) => (

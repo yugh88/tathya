@@ -15,15 +15,21 @@ export default function Workspaces() {
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => { api("/api/runs").then(setWs).catch((e) => setErr(e.message)); }, []);
   const canAnalyse = user?.role === "analyst" || user?.role === "reviewer";
+  const purpose: Record<string, string> = {
+    analyst: "Open a deal to check its values, or analyse a new RHP.",
+    reviewer: "Open a deal to resolve its exceptions and review the IC note.",
+    approver: "Open a deal to approve its IC note.",
+    auditor: "Open a deal to inspect its audit trail (read-only).",
+  };
   return (
     <Frame>
       <div className="stack">
-        <PageHead title="IPO workspaces" purpose="One workspace per IPO run. Open one to review its evidence, calculations, policy checks and outputs.">
+        <PageHead title={`Hello, ${user?.name || user?.user || ""}`.trim()} purpose={purpose[user?.role || ""] || "Open a deal."}>
           {canAnalyse && <Link className="btn primary" href="/analyse">Analyse a new RHP</Link>}
         </PageHead>
         <Pipeline />
         {err ? <ErrorState msg={err} /> : !ws ? <Loading /> : (
-          <Card title="Workspaces" purpose="The newest run of each deal. Earlier runs of the same deal stay in the audit trail." flush>
+          <Card title="Deals" purpose="newest run of each" flush>
             <table>
               <thead><tr><th>Issuer</th><th>Board</th><th className="num">Fields found</th><th>Policy</th><th>Version</th><th>Run</th><th /></tr></thead>
               <tbody>

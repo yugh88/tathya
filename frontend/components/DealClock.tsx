@@ -35,10 +35,10 @@ export function DealClock({ runId }: { runId: string }) {
       </div>
       <div className="card-b">
         <div className="grid g4">
-          <div><div className="xs muted">Elapsed (wall clock)</div><b className="num">{dur(elapsed)}</b></div>
-          <div><div className="xs muted">Machine (read, verify, compute, draft)</div><b className="num">{dur(c.machine_seconds)}</b></div>
+          <div><div className="xs muted" title={c.note}>Elapsed</div><b className="num">{dur(elapsed)}</b></div>
+          <div><div className="xs muted" title="read, verify, compute, draft">Machine</div><b className="num">{dur(c.machine_seconds)}</b></div>
           <div><div className="xs muted">Active review</div><b className="num">{dur(c.review_active_seconds)}</b></div>
-          <div><div className="xs muted">Review actions</div><b className="num">{c.human_stages.reduce((a: number, s: any) => a + s.actions, 0)}</b></div>
+          <div><div className="xs muted">Actions</div><b className="num">{c.human_stages.reduce((a: number, s: any) => a + s.actions, 0)}</b></div>
         </div>
         <table className="small" style={{ marginTop: 12 }}>
           <caption className="sr-only">Active review time per stage</caption>
@@ -49,7 +49,6 @@ export function DealClock({ runId }: { runId: string }) {
             ))}
           </tbody>
         </table>
-        <p className="xs muted" style={{ marginTop: 8 }}>{c.note}.</p>
       </div>
     </section>
   );

@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya -->
+<!-- Renders tathya_architecture.excalidraw with Excalidraw's own exporter (@excalidraw/utils); see render.py. -->
+<html><body><script type="module">
+const LIB = new URLSearchParams(location.search).get("lib");
+const { exportScene } = await import(LIB);
+const scene = await (await fetch("tathya_architecture.excalidraw")).json();
+const blob = await exportScene({ type: "png", data: { elements: scene.elements, appState: { ...scene.appState, exportBackground: true }, files: {} },
+  config: { scale: 2, padding: 24 } });
+const buf = new Uint8Array(await blob.arrayBuffer());
+let s = ""; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+window.PNG = btoa(s);
+</script></body></html>

@@ -19,6 +19,14 @@ const ROLE_NAME: Record<string, string> = { analyst: "Analyst", reviewer: "Revie
 
 type Next = { label: string; href?: string; regen?: boolean };
 
+/** What each role is here to do, in one line, with the three numbers that matter to it (problem statement roles). */
+const ROLE_JOB: Record<string, { tone: string; job: string }> = {
+  analyst: { tone: "an", job: "Check what was read from the RHP and correct anything wrong. Every value shows its page." },
+  reviewer: { tone: "rv", job: "Resolve conflicts and exceptions, then review the IC note section by section." },
+  approver: { tone: "ap", job: "Approve this version for the IC. You cannot approve a version you edited (maker ≠ checker)." },
+  auditor: { tone: "au", job: "Read-only. Every value, change and reason is versioned and hash-chained." },
+};
+
 /** The single primary action for the signed-in role on this run. */
 function nextFor(role: string, user: string, s: any, open: any[]): Next {
   const crit = open.filter((e) => e.severity === "critical").length;
@@ -58,6 +66,14 @@ export default function Overview() {
   const crit = open.filter((e) => e.severity === "critical").length;
   const nx = nextFor(user!.role, user!.user, s, open);
   const me = (role: string) => (user!.role === role ? `${ROLE_NAME[role]} (you)` : ROLE_NAME[role]);
+  const role = user!.role;
+  const roleStats: [string, React.ReactNode][] = role === "analyst"
+    ? [["Fields to review", st.evidence.needs_review], ["Found", `${st.evidence.found} / ${st.evidence.count}`], ["Calculations", st.analysis.count]]
+    : role === "reviewer"
+    ? [["Open items", open.length], ["Critical", crit], ["Policy checks", st.policy.count]]
+    : role === "approver"
+    ? [["Version", `v${s.current_version}`], ["Conclusion", s.blocked ? "BLOCKED" : "ready"], ["Approval", s.approval ? `v${s.approval.version}` : "pending"]]
+    : [["Versions", `v${s.current_version}`], ["Documents", st.documents.count], ["Approval", s.approval ? `v${s.approval.version}` : "pending"]];
 
   const rows: { n: number; name: string; path: string; status: React.ReactNode; items: React.ReactNode; owner: string; sel?: boolean }[] = [
     { n: 1, name: "Documents & snapshots", path: "/documents", status: <Progress p="COMPLETE" />, items: `${st.documents.count} files`, owner: "System" },
@@ -111,31 +127,57 @@ export default function Overview() {
     { k: "Versions", v: `v${s.current_version}`, sub: s.approval ? "approved" : "not approved", to: "/audit" },
   ];
 
+  const readyCard = (
+      <section className="card" aria-labelledby="ready-h">
+      <div className="card-h"><h2 id="ready-h">Evaluation readiness</h2><span className="sub">measured on this run</span></div>
+      <div className="card-b" style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0,1fr))", gap: 16 }}>
+        {readiness.map((r) => (
+          <Link key={r.k} href={href(r.to)} style={{ color: "var(--ink)" }}>
+            <div className="k">{r.k}</div>
+            <div className="num"><b>{r.v}</b>{r.sub && <span className="muted"> {r.sub}</span>}</div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+
   return (
     <div className="page">
-      <PageHead title="Overview" purpose="Where this appraisal stands and what needs a person next.">
+      <PageHead title="Overview" purpose="Where this appraisal stands.">
         <Link className="btn" href={href("/exceptions")}>Exception report</Link>
         {nx.regen ? <button className="btn primary" onClick={regen.go} disabled={regen.busy || !regen.can} data-testid="next-action">{regen.busy ? "Regenerating…" : nx.label}</button>
           : nx.href ? <Link className="btn primary" href={href(nx.href)} data-testid="next-action">{nx.label}</Link>
           : <button className="btn primary" onClick={() => setView(null)} data-testid="next-action">{nx.label}</button>}
       </PageHead>
 
+      <section className={`role-card ${ROLE_JOB[role]?.tone || "au"}`} aria-label="Your role on this deal" data-testid="role-card">
+        <div className="role-id">
+          <span className="role-badge">{ROLE_NAME[role] || role}</span>
+          <p className="role-job">{ROLE_JOB[role]?.job}</p>
+        </div>
+        <dl className="role-stats">
+          {roleStats.map(([k, v]) => <div key={k}><dt>{k}</dt><dd className="num">{v}</dd></div>)}
+        </dl>
+      </section>
+
       {s.blocked && (
         <div className="banner blocked" role="status">
           <span className="chip blk">CONCLUSION BLOCKED</span>
-          <span><b>{s.block_reasons.length} reason{s.block_reasons.length === 1 ? "" : "s"}:</b> {s.block_reasons[0]}{s.block_reasons.length > 1 ? ` (+${s.block_reasons.length - 1} more)` : ""} No eligibility conclusion is stated until a reviewer clears them.</span>
+          <span><b>{s.block_reasons.length} reason{s.block_reasons.length === 1 ? "" : "s"}:</b> {s.block_reasons[0]}{s.block_reasons.length > 1 ? ` (+${s.block_reasons.length - 1} more)` : ""}</span>
           <span className="act"><Link href={href("/policy")}>See why →</Link></span>
         </div>
       )}
 
-      <div className="grid" style={{ gridTemplateColumns: "minmax(0,1.55fr) minmax(0,1fr)", alignItems: "start" }}>
+      {role === "approver" && readyCard}
+
+      <div className="grid" style={{ gridTemplateColumns: "minmax(0,1.9fr) minmax(0,1fr)", alignItems: "start" }}>
         <section className="card" aria-labelledby="prog-h">
-          <div className="card-h"><h2 id="prog-h">Progress</h2><span className="sub">7-stage appraisal journey</span></div>
+          <div className="card-h"><h2 id="prog-h">Progress</h2><span className="sub">{role === "auditor" ? "7 stages" : "7 stages · yours highlighted"}</span></div>
           <table data-testid="progress">
             <thead><tr><th>Stage</th><th>Status</th><th className="r">Items</th><th>Owner</th></tr></thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.n} className={r.n === firstOpen ? "sel" : undefined}>
+                <tr key={r.n} className={[r.n === firstOpen ? "sel" : "", r.owner.endsWith("(you)") ? "mine" : ""].join(" ").trim() || undefined}>
                   <td><Link href={href(r.path)} style={{ color: "var(--ink)", fontWeight: r.n === firstOpen ? 600 : 400 }}>{r.n} · {r.name}</Link></td>
                   <td>{r.status}</td><td className="r num">{r.items}</td><td className="muted">{r.owner}</td>
                 </tr>
@@ -156,7 +198,7 @@ export default function Overview() {
                     <tr key={e.exc_id}>
                       <td style={{ width: 96 }}><Severity level={e.severity} /></td>
                       <td><span className="clamp2" title={e.message}>{e.message}</span></td>
-                      <td className="r"><Link href={href(e.kind === "stale" ? "/documents#snapshots" : `/exceptions?e=${encodeURIComponent(e.exc_id)}`)}>{e.kind === "stale" ? "Refresh" : "Resolve"}</Link></td>
+                      <td className="r"><Link href={href(e.kind === "stale" ? "/documents#snapshots" : `/exceptions?e=${encodeURIComponent(e.exc_id)}`)}>{role === "auditor" ? "View" : e.kind === "stale" ? "Refresh" : "Resolve"}</Link></td>
                     </tr>
                   ))}
                 </tbody></table>
@@ -171,17 +213,7 @@ export default function Overview() {
         </div>
       </div>
 
-      <section className="card" aria-labelledby="ready-h">
-        <div className="card-h"><h2 id="ready-h">Evaluation readiness</h2><span className="sub">measured on this run · each figure opens its evidence</span></div>
-        <div className="card-b" style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0,1fr))", gap: 16 }}>
-          {readiness.map((r) => (
-            <Link key={r.k} href={href(r.to)} style={{ color: "var(--ink)" }}>
-              <div className="k">{r.k}</div>
-              <div className="num"><b>{r.v}</b>{r.sub && <span className="muted"> {r.sub}</span>}</div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      {role !== "approver" && readyCard}
     </div>
   );
 }

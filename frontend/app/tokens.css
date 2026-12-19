@@ -1,19 +1,19 @@
 /* TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya */
 /* TATHYA design tokens, ported from the approved mocks (docs/ui/mocks/base.css). The only colour, type, spacing,
    radius and status values the UI uses. Flat: 1px borders, no gradients, glass, blur or drop shadows.
-   Contrast on --surface (#FFF): --ink 16.8:1, --ink-2 10.0:1, --muted 5.2:1 (AA), --accent 9.3:1; --faint (2.7:1) is
+   Type scale raised one step for reading on a projector. Contrast on --surface (#FFF): --ink 16.8:1, --ink-2 10.0:1, --muted 5.2:1 (AA), --accent 7.4:1; --faint (2.7:1) is
    for borders, rules and decoration only, never for text a person must read. */
 :root {
   color-scheme: light;
 
   /* surfaces and lines */
-  --bg: #F6F5F1; --surface: #FFFFFF; --sunken: #FAF9F6; --line: #E3E1DA; --line-2: #ECEAE4;
+  --bg: #F7F6F2; --surface: #FFFFFF; --sunken: #FAF9F6; --line: #E3E1DA; --line-2: #ECEAE4;
 
   /* text */
   --ink: #1A1C20; --ink-2: #3E4249; --muted: #686C75; --faint: #9A9DA4;
 
   /* accent */
-  --accent: #27467A; --accent-hover: #1E3760; --accent-weak: #E9EEF6; --accent-line: #C9D5E8; --focus: #27467A;
+  --accent: #2A5594; --accent-hover: #21457A; --accent-weak: #E8EFF9; --accent-line: #C4D4EC; --focus: #2A5594;
 
   /* status: text / background. Never colour alone: every status carries its label. */
   --pass: #2C6E49; --pass-bg: #E7F1EA; --pass-line: #CFE3D6;
@@ -27,7 +27,7 @@
   /* type: Inter with tabular figures for every number; a mono face only for formulas and checksums */
   --font: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
-  --fs-0: 10.5px; --fs-1: 11px; --fs-2: 12px; --fs-3: 13px; --fs-4: 14px; --fs-5: 19px; --fs-6: 26px;
+  --fs-0: 11.5px; --fs-1: 12px; --fs-2: 13px; --fs-3: 14.5px; --fs-4: 15.5px; --fs-5: 23px; --fs-6: 30px;
 
   /* spacing: every gap and padding is one of these */
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-7: 32px;
@@ -36,5 +36,5 @@
   --r-chip: 4px; --r-btn: 6px; --r-card: 8px; --r-pill: 13px;
 
   /* layout */
-  --topbar-h: 48px; --rail-w: 220px;
+  --topbar-h: 54px; --rail-w: 232px;
 }

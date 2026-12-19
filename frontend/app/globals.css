@@ -269,3 +269,20 @@ dl.kv dd { font-size: var(--fs-3); margin: 0; }
   .login-points, .login-foot { display: none; }
   .login-panel { border-left: 0; border-top: 1px solid var(--line); place-items: start center; padding: 24px 20px 40px; }
 }
+
+/* role card on the deal overview: same layout for every role, its own colour, job and numbers */
+.role-card { display: flex; align-items: center; gap: var(--s-6); flex-wrap: wrap; padding: 16px 20px; border-radius: var(--r-card);
+  border: 1px solid var(--line); border-left: 4px solid var(--role); background: var(--role-bg); }
+.role-card.an { --role: var(--accent); --role-bg: var(--accent-weak); }
+.role-card.rv { --role: var(--rev); --role-bg: var(--rev-bg); }
+.role-card.ap { --role: var(--pass); --role-bg: var(--pass-bg); }
+.role-card.au { --role: var(--nf); --role-bg: var(--nf-bg); }
+.role-id { flex: 1 1 340px; min-width: 0; }
+.role-badge { display: inline-block; font-size: var(--fs-2); font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  color: #fff; background: var(--role); border-radius: var(--r-chip); padding: 2px 8px; }
+.role-job { margin-top: 6px; font-size: var(--fs-4); color: var(--ink); max-width: 46em; }
+.role-stats { display: flex; gap: var(--s-7); flex-wrap: wrap; }
+.role-stats dt { font-size: var(--fs-2); color: var(--muted); }
+.role-stats dd { font-size: var(--fs-5); font-weight: 600; color: var(--ink); margin: 0; }
+tr.mine td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+tr.mine td:last-child { color: var(--accent); font-weight: 600; }

@@ -63,9 +63,18 @@ def clock(page, _user):
     page.goto(f"{WEB}/run/{RID}")
     card = page.get_by_test_id("deal-clock")
     expect(card).to_be_visible(timeout=20_000)
-    for label in ("Elapsed (wall clock)", "Active review"):
+    for label in ("Elapsed", "Active review"):
         expect(card.get_by_text(label, exact=True).first).to_be_visible()
     return card.locator("b.num").first.inner_text()
+
+
+def role_card(page, user):
+    page.goto(f"{WEB}/run/{RID}")
+    card = page.get_by_test_id("role-card")
+    expect(card).to_be_visible(timeout=20_000)
+    want = {"asha": "Analyst", "ravi": "Reviewer", "meera": "Approver", "audit": "Auditor"}[user]
+    expect(card.locator(".role-badge")).to_have_text(want)
+    return want
 
 
 def ask(page, _user):
@@ -129,6 +138,7 @@ with sync_playwright() as p:
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         for name, fn in ((f"{user}: pipeline lists the reference deal", pipeline),
                          (f"{user}: Overview shows time to IC-ready", clock),
+                         (f"{user}: Overview shows this role's card", role_card),
                          (f"{user}: Ask TATHYA answers with sources or says the model is off", ask),
                          (f"{user}: Analysis shows anchor quality", anchor_quality),
                          (f"{user}: Internal data is role-gated", internal_data)):
