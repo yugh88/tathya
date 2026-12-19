@@ -168,7 +168,7 @@ Open: Ask refusal did not improve (9 of 14), and Ask answered only 2 of 4 contro
 
 ## AWS hosting (organisers' guide, 17 Dec; DECISIONS 51, 55)
 
-✅ Live: `https://35-154-205-187.sslip.io` (status page `/status`), deployed 2026-12-18 with `make aws-up` on the owner's own AWS account in ap-south-1. The organisers give team accounts only to Finale teams in this round (their email of 14 Dec), so DECISIONS 55 runs the owner's account under the team account's rules:
+✅ Live: `https://35-154-232-126.sslip.io` (status page `/status`), deployed 2026-12-18 and redeployed 2026-12-19 at `1c0b4b2` (outbound narrowed to TCP 80/443) with `make aws-up` on the owner's own AWS account in ap-south-1. The organisers give team accounts only to Finale teams in this round (their email of 14 Dec), so DECISIONS 55 runs the owner's account under the team account's rules:
 - `ACCOUNT_MODE=own`: an IAM user's profile for the account in `OWN_ACCOUNT_ID` only; root and keys in environment variables are refused. Team mode still refuses static keys (tested both ways).
 - Budget `Tathya-Budget-100USD` (USD 100 a month) read by the same spend gate: `aws-up` is refused at USD 80 (freeze tested). Email alerts are not set: they need the owner's consent to use an address.
 - Terraform validates the region, the allowed instance types, the Owner / Project tags and 1–7 day log retention: `make infra-test`, 7/7 pass offline. A repeat plan shows no changes.

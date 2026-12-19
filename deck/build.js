@@ -87,7 +87,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   };
   const add = (master, section) => pres.addSlide({ masterName: master, sectionTitle: section });
   // Links shown on the title and closing slides. The video link is passed at build time (TATHYA_VIDEO_URL).
-  const LINKS = [["Live demo", process.env.TATHYA_DEMO_URL || "https://35-154-205-187.sslip.io"], ["Code", "https://github.com/yugh88/tathya"]]
+  const LINKS = [["Live demo", process.env.TATHYA_DEMO_URL || "https://35-154-232-126.sslip.io"], ["Code", "https://github.com/yugh88/tathya"]]
     .concat([["Demo video", process.env.TATHYA_VIDEO_URL || "https://youtu.be/M-j5u20_Upk"]]);
   const links = (sl, x, y, w, color, align = "left", size = 12) => sl.addText(LINKS.flatMap(([l, u], i) => [
       { text: (i ? "   ·   " : "") + l + ": ", options: { bold: true, color } },
