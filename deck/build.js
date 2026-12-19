@@ -42,6 +42,11 @@ P.anyManualTimed = Object.keys(pr.baseline_breakdown).some((k) => P.timed(k));
 const MACHINE_S = tm.rhp_cold_parse_seconds + tm.pipeline_warm_seconds; // measured: cold parse + pipeline
 P.tathya = MACHINE_S / 3600 + P.review;
 P.reduction = 1 - P.tathya / P.manual;
+// Headline baseline = AU DCM's own figure for a case today (14-Dec session: 4–5 hours), not our partly assumed 10.3 h estimate.
+const AU_LO = 4, AU_HI = 5, AU_MID = (AU_LO + AU_HI) / 2;
+P.auLo = 1 - P.tathya / AU_LO; P.auHi = 1 - P.tathya / AU_HI;
+const AUR = `${Math.round(P.auLo * 100)}–${Math.round(P.auHi * 100)}%`;
+P.auFreed = AU_MID - P.tathya;
 P.measured = !!(T_MAN || T_REV || Object.keys(STG).length);
 const hm = (h) => (h >= 1 ? `${h.toFixed(1)} h` : `${Math.round(h * 60)} min`);
 const UIJ = (() => { try { return fs.readFileSync(path.join(SHOTS, "journey_result.txt"), "utf8").split("\n")[0].trim(); } catch { return "n/a"; } })();
@@ -90,11 +95,24 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   const add = (master, section) => pres.addSlide({ masterName: master, sectionTitle: section });
   // Links shown on the title and closing slides. The video link is passed at build time (TATHYA_VIDEO_URL).
   const LINKS = [["Live demo", process.env.TATHYA_DEMO_URL || "https://35-154-232-126.sslip.io"], ["Code", "https://github.com/yugh88/tathya"]]
-    .concat([["Demo video", process.env.TATHYA_VIDEO_URL || "https://youtu.be/M-j5u20_Upk"]]);
-  const links = (sl, x, y, w, color, align = "left", size = 12) => sl.addText(LINKS.flatMap(([l, u], i) => [
-      { text: (i ? "   ·   " : "") + l + ": ", options: { bold: true, color } },
-      { text: u.replace(/^https?:\/\//, ""), options: { color, hyperlink: { url: u, tooltip: l } } }]),
-    { x, y, w, h: 0.38, isTextBox: true, fontSize: size, margin: 0, align, valign: "middle" });
+    .concat([["Demo video", process.env.TATHYA_VIDEO_URL || "https://youtu.be/QYmgAgvZJ14"]]);
+  // Links as bold chips, one colour each: light matte chips on a dark slide, deeper matte chips on a light slide.
+  const CHIP = { dark: [["E4DCF0", "2B1F45"], ["D6EAE4", "123D34"], ["F4DFD2", "5A2A14"]],
+                 light: [["5B4A7A", "FFFFFF"], ["3E6E6A", "FFFFFF"], ["A0573A", "FFFFFF"]] };
+  const links = (sl, x, y, w, onDark, twoLine = false, size = 11.5) => {
+    const gap = 0.14, cw = (w - gap * (LINKS.length - 1)) / LINKS.length, h = twoLine ? 0.66 : 0.4;
+    LINKS.forEach(([l, u], i) => {
+      const [fill, ink] = CHIP[onDark ? "dark" : "light"][i % 3];
+      const url = u.replace(/^https?:\/\//, "");
+      const runs = twoLine
+        ? [{ text: l.toUpperCase(), options: { bold: true, color: ink, fontSize: size - 3, charSpacing: 1, breakLine: true } },
+           { text: url, options: { bold: true, color: ink, fontSize: size, underline: { style: "sng" }, hyperlink: { url: u, tooltip: l } } }]
+        : [{ text: l + ":  ", options: { bold: true, color: ink, fontSize: size } },
+           { text: url, options: { bold: true, color: ink, fontSize: size, underline: { style: "sng" }, hyperlink: { url: u, tooltip: l } } }];
+      sl.addText(runs, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, x: x + i * (cw + gap), y, w: cw, h,
+        fill: { color: fill }, line: { color: fill, width: 0 }, align: "center", valign: "middle", margin: 0.04, objectName: "link-chip" });
+    });
+  };
 
   // Speaker notes: a short spoken track (6–7 min in total) first, then detail and "if asked" lines that are not read aloud.
   let NOTE_I = 0;
@@ -104,7 +122,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   const GWw = GW.reduce((a, d) => a + (d.first_run.after_crash_fix ? d.first_run.after_crash_fix.wrong_values.length : d.first_run.wrong_values.length), 0), GWn = GW.reduce((a, d) => a + d.first_run.n, 0);
   const SAY = [
     `Good morning, we are Team Legit: I'm Yugh Juneja, engine, AI and backend, with Hardik Gupta on UI, UX and deployment. TATHYA means 'fact'. It drafts the IPO working and IC note for AU's DCM team, and it already runs on the real Tonbo filings: ${pct(ex.accuracy)} extraction accuracy, every calculation exact, every material fact cited to its page, and zero automated investment decisions, by design.`,
-    `Today an analyst rebuilds every appraisal by hand: ${tm.rhp_pages} pages for Tonbo, eight source types, ${nPolWord} policy tests, about ${P.manual.toFixed(1)} hours for a first draft. The risks are re-typed numbers, no trail back to the page, conflicts settled silently and policy applied from memory. And AU is scaling, is AI-first on Bedrock, and the IPO market now rewards selectivity.`,
+    `Today an analyst rebuilds every appraisal by hand: ${tm.rhp_pages} pages for Tonbo, eight source types, ${nPolWord} policy tests, four to five hours per case, by AU's own count. The risks are re-typed numbers, no trail back to the page, conflicts settled silently and policy applied from memory. And AU is scaling, is AI-first on Bedrock, and the IPO market now rewards selectivity.`,
     "TATHYA is one governed pipeline: ingest, parse, extract, validate, compute, comply, draft. Against a generic RAG chatbot, every number carries its page and a verified quote, arithmetic is code, not a model, conflicts go to a human, and the conclusion blocks itself when unsure. Our edge in one line: a value without a verified quote on its cited page never reaches the IC note.",
     `Every task in the brief is built and measured on Tonbo: ingestion and parsing, cited extraction at ${pct(ex.accuracy)}, validation with exceptions, ${nu.correct} of ${nu.n} calculations exact, the Excel working and IC note, and the full reviewer workflow with maker-checker. The bottom strip is the MVP journey from the brief: all seven stages are built, from ingestion and time-stamped public inputs through to review. Nothing on this slide is a mock-up; each green figure comes from the run.`,
     `All four required outputs come straight from the run: the Excel working, where all ${XL.checks} formulas equal the engine; the IC note with ${CO.sections_populated} of ${CO.sections_system} sections filled; the exception report; and a hash-chained audit trail. Every required data record is stored and visible in the app. Where a field is unavailable or does not apply, it is marked NOT FOUND or N.A., and the rest of the output still builds.`,
@@ -115,7 +133,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     "A deterministic core with AI only at the edges. Models read text; code does arithmetic, policy and decisions. One gateway lets only public documents out, every value is verified against its page, and the audit chain is append-only. It runs today on our own AWS account in Mumbai; the PoC moves into AU's.",
     "Deep learning where it helps: OCR and a second-opinion extraction today, with table, layout and retrieval models proposed for our measured gaps. No model ever does arithmetic, resolves conflicts or makes decisions, and the security controls listed are tested, not just claimed. In our red-team test, a model that obeyed every injected instruction still got no false value past the quote check.",
     MEV && SWP ? `We fine-tuned an open model for AU on this Mac: Qwen 2.5, 7 billion parameters, with QLoRA. On deals it never saw, extraction rose from ${pct(MEV.base.tasks.extract_accuracy, 0)} to ${pct(MEV.tuned.tasks.extract_accuracy, 0)}, quotes are verbatim ${pct(MEV.tuned.tasks.quote_verbatim_rate, 0)} of the time, and it keeps 'not found' when a value is absent. In the full pipeline it lifts recall, and not one model value was auto-verified: each goes to a reviewer.` : null,
-    `Impact: ${pct(P.reduction, 0)} less first-draft time, about ${(P.manual - P.tathya).toFixed(1)} analyst hours freed per IPO. The field search and the review were stopwatch-timed by us; the other stages are assumed until AU's DCM times them, and the rupee value is a formula for AU to fill. The same engine extends to credit appraisal memos. Our ask: a DCM mentor, the UC2 data package and a GPU host in AU's account. Thank you.`,
+    `Impact: ${AUR} less time per case than AU's own 4 to 5 hours, about ${P.auFreed.toFixed(1)} analyst hours freed per IPO. The review was stopwatch-timed by us; AU's DCM times it properly in the PoC, and the rupee value is a formula for AU to fill. The same engine extends to credit appraisal memos. Our ask: a DCM mentor, the UC2 data package and a GPU host in AU's account. Thank you.`,
     null];
   // ============================================================== 1 TITLE
   pres.addSection({ title: "Opening" });
@@ -125,7 +143,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   text(s, "Every number has a page. Every decision has a human.", 0.6, 3.0, 7.65, 1.0, { size: 22, italic: true, color: C.background1, font: "Cambria" });
   text(s, "AI-powered IPO Note & Investment Working Automation\nAUreka 2026 – AU Small Finance Bank · Problem Statement UC2", 0.6, 4.25, 7.2, 0.8, { size: 15, color: C.background2 });
   text(s, "Team Legit  ·  Yugh Juneja (engine, AI, backend)  ·  Hardik Gupta (UI, UX, deployment)", 0.6, 5.2, 7.6, 0.4, { size: 14, bold: true, color: C.background1 });
-  links(s, 0.6, 5.75, 7.6, C.background2, "left", 11.5);
+  links(s, 0.6, 5.68, 7.6, true, true, 11);
   card(pres, s, 8.35, 1.25, 4.4, 4.7, { fill: C.background1, shadow: true, name: "proof-card" });
   text(s, "Already running on the real Tonbo Imaging filings", 8.65, 1.45, 3.9, 0.7, { size: 14, bold: true, color: C.text2 });
   const proof = [[pct(ex.accuracy), `extraction accuracy (${ex.correct}/${ex.n} gold fields)`],
@@ -156,7 +174,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   s = add("CONTENT", "Problem & solution");
   s.addText("Every IPO appraisal is rebuilt by hand from 500+ pages", { placeholder: "title" });
   const probStats = [["554", "pages in the Tonbo RHP alone"], ["8", "source types: RHP, anchor letter, NSE pages, ads, rating, policy, CME, samples"],
-    [String(NPOL), `policy tests per IPO: 7 mandatory checks, issuer, annual and CME limits, ${NRBI} RBI rules`], [`~${P.manual.toFixed(1)} h`, P.allManualTimed ? "manual first draft, every stage timed by us on samples" : P.anyManualTimed ? "manual first draft: some stages timed by us, the rest assumed" : "assumed manual first draft (to validate with AU DCM)"]];
+    [String(NPOL), `policy tests per IPO: 7 mandatory checks, issuer, annual and CME limits, ${NRBI} RBI rules`], ["4–5 h", `per case today: AU DCM's own figure (our partly assumed first-draft estimate was ~${P.manual.toFixed(1)} h)`]];
   probStats.forEach(([b, l], i) => {
     const x = 0.6 + (i % 2) * 3.05, y = 1.4 + Math.floor(i / 2) * 1.9;
     card(pres, s, x, y, 2.85, 1.75, { name: "stat-card" });
@@ -184,7 +202,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     text(s, d, x + 0.8, 5.72, 3.0, 0.72, { size: 10.5, color: C.text1 });
   });
   text(s, "Sources: AU Q2 FY27 results (Oct-2026); AU–Intellect Purple Fabric release (May-2026); Dailoqa + AWS (May-2026); Grant Thornton Bharat FY26 IPO review (Aug-2026).", 0.6, 6.6, 12.1, 0.3, { size: 9, color: MUTED });
-  note(s, "The problem in AU's words: DCM reads a 500-plus-page RHP, gathers anchor and market data, applies the Investment Policy and drafts an IC note. For Tonbo that is 554 pages, eight source types and " + nPolWord + " policy tests. A manual first draft takes about " + P.manual.toFixed(1) + " hours: " + (P.allManualTimed ? "we timed a sample of every stage ourselves" : P.anyManualTimed ? "we timed some stages ourselves and assume the rest" : "an assumption") + ", to validate with DCM. The risks are transcription errors, silent conflict resolution and no trail from a number to its page. Why now: AU is growing fast, is openly AI-first on AWS Bedrock, and the IPO market now rewards selective appraisal.");
+  note(s, "The problem in AU's words: DCM reads a 500-plus-page RHP, gathers anchor and market data, applies the Investment Policy and drafts an IC note. For Tonbo that is 554 pages, eight source types and " + nPolWord + " policy tests. AU's DCM told us a case takes four to five hours today; our own first-draft estimate was higher, but most of its stages are assumed, so we use AU's figure. The risks are transcription errors, silent conflict resolution and no trail from a number to its page. Why now: AU is growing fast, is openly AI-first on AWS Bedrock, and the IPO market now rewards selective appraisal.");
 
   // ============================================================== 3 SOLUTION
   s = add("CONTENT", "Problem & solution");
@@ -280,7 +298,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
       ["Output completeness", "Required outputs filled", "Filled items counted per IC-note section; 4 files opened",
         ev(`${CO.sections_populated}/${CO.sections_system}`, `sections; ${CO.items_populated}/${CO.items_total} items`), "Recommendation left to the IC"],
       ["Productivity", "Less first-draft time", P.allManualTimed ? "Stopwatch on a sample of every stage and a full review" : "Machine time logged; stopwatch on field search and a review",
-        ev(`${pct(P.reduction, 0)} less`, `if review takes ${hm(P.review)}`), P.allManualTimed ? "Our team timed it, not DCM" : "Our team timed it; 4 stages assumed"],
+        ev(`${AUR} less`, `vs AU's 4–5 h, if review takes ${hm(P.review)}`), P.allManualTimed ? "Our team timed it, not DCM" : "Our team timed it; 4 stages assumed"],
       ["Usability & audit", "Review, correct, approve, audit", "Scripted browser journey, all 4 roles; tamper test",
         ev(UIJ, `browser steps; ${US.passed}/${US.steps} backend checks`), "No study with real DCM users yet"]];
     const H = (t) => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk2 }, fontSize: 12, valign: "middle" } });
@@ -505,8 +523,8 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   // ============================================================== 13 IMPACT, ROADMAP, ASK
   pres.addSection({ title: "Impact & roadmap" });
   s = add("CONTENT", "Impact & roadmap");
-  s.addText(`${pct(P.reduction, 0)} less first-draft time; the PoC takes 8–10 weeks`, { placeholder: "title" });
-  const hoursSaved = (P.manual - P.tathya).toFixed(1);
+  s.addText(`${AUR} less time per case than AU's 4–5 hours`, { placeholder: "title" });
+  const hoursSaved = P.auFreed.toFixed(1);
   const BD = pr.baseline_breakdown, AUTO = { "read RHP & locate fields": "seconds · cited, verified", "build IPO Working": "seconds · live formulas",
     "anchor & market data": "seconds · schedule parsed", "policy & limit checks": `seconds · ${NPOL} rules`, "draft IC note": "seconds · labelled sections" };
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -514,18 +532,18 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     cell(P.timed(k) ? `${P.hours(k).toFixed(1)} h†` : `${h} h*`, { size: 10.5 }), cell(AUTO[k] || "seconds", { size: 10.5, color: HEX.accent3 })]);
   s.addTable([[hdr("First-draft stage"), hdr(P.anyManualTimed ? "Manual" : "Manual today*"), hdr("With TATHYA")], ...prodRows,
     [cell("Reviewer checks, corrects, approves", { size: 10.5 }), cell("in the above", { size: 10.5, color: MUTED }), cell(T_REV ? `${hm(P.review)}†` : `${pr.reviewer_hours_ASSUMPTION} h*`, { size: 10.5, color: T_REV ? HEX.accent3 : undefined })],
-    [cell("Total", { bold: true, size: 11 }), cell(`${P.manual.toFixed(1)} h`, { bold: true, size: 11 }), cell(`${hm(P.review)} review + ${MACHINE_S.toFixed(1)} s machine (first run) → ${pct(P.reduction, 0)} less`, { bold: true, size: 11, color: HEX.accent3, fill: "EAF5EF" })]],
+    [cell("Total", { bold: true, size: 11 }), cell(`${P.manual.toFixed(1)} h (ours) · AU: 4–5 h`, { bold: true, size: 10.5 }), cell(`${hm(P.review)} review + ${MACHINE_S.toFixed(1)} s machine → ${AUR} less than AU's 4–5 h`, { bold: true, size: 11, color: HEX.accent3, fill: "EAF5EF" })]],
   { x: 0.6, y: 1.3, w: 5.6, colW: [2.3, 1.1, 2.2], rowH: [0.34, 0.34, 0.34, 0.34, 0.34, 0.34, 0.34, 0.52], border: BORDER, margin: 0.05 });
   text(s, P.measured ? (P.allManualTimed ? `†Stopwatch, our team on Tonbo: a sample of each stage done by hand, scaled to the full IPO${T_REV ? "; review to approval likewise" : ""}. AU's DCM repeats it in the PoC.`
       : `†Stopwatch, our team on Tonbo${T_MAN ? `: ${T_MAN.n_timed} fields found by hand, scaled to ${T_MAN.n_fields_total}` : ""}${T_REV ? `; a review to approval, scaled to ${T_REV.n_facts} facts` : ""}. *Assumed; AU's DCM times these in the PoC.`) : "*Assumed until a timed DCM study in the PoC; machine time is measured.", 0.6, 4.2, 5.6, 0.4, { size: 10, italic: true, color: MUTED });
   // At scale: our own figures, formulas only; no rupee guess
   const hs = Number(hoursSaved), day = (h) => (h / 8).toFixed(h / 8 < 10 ? 1 : 0);
   card(pres, s, 0.6, 4.65, 5.6, 1.08, { fill: "EAF5EF", line: "BFE3CF", name: "at-scale" });
-  s.addText([{ text: "At scale  ", options: { bold: true, color: HEX.accent3, fontSize: 12 } }, { text: `hours freed = ${hoursSaved} h × IPOs appraised per year`, options: { bold: true, color: HEX.dk2, fontSize: 12, breakLine: true } },
+  s.addText([{ text: "At scale  ", options: { bold: true, color: HEX.accent3, fontSize: 12 } }, { text: `hours freed ≈ ${hoursSaved} h (AU's 4.5 h − TATHYA) × IPOs per year`, options: { bold: true, color: HEX.dk2, fontSize: 12, breakLine: true } },
     { text: `Per IPO ${hoursSaved} h (≈${day(hs)} analyst-days) · 10 IPOs ${Math.round(hs * 10)} h · 50 IPOs ${Math.round(hs * 50)} h (≈${day(hs * 50)} analyst-days)`, options: { color: HEX.dk1, fontSize: 10.5, breakLine: true } },
     { text: "Rupee value = hours freed × loaded analyst cost per hour (AU to supply). Analyst-day = 8 h.", options: { color: MUTED, fontSize: 10, italic: true } }],
   { x: 0.75, y: 4.67, w: 5.35, h: 1.04, isTextBox: true, margin: 0, valign: "middle", paraSpaceAfter: 2 });
-  const phases = [["MVP · built now", C.accent3, ["Cited extraction + verifier", "Calc + policy engines", "4 outputs + audit chain", "Reviewer app, 10 screens"]],
+  const phases = [["Built · live on AWS", C.accent3, ["Live on AWS Mumbai, Terraform", "All 7 stages + 4 outputs", "4 roles, maker ≠ checker, audit chain", "Fine-tuned local model, security-scanned"]],
     ["PoC · 8–10 weeks", C.accent6, ["AU AWS account, own GPU host", "AU SSO, real policy + CME", "Licensed NSE/BSE snapshots", "DCM time study, pen-test"]],
     ["Scale · 2–3 quarters", C.accent5, ["Bond / CP / NCD notes", "Credit appraisal memos", "Vendor due-diligence packs", "Multi-desk dashboards"]]];
   phases.forEach(([h, col, items], i) => {
@@ -543,10 +561,10 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     text(s, h, x + 0.12, 4.7, 1.8, 0.4, { size: 11, bold: true, color: C.text2, valign: "middle" });
     text(s, d, x + 0.12, 5.1, 1.8, 0.55, { size: 10, color: C.text1 });
   });
-  links(s, 0.6, 5.8, 12.1, C.text1, "center");
+  links(s, 0.6, 5.8, 12.1, false, false, 11.5);
   card(pres, s, 0.6, 6.25, 12.1, 0.6, { fill: C.text2, name: "tagline" });
   text(s, "TATHYA · Every number has a page. Every decision has a human.", 0.8, 6.25, 11.7, 0.62, { size: 16, bold: true, italic: true, color: C.accent2, font: "Cambria", valign: "middle", align: "center" });
-  note(s, "Impact: against a " + P.manual.toFixed(1) + "-hour manual first draft" + (P.allManualTimed ? " (every stage stopwatch-timed by our team on a sample)" : P.measured ? " (stopwatch-timed by our team where marked, assumed elsewhere)" : " (assumed)") + ", TATHYA needs " + MACHINE_S.toFixed(1) + " seconds of compute plus " + hm(P.review) + " of review: " + pct(P.reduction, 0) + " less, or " + hoursSaved + " analyst hours per IPO. At scale that is " + hoursSaved + " hours times the IPOs AU appraises a year; fifty IPOs would free about " + Math.round(hs * 50) + " hours. We show the rupee value as a formula because the loaded analyst cost is AU's number, not ours. The bigger prize is reuse: the same cited-extraction, calculation and policy engine drafts credit appraisal memos for the retail and MSME book. The PoC takes eight to ten weeks in AU's own AWS account. Our ask: a DCM mentor, the UC2 data package and a GPU host in AU's account. Every number has a page; every decision has a human. Thank you.");
+  note(s, "Impact: AU's DCM told us a case takes 4 to 5 hours today. TATHYA needs " + MACHINE_S.toFixed(1) + " seconds of compute plus " + hm(P.review) + " of review (timed by our team): " + AUR + " less, about " + hoursSaved + " analyst hours per IPO at the 4.5-hour midpoint. Our own stage-by-stage estimate of a manual first draft was higher, " + P.manual.toFixed(1) + " hours, but most stages are assumed, so we lead with AU's figure. At scale that is " + hoursSaved + " hours times the IPOs AU appraises a year; fifty IPOs would free about " + Math.round(hs * 50) + " hours. We show the rupee value as a formula because the loaded analyst cost is AU's number, not ours. The bigger prize is reuse: the same cited-extraction, calculation and policy engine drafts credit appraisal memos for the retail and MSME book. The PoC takes eight to ten weeks in AU's own AWS account. Our ask: a DCM mentor, the UC2 data package and a GPU host in AU's account. Every number has a page; every decision has a human. Thank you.");
 
   if (FULL) { // dropped from the 10-slide deck; its content is in the judges' Q&A pack
   // ============================================================== A1 APPENDIX: HARD QUESTIONS

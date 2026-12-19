@@ -89,7 +89,7 @@ export default function Analysis() {
           <span className="act"><Link href={href("/exceptions")}>Go to exceptions →</Link></span>
         </div>
       )}
-      <div className="grid" style={{ gridTemplateColumns: "minmax(0, 1.5fr) minmax(0, 1fr)", alignItems: "start" }}>
+      <div className="grid analysis-grid">
         <section className="card" aria-label="Calculations">
           <table data-testid="metrics">
             <thead><tr><th>Metric</th><th className="r">Result</th><th>Formula</th><th>Status</th></tr></thead>

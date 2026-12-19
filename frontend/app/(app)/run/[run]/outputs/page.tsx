@@ -115,7 +115,7 @@ export default function Outputs() {
             <div className="card-b stack">
               {s.human_only ? <Empty title="Completed by the Investment Committee only.">{s.narrative[0]}</Empty> : (
                 <>
-                  {s.facts.length > 0 && <ul className="note-items">
+                  {s.facts.length > 0 && <ul className="note-items facts">
                     {s.facts.map((f: any) => (
                       <li key={f.fid}><span className="k">{f.label}</span>{" "}
                         {f.value == null ? <Status s="NOT FOUND" /> : f.value === "N.A." ? <span className="chip outline">N/A</span> : <span className="u-fact num">{f.value}</span>}

@@ -113,7 +113,7 @@ export default function Audit() {
         <button className="btn" onClick={() => download("/api/audit/export.csv", "audit_trail.csv").catch((e) => toast(e.message))}>Export audit log (CSV)</button>
         <button className="btn primary" onClick={() => setAppr(true)} disabled={!canApprove} title={whyNot || undefined} data-testid="approve">Approve v{st.version} for IC</button>
       </PageHead>
-      <div className="grid" style={{ gridTemplateColumns: "minmax(0, 0.75fr) minmax(0, 1.75fr)", alignItems: "start" }}>
+      <div className="grid audit-grid">
         <div className="stack">
           <section className="card" id="approval" aria-labelledby="ap-h">
             <div className="card-h"><h2 id="ap-h">Approval</h2></div>

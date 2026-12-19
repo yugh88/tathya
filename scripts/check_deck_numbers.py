@@ -31,7 +31,8 @@ def rows(m: dict, run: dict) -> list[dict]:
     fr = m["generalisation"]["first_run_snapshots"]
     pooled, per = fr["pooled"], fr["per_deal"]
     machine = tm["rhp_cold_parse_seconds"] + tm["pipeline_warm_seconds"]
-    freed = round(pr["hours_freed"], 1)
+    t_ours = machine / 3600 + pr["review_hours"]  # TATHYA: measured machine time + timed review
+    freed = round(4.5 - t_ours, 1)
     wrong = pooled["shown"] - pooled["correct_shown"]
     mc = {x["metric_id"]: x for x in run["metrics"]}
     lo, hi = (mc[k]["display"].replace(" cr", "").replace("₹", "") for k in ("mcap_low", "mcap_high"))  # the slide sets ₹ apart
@@ -52,8 +53,9 @@ def rows(m: dict, run: dict) -> list[dict]:
         ("Pipeline, parse cached", f"{tm['pipeline_warm_seconds']:.2f} s", "timing.pipeline_warm_seconds", "4.12 s"),
         ("Machine time, first run", f"{machine:.1f} s", "timing: cold parse + pipeline", None),
         ("Manual baseline", f"{pr['baseline_hours']:.1f} h", "productivity.baseline_hours (time study + assumed stages)", None),
-        ("Reduction", f"{pr['reduction']:.0%} less", "productivity.reduction (time study)", None),
-        ("Hours freed per IPO", f"{freed} h", "productivity.hours_freed", None),
+        ("Reduction vs AU's 4–5 h", f"{round((1 - t_ours / 4) * 100)}–{round((1 - t_ours / 5) * 100)}% less",
+         "AU DCM's 4–5 h per case (14-Dec session) vs machine time + productivity.review_hours", None),
+        ("Hours freed per IPO", f"{freed} h", "4.5 h (AU midpoint) − (machine time + productivity.review_hours)", None),
         ("50 IPOs", f"{round(freed * 50)} h", "hours freed (as shown, rounded) × 50", None),
         ("Red-team injections landed", f"{ct['landed']}/{ct['trials']}", "redteam.containment", "0/120"),
         ("R2 market cap", f"{lo} - {hi} cr", "latest run: mcap_low, mcap_high", None),

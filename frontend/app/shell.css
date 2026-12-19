@@ -56,7 +56,7 @@ main.main { padding: 20px 24px 32px; min-width: 0; }
 /* stale strip under the header when the version on screen has stale items */
 
 @media (max-width: 1240px) { .brand { width: auto; } .top { gap: 12px; } }
-@media (max-width: 1040px) { .env { display: none; } }
+@media (max-width: 1320px) { .env { display: none; } }
 @media (max-width: 900px) { .meta { display: none; } }
 .footer .owner-mark { margin-left: auto; }
 

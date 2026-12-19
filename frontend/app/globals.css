@@ -307,3 +307,21 @@ tr.mine td:last-child { color: var(--accent); font-weight: 600; }
           mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,.25) 0%, rgba(0,0,0,.65) 55%, #000 100%); }
 .login-panel { background: rgba(255, 255, 255, .72); }
 .login-role { box-shadow: none; transition: background .12s, border-color .12s; }
+
+/* Overflow fixes: text and tables stay inside their boxes at laptop widths (1280–1536 px). */
+.card:has(> table) { overflow-x: auto; }
+.fchip, .card-h h2, .card-h h3 { white-space: nowrap; }
+.card > div:has(> table) { overflow-x: auto; }
+#events td:nth-child(-n+3), #events th { white-space: nowrap; }
+.analysis-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 1440px) { .analysis-grid { grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); } }
+[data-testid="metrics"] th:last-child, [data-testid="metrics"] td:last-child { width: 1%; white-space: nowrap; }
+[data-testid="metrics"] td:nth-child(3) { overflow-wrap: anywhere; }
+.audit-grid { grid-template-columns: minmax(0, .75fr) minmax(0, 1.75fr); align-items: start; }
+@media (max-width: 1500px) {
+  .audit-grid { grid-template-columns: minmax(0, 1fr); }
+  .audit-grid > .stack { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-4); align-items: start; }
+  .audit-grid > .stack > * { margin-top: 0; }
+}
+.note-items li { min-width: 0; overflow-wrap: anywhere; }
+.note-items.facts li > sup { display: block; vertical-align: baseline; font-size: var(--fs-0); line-height: 1.35; margin-top: 1px; }
