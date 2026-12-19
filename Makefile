@@ -93,7 +93,7 @@ aws-bundle:  ## source (git archive of HEAD + the public filings + retriever wei
 	git archive --format=tar -o $(AWS_BUILD)/source.tar HEAD
 	tar -rf $(AWS_BUILD)/source.tar inputs/public/*.pdf models/bge-small-tathya/model.onnx
 	gzip -9 -f $(AWS_BUILD)/source.tar
-	cd frontend && NEXT_PUBLIC_API_URL= TATHYA_STANDALONE=1 npx next build
+	cd frontend && NEXT_PUBLIC_API_URL= NEXT_PUBLIC_DEMO_MODE=1 TATHYA_STANDALONE=1 npx next build
 	cp -R frontend/.next/static frontend/.next/standalone/.next/
 	[ ! -d frontend/public ] || cp -R frontend/public frontend/.next/standalone/
 	tar -czf $(AWS_BUILD)/web.tar.gz -C frontend/.next/standalone .
