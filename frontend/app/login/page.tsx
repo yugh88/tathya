@@ -4,6 +4,7 @@ import { OwnerMark } from "@/components/OwnerMark";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { API, api } from "@/lib/api";
+import LoginWatermarks from "@/components/LoginWatermarks";
 
 const DEMO = [["asha", "Asha", "Analyst", "Extracts and corrects values"], ["ravi", "Ravi", "Reviewer", "Reviews sections, resolves conflicts"],
   ["meera", "Meera", "Approver", "Approves the draft for IC (maker ≠ checker)"], ["audit", "Audit", "Auditor", "Read-only, sees the audit trail"]];
@@ -52,6 +53,7 @@ export default function Login() {
     : server === "down" ? "The demo server is not answering. Try again in a minute." : "Connecting to the demo server…";
   return (
     <main className="login" id="main">
+      <LoginWatermarks />
       <section className="login-brand" aria-labelledby="t">
         <div>
           <h1 className="login-mark" id="t">TATHYA <span lang="hi">तथ्य</span></h1>

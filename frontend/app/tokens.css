@@ -1,7 +1,7 @@
 /* TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya */
 /* TATHYA design tokens, ported from the approved mocks (docs/ui/mocks/base.css). The only colour, type, spacing,
    radius and status values the UI uses. Flat: 1px borders, no gradients, glass, blur or drop shadows.
-   Type scale raised one step for reading on a projector. Contrast on --surface (#FFF): --ink 16.8:1, --ink-2 10.0:1, --muted 5.2:1 (AA), --accent 11.6:1; white on --chrome 12.9:1, on --cta 4.9:1 (AA); --faint (2.7:1) is
+   Type scale raised one step for reading on a projector. Contrast on --surface (#FFF): --ink 16.8:1, --ink-2 10.0:1, --muted 5.2:1 (AA), --accent 11.6:1; white on --chrome 12.9:1, on --cta 5.0:1 (AA); --faint (2.7:1) is
    for borders, rules and decoration only, never for text a person must read. */
 :root {
   color-scheme: light;
@@ -18,7 +18,7 @@
   /* chrome: purple top bar and stage rail; dark orange for the sign-in actions (palette after au.bank.in) */
   --chrome: #42265E; --chrome-2: #36204E; --chrome-ink: #FFFFFF; --chrome-muted: rgba(255, 255, 255, .72);
   --chrome-line: rgba(255, 255, 255, .16); --chrome-hover: rgba(255, 255, 255, .09); --chrome-active: rgba(255, 255, 255, .16);
-  --cta: #C84418; --cta-hover: #A8380F; --cta-weak: #FCEFEA;
+  --cta: #B0532F; --cta-hover: #964526; --cta-weak: #F8ECE5; --wm: #E9C2AC;
 
   /* status: text / background. Never colour alone: every status carries its label. */
   --pass: #2C6E49; --pass-bg: #E7F1EA; --pass-line: #CFE3D6;

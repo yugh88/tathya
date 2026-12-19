@@ -299,3 +299,11 @@ tr.mine td:last-child { color: var(--accent); font-weight: 600; }
 .login-role:focus-visible { outline: 2px solid var(--chrome); outline-offset: 2px; }
 .btn.primary.login-submit { background: var(--cta); border-color: var(--cta); }
 .btn.primary.login-submit:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
+
+/* Sign-in watermarks: very light orange line drawings behind both columns, fading toward the centre. */
+.login { position: relative; overflow: hidden; isolation: isolate; }
+.login-wm { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; color: var(--wm);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,.25) 0%, rgba(0,0,0,.65) 55%, #000 100%);
+          mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,.25) 0%, rgba(0,0,0,.65) 55%, #000 100%); }
+.login-panel { background: rgba(255, 255, 255, .72); }
+.login-role { box-shadow: none; transition: background .12s, border-color .12s; }
