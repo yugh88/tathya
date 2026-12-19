@@ -97,3 +97,13 @@ def test_relevant_ranks_by_shared_words_and_caps():
     top = A.relevant("revenue from operations", recs, k=1)
     assert top[0]["id"] == "revenue_ops@FY2026"
     assert len(A.relevant("zzz", recs, k=2)) == 2
+
+
+def test_answer_naming_another_company_is_withheld():
+    recs = A.records(RUN)
+    reply = {"answer": "Crystal Crop's price band upper is 560.", "citations": ["price_band_upper"]}
+    out = A.check(reply, recs, "What is Crystal Crop's upper price band?", issuer="Tonbo Imaging India Limited")
+    assert out["answer"] is None and "Crystal" in out["why"]
+    ok = A.check({"answer": "The upper price band is 560.", "citations": ["price_band_upper"]}, recs,
+                 "What is the upper price band?", issuer="Tonbo Imaging India Limited")
+    assert ok["answer"]

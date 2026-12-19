@@ -63,8 +63,14 @@ def _digits(s: str) -> set[str]:
     return {re.sub(r"[^\d.]", "", n).rstrip(".") for n in NUM.findall(s)} - {""}
 
 
-def check(reply: Any, recs: list[dict[str, Any]]) -> dict[str, Any]:
-    """The reply as shown to the user, after the code checks above."""
+NAME = re.compile(r"(?<![.?!]\s)(?<!^)\b[A-Z][A-Za-z&]{2,}")
+COMMON = {"IPO", "RHP", "SEBI", "NSE", "BSE", "BRLM", "BRLMs", "PAT", "EBITDA", "Ind", "INR", "What", "Who", "How", "Which"}
+
+
+def check(reply: Any, recs: list[dict[str, Any]], question: str = "", issuer: str = "") -> dict[str, Any]:
+    """The reply as shown to the user, after the code checks above. A name from the question (a capitalised word other
+    than the first) that the answer repeats must be in a cited record or the issuer name: otherwise the answer may be
+    giving this deal's figure under another company's name (red team, 19 Dec)."""
     if not isinstance(reply, dict):
         return {"refusal": "unverified", "answer": None, "citations": [], "why": "the model did not return JSON"}
     if reply.get("refusal"):
@@ -82,6 +88,12 @@ def check(reply: Any, recs: list[dict[str, Any]]) -> dict[str, Any]:
     if stray:
         return {"refusal": "unverified", "answer": None, "citations": [],
                 "why": f"the answer contains numbers not in the cited records ({', '.join(stray[:3])})"}
+    known = (issuer + " " + " ".join(f"{by_id[c]['name']} {by_id[c]['value']}" for c in cites)).lower()
+    foreign = sorted({w for w in NAME.findall(question.strip()) if w not in COMMON and w.lower() in ans.lower()
+                      and w.lower() not in known})
+    if foreign:
+        return {"refusal": "unverified", "answer": None, "citations": [],
+                "why": f"the answer names {', '.join(foreign[:3])}, which no cited record holds"}
     return {"answer": ans.strip(), "citations": [{"id": c, "name": by_id[c]["name"], "value": by_id[c]["value"],
                                                   "page": by_id[c]["page"]} for c in dict.fromkeys(cites)]}
 
@@ -99,5 +111,6 @@ def ask(question: str, run: dict[str, Any], gateway: Any, docs: list[Any]) -> di
     files = {(run["facts"].get(r["id"]) or {}).get("source", {}).get("file") for r in recs}
     reply = gateway.complete_json(P.ASK_SYSTEM, P.ask_prompt(question, recs), [ok[f] for f in files if f in ok],
                                   max_tokens=600)
-    return {**check(reply, recs), "records_sent": len(recs), "provider": gateway.provider, "model": gateway.model,
-            "prompt_version": P.PROMPT_VERSIONS["ask"]}
+    issuer = str((run.get("config") or {}).get("deal", {}).get("issuer") or run.get("issuer") or "")
+    return {**check(reply, recs, question, issuer), "records_sent": len(recs), "provider": gateway.provider,
+            "model": gateway.model, "prompt_version": P.PROMPT_VERSIONS["ask"]}
