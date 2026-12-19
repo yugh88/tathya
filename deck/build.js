@@ -246,10 +246,10 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     ["5 · IPO Working & IC Note", "Live-formula Excel; Word/PDF note labels each line Extracted, Calculated or Narrative", OUT_DONE ? ev(`${XL.ok}/${XL.checks}`, `Excel formulas = engine; ${CO.sections_populated}/${CO.sections_system} note sections`) : cell("in build")],
     ["6 · Reviewer workflow (good-to-have)", "Comment, correct with reason, approve (maker ≠ checker), versions, hash-chained audit", ev(UIJ, `browser steps pass; ${US.passed}/${US.steps} backend checks`)]];
   s.addTable([[hdr("Task (PS §2)"), hdr("What TATHYA does"), hdr("Evidence on Tonbo (measured)")],
-    ...tasks.map((r) => [cell(r[0], { bold: true, size: 12 }), cell(r[1], { size: 12 }), r[2]])],
-  { x: 0.6, y: 1.35, w: 12.1, colW: [2.75, 5.55, 3.8], rowH: [0.42, 0.68, 0.68, 0.68, 0.68, 0.68, 0.68], border: BORDER, margin: 0.07 });
-  card(pres, s, 0.6, 6.0, 12.1, 0.62, { fill: C.background2, name: "mvp" });
-  text(s, "MVP journey (PS §4), all 7 stages built: Ingestion → Public inputs → Extraction → Analytics → Compliance → Output → Review", 0.8, 6.0, 11.7, 0.62, { size: 12, bold: true, color: C.text2, valign: "middle" });
+    ...tasks.map((r) => [cell(r[0], { bold: true, size: 14 }), cell(r[1], { size: 13.5 }), { ...r[2], options: { ...r[2].options, fontSize: 14 } }])],
+  { x: 0.6, y: 1.35, w: 12.1, colW: [3.05, 5.15, 3.9], rowH: [0.46, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7], border: BORDER, margin: 0.08 });
+  card(pres, s, 0.6, 6.2, 12.1, 0.58, { fill: C.background2, name: "mvp" });
+  text(s, "The problem statement's journey (PS §4), all 7 stages built and live: Ingestion → Public inputs → Extraction → Analytics → Compliance → Output → Review", 0.8, 6.2, 11.7, 0.58, { size: 13, bold: true, color: C.text2, valign: "middle" });
   note(s, "Every task in the problem statement, mapped to what we built and measured on the real Tonbo filings. All five must-haves run end to end, and the good-to-have reviewer workflow is complete. Detail behind the cells: quarantine checks magic bytes, active content and size and page caps; metadata records owner, confidentiality, version and retrieval time; every field carries file, page, bounding box, verbatim snippet and a critical or non-critical NOT FOUND when missing; conflicts are withheld until a reviewer chooses with a rationale; calculations flag division by zero, negatives and non-comparable periods; limits show utilisation and headroom; the IC note has Mainboard and SME templates; reviewers can comment, correct with a reason, approve, regenerate and see versions, and confidentiality gates model access. The duplicate RHP was caught by its hash.");
 
   if (FULL) { // dropped from the 10-slide deck; its content is in the judges' Q&A pack
@@ -458,13 +458,13 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   const NEXT = (t) => ({ text: t, options: { fontSize: 9.5, bold: true, color: HEX.lt1, fill: { color: HEX.accent6 }, align: "center", valign: "middle" } });
   const dl = [["Scanned pages (policy extract, Hindi ad)", "Tesseract 5 LSTM OCR (eng + hin) → Amazon Textract / TrOCR fine-tuned on Indian filings", TODAY("USED TODAY"), "Low OCR confidence → manual review with the page image"],
     ["Second-opinion extraction, gap fill", "Qwen2.5-7B fine-tuned for AU (QLoRA, runs locally) → AU's own GPU host", TODAY("USED TODAY"), "Quote must be verbatim on the page; model-only values go to a reviewer"],
-    ["Financial and anchor tables", "Table Transformer (DETR-based table structure recognition)", NEXT("PROPOSED"), "Cells still verified against the page text"],
-    ["Layout-aware field reading", "LayoutLMv3 / Donut fine-tuned on our labelled RHP gold sets", NEXT("PROPOSED"), "Scored on held-out IPOs before use"],
-    ["Finding the right section on new layouts (SME)", "Sentence-embedding retrieval (e5 / bge) + cross-encoder reranker", NEXT("PROPOSED"), "Targets our weakest result: SME risk factors"],
-    ["Risk factors, anchor investor types", "FinBERT-style transformer classifier", NEXT("PROPOSED"), "Reviewer confirms; replaces keyword rules"]];
+    ["Finding the right page on new layouts", "bge-small embeddings fine-tuned on our RHPs (CPU, int8 ONNX) fused with BM25; cross-encoder tested, not kept", TODAY("BUILT · TESTED"), "Right page first: 74% → 82% (3-fold CV by RHP)"],
+    ["Financial and anchor tables", "Table Transformer (DETR-based table structure recognition)", NEXT("POC · NEXT"), "Cells still verified against the page text"],
+    ["Layout-aware field reading", "LayoutLMv3 / Donut fine-tuned on our labelled RHP gold sets", NEXT("POC · NEXT"), "Scored on held-out IPOs before use"],
+    ["Risk factors, anchor investor types", "FinBERT-style transformer classifier", NEXT("POC · NEXT"), "Reviewer confirms; replaces keyword rules"]];
   s.addTable([[hdr("Where"), hdr("Neural model"), hdr("Status"), hdr("Guardrail")],
-    ...dl.map((r) => [cell(r[0], { bold: true, size: 10 }), cell(r[1], { size: 10 }), r[2], cell(r[3], { size: 9.5, color: MUTED })])],
-  { x: 0.6, y: 1.35, w: 12.1, colW: [2.75, 4.55, 1.35, 3.45], rowH: [0.34, 0.42, 0.42, 0.38, 0.38, 0.38, 0.38], border: BORDER, margin: 0.05 });
+    ...dl.map((r) => [cell(r[0], { bold: true, size: 10.5 }), cell(r[1], { size: 10.5 }), r[2], cell(r[3], { size: 10.5, color: MUTED })])],
+  { x: 0.6, y: 1.35, w: 12.1, colW: [2.75, 4.55, 1.35, 3.45], rowH: [0.34, 0.4, 0.4, 0.4, 0.34, 0.34, 0.34], border: BORDER, margin: 0.05 });
   card(pres, s, 0.6, 4.15, 12.1, 0.5, { fill: "FBE9E7", name: "ai-never" });
   text(s, "No model ever does: arithmetic · conflict resolution · investment decisions · writes to values, rules, approvals or audit. Document text is untrusted data.", 0.8, 4.15, 11.7, 0.5, { size: 11, bold: true, color: C.accent4, valign: "middle" });
   const sec = [["Identity & access", "JWT, argon2 hashes, 4 roles checked server-side, maker ≠ checker, auditor read-only", "AU SSO + MFA; view clearance by confidentiality"],
@@ -472,10 +472,10 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     ["Application & LLM", "Upload quarantine (JS / embedded / encrypted PDFs rejected), validation, CSP" + (RTC ? `; red team ${RTC.landed}/${RTC.trials} injected values verified` : ""), "WAF, Guardrails"],
     ["Supply chain", "Pinned lockfiles; pip-audit, npm audit, gitleaks, Semgrep clean; Trivy IaC triaged; CycloneDX SBOM", "ZAP active scan, pen-test"]];
   s.addTable([[hdr("Security layer"), hdr("Built and tested in the prototype"), hdr("Added in the PoC")],
-    ...sec.map((r) => [cell(r[0], { bold: true, size: 10 }), cell(r[1], { size: 10 }), cell(r[2], { size: 10 })])],
+    ...sec.map((r) => [cell(r[0], { bold: true, size: 11 }), cell(r[1], { size: 11 }), cell(r[2], { size: 11 })])],
   { x: 0.6, y: 4.8, w: 12.1, colW: [1.75, 7.25, 3.1], rowH: [0.32, 0.36, 0.36, 0.36, 0.36], border: BORDER, margin: 0.05 });
-  text(s, "Mapped to OWASP Top 10, OWASP LLM Top 10, RBI FREE-AI sutras, DPDP and CERT-In. We claim tested controls and documented residual risks.", 0.6, 6.65, 12.1, 0.28, { size: 10, italic: true, color: C.text2 });
-  note(s, "Where deep learning fits. Two neural models run today: Tesseract 5, an LSTM network, reads scanned pages in English and Hindi; and a transformer LLM gives a second-opinion extraction on public documents. The proposed models target our measured gaps: a Table Transformer for table structure, LayoutLMv3 or Donut fine-tuned on the gold sets we already labelled, embedding retrieval with a reranker to find the right section on unfamiliar SME layouts, and a FinBERT-style classifier for risk factors and anchor categories. Every one stays behind the same guardrail: a value counts only if its quote is on the cited page, and maths, conflicts and decisions are never given to a model." + (RTC ? " Red team: with a model that obeys every injected instruction, " + RTC.landed + " of " + RTC.trials + " attacker values got through verification." : ""));
+  text(s, "Mapped to OWASP Top 10, OWASP LLM Top 10, RBI FREE-AI sutras, DPDP and CERT-In. We claim tested controls and documented residual risks.", 0.6, 6.78, 12.1, 0.26, { size: 10, italic: true, color: C.text2 });
+  note(s, "Where deep learning fits. Three neural models are built and tested: Tesseract 5, an LSTM network, reads scanned pages in English and Hindi; our fine-tuned transformer LLM gives a second-opinion extraction on public documents; and a bge-small embedding model fine-tuned on our RHPs finds the right page, lifting right-page-first from 74% to 82% in cross-validation. The PoC-next models target our measured gaps: a Table Transformer for table structure, LayoutLMv3 or Donut fine-tuned on the gold sets we already labelled, embedding retrieval with a reranker to find the right section on unfamiliar SME layouts, and a FinBERT-style classifier for risk factors and anchor categories. Every one stays behind the same guardrail: a value counts only if its quote is on the cited page, and maths, conflicts and decisions are never given to a model." + (RTC ? " Red team: with a model that obeys every injected instruction, " + RTC.landed + " of " + RTC.trials + " attacker values got through verification." : ""));
 
   // ============================================================== 12 FINE-TUNED LOCAL MODEL (measured)
   if (MEV && SWP && MEV.base && MEV.tuned) {
