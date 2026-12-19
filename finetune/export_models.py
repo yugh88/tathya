@@ -74,6 +74,21 @@ def to_peft() -> pathlib.Path:
     return peft
 
 
+def _drop_split_keys(path: pathlib.Path, env: dict) -> None:
+    """llama-gguf-split --merge keeps split.count = 0, and llama-export-lora refuses any file with that key
+    ("split model is not yet supported"). Rewrite the merged file once without the split.* keys."""
+    sys.path.insert(0, str(LLAMA / "gguf-py"))
+    from gguf import GGUFReader
+
+    keys = [k for k in GGUFReader(str(path)).fields if k.startswith("split.")]
+    if not keys:
+        return
+    tmp = path.with_suffix(".nosplit.gguf")
+    rm = [a for k in keys for a in ("--remove-metadata", k)]
+    sh(PY, str(LLAMA / "gguf-py/gguf/scripts/gguf_new_metadata.py"), *rm, "--force", str(path), str(tmp), env=env)
+    tmp.replace(path)
+
+
 def gguf() -> None:
     bin_ = LLAMA / "build/bin"
     peft = to_peft()
@@ -87,6 +102,7 @@ def gguf() -> None:
         sh("llama-gguf-split", "--merge", str(parts[0]), str(base))
         for p in parts:
             p.unlink()
+    _drop_split_keys(base, env)
     GGUF_DIR.mkdir(parents=True, exist_ok=True)
     mixed = GGUF_DIR / "merged-mixed.gguf"
     sh(str(bin_ / "llama-export-lora"), "-m", str(base), "--lora", str(lora_gguf), "-o", str(mixed))
