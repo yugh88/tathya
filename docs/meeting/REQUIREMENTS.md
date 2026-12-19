@@ -72,4 +72,4 @@ Honest reasons for anything not ✅ are in `docs/STATUS.md`.
 | 8.4 | UI: Frosted Ledger; Ask TATHYA, Deal pipeline, Internal data, Anchor quality views | | | | ⬜ |
 | 9.1 | Outputs regenerated for Tonbo + an unseen mainboard + an SME deal | | | | ⬜ |
 | 9.2 | Deck updated (13 slides), every number from `eval/metrics.json` | | | | ⬜ |
-| 9.3 | `docs/meeting/video_changes.md` | | | | ⬜ |
+| 9.3 | `docs/meeting/video_changes.md` | | `docs/meeting/video_changes.md`: must-change, add and keep lists scene by scene | | ✅ |
