@@ -1,0 +1,675 @@
+{
+ "date": "2026-12-19T15:11:01+00:00",
+ "api": "scratch API, empty var (cold parse)",
+ "host": "arm64 Darwin 25.6.0",
+ "deals": [
+  {
+   "file": "tonbo_RHP_2026-10-10_SEBI.pdf",
+   "board": "mainboard",
+   "id": "ANL-20261219T151036-cf93c2",
+   "pages": 554,
+   "uploaded_s": 0.06,
+   "status": "done",
+   "done_s": 23.2,
+   "job_seconds": 21.11,
+   "pipeline_seconds": 16.35,
+   "run_id": "RUN-20261219T151036Z",
+   "error": null,
+   "coverage": {
+    "fields": 176,
+    "found": 169,
+    "to_review": 2,
+    "not_found": 7
+   },
+   "conclusion": "BLOCKED",
+   "stages": [
+    {
+     "stage": "register",
+     "started_s": 0.0,
+     "ended_s": 0.05
+    },
+    {
+     "stage": "parse",
+     "started_s": 0.05,
+     "ended_s": 11.35
+    },
+    {
+     "stage": "locate",
+     "started_s": 11.35,
+     "ended_s": 11.45
+    },
+    {
+     "stage": "extract",
+     "started_s": 11.45,
+     "ended_s": 13.47
+    },
+    {
+     "stage": "verify",
+     "started_s": 13.47,
+     "ended_s": 16.33
+    },
+    {
+     "stage": "calculate",
+     "started_s": 16.33,
+     "ended_s": 16.33
+    },
+    {
+     "stage": "policy",
+     "started_s": 16.33,
+     "ended_s": 16.4
+    },
+    {
+     "stage": "draft",
+     "started_s": 16.4,
+     "ended_s": 21.11
+    }
+   ],
+   "clock": {
+    "run_id": "RUN-20261219T151036Z",
+    "state": "running",
+    "started_at": "2026-12-19T15:10:36+00:00",
+    "ic_ready_at": null,
+    "elapsed_seconds": 25.4,
+    "machine_seconds": 21.11,
+    "machine_stages": [
+     {
+      "stage": "register",
+      "seconds": 0.05
+     },
+     {
+      "stage": "parse",
+      "seconds": 11.3
+     },
+     {
+      "stage": "locate",
+      "seconds": 0.1
+     },
+     {
+      "stage": "extract",
+      "seconds": 2.02
+     },
+     {
+      "stage": "verify",
+      "seconds": 2.86
+     },
+     {
+      "stage": "calculate",
+      "seconds": 0.0
+     },
+     {
+      "stage": "policy",
+      "seconds": 0.07
+     },
+     {
+      "stage": "draft",
+      "seconds": 4.71
+     }
+    ],
+    "review_active_seconds": 0.0,
+    "human_stages": [
+     {
+      "stage": "evidence",
+      "actions": 0,
+      "first_at": null,
+      "last_at": null,
+      "active_seconds": 0.0
+     },
+     {
+      "stage": "exceptions",
+      "actions": 0,
+      "first_at": null,
+      "last_at": null,
+      "active_seconds": 0.0
+     },
+     {
+      "stage": "analysis",
+      "actions": 0,
+      "first_at": null,
+      "last_at": null,
+      "active_seconds": 0.0
+     },
+     {
+      "stage": "review",
+      "actions": 0,
+      "first_at": null,
+      "last_at": null,
+      "active_seconds": 0.0
+     }
+    ],
+    "idle_cap_seconds": 300,
+    "note": "elapsed = upload to first approval of the current version (wall clock); active review time counts each gap between reviewer actions up to 5 minutes"
+   },
+   "summary": {
+    "stages": {
+     "documents": {
+      "count": 1,
+      "done": true
+     },
+     "evidence": {
+      "count": 176,
+      "found": 169,
+      "needs_review": 2,
+      "done": false
+     },
+     "exceptions": {
+      "count": 27,
+      "critical": 6,
+      "resolved": 0,
+      "done": false
+     },
+     "analysis": {
+      "count": 96,
+      "stale": 0,
+      "depends_on_open": 19,
+      "done": true
+     },
+     "policy": {
+      "count": 14,
+      "blocked": true,
+      "stale": 0,
+      "done": false
+     },
+     "outputs": {
+      "count": 7,
+      "version": 1,
+      "done": true
+     },
+     "review": {
+      "count": 1,
+      "approved": false,
+      "done": false
+     }
+    }
+   },
+   "outputs": {
+    "run_id": "RUN-20261219T151036Z",
+    "version": 1,
+    "built_at": "2026-12-19T15:10:57Z",
+    "approval": null,
+    "files": [
+     {
+      "name": "Audit_Trail_ANL-20261219T151036-cf93c2.csv",
+      "bytes": 4710,
+      "sha256": "237e4008b7b801225b96e9f228159ce73f3b6647bdc895ad15180c1d4ec51575"
+     },
+     {
+      "name": "Audit_Trail_ANL-20261219T151036-cf93c2.xlsx",
+      "bytes": 16951,
+      "sha256": "577bb84d29c673427db8fc8f3560f0339a8a297435a868211e617f0335817cf3"
+     },
+     {
+      "name": "Exception_Report_ANL-20261219T151036-cf93c2.csv",
+      "bytes": 4091,
+      "sha256": "86ec10ec8496d4ab14353fbe4af681daa2606640e37feacc752b2329e80c3f14"
+     },
+     {
+      "name": "Exception_Report_ANL-20261219T151036-cf93c2.md",
+      "bytes": 4128,
+      "sha256": "1190f5cd1236d0a74f6438037ec9c084f454fce0ab03bdff52c295ad16257d39"
+     },
+     {
+      "name": "Exception_Report_ANL-20261219T151036-cf93c2.xlsx",
+      "bytes": 9092,
+      "sha256": "c56105b911177ea56566025b6f53dc93112cacbb593a5e6d9aa235cadbd49b5b"
+     },
+     {
+      "name": "IC_Note_ANL-20261219T151036-cf93c2.docx",
+      "bytes": 49847,
+      "sha256": "7102c0c9a64872fcdf8dad0db32b8f18fa11904be7188e86db796e22ef80c0bc"
+     },
+     {
+      "name": "IPO_Working_ANL-20261219T151036-cf93c2.xlsx",
+      "bytes": 55616,
+      "sha256": "40a9c02f2618364284999f263e7cc410fc0e15f791529b90c2ffbedcfa7e813f"
+     }
+    ]
+   }
+  },
+  {
+   "file": "tmc_RHP_SEBI.pdf",
+   "board": "mainboard",
+   "id": "ANL-20261219T151036-5be5aa",
+   "pages": 519,
+   "uploaded_s": 1.06,
+   "status": "done",
+   "done_s": 18.66,
+   "job_seconds": 15.66,
+   "pipeline_seconds": 15.3,
+   "run_id": "RUN-20261219T151037Z",
+   "error": null,
+   "coverage": {
+    "fields": 114,
+    "found": 96,
+    "to_review": 1,
+    "not_found": 18
+   },
+   "conclusion": "BLOCKED",
+   "stages": [
+    {
+     "stage": "register",
+     "started_s": 0.01,
+     "ended_s": 1.16
+    },
+    {
+     "stage": "parse",
+     "started_s": 1.16,
+     "ended_s": 9.74
+    },
+    {
+     "stage": "locate",
+     "started_s": 9.74,
+     "ended_s": 9.89
+    },
+    {
+     "stage": "extract",
+     "started_s": 9.89,
+     "ended_s": 12.64
+    },
+    {
+     "stage": "verify",
+     "started_s": 12.64,
+     "ended_s": 15.33
+    },
+    {
+     "stage": "calculate",
+     "started_s": 15.33,
+     "ended_s": 15.34
+    },
+    {
+     "stage": "policy",
+     "started_s": 15.34,
+     "ended_s": 15.42
+    },
+    {
+     "stage": "draft",
+     "started_s": 15.42,
+     "ended_s": 15.66
+    }
+   ],
+   "clock": {
+    "run_id": "RUN-20261219T151037Z",
+    "state": "running",
+    "started_at": "2026-12-19T15:10:36+00:00",
+    "ic_ready_at": null,
+    "elapsed_seconds": 25.4,
+    "machine_seconds": 15.66,
+    "machine_stages": [
+     {
+      "stage": "register",
+      "seconds": 1.15
+     },
+     {
+      "stage": "parse",
+      "seconds": 8.58
+     },
+     {
+      "stage": "locate",
+      "seconds": 0.15
+     },
+     {
+      "stage": "extract",
+      "seconds": 2.75
+     },
+     {
+      "stage": "verify",
+      "seconds": 2.69
+     },
+     {
+      "stage": "calculate",
+      "seconds": 0.01
+     },
+     {
+      "stage": "policy",
+      "seconds": 0.08
+     },
+     {
+      "stage": "draft",
+      "seconds": 0.24
+     }
+    ],
+    "review_active_seconds": 0.0,
+    "human_stages": [
+     {
+      "stage": "evidence",
+      "actions": 0,
+      "first_at": null,
+      "last_at": null,
+      "active_seconds": 0.0
+     },
+     {
+      "stage": "exceptions",
+      "actions": 0,
+      "first_at": null,
+      "last_at": null,
+      "active_seconds": 0.0
+     },
+     {
+      "stage": "analysis",
+      "actions": 0,
+      "first_at": null,
+      "last_at": null,
+      "active_seconds": 0.0
+     },
+     {
+      "stage": "review",
+      "actions": 0,
+      "first_at": null,
+      "last_at": null,
+      "active_seconds": 0.0
+     }
+    ],
+    "idle_cap_seconds": 300,
+    "note": "elapsed = upload to first approval of the current version (wall clock); active review time counts each gap between reviewer actions up to 5 minutes"
+   },
+   "summary": {
+    "stages": {
+     "documents": {
+      "count": 1,
+      "done": true
+     },
+     "evidence": {
+      "count": 114,
+      "found": 96,
+      "needs_review": 1,
+      "done": false
+     },
+     "exceptions": {
+      "count": 50,
+      "critical": 11,
+      "resolved": 0,
+      "done": false
+     },
+     "analysis": {
+      "count": 84,
+      "stale": 0,
+      "depends_on_open": 29,
+      "done": true
+     },
+     "policy": {
+      "count": 14,
+      "blocked": true,
+      "stale": 0,
+      "done": false
+     },
+     "outputs": {
+      "count": 7,
+      "version": 1,
+      "done": true
+     },
+     "review": {
+      "count": 1,
+      "approved": false,
+      "done": false
+     }
+    }
+   },
+   "outputs": {
+    "run_id": "RUN-20261219T151037Z",
+    "version": 1,
+    "built_at": "2026-12-19T15:10:52Z",
+    "approval": null,
+    "files": [
+     {
+      "name": "Audit_Trail_ANL-20261219T151036-5be5aa.csv",
+      "bytes": 3960,
+      "sha256": "95dfb142083b63e672142cb7e9aed8bc7aca0caba5f0d66cd0bfbf3597ea83c4"
+     },
+     {
+      "name": "Audit_Trail_ANL-20261219T151036-5be5aa.xlsx",
+      "bytes": 13314,
+      "sha256": "dc3ddf1576f69a1145a3b3f96081f1590f6d76ac3bac3d99ee51a1e8191eaafd"
+     },
+     {
+      "name": "Exception_Report_ANL-20261219T151036-5be5aa.csv",
+      "bytes": 7861,
+      "sha256": "0856ec64085dc9b72a3ad0d39fa0399330e24811a39d58bc0ca88df34a40c6ee"
+     },
+     {
+      "name": "Exception_Report_ANL-20261219T151036-5be5aa.md",
+      "bytes": 7608,
+      "sha256": "6854eb172059b802d1e32465c57dfc0a78553fbc75755f4145b56079f432a040"
+     },
+     {
+      "name": "Exception_Report_ANL-20261219T151036-5be5aa.xlsx",
+      "bytes": 10755,
+      "sha256": "01859b18ed9cf53d4ec6c71eb1a05cf360b4ab075b664863b99832a0c9a763e2"
+     },
+     {
+      "name": "IC_Note_ANL-20261219T151036-5be5aa.docx",
+      "bytes": 47690,
+      "sha256": "666751306ef5cbaf8d8bd92970a62df41cb1376ee3e23148be32b7f4b7323bfe"
+     },
+     {
+      "name": "IPO_Working_ANL-20261219T151036-5be5aa.xlsx",
+      "bytes": 46641,
+      "sha256": "ee93a6041acbccf124a62930df65ca14f0c9b174f76f54701cf550b3c8c6f7d4"
+     }
+    ]
+   }
+  },
+  {
+   "file": "icel_RHP_NSE.pdf",
+   "board": "sme",
+   "id": "ANL-20261219T151040-6e570c",
+   "pages": 557,
+   "uploaded_s": 6.02,
+   "status": "done",
+   "done_s": 25.22,
+   "job_seconds": 6.49,
+   "pipeline_seconds": 6.26,
+   "run_id": "RUN-20261219T151052Z",
+   "error": null,
+   "coverage": {
+    "fields": 107,
+    "found": 80,
+    "to_review": 0,
+    "not_found": 27
+   },
+   "conclusion": "BLOCKED",
+   "stages": [
+    {
+     "stage": "register",
+     "started_s": 0.0,
+     "ended_s": 0.05
+    },
+    {
+     "stage": "parse",
+     "started_s": 0.05,
+     "ended_s": 4.42
+    },
+    {
+     "stage": "locate",
+     "started_s": 4.42,
+     "ended_s": 4.44
+    },
+    {
+     "stage": "extract",
+     "started_s": 4.44,
+     "ended_s": 5.35
+    },
+    {
+     "stage": "verify",
+     "started_s": 5.35,
+     "ended_s": 6.25
+    },
+    {
+     "stage": "calculate",
+     "started_s": 6.25,
+     "ended_s": 6.25
+    },
+    {
+     "stage": "policy",
+     "started_s": 6.25,
+     "ended_s": 6.3
+    },
+    {
+     "stage": "draft",
+     "started_s": 6.3,
+     "ended_s": 6.49
+    }
+   ],
+   "clock": {
+    "run_id": "RUN-20261219T151052Z",
+    "state": "running",
+    "started_at": "2026-12-19T15:10:41+00:00",
+    "ic_ready_at": null,
+    "elapsed_seconds": 20.4,
+    "machine_seconds": 6.49,
+    "machine_stages": [
+     {
+      "stage": "register",
+      "seconds": 0.05
+     },
+     {
+      "stage": "parse",
+      "seconds": 4.37
+     },
+     {
+      "stage": "locate",
+      "seconds": 0.02
+     },
+     {
+      "stage": "extract",
+      "seconds": 0.91
+     },
+     {
+      "stage": "verify",
+      "seconds": 0.9
+     },
+     {
+      "stage": "calculate",
+      "seconds": 0.0
+     },
+     {
+      "stage": "policy",
+      "seconds": 0.05
+     },
+     {
+      "stage": "draft",
+      "seconds": 0.19
+     }
+    ],
+    "review_active_seconds": 0.0,
+    "human_stages": [
+     {
+      "stage": "evidence",
+      "actions": 0,
+      "first_at": null,
+      "last_at": null,
+      "active_seconds": 0.0
+     },
+     {
+      "stage": "exceptions",
+      "actions": 0,
+      "first_at": null,
+      "last_at": null,
+      "active_seconds": 0.0
+     },
+     {
+      "stage": "analysis",
+      "actions": 0,
+      "first_at": null,
+      "last_at": null,
+      "active_seconds": 0.0
+     },
+     {
+      "stage": "review",
+      "actions": 0,
+      "first_at": null,
+      "last_at": null,
+      "active_seconds": 0.0
+     }
+    ],
+    "idle_cap_seconds": 300,
+    "note": "elapsed = upload to first approval of the current version (wall clock); active review time counts each gap between reviewer actions up to 5 minutes"
+   },
+   "summary": {
+    "stages": {
+     "documents": {
+      "count": 1,
+      "done": true
+     },
+     "evidence": {
+      "count": 107,
+      "found": 80,
+      "needs_review": 0,
+      "done": true
+     },
+     "exceptions": {
+      "count": 56,
+      "critical": 15,
+      "resolved": 0,
+      "done": false
+     },
+     "analysis": {
+      "count": 83,
+      "stale": 0,
+      "depends_on_open": 28,
+      "done": true
+     },
+     "policy": {
+      "count": 14,
+      "blocked": true,
+      "stale": 0,
+      "done": false
+     },
+     "outputs": {
+      "count": 7,
+      "version": 1,
+      "done": true
+     },
+     "review": {
+      "count": 1,
+      "approved": false,
+      "done": false
+     }
+    }
+   },
+   "outputs": {
+    "run_id": "RUN-20261219T151052Z",
+    "version": 1,
+    "built_at": "2026-12-19T15:10:59Z",
+    "approval": null,
+    "files": [
+     {
+      "name": "Audit_Trail_ANL-20261219T151040-6e570c.csv",
+      "bytes": 5839,
+      "sha256": "fbfd4f8325574d1175fd00bd3d0cc382564ac8535ac6e4657cf87a2dc5f12ee8"
+     },
+     {
+      "name": "Audit_Trail_ANL-20261219T151040-6e570c.xlsx",
+      "bytes": 13476,
+      "sha256": "d9af47e0b51463b66304775eef7ee7c263da64806daeea0fa6778493de4ba09d"
+     },
+     {
+      "name": "Exception_Report_ANL-20261219T151040-6e570c.csv",
+      "bytes": 8650,
+      "sha256": "7ce3b8efc2c013017fedeabdb781b5d8ea609b01724a29c742b175b162f102ce"
+     },
+     {
+      "name": "Exception_Report_ANL-20261219T151040-6e570c.md",
+      "bytes": 8325,
+      "sha256": "7ece9df77634b6ee8a7322e8adfbdfd1be1aed147d9aeb6860f9bf4942a71f38"
+     },
+     {
+      "name": "Exception_Report_ANL-20261219T151040-6e570c.xlsx",
+      "bytes": 11188,
+      "sha256": "86929a0028bf1c4068001021574b02de23d1fb4e5a8ce67d2ebf2ec5ab89654e"
+     },
+     {
+      "name": "IC_Note_ANL-20261219T151040-6e570c.docx",
+      "bytes": 47437,
+      "sha256": "16f6d64fade62ab0e4c8075c0ecfc4333f8710283df35491f5a49db6b3797736"
+     },
+     {
+      "name": "IPO_Working_ANL-20261219T151040-6e570c.xlsx",
+      "bytes": 45391,
+      "sha256": "9766fb2794b5e07684fd0937c3264bf551ee473b02855ea8129a556272cd8130"
+     }
+    ]
+   }
+  }
+ ],
+ "all_drafts_ready_s": 25.28,
+ "human_review": "not measured: needs DCM reviewers working on the drafts; the clock's active review is 0 here"
+}
