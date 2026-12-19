@@ -286,3 +286,16 @@ dl.kv dd { font-size: var(--fs-3); margin: 0; }
 .role-stats dd { font-size: var(--fs-5); font-weight: 600; color: var(--ink); margin: 0; }
 tr.mine td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
 tr.mine td:last-child { color: var(--accent); font-weight: 600; }
+
+/* Sign-in: the one-click role buttons and the submit button use the dark orange; the wordmark is purple. */
+.login-mark { color: var(--chrome); }
+.login-points li { border-left-color: var(--accent-line); }
+.login-role { background: var(--cta); border-color: var(--cta); color: #fff; }
+.login-role:hover:not(:disabled) { background: var(--cta-hover); border-color: var(--cta-hover); }
+.login-role.first { background: var(--cta); border-color: var(--cta); }
+.login-role .muted, .login-role-text span { color: rgba(255, 255, 255, .86); }
+.login-role .login-avatar { background: #fff; color: var(--cta); }
+.login-role .login-go { color: #fff; }
+.login-role:focus-visible { outline: 2px solid var(--chrome); outline-offset: 2px; }
+.btn.primary.login-submit { background: var(--cta); border-color: var(--cta); }
+.btn.primary.login-submit:hover { background: var(--cta-hover); border-color: var(--cta-hover); }

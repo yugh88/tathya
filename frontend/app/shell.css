@@ -59,3 +59,36 @@ main.main { padding: 20px 24px 32px; min-width: 0; }
 @media (max-width: 1040px) { .env { display: none; } }
 @media (max-width: 900px) { .meta { display: none; } }
 .footer .owner-mark { margin-left: auto; }
+
+/* Purple chrome: the top bar and the stage rail carry the bank's purple; everything else stays off-white. */
+.top { background: var(--chrome-2); border-bottom-color: var(--chrome-2); color: var(--chrome-ink); }
+.top .brand { color: #fff; }
+.top .brand small, .top .meta { color: var(--chrome-muted); }
+.top .meta .old { color: #F5D28A; }
+.top .deal { background: var(--chrome-hover); border-color: var(--chrome-line); color: #fff; }
+.top .deal:hover { border-color: rgba(255, 255, 255, .4); }
+.top .deal .caret { color: var(--chrome-muted); }
+.top .deal .tag { background: rgba(255, 255, 255, .14); color: #fff; border-color: transparent; }
+.top .env { color: var(--chrome-muted); border-color: var(--chrome-line); }
+.top .role { color: #fff; }
+.top .avatar { background: var(--cta); color: #fff; }
+.top .who-btn:hover { background: var(--chrome-hover); }
+.top > .btn, .top > a.btn { background: transparent; border-color: rgba(255, 255, 255, .45); color: #fff; }
+.top > .btn:hover, .top > a.btn:hover { background: var(--chrome-hover); border-color: #fff; }
+.top .pop { color: var(--ink); }
+.top :focus-visible, .rail :focus-visible { outline-color: #fff; }
+
+.rail { background: var(--chrome); border-right-color: var(--chrome); color: var(--chrome-ink); }
+.rail h6, .rail .help { color: var(--chrome-muted); }
+.rail a, .rail .deal-row { color: rgba(255, 255, 255, .88); }
+.rail a:hover { background: var(--chrome-hover); }
+.rail a .n { border-color: rgba(255, 255, 255, .35); color: var(--chrome-muted); }
+.rail a .n.done { background: rgba(159, 224, 181, .18); border-color: rgba(159, 224, 181, .55); color: #A8E6BE; }
+.rail a .c, .rail .deal-row .st { color: var(--chrome-muted); }
+.rail a .c.warn { color: #FFB08F; }
+.rail a .c.stale { color: #F5D28A; }
+.rail a[aria-current="page"], .rail .deal-row[aria-current="true"] { background: var(--chrome-active); color: #fff; font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--cta); }
+.rail a[aria-current="page"] .n { border-color: #fff; color: #fff; }
+.rail a[aria-current="page"] .n.done { color: #A8E6BE; }
+.rail .div { background: var(--chrome-line); }
