@@ -96,7 +96,7 @@ aws-bundle:  ## source (git archive of HEAD + the public filings + retriever wei
 	cd frontend && NEXT_PUBLIC_API_URL= NEXT_PUBLIC_DEMO_MODE=1 TATHYA_STANDALONE=1 npx next build
 	cp -R frontend/.next/static frontend/.next/standalone/.next/
 	[ ! -d frontend/public ] || cp -R frontend/public frontend/.next/standalone/
-	tar -czf $(AWS_BUILD)/web.tar.gz -C frontend/.next/standalone .
+	COPYFILE_DISABLE=1 tar -czf $(AWS_BUILD)/web.tar.gz -C frontend/.next/standalone .
 	@ls -lh $(AWS_BUILD)
 
 aws-up: aws-check aws-bundle  ## create or update the deployment; prints the HTTPS URL. Refused at USD 80 spent

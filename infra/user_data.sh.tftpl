@@ -42,7 +42,7 @@ chmod 640 /etc/tathya/env && chgrp tathya /etc/tathya/env
 # ---------------------------------------------------------------- code (private bucket, via the S3 gateway endpoint)
 aws s3 cp "s3://$BUCKET/bundle/source.tar.gz" /tmp/source.tar.gz --region "$REGION"
 aws s3 cp "s3://$BUCKET/bundle/web.tar.gz" /tmp/web.tar.gz --region "$REGION"
-rm -rf /opt/tathya/app/* /opt/tathya/web/*
+rm -rf /opt/tathya/app /opt/tathya/web && mkdir -p /opt/tathya/app /opt/tathya/web
 tar -xzf /tmp/source.tar.gz -C /opt/tathya/app
 tar -xzf /tmp/web.tar.gz -C /opt/tathya/web
 python3.12 -m venv /opt/tathya/venv
