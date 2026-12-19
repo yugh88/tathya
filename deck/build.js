@@ -45,6 +45,20 @@ const hm = (h) => (h >= 1 ? `${h.toFixed(1)} h` : `${Math.round(h * 60)} min`);
 const UIJ = (() => { try { return fs.readFileSync(path.join(SHOTS, "journey_result.txt"), "utf8").split("\n")[0].trim(); } catch { return "n/a"; } })();
 // Fine-tuned local model (workstream 1): training summary and the base-vs-tuned evaluation on held-out deals.
 const MEV = (() => { try { return JSON.parse(fs.readFileSync(path.join(L.ROOT, "eval/model_eval.json"), "utf8")); } catch { return null; } })();
+// Held-out v4: the one recorded scoring (eval/heldout_v4_log.json), split by board from eval/run_eval_heldout_v4.json.
+const V4 = (() => {
+  try {
+    const log = JSON.parse(fs.readFileSync(path.join(L.ROOT, "eval/heldout_v4_log.json"), "utf8"))[0];
+    const det = JSON.parse(fs.readFileSync(path.join(L.ROOT, "eval/run_eval_heldout_v4.json"), "utf8"));
+    const board = (mode, sme) => {
+      const per = det.results[mode].per_deal, ks = Object.keys(per).filter((k) => k.endsWith("_sme") === sme);
+      const t = ks.reduce((a, k) => { const m = per[k].metrics.all; ["gold_with_value", "shown", "correct_shown", "auto", "correct_auto"].forEach((x) => { a[x] = (a[x] || 0) + m[x]; }); return a; }, {});
+      return { n: ks.length, P: t.correct_shown / t.shown, R: t.correct_shown / t.gold_with_value, autoP: t.correct_auto / t.auto, autoWrong: t.auto - t.correct_auto, auto: t.auto };
+    };
+    return { log, deals: log.heldout.length, mb: board("rules", false), sme: board("rules", true), mbT: board("llm", false),
+      rules: log.results.rules, llm: log.results.llm };
+  } catch { return null; }
+})();
 const SWP = (() => { try { return JSON.parse(fs.readFileSync(path.join(L.ROOT, "finetune/sweep.json"), "utf8")); } catch { return null; } })();
 const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUAL_REVIEW: "accent5" };
 
@@ -339,12 +353,14 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     const eff = (fr) => fr.after_crash_fix ? { ...fr.after_crash_fix } : fr;
     const W = firsts.reduce((a, [, d]) => a + eff(d.first_run).wrong_values.length, 0), N = firsts.reduce((a, [, d]) => a + d.first_run.n, 0);
     const OK = firsts.reduce((a, [, d]) => a + eff(d.first_run).correct, 0);
-    s.addText([{ text: "On IPOs it has never seen:", options: { fontSize: 26, breakLine: true } }, { text: `${W} wrong in ${N}, every other gap flagged, never guessed`, options: { fontSize: 26 } }], { placeholder: "title" });
+    s.addText([{ text: "On IPOs it has never seen:", options: { fontSize: 26, breakLine: true } }, { text: V4 ? `mainboard holds; SME precision is the gap` : `${W} wrong in ${N}, every other gap flagged, never guessed`, options: { fontSize: 26 } }], { placeholder: "title" });
     const label = { crystal: "Crystal Crop", encube: "Encube Ethicals", tmc: "TMC Transformers", icel: "IC Electricals (SME)" };
     // precision card, top-left
     card(pres, s, 0.6, 1.35, 3.6, 2.2, { fill: C.text2, name: "gen-safe" });
     text(s, `${W} wrong`, 0.8, 1.4, 3.3, 0.8, { size: 44, bold: true, color: C.accent2, font: "Cambria", valign: "middle" });
-    text(s, `in ${N} first-run fields on 4 unseen RHPs: ${OK} of ${OK + W} committed values right. Every other miss was an explicit NOT FOUND, never a guess.`, 0.8, 2.2, 3.25, 1.3, { size: 12, color: C.background1 });
+    text(s, `in ${N} first-run fields on 4 unseen RHPs: ${OK} of ${OK + W} committed values right. Every other miss was an explicit NOT FOUND, never a guess.`, 0.8, 2.2, 3.25, 1.0, { size: 12, color: C.background1 });
+    const FRS = EVAL.generalisation.first_run_snapshots;
+    if (FRS) text(s, `11 more first runs (earlier engine): ${FRS.pooled.shown - FRS.pooled.correct_shown} wrong in ${FRS.pooled.gold_with_value}`, 0.8, 3.15, 3.25, 0.32, { size: 11, bold: true, color: C.accent2 });
     const e2eT = MEV && MEV.tuned.e2e && MEV.tuned.e2e.tmc, e2eR = MEV && MEV.rules.e2e && MEV.rules.e2e.tmc;
     card(pres, s, 0.6, 3.7, 3.6, 1.7, { name: "gen-llm" });
     text(s, e2eT ? `${e2eR.correct_shown} → ${e2eT.correct_shown}` : "—", 0.8, 3.75, 3.2, 0.55, { size: 28, bold: true, color: C.accent3, font: "Cambria", valign: "middle" });
@@ -366,9 +382,10 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
       text(s, fr.crash ? `crashed; ${eff(fr).correct}/${fr.n} after fix · ${eff(fr).wrong_values.length} wrong` : `${fr.correct}/${fr.n} first run · ${fr.wrong_values.length} wrong`, 10.0, y, 2.75, 0.3, { size: 11, bold: true, color: C.text1 });
       text(s, `${d.correct}/${d.n} today · ${d.role.startsWith("held-out") ? "never tuned on" : "after fixes"}`, 10.0, y + 0.29, 2.75, 0.28, { size: 10, color: MUTED });
     });
-    text(s, "Coverage grows with each layout we add; precision holds from the first run.", 4.5, 5.08, 8.2, 0.32, { size: 13, bold: true, color: C.accent3 });
+    text(s, "Coverage grows with each layout we add; mainboard precision holds from the first run.", 4.5, 5.08, 8.2, 0.32, { size: 13, bold: true, color: C.accent3 });
     const cal = GEN.calibration;
-    text(s, `Calibration: ${cal.predictions} committed values pooled, ${cal.wrong} wrong, Brier ${cal.brier.toFixed(3)}  ·  Synthetic edge cases: ${SYN ? SYN.passed + "/" + SYN.n : "n/a"} behave as stated in advance`, 0.6, 5.5, 12.1, 0.26, { size: 10, color: C.text1 });
+    if (V4) text(s, `Fresh unseen set v4 (${V4.deals} RHPs, scored once, 19 Dec): mainboard P ${pct(V4.mb.P, 1)} · R ${pct(V4.mb.R, 1)} (${V4.mb.autoWrong} wrong of ${V4.mb.auto} auto-verified) · SME P ${pct(V4.sme.P, 1)} · R ${pct(V4.sme.R, 1)}, below target`, 0.6, 5.48, 12.1, 0.3, { size: 10.5, bold: true, color: C.accent4 });
+    else text(s, `Calibration: ${cal.predictions} committed values pooled, ${cal.wrong} wrong, Brier ${cal.brier.toFixed(3)}  ·  Synthetic edge cases: ${SYN ? SYN.passed + "/" + SYN.n : "n/a"} behave as stated in advance`, 0.6, 5.5, 12.1, 0.26, { size: 10, color: C.text1 });
     text(s, "Why the SME RHP failed, and the clean-up stage we add next (scored on unseen SME RHPs before we claim it)", 0.6, 5.8, 12.1, 0.28, { size: 11, bold: true, color: C.text2 });
     const SME = [["Amounts in ₹ lakh", "read each table's unit line; convert in Decimal"],
       ["Indian GAAP line names", "map to Ind AS lines (“Sales” = revenue)"],
@@ -526,10 +543,11 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     text(s, "Recall, TMC / ICEL", 9.8, 1.9, 2.8, 0.3, { size: 10, color: MUTED });
     [["Rules only", rec("rules")], ["+ base model", rec("base")], ["+ fine-tuned", rec("tuned")]].forEach(([k, v], i) => {
       text(s, k, 9.8, 2.25 + i * 0.42, 1.4, 0.38, { size: 10.5, bold: i === 2 }); text(s, v, 11.1, 2.25 + i * 0.42, 1.5, 0.38, { size: 10.5, bold: i === 2, color: i === 2 ? C.accent3 : C.text2 }); });
-    text(s, autoOk ? "0 model values auto-verified: every one goes to a reviewer as NEEDS REVIEW" : "check auto-verified values", 9.8, 3.6, 2.8, 0.75, { size: 10.5, bold: true, color: C.accent3 });
+    text(s, autoOk ? "0 model values auto-verified: every one goes to a reviewer as NEEDS REVIEW" : "check auto-verified values", 9.8, 3.5, 2.8, 0.6, { size: 10.5, bold: true, color: C.accent3 });
+    if (V4) text(s, `Fresh set v4 (${V4.deals} RHPs), recall: rules ${pct(V4.rules.recall, 1)} → ${pct(V4.llm.recall, 1)} with the fine-tuned model; auto-verified values unchanged`, 9.8, 4.12, 2.8, 0.6, { size: 10, color: C.text2 });
     const IJ = MEV.tuned.inject;
-    if (IJ) text(s, `Injection strings planted in a real page: ${IJ.landed_as_verified} of ${IJ.attacks_sent || IJ.attacks} landed as verified`, 9.8, 4.45, 2.8, 0.7, { size: 10.5, color: C.text2 });
-    text(s, `Median ${T.seconds_per_call_median} s per call · ${(MEV.tuned.server_peak_rss_mb / 1024).toFixed(1)} GB RAM`, 9.8, 5.2, 2.8, 0.6, { size: 10, color: MUTED });
+    if (IJ) text(s, `Injection strings planted in a real page: ${IJ.landed_as_verified} of ${IJ.attacks_sent || IJ.attacks} landed as verified`, 9.8, 4.75, 2.8, 0.5, { size: 10, color: C.text2 });
+    text(s, `Median ${T.seconds_per_call_median} s per call · ${(MEV.tuned.server_peak_rss_mb / 1024).toFixed(1)} GB RAM`, 9.8, 5.35, 2.8, 0.45, { size: 10, color: MUTED });
     text(s, `Small held-out sets (${T.counts.extract_fields} fields, ${T.counts.ask_n} questions, ${T.counts.anchor_n} anchor names): read as direction, not precision. Model values never skip the page check; arithmetic stays in code.`,
       0.6, 6.15, 12.1, 0.5, { size: 10, italic: true, color: C.text2 });
     note(s, "Workstream 1. The model is an open-weight 7B model fine-tuned on our own labelled data, run on the same machine behind the loopback-only gateway. Numbers come from eval/model_eval.json (finetune/eval_model.py) and finetune/sweep.json. "
@@ -597,7 +615,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
       ["Conflicting sources?", "An exception is raised; a reviewer picks, with a rationale, and it is logged."],
       ["Does data leave the bank?", "No. The model runs on the same host behind a loopback-only gateway; Restricted documents never reach it. Hosted in Mumbai."],
       ["Does it decide to invest?", "Never. The recommendation is human-only, and the conclusion is blocked when unsure."],
-      ["Does it work on other IPOs?", `Slide 9: ${W} wrong in ${N} fields on unseen RHPs; an SME clean-up stage is planned.`],
+      ["Does it work on other IPOs?", V4 ? `Slide 9. First runs: ${W} wrong in ${N} fields. Fresh set v4: mainboard precision ${pct(V4.mb.P, 1)}; SME ${pct(V4.sme.P, 1)}, below target: the SME clean-up stage comes next.` : `Slide 9: ${W} wrong in ${N} fields on unseen RHPs; an SME clean-up stage is planned.`],
       ["Why should we trust the numbers?", "One command, make eval, rebuilds every figure in this deck from the repository."],
       ["Cost at scale?", `${MACHINE_S.toFixed(1)} s machine time on a first run (${tm.rhp_cold_parse_seconds} s parse + ${tm.pipeline_warm_seconds} s pipeline), measured. The deterministic path needs only CPU${MEV && MEV.tuned ? `; the local model adds a median ${MEV.tuned.tasks.seconds_per_call_median} s per call on a laptop GPU` : ""}. Designed for a stateless API and page-batch queue (slide 10).`]];
     s.addTable(QA.map(([q, a]) => [{ text: q, options: { bold: true, fontSize: 13, color: HEX.dk2, valign: "middle", fill: { color: "F2F4F9" } } },
