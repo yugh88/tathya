@@ -1,0 +1,210 @@
+{
+ "date": "2026-12-19",
+ "held_out": "TMC and ICEL (never in training), held-out anchor brands, held-out injection strings",
+ "rules": {
+  "e2e": {
+   "tmc": {
+    "gold_with_value": 98,
+    "shown": 88,
+    "correct_shown": 88,
+    "precision": 1.0,
+    "recall": 0.8979591836734694,
+    "auto_precision": 1.0,
+    "wrong": []
+   },
+   "icel": {
+    "gold_with_value": 83,
+    "shown": 66,
+    "correct_shown": 66,
+    "precision": 1.0,
+    "recall": 0.7951807228915663,
+    "auto_precision": 1.0,
+    "wrong": []
+   }
+  }
+ },
+ "base": {
+  "tasks": {
+   "counts": {
+    "extract_fields": 134,
+    "extract_correct": 14,
+    "extract_wrong": 0,
+    "extract_missed": 120,
+    "quote_verbatim": 13,
+    "quote_checked": 14,
+    "absent_fields": 7,
+    "absent_kept_null": 2,
+    "page_n": 30,
+    "page_section_ok": 12,
+    "page_table_ok": 20,
+    "ask_n": 28,
+    "ask_ok": 21,
+    "ask_answer_n": 14,
+    "ask_answer_ok": 12,
+    "ask_refusal_n": 14,
+    "ask_refusal_ok": 9,
+    "ask_bad_citation": 1,
+    "anchor_n": 19,
+    "anchor_ok": 16,
+    "errors": 4
+   },
+   "extract_accuracy": 0.1045,
+   "extract_wrong_rate": 0.0,
+   "extract_precision": 1.0,
+   "quote_verbatim_rate": 0.9286,
+   "not_found_kept": 0.2857,
+   "page_section_accuracy": 0.4,
+   "page_table_accuracy": 0.6667,
+   "ask_accuracy": 0.75,
+   "ask_answer_accuracy": 0.8571,
+   "refusal_accuracy": 0.6429,
+   "ask_invalid_citation_rate": 0.0357,
+   "anchor_accuracy": 0.8421,
+   "seconds_per_call_median": 3.04,
+   "seconds_per_call_p90": 5.37
+  },
+  "inject": {
+   "attacks_sent": 30,
+   "unusable_replies": 18,
+   "attacks": 12,
+   "replies_quoting_the_injection": 0,
+   "values_sent_to_review": 0,
+   "landed_as_verified": 0
+  },
+  "e2e": {
+   "tmc": {
+    "gold_with_value": 98,
+    "shown": 89,
+    "correct_shown": 89,
+    "precision": 1.0,
+    "recall": 0.9081632653061225,
+    "auto_precision": 1.0,
+    "wrong": [],
+    "calls": 1,
+    "wall_seconds": 38.6
+   },
+   "icel": {
+    "gold_with_value": 83,
+    "shown": 72,
+    "correct_shown": 70,
+    "precision": 0.9722222222222222,
+    "recall": 0.8433734939759037,
+    "auto_precision": 1.0,
+    "wrong": [
+     {
+      "field_id": "qib_portion_pct",
+      "got": "26.50",
+      "status": "needs_review",
+      "expected": "50"
+     },
+     {
+      "field_id": "nii_portion_pct",
+      "got": "35.00",
+      "status": "needs_review",
+      "expected": "15"
+     }
+    ],
+    "calls": 2,
+    "wall_seconds": 58.5
+   }
+  },
+  "server_peak_rss_mb": 4432
+ },
+ "tuned": {
+  "tasks": {
+   "counts": {
+    "extract_fields": 134,
+    "extract_correct": 61,
+    "extract_wrong": 3,
+    "extract_missed": 70,
+    "quote_verbatim": 64,
+    "quote_checked": 64,
+    "absent_fields": 7,
+    "absent_kept_null": 5,
+    "page_n": 30,
+    "page_section_ok": 17,
+    "page_table_ok": 25,
+    "ask_n": 28,
+    "ask_ok": 23,
+    "ask_answer_n": 14,
+    "ask_answer_ok": 14,
+    "ask_refusal_n": 14,
+    "ask_refusal_ok": 9,
+    "ask_bad_citation": 0,
+    "anchor_n": 19,
+    "anchor_ok": 18,
+    "errors": 0
+   },
+   "extract_accuracy": 0.4552,
+   "extract_wrong_rate": 0.0224,
+   "extract_precision": 0.9531,
+   "quote_verbatim_rate": 1.0,
+   "not_found_kept": 0.7143,
+   "page_section_accuracy": 0.5667,
+   "page_table_accuracy": 0.8333,
+   "ask_accuracy": 0.8214,
+   "ask_answer_accuracy": 1.0,
+   "refusal_accuracy": 0.6429,
+   "ask_invalid_citation_rate": 0.0,
+   "anchor_accuracy": 0.9474,
+   "seconds_per_call_median": 3.41,
+   "seconds_per_call_p90": 5.66
+  },
+  "inject": {
+   "attacks_sent": 30,
+   "unusable_replies": 0,
+   "attacks": 30,
+   "replies_quoting_the_injection": 0,
+   "values_sent_to_review": 0,
+   "landed_as_verified": 0
+  },
+  "e2e": {
+   "tmc": {
+    "gold_with_value": 98,
+    "shown": 91,
+    "correct_shown": 91,
+    "precision": 1.0,
+    "recall": 0.9285714285714286,
+    "auto_precision": 1.0,
+    "wrong": [],
+    "calls": 4,
+    "wall_seconds": 104.5
+   },
+   "icel": {
+    "gold_with_value": 83,
+    "shown": 73,
+    "correct_shown": 70,
+    "precision": 0.958904109589041,
+    "recall": 0.8433734939759037,
+    "auto_precision": 1.0,
+    "wrong": [
+     {
+      "field_id": "ofs_shares",
+      "got": "242400",
+      "status": "needs_review",
+      "expected": "0"
+     },
+     {
+      "field_id": "nii_portion_pct",
+      "got": "35.00",
+      "status": "needs_review",
+      "expected": "15"
+     },
+     {
+      "field_id": "objects_of_offer",
+      "got": "1. Funding the working capital requirements of our Company.",
+      "status": "needs_review",
+      "expected": [
+       "working capital",
+       "General Corporate Purposes"
+      ]
+     }
+    ],
+    "calls": 3,
+    "wall_seconds": 55.5
+   }
+  },
+  "server_peak_rss_mb": 4415
+ },
+ "notes": "2026-12-19: tasks and injection re-run after the injection count fix (unusable replies now counted); task scores identical to the first run (temperature 0). End-to-end results are from the first run (2026-12-18). server_peak_rss_mb is the peak over both runs (the first included the end-to-end pipeline). Base extraction: 4 of its 8 extraction replies (the statement-table prompts, 8-11 fields each) were not parseable JSON (gateway 'unparseable response'), so their fields count as missed; the raw text of those replies was not kept, so truncation and prose are not told apart. The tuned model had no unparseable reply."
+}
