@@ -1,478 +1,506 @@
 {
- "created_on": "2026-12-12",
- "procedure": "Held-out mainboard = TMC (never tuned since its first run on 9 Dec) + 3 drawn from the 12 new SEBI RHPs with random.Random(20261212).sample(..., 3). Held-out SME = ICEL (only a generic crash fix since its first run) + Shyam Dhani (new). Everything else is dev. Fixed before any tuning on the new corpus; do not edit.",
- "sectors": {
-  "veritas": "BFSI",
-  "svatantra": "BFSI",
-  "socialworth": "tech",
-  "travelstack": "tech",
-  "atomberg": "consumer",
-  "foodlink": "consumer",
-  "swara": "consumer",
-  "gvf": "manufacturing",
-  "monomark": "manufacturing",
-  "sillverton": "manufacturing",
-  "matangi": "manufacturing",
-  "mahanadi": "mining (PSU)",
-  "tonbo": "defence tech",
-  "crystal": "agrochemicals",
-  "encube": "pharma",
-  "tmc": "electrical equipment",
-  "icel": "electrical (SME)",
-  "shyamdhani": "FMCG spices (SME)",
-  "travelstack_scan": "tech (SYNTHETIC SCAN of travelstack)",
-  "icel_scan": "electrical (SME) (SYNTHETIC SCAN of icel)",
-  "milestone_gears": "auto components (gears)",
-  "paptech_sme": "paper distribution and processing (SME)",
-  "dasra_healthcare_sme": "hospitals (SME)",
-  "paptech_sme_scan": "paper distribution and processing (SME) (SYNTHETIC SCAN of paptech_sme)"
- },
- "board": {
-  "veritas": "mainboard",
-  "svatantra": "mainboard",
-  "socialworth": "mainboard",
-  "travelstack": "mainboard",
-  "atomberg": "mainboard",
-  "foodlink": "mainboard",
-  "gvf": "mainboard",
-  "monomark": "mainboard",
-  "mahanadi": "mainboard",
-  "sillverton": "mainboard",
-  "swara": "mainboard",
-  "matangi": "mainboard",
-  "tonbo": "mainboard",
-  "crystal": "mainboard",
-  "encube": "mainboard",
-  "tmc": "mainboard",
-  "icel": "sme",
-  "shyamdhani": "sme",
-  "travelstack_scan": "mainboard",
-  "icel_scan": "sme",
-  "aj_packaging_sme": "sme",
-  "shreyas_fabtech_sme": "sme",
-  "milestone_gears": "mainboard",
-  "paptech_sme": "sme",
-  "dasra_healthcare_sme": "sme",
-  "paptech_sme_scan": "sme",
-  "mehta_hitech": "mainboard",
-  "govindah_nutrition_sme": "sme",
-  "anjali_labtech": "mainboard",
-  "appl_containers": "mainboard",
-  "carlsberg_india": "mainboard",
-  "hotel_polo_towers": "mainboard",
-  "integris_medtech": "mainboard",
-  "oravel_stays": "mainboard",
-  "ujin_pharma": "mainboard",
-  "cloud_interiors_sme": "sme"
- },
- "heldout": [],
- "dev": [
-  "crystal",
-  "encube",
-  "foodlink",
-  "gvf",
-  "mahanadi",
-  "monomark",
-  "sillverton",
-  "socialworth",
-  "svatantra",
-  "tonbo",
-  "travelstack",
-  "veritas",
-  "travelstack_scan",
-  "atomberg",
-  "icel",
-  "matangi",
-  "shyamdhani",
-  "swara",
-  "tmc",
-  "icel_scan",
-  "aj_packaging_sme",
-  "shreyas_fabtech_sme",
-  "mehta_hitech",
-  "govindah_nutrition_sme"
- ],
- "pending": "3+ more SME RHPs to be added by the user (NSE blocks automated download); they go to dev unless stated.",
- "addenda": [
-  {
-   "date": "2026-12-12",
-   "change": "added two SYNTHETIC scanned copies (scripts/make_scan.py: every page rasterised, text layer removed) to test the OCR path: travelstack_scan follows its source into dev, icel_scan follows its source into held-out. Made before any held-out scoring; page numbers and gold are the source deal's."
+  "created_on": "2026-12-12",
+  "procedure": "Held-out mainboard = TMC (never tuned since its first run on 9 Dec) + 3 drawn from the 12 new SEBI RHPs with random.Random(20261212).sample(..., 3). Held-out SME = ICEL (only a generic crash fix since its first run) + Shyam Dhani (new). Everything else is dev. Fixed before any tuning on the new corpus; do not edit.",
+  "sectors": {
+    "veritas": "BFSI",
+    "svatantra": "BFSI",
+    "socialworth": "tech",
+    "travelstack": "tech",
+    "atomberg": "consumer",
+    "foodlink": "consumer",
+    "swara": "consumer",
+    "gvf": "manufacturing",
+    "monomark": "manufacturing",
+    "sillverton": "manufacturing",
+    "matangi": "manufacturing",
+    "mahanadi": "mining (PSU)",
+    "tonbo": "defence tech",
+    "crystal": "agrochemicals",
+    "encube": "pharma",
+    "tmc": "electrical equipment",
+    "icel": "electrical (SME)",
+    "shyamdhani": "FMCG spices (SME)",
+    "travelstack_scan": "tech (SYNTHETIC SCAN of travelstack)",
+    "icel_scan": "electrical (SME) (SYNTHETIC SCAN of icel)",
+    "milestone_gears": "auto components (gears)",
+    "paptech_sme": "paper distribution and processing (SME)",
+    "dasra_healthcare_sme": "hospitals (SME)",
+    "paptech_sme_scan": "paper distribution and processing (SME) (SYNTHETIC SCAN of paptech_sme)"
   },
-  {
-   "date": "2026-12-12",
-   "change": "Held-out v1 (atomberg, icel, matangi, shyamdhani, swara, tmc, icel_scan) was scored once on 2026-12-12 (eval/heldout_log.json) and has been seen; it moves to dev for the next accuracy round. Its recorded scores stay in the report as 'held-out v1 (seen, now dev)'. A new locked held-out v2 is the user's folder data/corpus/heldout_v2."
+  "board": {
+    "veritas": "mainboard",
+    "svatantra": "mainboard",
+    "socialworth": "mainboard",
+    "travelstack": "mainboard",
+    "atomberg": "mainboard",
+    "foodlink": "mainboard",
+    "gvf": "mainboard",
+    "monomark": "mainboard",
+    "mahanadi": "mainboard",
+    "sillverton": "mainboard",
+    "swara": "mainboard",
+    "matangi": "mainboard",
+    "tonbo": "mainboard",
+    "crystal": "mainboard",
+    "encube": "mainboard",
+    "tmc": "mainboard",
+    "icel": "sme",
+    "shyamdhani": "sme",
+    "travelstack_scan": "mainboard",
+    "icel_scan": "sme",
+    "aj_packaging_sme": "sme",
+    "shreyas_fabtech_sme": "sme",
+    "milestone_gears": "mainboard",
+    "paptech_sme": "sme",
+    "dasra_healthcare_sme": "sme",
+    "paptech_sme_scan": "sme",
+    "mehta_hitech": "mainboard",
+    "govindah_nutrition_sme": "sme",
+    "anjali_labtech": "mainboard",
+    "appl_containers": "mainboard",
+    "carlsberg_india": "mainboard",
+    "hotel_polo_towers": "mainboard",
+    "integris_medtech": "mainboard",
+    "oravel_stays": "mainboard",
+    "ujin_pharma": "mainboard",
+    "cloud_interiors_sme": "sme",
+    "mother_agri_food_sme": "sme",
+    "vishwas_refoils_sme": "sme"
   },
-  {
-   "date": "2026-12-15",
-   "change": "Held-out v3 (mehta_hitech, govindah_nutrition_sme) added and locked before either PDF was opened; v2 stays recorded as scored once on 2026-12-12 and is reported as seen."
+  "heldout": [],
+  "dev": [
+    "crystal",
+    "encube",
+    "foodlink",
+    "gvf",
+    "mahanadi",
+    "monomark",
+    "sillverton",
+    "socialworth",
+    "svatantra",
+    "tonbo",
+    "travelstack",
+    "veritas",
+    "travelstack_scan",
+    "atomberg",
+    "icel",
+    "matangi",
+    "shyamdhani",
+    "swara",
+    "tmc",
+    "icel_scan",
+    "aj_packaging_sme",
+    "shreyas_fabtech_sme",
+    "mehta_hitech",
+    "govindah_nutrition_sme"
+  ],
+  "pending": "3+ more SME RHPs to be added by the user (NSE blocks automated download); they go to dev unless stated.",
+  "addenda": [
+    {
+      "date": "2026-12-12",
+      "change": "added two SYNTHETIC scanned copies (scripts/make_scan.py: every page rasterised, text layer removed) to test the OCR path: travelstack_scan follows its source into dev, icel_scan follows its source into held-out. Made before any held-out scoring; page numbers and gold are the source deal's."
+    },
+    {
+      "date": "2026-12-12",
+      "change": "Held-out v1 (atomberg, icel, matangi, shyamdhani, swara, tmc, icel_scan) was scored once on 2026-12-12 (eval/heldout_log.json) and has been seen; it moves to dev for the next accuracy round. Its recorded scores stay in the report as 'held-out v1 (seen, now dev)'. A new locked held-out v2 is the user's folder data/corpus/heldout_v2."
+    },
+    {
+      "date": "2026-12-15",
+      "change": "Held-out v3 (mehta_hitech, govindah_nutrition_sme) added and locked before either PDF was opened; v2 stays recorded as scored once on 2026-12-12 and is reported as seen."
+    },
+    {
+      "date": "2026-12-15",
+      "change": "Held-out v3 scored once (eval/heldout_v3_log.json, rules only): mehta_hitech P 98.8% / R 85.9%, govindah_nutrition_sme P 76.9% / R 30.3%. Those numbers stand as the unseen result. v3 is now SEEN: its errors are diagnosed for the SME fix, and later rounds report it as 'held-out v3 (seen)'. A fresh unseen set (v4) is required for the fine-tuned model's held-out evaluation (brief 1.2)."
+    },
+    {
+      "date": "2026-12-16",
+      "change": "Held-out v4 (7 mainboard + 1 SME) downloaded and locked by folder, deal id and sha256 before any PDF was opened."
+    },
+    {
+      "date": "2026-12-17",
+      "change": "Held-out v4 gold labelled from the pages and frozen (hashes in heldout_v4.labelled) before any engine or model run."
+    },
+    {
+      "date": "2026-12-17",
+      "change": "Silver training tier added: 39 public RHPs (Aug-Sep 2026) in data/corpus/silver, training only; no overlap with dev or any held-out set by sha256."
+    },
+    {
+      "date": "2026-12-20",
+      "change": "Held-out v5 (mother_agri_food_sme, vishwas_refoils_sme) registered and locked by folder, deal id and sha256 before either PDF was opened; see heldout_v5.procedure."
+    }
+  ],
+  "heldout_v1_seen": [
+    "atomberg",
+    "icel",
+    "matangi",
+    "shyamdhani",
+    "swara",
+    "tmc",
+    "icel_scan"
+  ],
+  "heldout_v2": {
+    "folder": "data/corpus/heldout_v2",
+    "status": "LOCKED. Gold is labelled from the pages only (TATHYA_HELDOUT_V2=label), after this round's code is frozen; the user verifies the labels. No tuning on it and no extractor output looked at until the one final scoring (TATHYA_HELDOUT_V2=final, eval/heldout_v2_log.json).",
+    "deals": {
+      "milestone_gears": {
+        "pdf": "milestone_gears_RHP.pdf",
+        "board": "mainboard",
+        "sha256": "ba640db1dd8af8f2dc368fb75d9963a16fc300aca2109e19df62a75ef4796285"
+      },
+      "paptech_sme": {
+        "pdf": "paptech_sme_RHP.pdf",
+        "board": "SME",
+        "sha256": "2da62c80b885d8abb7f357a23fb9ee682e19f3557f22e1fd9bae302ce8c16abd"
+      },
+      "dasra_healthcare_sme": {
+        "pdf": "dasra_healthcare_sme_RHP.pdf",
+        "board": "SME",
+        "sha256": "a2e736327acd2199c4b60cb6fd9aa04c9706e5a0e2f985bee511e64b40dff757"
+      },
+      "paptech_sme_scan": {
+        "pdf": "paptech_sme_RHP_SYNTHETIC_SCAN.pdf",
+        "board": "SME",
+        "sha256": "a1518cfbf6f2398330f8f27d64956eedd853f6d1d5a38178c4ec811235a4ed0e",
+        "synthetic": true,
+        "source": "paptech_sme",
+        "note": "SYNTHETIC SCAN (scripts/make_scan.py, 200 dpi 1-bit, text layer removed) of paptech_sme; same pages and gold"
+      }
+    },
+    "synthetic_scan": "paptech_sme_scan: SYNTHETIC scanned copy of paptech_sme (scripts/make_scan.py), labelled SYNTHETIC, scored with the same gold",
+    "excluded": {
+      "veritas_finance": {
+        "reason": "byte-identical to dev RHP 'veritas' (sha256 621fb7a1…): already tuned on, so not unseen",
+        "sha256": "621fb7a183d60673649ae79480f5d5c11232b4156366eeace015290a138525ac"
+      },
+      "social_worth": {
+        "reason": "byte-identical to dev RHP 'socialworth' (sha256 5948bb3a…): already tuned on, so not unseen",
+        "sha256": "5948bb3a8bcc99a980f40fb7165b1d4cedc40886659e5e31c76679a49b5046fb"
+      }
+    },
+    "checked_on": "2026-12-12, by sha256 only (content not opened)",
+    "labelled": {
+      "on": "2026-12-12/13",
+      "by": "Claude Code from the pages only, after the code freeze at commit fb4b355; human verification pending",
+      "note": "dasra_healthcare_sme's restated statements are scanned pages in the original filing: those values were read from rendered page images (marked quote_source in its gold.json)"
+    }
   },
-  {
-   "date": "2026-12-15",
-   "change": "Held-out v3 scored once (eval/heldout_v3_log.json, rules only): mehta_hitech P 98.8% / R 85.9%, govindah_nutrition_sme P 76.9% / R 30.3%. Those numbers stand as the unseen result. v3 is now SEEN: its errors are diagnosed for the SME fix, and later rounds report it as 'held-out v3 (seen)'. A fresh unseen set (v4) is required for the fine-tuned model's held-out evaluation (brief 1.2)."
+  "dev_incoming": {
+    "note": "SME RHPs added by the user for dev (2026-12-12); deals and gold to be created",
+    "aj_packaging_sme": {
+      "pdf": "data/corpus/dev/aj_packaging_sme_RHP.pdf",
+      "sha256": "a456066c598eec89259f1c5e8123da9205fa37a9e327c30cdce28e9c9052c232",
+      "status": "deal created (deals/aj_packaging_sme)"
+    },
+    "shreyas_fabtech_sme": {
+      "pdf": "data/corpus/dev/shreyas_fabtech_sme_RHP.pdf",
+      "sha256": "141d334747adaf63b92d3c4386f2502a2b566ba52486a579db4904cbd68a2c05",
+      "status": "deal created (deals/shreyas_fabtech_sme)"
+    },
+    "cloud_interiors_sme": {
+      "pdf": null,
+      "status": "not in the files received"
+    }
   },
-  {
-   "date": "2026-12-16",
-   "change": "Held-out v4 (7 mainboard + 1 SME) downloaded and locked by folder, deal id and sha256 before any PDF was opened."
+  "heldout_v3": {
+    "folder": "data/corpus/heldout_v3",
+    "created_on": "2026-12-15",
+    "procedure": "Brief 2.3: two RHPs never seen by the project (sha256 checked against every deal and corpus file), at least one SME, gold-labelled from the pages before any engine run. Mainboard: random.Random(20261215).choice over the 8 SEBI 'RHP' filings of 28 Nov-15 Dec 2026 not already in the corpus, sorted case-insensitively (Anjali LabTech, APPL Containers, Carlsberg India, Hotel Polo Towers, Integris Medtech, Mehta Hitech Industries, Oravel Stays, UJIN Pharma) -> Mehta Hitech Industries. SME: the only book-built SME RHP on the BSE SME RHP page on 15 Dec 2026 not already used (Paptech is held-out v2; Meta Tech Ventures is a fixed-price prospectus) -> Govindah Nutrition. Fixed before either PDF was opened; do not edit.",
+    "status": "SCORED ONCE on 2026-12-15 (eval/heldout_v3_log.json) and now SEEN: moved to dev for the SME fix (as v1 was). Its unseen result stays in the report as 'held-out v3 (scored once, now dev)'.",
+    "checked_on": "2026-12-15, by sha256 only (content not opened) against every deal and corpus PDF",
+    "labelled": {
+      "on": "2026-12-15",
+      "by": "Claude Code from the page text only (pymupdf text, no extractor run); every quote checked by code to occur verbatim on its page; human verification pending",
+      "frozen_gold_sha256": {
+        "mehta_hitech": "a34d64296dc4d96ccc265d013d9d9c6b238bd2a90841eb0b50f7257b1d2a785d",
+        "govindah_nutrition_sme": "11e7f81fc154cf67701b8c26e69d49494e3420ad12157adb8f0d123d5df4759e"
+      },
+      "note": "107 fields each, same schema as v2. Govindah: EPS FY2025/FY2024 labelled bonus-adjusted (Basis for Issue Price) where the summary P&L prints unadjusted values; QIB/NII/Individual split labelled as printed in the Issue Structure, which conflicts with the Capital Structure page (noted in gold.json)."
+    },
+    "deals_scored": {
+      "mehta_hitech": {
+        "pdf": "mehta_hitech_RHP.pdf",
+        "board": "mainboard",
+        "sha256": "e2c2a0d4577732395fdf5dce550626aeccc4b3488b9e725c293a087a91b081b1",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796211671274.pdf"
+      },
+      "govindah_nutrition_sme": {
+        "pdf": "govindah_nutrition_sme_RHP.pdf",
+        "board": "SME",
+        "sha256": "bb3ba8ffb64fd0e9232b48a6cca76267510e496482cf07714f8ba675e3f2caa5",
+        "source": "https://www.bseindia.com/downloads/ipo/RHP&GID_101220262131.zip (RHP&GID/RHP.pdf)"
+      }
+    },
+    "deals": {}
   },
-  {
-   "date": "2026-12-17",
-   "change": "Held-out v4 gold labelled from the pages and frozen (hashes in heldout_v4.labelled) before any engine or model run."
+  "heldout_v3_seen": [
+    "mehta_hitech",
+    "govindah_nutrition_sme"
+  ],
+  "heldout_v4": {
+    "folder": "data/corpus/heldout_v4",
+    "created_on": "2026-12-16",
+    "deals": {
+      "anjali_labtech": {
+        "pdf": "anjali_labtech_RHP.pdf",
+        "board": "mainboard",
+        "sha256": "ee68244d3cdd5cfe108c904c1ad2211e312da9c1148de00a4ff35f28697a58ac",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797332001156.PDF"
+      },
+      "appl_containers": {
+        "pdf": "appl_containers_RHP.pdf",
+        "board": "mainboard",
+        "sha256": "7846b01501029d41cd566520694556c4e39842700612526358b5a90f355d139a",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796980920845.pdf"
+      },
+      "carlsberg_india": {
+        "pdf": "carlsberg_india_RHP.pdf",
+        "board": "mainboard",
+        "sha256": "04de22df59b8721b11bbab4bd00ebc4355d9b33fc6668dcd7b49c31d48f0ece3",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797245667057.pdf"
+      },
+      "hotel_polo_towers": {
+        "pdf": "hotel_polo_towers_RHP.pdf",
+        "board": "mainboard",
+        "sha256": "65dda3f553d7884de5c0674d7616a2f9ba1642aa99b4c7cec37531fdf8571ef9",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797232909370.pdf"
+      },
+      "integris_medtech": {
+        "pdf": "integris_medtech_RHP.pdf",
+        "board": "mainboard",
+        "sha256": "ced6a44acfbfe465eca3158b91635b6a6b695da2b0cde1e49d9f8473ccecd379",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796106339237.PDF"
+      },
+      "oravel_stays": {
+        "pdf": "oravel_stays_RHP.pdf",
+        "board": "mainboard",
+        "sha256": "1fd93de600c97b3e1431175939cd7f3e43b66bd7d87fc69c43002a640bda0131",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796628228140.PDF"
+      },
+      "ujin_pharma": {
+        "pdf": "ujin_pharma_RHP.pdf",
+        "board": "mainboard",
+        "sha256": "1f2483de42c04b7ad30569ba995e2e981a89b7d9db0fbf1c98c62a6032e43358",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797245465831.pdf"
+      },
+      "cloud_interiors_sme": {
+        "pdf": "cloud_interiors_sme_RHP.pdf",
+        "board": "SME",
+        "sha256": "8275a33e76f5f35583b5de2d1231207ab0375a04acdcb709cf650a72e199da44",
+        "source": "https://cloudinteriors.in/Offer%20Documents/RHP_Cloud_01.12.2026.pdf"
+      }
+    },
+    "procedure": "Fresh unseen set for (a) the rules-engine re-test after the v3 fixes and (b) the fine-tuned model test (brief 1.2). Mainboard: all 7 SEBI 'RHP' filings of 28 Nov-15 Dec 2026 not yet in the corpus (the 8 of the v3 draw minus Mehta Hitech): Anjali LabTech, APPL Containers, Carlsberg India, Hotel Polo Towers, Integris Medtech, Oravel Stays, UJIN Pharma. SME: book-built BSE SME issues closing in December 2026 not in the corpus (Cloud Interiors, Mother Agri Food, Vishwas Refoils & Consumer), in the order random.Random(20261216).sample(sorted, 3) = Cloud Interiors, Mother Agri Food, Vishwas Refoils; the first whose RHP is obtainable from a public source without bypassing any access control is used (BSE's issue pages refuse automated clients). Each file is sha256-checked against the whole corpus. Fixed before any PDF was downloaded; do not edit.",
+    "status": "LOCKED. Gold labelled from the pages only (TATHYA_HELDOUT_V4=label), frozen with hashes before any engine or model run; then one recorded rules scoring and one recorded fine-tuned model scoring (eval/heldout_v4_log.json). No tuning, training or debugging on it.",
+    "checked_on": "2026-12-16, by sha256 only (content not opened) against every deal and corpus PDF",
+    "labelled": {
+      "on": "2026-12-16/17",
+      "by": "Claude Code from the page text only (pymupdf text, no extractor or model run); every quote checked by code to occur verbatim on its page; human verification pending",
+      "fields": {
+        "anjali_labtech": 107,
+        "appl_containers": 107,
+        "carlsberg_india": 120,
+        "cloud_interiors_sme": 107,
+        "hotel_polo_towers": 107,
+        "integris_medtech": 124,
+        "oravel_stays": 120,
+        "ujin_pharma": 107
+      },
+      "frozen_gold_sha256": {
+        "anjali_labtech": "9cdb922d568214d48daf29638dc4e12e609836126f247aff04c55fbd4ddb5f28",
+        "appl_containers": "14b4cc90e1e7c4ea90f814532ab81871923f9b84217e685705382880e0507ce7",
+        "carlsberg_india": "206a3fa21174b1aceb5b7c06ea0e2c2de4b327c6a18137fb8b9acb0b0846d49e",
+        "cloud_interiors_sme": "4d7793241420498fe4d1d6c17c52652f1e52b6875a341bd9de9dfda329b60cd2",
+        "hotel_polo_towers": "5394fd28c5c06444b0311f6528f0cb8bc125a7b4af87285614f7c08200a0552e",
+        "integris_medtech": "ca72b26a203fe18dc6bca14550f143accc7c5acee491a325d9afbefadacffdc0",
+        "oravel_stays": "966eab6793bf0f67a8b3bc9a2424acb8edf193e0c7b01f875154120e94554e7b",
+        "ujin_pharma": "18ba9babf330f49ba2a6cd36c20177a97c1ab577743111bc4da1f5241a037aff"
+      }
+    }
   },
-  {
-   "date": "2026-12-17",
-   "change": "Silver training tier added: 39 public RHPs (Aug-Sep 2026) in data/corpus/silver, training only; no overlap with dev or any held-out set by sha256."
+  "silver": {
+    "purpose": "training-only tier for the fine-tuned local model (brief 1.2c). Never used for any evaluation.",
+    "folder": "data/corpus/silver",
+    "created_on": "2026-12-17",
+    "procedure": "SEBI 'Red Herring Documents filed with RoC' listing (sebi.gov.in, sid=3 ssid=15 smid=11) read in a browser on 17-Dec-2026; every RHP filed in Aug-Sep 2026 not already in the corpus (older than all dev and held-out filings), fetched one request per 4 s; any PDF whose sha256 matches a corpus or deal PDF is discarded (none did). The NSE and Asset Reconstruction Company RHPs were left out (not operating-company IPOs).",
+    "documents": {
+      "acevector": {
+        "sha256": "b6465e70c3d404c2d072f1003bf5ecf39ef32cab2a37416783a7098c4e227b42",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790052915761.pdf"
+      },
+      "adroit_industries": {
+        "sha256": "72a14fe726dfd7f9a65bda61dbd7d84aa4804980e72f0806f216d86e4fc0d288",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789986760331.pdf"
+      },
+      "annu_projects": {
+        "sha256": "8e3fac736de6ee35fcb56f83f810d972e57001469aeba86e54425eedec4cb064",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787131647537.pdf"
+      },
+      "armee_infotech": {
+        "sha256": "3aca98932095f5b48187550c91efcf9877ca11f74ef540ad1d6af7e60ac06a9a",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790144363465.pdf"
+      },
+      "behari_lal_engineering": {
+        "sha256": "487edfdf12c800fb06af5b3a623c9ebb8ae123cbae7b69ca96f7eb3dcd614483",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786516263108.pdf"
+      },
+      "deepa_jewellers": {
+        "sha256": "30ca823f18bddee26c01a28c84f4dee838d28a02884709c1dd98a1b6a16a8462",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787803350891.pdf"
+      },
+      "dhoot_transmission": {
+        "sha256": "0acc2adc6c6c8db5bcf55493b2d4534a2ff80a215dac3cfcdd51054a4260442f",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1785825527649.pdf"
+      },
+      "esds_software_solution": {
+        "sha256": "f48dba978f4463d3baf8b281a904e85761f552c9914f508a6902e94160b33b7f",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787651434841.pdf"
+      },
+      "german_green_steel_and_power": {
+        "sha256": "2edac6b25883bc924a62879e3a00a83859ab74c33038741a97cb509f6303ad0e",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790052525734.pdf"
+      },
+      "glass_wall_systems_india": {
+        "sha256": "9ae72ce96795ac7cf3d75635bef209951faa665839816638ae81f7eafd573e29",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788414816085.pdf"
+      },
+      "hero_motors": {
+        "sha256": "67f35aad77b55cc720b2788c974956d22824422f613f78eacf445c42d41ee594",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789013295445.pdf"
+      },
+      "hy_tech_engineers": {
+        "sha256": "f8fbd7b398691240382f9065748c44ab2efeea4ffa646d7d4444ae2a199f81af",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787293220556.pdf"
+      },
+      "jindal_supreme_india": {
+        "sha256": "360eded96fcff4cb1a87599d135235d3c19fdb6e4e634cce248f206e26c9f875",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788843844738.PDF"
+      },
+      "kanohar_electricals": {
+        "sha256": "959b7196dd25ba637874850a407700e983980af5a4ed8d535759e951b435ec2e",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788412147324.pdf"
+      },
+      "karamtara_engineering": {
+        "sha256": "383e037890536599866aad760d14412ee13748e3fb8c28e62a83f5ab38cf000e",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788514905936.pdf"
+      },
+      "lalithaa_jewellery_mart": {
+        "sha256": "74d5f0872d7297ca147b72f0ad64b45791dc6f7df85cf629c2137dbecbd62ef8",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786535451885.pdf"
+      },
+      "lcc_projects": {
+        "sha256": "92c29b846dab2b81d8c71933b79e856e6701007c467b8bee9fac2b0acb1c866a",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788524729720.pdf"
+      },
+      "leap_india": {
+        "sha256": "25543f664eebb171de8c639d8876c9bac6d40223c19ca629f2d804ef2d32f0b5",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1785734131378.pdf"
+      },
+      "lumino_industries": {
+        "sha256": "50fd864e59f42a9da6ccecfec3fa75f81969b560b2b88c3a500a501837e792de",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787294981416.pdf"
+      },
+      "manika_plastech": {
+        "sha256": "a833c7ea39c9d1b97b0b11b2d918495dfb0410b8dc56a7ccd258cff4c40c269c",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788774340354.pdf"
+      },
+      "manipal_payment_and_identity_solutions": {
+        "sha256": "4d5b4b0fedaf50f272f7835146b6435f0cec28ff9c1c2fc4a114f7af3447db1b",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788501782616.pdf"
+      },
+      "milky_mist_dairy_food": {
+        "sha256": "89e89666f0f84fadf6995c0608c68ea28c818e459b90b395de8644f740ee933d",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788945549118.PDF"
+      },
+      "moneyview": {
+        "sha256": "05e3337c5e5079c9fb9626e5dfa56d2f0c6b0d730fc15e5c6842839d10848103",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789975400167.pdf"
+      },
+      "pranav_constructions": {
+        "sha256": "f452acc1704816be848d36c3288a6290f443a1430af4864befc6004e283994b9",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788254751266.pdf"
+      },
+      "prasol_chemicals": {
+        "sha256": "49fd68b473b8c85ab8b31f4b2f6dd759dc6e8336ad21c3446414e730348fca60",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788411848709.pdf"
+      },
+      "priority_jewels": {
+        "sha256": "b50d063dac2efb2e59df44550400828f939946a16e91ffad83ede83f62d9af61",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787550737887.pdf"
+      },
+      "purple_style_labs": {
+        "sha256": "700fce509849fa36e45136e32f6d333c533cd4cc55950ff6a6c45c15ed6bb0fa",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790144772853.pdf"
+      },
+      "rays_of_belief": {
+        "sha256": "6f9a10442c3bdf6d489802d0c17f94dfdcd3945969f1a7b3cf3404a26c155de2",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787198534534.pdf"
+      },
+      "rentomojo": {
+        "sha256": "66603ad4593f626f5b88947fc67ce4b9c9fb8153078005aab0b591259bc85416",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788501645342.pdf"
+      },
+      "shiprocket": {
+        "sha256": "4cf98d752f77b9b34b055435a73413bb7f9830e638579a48087da3bb1bbb3eb4",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786086781022.pdf"
+      },
+      "skyways_air_services": {
+        "sha256": "8a700753f96b9e5b932da8c87ea71c45c5d5f928b18064cde0b59f0a3a1853de",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786540061105.pdf"
+      },
+      "sonaselection_india": {
+        "sha256": "8753653ae4b54d86f49ee5b231415334b98b8faf59e040e1c86d9fb350f59d5d",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789012955772.pdf"
+      },
+      "ss_retail": {
+        "sha256": "695637dcfdc34c556075ec33ee7573342474f33d8587a95cf6eef442c62299fd",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788946092145.pdf"
+      },
+      "steamhouse_india": {
+        "sha256": "d346208f2d31592d42b72aa01bd39f854815436d13641dfe5a8308dc2dc00e20",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788494159227.pdf"
+      },
+      "sunshine_pictures": {
+        "sha256": "e1abe09b67cf25509e9b888958fded9786c7a2f8be7ac6b2a36a9b35dec85bc9",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786509141250.pdf"
+      },
+      "swastika_infra": {
+        "sha256": "92a0cc3e9824d84c18a15f0b808089ed8e6d71718fd59d13f9090c51f119cd99",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789707439481.pdf"
+      },
+      "tempsens_instruments_india": {
+        "sha256": "31404546c01ebed5247e2b983b3306ff15a6e5ba358f3186d75d3944d04a46df",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788841692972.pdf"
+      },
+      "varmora_granito": {
+        "sha256": "116ed0c761e9e61b09f84c76edd1fac472de6486884988b948f0722f422d05c2",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790230475459.pdf"
+      },
+      "veegaland_developers": {
+        "sha256": "32f150744805c5a7fd08045139aa3b42e9533de72028879362aec764c6bdabf6",
+        "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788239986820.pdf"
+      }
+    }
+  },
+  "heldout_v5": {
+    "folder": "data/corpus/heldout_v5",
+    "created_on": "2026-12-20",
+    "deals": {
+      "mother_agri_food_sme": {
+        "pdf": "mother_agri_food_sme_RHP.pdf",
+        "board": "SME",
+        "sha256": "767244a25118f1f4a16ddceb6cb64ae82dba89c10eeeaf1f887d91783b116385",
+        "source": "https://motheragrifood.com/wp-content/uploads/2026/09/RHP.pdf",
+        "pages": 360
+      },
+      "vishwas_refoils_sme": {
+        "pdf": "vishwas_refoils_sme_RHP.pdf",
+        "board": "SME",
+        "sha256": "4d7735a62f71829f2749b6d3b60e3fa4d39f0bd772659e97e04d7a425762ec21",
+        "source": "https://vishwasrefoils.com/static/media/RHP.20261125.pdf",
+        "pages": 370
+      }
+    },
+    "procedure": "Fresh unseen SME set for the SME fix (after held-out v4 showed SME precision 72.6%). The deals are the next two of the SME draw pre-registered for v4 on 2026-12-16 (random.Random(20261216).sample = Cloud Interiors, Mother Agri Food, Vishwas Refoils; Cloud Interiors was used in v4), each RHP downloaded from the issuer's own website, sha256-checked against every corpus and deal PDF (no duplicate). Registered here before either PDF was opened. Protocol: (1) gold labelled from the page text only, frozen with hashes, before any engine run; (2) the SME fixes are made on DEV deals only, never on these; (3) one recorded scoring of the engine before the fixes and one of the engine after them (eval/heldout_v5_log.json). No tuning, training or debugging on v5.",
+    "status": "LOCKED"
   }
- ],
- "heldout_v1_seen": [
-  "atomberg",
-  "icel",
-  "matangi",
-  "shyamdhani",
-  "swara",
-  "tmc",
-  "icel_scan"
- ],
- "heldout_v2": {
-  "folder": "data/corpus/heldout_v2",
-  "status": "LOCKED. Gold is labelled from the pages only (TATHYA_HELDOUT_V2=label), after this round's code is frozen; the user verifies the labels. No tuning on it and no extractor output looked at until the one final scoring (TATHYA_HELDOUT_V2=final, eval/heldout_v2_log.json).",
-  "deals": {
-   "milestone_gears": {
-    "pdf": "milestone_gears_RHP.pdf",
-    "board": "mainboard",
-    "sha256": "ba640db1dd8af8f2dc368fb75d9963a16fc300aca2109e19df62a75ef4796285"
-   },
-   "paptech_sme": {
-    "pdf": "paptech_sme_RHP.pdf",
-    "board": "SME",
-    "sha256": "2da62c80b885d8abb7f357a23fb9ee682e19f3557f22e1fd9bae302ce8c16abd"
-   },
-   "dasra_healthcare_sme": {
-    "pdf": "dasra_healthcare_sme_RHP.pdf",
-    "board": "SME",
-    "sha256": "a2e736327acd2199c4b60cb6fd9aa04c9706e5a0e2f985bee511e64b40dff757"
-   },
-   "paptech_sme_scan": {
-    "pdf": "paptech_sme_RHP_SYNTHETIC_SCAN.pdf",
-    "board": "SME",
-    "sha256": "a1518cfbf6f2398330f8f27d64956eedd853f6d1d5a38178c4ec811235a4ed0e",
-    "synthetic": true,
-    "source": "paptech_sme",
-    "note": "SYNTHETIC SCAN (scripts/make_scan.py, 200 dpi 1-bit, text layer removed) of paptech_sme; same pages and gold"
-   }
-  },
-  "synthetic_scan": "paptech_sme_scan: SYNTHETIC scanned copy of paptech_sme (scripts/make_scan.py), labelled SYNTHETIC, scored with the same gold",
-  "excluded": {
-   "veritas_finance": {
-    "reason": "byte-identical to dev RHP 'veritas' (sha256 621fb7a1…): already tuned on, so not unseen",
-    "sha256": "621fb7a183d60673649ae79480f5d5c11232b4156366eeace015290a138525ac"
-   },
-   "social_worth": {
-    "reason": "byte-identical to dev RHP 'socialworth' (sha256 5948bb3a…): already tuned on, so not unseen",
-    "sha256": "5948bb3a8bcc99a980f40fb7165b1d4cedc40886659e5e31c76679a49b5046fb"
-   }
-  },
-  "checked_on": "2026-12-12, by sha256 only (content not opened)",
-  "labelled": {
-   "on": "2026-12-12/13",
-   "by": "Claude Code from the pages only, after the code freeze at commit fb4b355; human verification pending",
-   "note": "dasra_healthcare_sme's restated statements are scanned pages in the original filing: those values were read from rendered page images (marked quote_source in its gold.json)"
-  }
- },
- "dev_incoming": {
-  "note": "SME RHPs added by the user for dev (2026-12-12); deals and gold to be created",
-  "aj_packaging_sme": {
-   "pdf": "data/corpus/dev/aj_packaging_sme_RHP.pdf",
-   "sha256": "a456066c598eec89259f1c5e8123da9205fa37a9e327c30cdce28e9c9052c232",
-   "status": "deal created (deals/aj_packaging_sme)"
-  },
-  "shreyas_fabtech_sme": {
-   "pdf": "data/corpus/dev/shreyas_fabtech_sme_RHP.pdf",
-   "sha256": "141d334747adaf63b92d3c4386f2502a2b566ba52486a579db4904cbd68a2c05",
-   "status": "deal created (deals/shreyas_fabtech_sme)"
-  },
-  "cloud_interiors_sme": {
-   "pdf": null,
-   "status": "not in the files received"
-  }
- },
- "heldout_v3": {
-  "folder": "data/corpus/heldout_v3",
-  "created_on": "2026-12-15",
-  "procedure": "Brief 2.3: two RHPs never seen by the project (sha256 checked against every deal and corpus file), at least one SME, gold-labelled from the pages before any engine run. Mainboard: random.Random(20261215).choice over the 8 SEBI 'RHP' filings of 28 Nov-15 Dec 2026 not already in the corpus, sorted case-insensitively (Anjali LabTech, APPL Containers, Carlsberg India, Hotel Polo Towers, Integris Medtech, Mehta Hitech Industries, Oravel Stays, UJIN Pharma) -> Mehta Hitech Industries. SME: the only book-built SME RHP on the BSE SME RHP page on 15 Dec 2026 not already used (Paptech is held-out v2; Meta Tech Ventures is a fixed-price prospectus) -> Govindah Nutrition. Fixed before either PDF was opened; do not edit.",
-  "status": "SCORED ONCE on 2026-12-15 (eval/heldout_v3_log.json) and now SEEN: moved to dev for the SME fix (as v1 was). Its unseen result stays in the report as 'held-out v3 (scored once, now dev)'.",
-  "checked_on": "2026-12-15, by sha256 only (content not opened) against every deal and corpus PDF",
-  "labelled": {
-   "on": "2026-12-15",
-   "by": "Claude Code from the page text only (pymupdf text, no extractor run); every quote checked by code to occur verbatim on its page; human verification pending",
-   "frozen_gold_sha256": {
-    "mehta_hitech": "a34d64296dc4d96ccc265d013d9d9c6b238bd2a90841eb0b50f7257b1d2a785d",
-    "govindah_nutrition_sme": "11e7f81fc154cf67701b8c26e69d49494e3420ad12157adb8f0d123d5df4759e"
-   },
-   "note": "107 fields each, same schema as v2. Govindah: EPS FY2025/FY2024 labelled bonus-adjusted (Basis for Issue Price) where the summary P&L prints unadjusted values; QIB/NII/Individual split labelled as printed in the Issue Structure, which conflicts with the Capital Structure page (noted in gold.json)."
-  },
-  "deals_scored": {
-   "mehta_hitech": {
-    "pdf": "mehta_hitech_RHP.pdf",
-    "board": "mainboard",
-    "sha256": "e2c2a0d4577732395fdf5dce550626aeccc4b3488b9e725c293a087a91b081b1",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796211671274.pdf"
-   },
-   "govindah_nutrition_sme": {
-    "pdf": "govindah_nutrition_sme_RHP.pdf",
-    "board": "SME",
-    "sha256": "bb3ba8ffb64fd0e9232b48a6cca76267510e496482cf07714f8ba675e3f2caa5",
-    "source": "https://www.bseindia.com/downloads/ipo/RHP&GID_101220262131.zip (RHP&GID/RHP.pdf)"
-   }
-  },
-  "deals": {}
- },
- "heldout_v3_seen": [
-  "mehta_hitech",
-  "govindah_nutrition_sme"
- ],
- "heldout_v4": {
-  "folder": "data/corpus/heldout_v4",
-  "created_on": "2026-12-16",
-  "deals": {
-   "anjali_labtech": {
-    "pdf": "anjali_labtech_RHP.pdf",
-    "board": "mainboard",
-    "sha256": "ee68244d3cdd5cfe108c904c1ad2211e312da9c1148de00a4ff35f28697a58ac",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797332001156.PDF"
-   },
-   "appl_containers": {
-    "pdf": "appl_containers_RHP.pdf",
-    "board": "mainboard",
-    "sha256": "7846b01501029d41cd566520694556c4e39842700612526358b5a90f355d139a",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796980920845.pdf"
-   },
-   "carlsberg_india": {
-    "pdf": "carlsberg_india_RHP.pdf",
-    "board": "mainboard",
-    "sha256": "04de22df59b8721b11bbab4bd00ebc4355d9b33fc6668dcd7b49c31d48f0ece3",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797245667057.pdf"
-   },
-   "hotel_polo_towers": {
-    "pdf": "hotel_polo_towers_RHP.pdf",
-    "board": "mainboard",
-    "sha256": "65dda3f553d7884de5c0674d7616a2f9ba1642aa99b4c7cec37531fdf8571ef9",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797232909370.pdf"
-   },
-   "integris_medtech": {
-    "pdf": "integris_medtech_RHP.pdf",
-    "board": "mainboard",
-    "sha256": "ced6a44acfbfe465eca3158b91635b6a6b695da2b0cde1e49d9f8473ccecd379",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796106339237.PDF"
-   },
-   "oravel_stays": {
-    "pdf": "oravel_stays_RHP.pdf",
-    "board": "mainboard",
-    "sha256": "1fd93de600c97b3e1431175939cd7f3e43b66bd7d87fc69c43002a640bda0131",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796628228140.PDF"
-   },
-   "ujin_pharma": {
-    "pdf": "ujin_pharma_RHP.pdf",
-    "board": "mainboard",
-    "sha256": "1f2483de42c04b7ad30569ba995e2e981a89b7d9db0fbf1c98c62a6032e43358",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797245465831.pdf"
-   },
-   "cloud_interiors_sme": {
-    "pdf": "cloud_interiors_sme_RHP.pdf",
-    "board": "SME",
-    "sha256": "8275a33e76f5f35583b5de2d1231207ab0375a04acdcb709cf650a72e199da44",
-    "source": "https://cloudinteriors.in/Offer%20Documents/RHP_Cloud_01.12.2026.pdf"
-   }
-  },
-  "procedure": "Fresh unseen set for (a) the rules-engine re-test after the v3 fixes and (b) the fine-tuned model test (brief 1.2). Mainboard: all 7 SEBI 'RHP' filings of 28 Nov-15 Dec 2026 not yet in the corpus (the 8 of the v3 draw minus Mehta Hitech): Anjali LabTech, APPL Containers, Carlsberg India, Hotel Polo Towers, Integris Medtech, Oravel Stays, UJIN Pharma. SME: book-built BSE SME issues closing in December 2026 not in the corpus (Cloud Interiors, Mother Agri Food, Vishwas Refoils & Consumer), in the order random.Random(20261216).sample(sorted, 3) = Cloud Interiors, Mother Agri Food, Vishwas Refoils; the first whose RHP is obtainable from a public source without bypassing any access control is used (BSE's issue pages refuse automated clients). Each file is sha256-checked against the whole corpus. Fixed before any PDF was downloaded; do not edit.",
-  "status": "LOCKED. Gold labelled from the pages only (TATHYA_HELDOUT_V4=label), frozen with hashes before any engine or model run; then one recorded rules scoring and one recorded fine-tuned model scoring (eval/heldout_v4_log.json). No tuning, training or debugging on it.",
-  "checked_on": "2026-12-16, by sha256 only (content not opened) against every deal and corpus PDF",
-  "labelled": {
-   "on": "2026-12-16/17",
-   "by": "Claude Code from the page text only (pymupdf text, no extractor or model run); every quote checked by code to occur verbatim on its page; human verification pending",
-   "fields": {
-    "anjali_labtech": 107,
-    "appl_containers": 107,
-    "carlsberg_india": 120,
-    "cloud_interiors_sme": 107,
-    "hotel_polo_towers": 107,
-    "integris_medtech": 124,
-    "oravel_stays": 120,
-    "ujin_pharma": 107
-   },
-   "frozen_gold_sha256": {
-    "anjali_labtech": "9cdb922d568214d48daf29638dc4e12e609836126f247aff04c55fbd4ddb5f28",
-    "appl_containers": "14b4cc90e1e7c4ea90f814532ab81871923f9b84217e685705382880e0507ce7",
-    "carlsberg_india": "206a3fa21174b1aceb5b7c06ea0e2c2de4b327c6a18137fb8b9acb0b0846d49e",
-    "cloud_interiors_sme": "4d7793241420498fe4d1d6c17c52652f1e52b6875a341bd9de9dfda329b60cd2",
-    "hotel_polo_towers": "5394fd28c5c06444b0311f6528f0cb8bc125a7b4af87285614f7c08200a0552e",
-    "integris_medtech": "ca72b26a203fe18dc6bca14550f143accc7c5acee491a325d9afbefadacffdc0",
-    "oravel_stays": "966eab6793bf0f67a8b3bc9a2424acb8edf193e0c7b01f875154120e94554e7b",
-    "ujin_pharma": "18ba9babf330f49ba2a6cd36c20177a97c1ab577743111bc4da1f5241a037aff"
-   }
-  }
- },
- "silver": {
-  "purpose": "training-only tier for the fine-tuned local model (brief 1.2c). Never used for any evaluation.",
-  "folder": "data/corpus/silver",
-  "created_on": "2026-12-17",
-  "procedure": "SEBI 'Red Herring Documents filed with RoC' listing (sebi.gov.in, sid=3 ssid=15 smid=11) read in a browser on 17-Dec-2026; every RHP filed in Aug-Sep 2026 not already in the corpus (older than all dev and held-out filings), fetched one request per 4 s; any PDF whose sha256 matches a corpus or deal PDF is discarded (none did). The NSE and Asset Reconstruction Company RHPs were left out (not operating-company IPOs).",
-  "documents": {
-   "acevector": {
-    "sha256": "b6465e70c3d404c2d072f1003bf5ecf39ef32cab2a37416783a7098c4e227b42",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790052915761.pdf"
-   },
-   "adroit_industries": {
-    "sha256": "72a14fe726dfd7f9a65bda61dbd7d84aa4804980e72f0806f216d86e4fc0d288",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789986760331.pdf"
-   },
-   "annu_projects": {
-    "sha256": "8e3fac736de6ee35fcb56f83f810d972e57001469aeba86e54425eedec4cb064",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787131647537.pdf"
-   },
-   "armee_infotech": {
-    "sha256": "3aca98932095f5b48187550c91efcf9877ca11f74ef540ad1d6af7e60ac06a9a",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790144363465.pdf"
-   },
-   "behari_lal_engineering": {
-    "sha256": "487edfdf12c800fb06af5b3a623c9ebb8ae123cbae7b69ca96f7eb3dcd614483",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786516263108.pdf"
-   },
-   "deepa_jewellers": {
-    "sha256": "30ca823f18bddee26c01a28c84f4dee838d28a02884709c1dd98a1b6a16a8462",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787803350891.pdf"
-   },
-   "dhoot_transmission": {
-    "sha256": "0acc2adc6c6c8db5bcf55493b2d4534a2ff80a215dac3cfcdd51054a4260442f",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1785825527649.pdf"
-   },
-   "esds_software_solution": {
-    "sha256": "f48dba978f4463d3baf8b281a904e85761f552c9914f508a6902e94160b33b7f",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787651434841.pdf"
-   },
-   "german_green_steel_and_power": {
-    "sha256": "2edac6b25883bc924a62879e3a00a83859ab74c33038741a97cb509f6303ad0e",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790052525734.pdf"
-   },
-   "glass_wall_systems_india": {
-    "sha256": "9ae72ce96795ac7cf3d75635bef209951faa665839816638ae81f7eafd573e29",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788414816085.pdf"
-   },
-   "hero_motors": {
-    "sha256": "67f35aad77b55cc720b2788c974956d22824422f613f78eacf445c42d41ee594",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789013295445.pdf"
-   },
-   "hy_tech_engineers": {
-    "sha256": "f8fbd7b398691240382f9065748c44ab2efeea4ffa646d7d4444ae2a199f81af",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787293220556.pdf"
-   },
-   "jindal_supreme_india": {
-    "sha256": "360eded96fcff4cb1a87599d135235d3c19fdb6e4e634cce248f206e26c9f875",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788843844738.PDF"
-   },
-   "kanohar_electricals": {
-    "sha256": "959b7196dd25ba637874850a407700e983980af5a4ed8d535759e951b435ec2e",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788412147324.pdf"
-   },
-   "karamtara_engineering": {
-    "sha256": "383e037890536599866aad760d14412ee13748e3fb8c28e62a83f5ab38cf000e",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788514905936.pdf"
-   },
-   "lalithaa_jewellery_mart": {
-    "sha256": "74d5f0872d7297ca147b72f0ad64b45791dc6f7df85cf629c2137dbecbd62ef8",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786535451885.pdf"
-   },
-   "lcc_projects": {
-    "sha256": "92c29b846dab2b81d8c71933b79e856e6701007c467b8bee9fac2b0acb1c866a",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788524729720.pdf"
-   },
-   "leap_india": {
-    "sha256": "25543f664eebb171de8c639d8876c9bac6d40223c19ca629f2d804ef2d32f0b5",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1785734131378.pdf"
-   },
-   "lumino_industries": {
-    "sha256": "50fd864e59f42a9da6ccecfec3fa75f81969b560b2b88c3a500a501837e792de",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787294981416.pdf"
-   },
-   "manika_plastech": {
-    "sha256": "a833c7ea39c9d1b97b0b11b2d918495dfb0410b8dc56a7ccd258cff4c40c269c",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788774340354.pdf"
-   },
-   "manipal_payment_and_identity_solutions": {
-    "sha256": "4d5b4b0fedaf50f272f7835146b6435f0cec28ff9c1c2fc4a114f7af3447db1b",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788501782616.pdf"
-   },
-   "milky_mist_dairy_food": {
-    "sha256": "89e89666f0f84fadf6995c0608c68ea28c818e459b90b395de8644f740ee933d",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788945549118.PDF"
-   },
-   "moneyview": {
-    "sha256": "05e3337c5e5079c9fb9626e5dfa56d2f0c6b0d730fc15e5c6842839d10848103",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789975400167.pdf"
-   },
-   "pranav_constructions": {
-    "sha256": "f452acc1704816be848d36c3288a6290f443a1430af4864befc6004e283994b9",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788254751266.pdf"
-   },
-   "prasol_chemicals": {
-    "sha256": "49fd68b473b8c85ab8b31f4b2f6dd759dc6e8336ad21c3446414e730348fca60",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788411848709.pdf"
-   },
-   "priority_jewels": {
-    "sha256": "b50d063dac2efb2e59df44550400828f939946a16e91ffad83ede83f62d9af61",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787550737887.pdf"
-   },
-   "purple_style_labs": {
-    "sha256": "700fce509849fa36e45136e32f6d333c533cd4cc55950ff6a6c45c15ed6bb0fa",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790144772853.pdf"
-   },
-   "rays_of_belief": {
-    "sha256": "6f9a10442c3bdf6d489802d0c17f94dfdcd3945969f1a7b3cf3404a26c155de2",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787198534534.pdf"
-   },
-   "rentomojo": {
-    "sha256": "66603ad4593f626f5b88947fc67ce4b9c9fb8153078005aab0b591259bc85416",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788501645342.pdf"
-   },
-   "shiprocket": {
-    "sha256": "4cf98d752f77b9b34b055435a73413bb7f9830e638579a48087da3bb1bbb3eb4",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786086781022.pdf"
-   },
-   "skyways_air_services": {
-    "sha256": "8a700753f96b9e5b932da8c87ea71c45c5d5f928b18064cde0b59f0a3a1853de",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786540061105.pdf"
-   },
-   "sonaselection_india": {
-    "sha256": "8753653ae4b54d86f49ee5b231415334b98b8faf59e040e1c86d9fb350f59d5d",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789012955772.pdf"
-   },
-   "ss_retail": {
-    "sha256": "695637dcfdc34c556075ec33ee7573342474f33d8587a95cf6eef442c62299fd",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788946092145.pdf"
-   },
-   "steamhouse_india": {
-    "sha256": "d346208f2d31592d42b72aa01bd39f854815436d13641dfe5a8308dc2dc00e20",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788494159227.pdf"
-   },
-   "sunshine_pictures": {
-    "sha256": "e1abe09b67cf25509e9b888958fded9786c7a2f8be7ac6b2a36a9b35dec85bc9",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1786509141250.pdf"
-   },
-   "swastika_infra": {
-    "sha256": "92a0cc3e9824d84c18a15f0b808089ed8e6d71718fd59d13f9090c51f119cd99",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789707439481.pdf"
-   },
-   "tempsens_instruments_india": {
-    "sha256": "31404546c01ebed5247e2b983b3306ff15a6e5ba358f3186d75d3944d04a46df",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788841692972.pdf"
-   },
-   "varmora_granito": {
-    "sha256": "116ed0c761e9e61b09f84c76edd1fac472de6486884988b948f0722f422d05c2",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1790230475459.pdf"
-   },
-   "veegaland_developers": {
-    "sha256": "32f150744805c5a7fd08045139aa3b42e9533de72028879362aec764c6bdabf6",
-    "source": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1788239986820.pdf"
-   }
-  }
- }
 }
