@@ -57,6 +57,7 @@ function UserMenu({ onHelp }: { onHelp: () => void }) {
         <div className="pop" role="menu" style={{ right: 0, top: 36 }}>
           <div className="card-b" style={{ padding: "6px 10px" }}><b>{user?.name}</b><div className="xs muted">Signed in as {user?.role}</div></div>
           <div className="sep-line" />
+          <Link className="item" role="menuitem" href="/internal" onClick={() => setOpen(false)}>Internal data</Link>
           <button className="item" role="menuitem" onClick={() => { setOpen(false); onHelp(); }}>Keyboard shortcuts <kbd style={{ marginLeft: "auto" }}>?</kbd></button>
           <button className="item" role="menuitem" onClick={logout}>Sign out</button>
         </div>

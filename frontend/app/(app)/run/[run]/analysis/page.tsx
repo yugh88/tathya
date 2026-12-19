@@ -2,6 +2,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { AnchorQuality } from "@/components/AnchorQuality";
 import { srcLabel } from "@/components/Facts";
 import { useRun } from "@/components/RunContext";
 import { useSession } from "@/components/Session";
@@ -113,6 +114,7 @@ export default function Analysis() {
         </section>
         {current && <Lineage m={current} st={statusOf(current)} open={openBlocks.get(current.metric_id) || []} unit={unit} />}
       </div>
+      {!uses && <AnchorQuality />}
     </div>
   );
 }

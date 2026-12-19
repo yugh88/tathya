@@ -6,7 +6,9 @@
 3. Ask TATHYA: the panel opens from the top bar, a question gets either a cited answer whose source links to the
    Evidence screen (model on) or the "model is off" message (model off), never an uncited figure; Esc closes it and
    focus returns to the button;
-4. the question is in the audit log as an ask_tathya event (API check, auditor).
+4. the question is in the audit log as an ask_tathya event (API check, auditor);
+5. Analysis: the Anchor quality panel shows the category mix and cited lines (workstream 8.4);
+6. Internal data (menu): Restricted roles see the limits and versions; the analyst gets the 403 message instead.
 
 Usage: python e2e/assistant.py <web_url> <api_url> [--model-on]
 """
@@ -86,6 +88,31 @@ def ask(page, _user):
     return note
 
 
+def anchor_quality(page, _user):
+    page.goto(f"{WEB}/run/{RID}/analysis")
+    panel = page.get_by_test_id("anchor-quality")
+    expect(panel).to_be_visible(timeout=20_000)
+    expect(panel.get_by_role("table", name="Anchor book by investor category")).to_be_visible(timeout=20_000)
+    expect(panel.locator("li a").first).to_be_visible()  # a cited source line links to the Evidence screen
+    return panel.get_by_role("table", name="Anchor book by investor category").locator("tbody tr").first.inner_text().replace("\t", " ")
+
+
+def internal_data(page, user):
+    page.get_by_role("button", name="Account menu").click()
+    page.get_by_role("menuitem", name="Internal data").click()
+    page.wait_for_url(f"{WEB}/internal", timeout=20_000)
+    if user == "asha":  # analyst: not a Restricted role
+        expect(page.get_by_text("internal data is visible to")).to_be_visible(timeout=20_000)
+        return "analyst: 403 shown, no data"
+    view = page.get_by_test_id("internal-data")
+    expect(view).to_be_visible(timeout=20_000)
+    expect(view.get_by_text("SYNTHETIC").first).to_be_visible()
+    expect(view.get_by_role("heading", name="Versions")).to_be_visible()
+    up = view.get_by_role("button", name="Validate and upload")
+    expect(up).to_have_count(1 if user in ("ravi", "meera") else 0)
+    return f"limits shown; upload {'offered' if user in ('ravi', 'meera') else 'hidden'}"
+
+
 def audited():
     if not MODEL_ON:
         return "skipped: model off (503 before any model call, so nothing to audit)"
@@ -102,7 +129,9 @@ with sync_playwright() as p:
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         for name, fn in ((f"{user}: pipeline lists the reference deal", pipeline),
                          (f"{user}: Overview shows time to IC-ready", clock),
-                         (f"{user}: Ask TATHYA answers with sources or says the model is off", ask)):
+                         (f"{user}: Ask TATHYA answers with sources or says the model is off", ask),
+                         (f"{user}: Analysis shows anchor quality", anchor_quality),
+                         (f"{user}: Internal data is role-gated", internal_data)):
             step(name, functools.partial(fn, page, user))
         page.close()
     step("questions are in the audit log", audited)
