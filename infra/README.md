@@ -84,3 +84,18 @@ Without `-var domain=…`, the site is served at `https://<public-ip-with-dashes
 ## Cost
 
 About $13.7 a month at Mumbai list prices if left running all month: t4g.small $0.0112/h, public IPv4 $0.005/h, gp3 $0.0912/GB-month. See `docs/cost_plan.md`. `make aws-down` leaves nothing billable.
+
+## On your own AWS account, under the same rules (DECISIONS 55)
+
+Team accounts go to Finale teams only, so the demo can run on the owner's own account with the same limits. Use an IAM
+user's profile (never the root user), and pass the account mode to every `aws-*` target:
+
+```sh
+export AWS_PROFILE=default ACCOUNT_MODE=own OWN_ACCOUNT_ID=<12-digit account id>
+make aws-budget                     # once: the USD 100 monthly budget the spend gate reads
+make aws-cost                       # spend so far; aws-up is refused at USD 80
+make aws-up OWNER="Yugh Juneja" PROJECT=TATHYA-AUreka-UC2
+make aws-down OWNER="Yugh Juneja" PROJECT=TATHYA-AUreka-UC2 && make aws-leftovers
+```
+
+Region, instance types, tags and log retention are enforced by Terraform exactly as for the team account.

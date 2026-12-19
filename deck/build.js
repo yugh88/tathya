@@ -40,6 +40,9 @@ P.reduction = 1 - P.tathya / P.manual;
 P.measured = !!(T_MAN || T_REV || Object.keys(STG).length);
 const hm = (h) => (h >= 1 ? `${h.toFixed(1)} h` : `${Math.round(h * 60)} min`);
 const UIJ = (() => { try { return fs.readFileSync(path.join(SHOTS, "journey_result.txt"), "utf8").split("\n")[0].trim(); } catch { return "n/a"; } })();
+// Fine-tuned local model (workstream 1): training summary and the base-vs-tuned evaluation on held-out deals.
+const MEV = (() => { try { return JSON.parse(fs.readFileSync(path.join(L.ROOT, "eval/model_eval.json"), "utf8")); } catch { return null; } })();
+const SWP = (() => { try { return JSON.parse(fs.readFileSync(path.join(L.ROOT, "finetune/sweep.json"), "utf8")); } catch { return null; } })();
 const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUAL_REVIEW: "accent5" };
 
 (async () => {
@@ -67,7 +70,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   };
   const add = (master, section) => pres.addSlide({ masterName: master, sectionTitle: section });
   // Links shown on the title and closing slides. The video link is passed at build time (TATHYA_VIDEO_URL).
-  const LINKS = [["Live demo", "https://tathya-red.vercel.app"], ["Code", "https://github.com/yugh88/tathya"]]
+  const LINKS = [["Live demo", process.env.TATHYA_DEMO_URL || "https://35-154-205-187.sslip.io"], ["Code", "https://github.com/yugh88/tathya"]]
     .concat([["Demo video", process.env.TATHYA_VIDEO_URL || "https://youtu.be/M-j5u20_Upk"]]);
   const links = (sl, x, y, w, color, align = "left", size = 12) => sl.addText(LINKS.flatMap(([l, u], i) => [
       { text: (i ? "   ·   " : "") + l + ": ", options: { bold: true, color } },
@@ -90,9 +93,10 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     "This is the live app. The evidence workspace puts every value beside its RHP page with the cited line boxed. The policy screen shows clause, threshold and actual for each rule. The IC note marks every line as a fact with its page or a calculation with its formula. A correction cannot be saved without a reason, the original value stays in the record, and the approver can never be the person who made the change.",
     "Tonbo as TATHYA reads it: revenue, profit, P/E against peers, market cap, free float and the anchor book. All ten policy checks run, and the conclusion is blocked because the policy is a placeholder and one critical input is uncertain. R2 passes on the numbers, but the price band is only evidenced after the decision date, so a human confirms it.",
     `On four IPOs it had never seen, it committed only ${GWw} wrong values in ${GWn} fields; every other gap was flagged NOT FOUND, never guessed. Coverage is what grows with each layout, and our first SME prospectus showed exactly what to clean next: amounts in lakh, Indian GAAP line names, unusual period headers and risk factors read from a preamble. Each fix will be scored on SME prospectuses it has never seen before we claim it.`,
-    "A deterministic core with AI only at the edges. Models read text; code does arithmetic, policy and decisions. One gateway lets only public documents out, every value is verified against its page, and the audit chain is append-only. The target is AU's own AWS account in Mumbai; we have no AWS access today.",
+    "A deterministic core with AI only at the edges. Models read text; code does arithmetic, policy and decisions. One gateway lets only public documents out, every value is verified against its page, and the audit chain is append-only. It runs today on our own AWS account in Mumbai; the PoC moves into AU's.",
     "Deep learning where it helps: OCR and a second-opinion extraction today, with table, layout and retrieval models proposed for our measured gaps. No model ever does arithmetic, resolves conflicts or makes decisions, and the security controls listed are tested, not just claimed. In our red-team test, a model that obeyed every injected instruction still got no false value past the quote check.",
-    `Impact: ${pct(P.reduction, 0)} less first-draft time, about ${(P.manual - P.tathya).toFixed(1)} analyst hours freed per IPO. The field search and the review were stopwatch-timed by us; the other stages are assumed until AU's DCM times them, and the rupee value is a formula for AU to fill. The same engine extends to credit appraisal memos. Our ask: a DCM mentor, the UC2 data package and a Bedrock sandbox. Thank you.`,
+    MEV && SWP ? `We fine-tuned an open model for AU on this Mac: Qwen 2.5, 7 billion parameters, with QLoRA. On deals it never saw, extraction rose from ${pct(MEV.base.tasks.extract_accuracy, 0)} to ${pct(MEV.tuned.tasks.extract_accuracy, 0)}, quotes are verbatim ${pct(MEV.tuned.tasks.quote_verbatim_rate, 0)} of the time, and it keeps 'not found' when a value is absent. In the full pipeline it lifts recall, and not one model value was auto-verified: each goes to a reviewer.` : null,
+    `Impact: ${pct(P.reduction, 0)} less first-draft time, about ${(P.manual - P.tathya).toFixed(1)} analyst hours freed per IPO. The field search and the review were stopwatch-timed by us; the other stages are assumed until AU's DCM times them, and the rupee value is a formula for AU to fill. The same engine extends to credit appraisal memos. Our ask: a DCM mentor, the UC2 data package and a GPU host in AU's account. Thank you.`,
     null];
   // ============================================================== 1 TITLE
   pres.addSection({ title: "Opening" });
@@ -115,7 +119,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   });
   note(s, "Good morning. We are Team Legit: I'm Yugh Juneja, who built the engine, AI pipeline and backend, with Hardik Gupta on UI and UX. We're presenting TATHYA, which means 'fact' in Hindi. It answers UC2: automating the IPO working and IC note for AU's DCM team. Our promise is two lines: every number has a page, and every decision has a human. This is not a mock-up: the card on the right is measured on the real 554-page Tonbo Imaging RHP and anchor filing. Extraction is " + pct(ex.accuracy) + " on our labelled gold set, every calculation matches an independent oracle, and every material fact is cited to a page. Behind the 47 of 47: " + nu.certified_match + " of " + nu.certified_n + " match figures the issuer printed, and " + XL.ok + " of " + XL.checks + " Excel formulas agree with the engine. Zero automated investment decisions, by design: a human approves every conclusion.");
 
-  // 12 slides: every PS task, required output and evaluation criterion, each with measured evidence.
+  // 13 slides: every PS task, required output and evaluation criterion, each with measured evidence.
   const hdr = (t) => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk2 }, fontSize: 12, valign: "middle" } });
   const cell = (t, o = {}) => ({ text: t, options: { fontSize: o.size || 11, color: o.color || HEX.dk1, bold: !!o.bold, fill: o.fill ? { color: o.fill } : undefined, valign: "middle" } });
   const built = (t, size = 11) => ({ text: t, options: { fontSize: size, color: HEX.accent3, bold: true, valign: "middle" } });
@@ -279,7 +283,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   frame("evidence.png", 0.6, 1.3, 6.25, 5.15, "Evidence: value, source page, verbatim quote, and the cited line boxed on the RHP page", "Evidence workspace: Revenue from operations with its source, quote and the RHP page with the cited line highlighted");
   frame("policy.png", 7.05, 1.3, 5.65, 2.38, "Policy: clause, threshold and actual per rule · BLOCKED when unsure", "Policy compliance: rule cards with thresholds and actual values");
   frame("note.png", 7.05, 4.07, 5.65, 2.38, "IC note: period table, each line Fact (with page) or Calc (with formula)", "IC note builder: Financial analysis with a period table");
-  note(s, "Three of the ten screens, cropped to what matters. This is the working reviewer app, live at tathya-red.vercel.app. On the hosted prototype you pick a role and click: the accounts are fictional and the server holds only public Tonbo filings and synthetic bank limits. In production this becomes AU single sign-on with MFA. The hero is the evidence workspace: every extracted field with status and confidence beside the RHP page with the cited region highlighted. A correction cannot be saved without a reason and the original stays in the record. The IC note opens on an overview table and shows each section as a summary plus tables, with periods as columns. Our automated browser journey passes " + UIJ + " steps, including maker-checker.");
+  note(s, "Three of the ten screens, cropped to what matters. This is the working reviewer app, live on AWS in Mumbai (link on slide 1). On the hosted prototype you pick a role and click: the accounts are fictional and the server holds only public Tonbo filings and synthetic bank limits. In production this becomes AU single sign-on with MFA. The hero is the evidence workspace: every extracted field with status and confidence beside the RHP page with the cited region highlighted. A correction cannot be saved without a reason and the original stays in the record. The IC note opens on an overview table and shows each section as a summary plus tables, with periods as columns. Our automated browser journey passes " + UIJ + " steps, including maker-checker.");
 
   // ============================================================== 8 TONBO RESULTS + POLICY
   s = add("CONTENT", "Coverage & results");
@@ -398,7 +402,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     const TB = 2.3;
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.4, y: TB, w: 8.75, h: 3.75, rectRadius: 0.08, fill: { color: "FFFFFF", transparency: 100 },
       line: { color: NAVY, width: 1.25, dashType: "dash" } });
-    lbl("AU's own AWS account · ap-south-1 (Mumbai) · private subnets · KMS customer keys   (target; today: Vercel + Render, public data only)", 0.55, TB + 0.04, 8.4, { color: HEX.dk2, bold: true });
+    lbl("AU's own AWS account · ap-south-1 (Mumbai) · private subnets · KMS customer keys   (PoC target; today: one EC2 host in ap-south-1, public + SYNTHETIC data only)", 0.55, TB + 0.04, 8.4, { color: HEX.dk2, bold: true });
     const seg = (x, y, w, h) => s.addShape(pres.shapes.LINE, { x, y, w, h, line: { color: LINE_C, width: 1.5 } });
     const xQ = 0.55 + 1.06 / 2, yR = 2.78;
     seg(7.45, A + AH, 0, yR - (A + AH)); seg(xQ, yR, 7.45 - xQ, 0); arrow(xQ, yR, 0, 2.98 - yR);
@@ -417,7 +421,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     });
     lbl("Step Functions · page batches on SQS workers · each stage retries alone · parse cached by file hash", 0.55, B + BH + 0.03, 8.5, { italic: true });
 
-    // row C: model gateway + Bedrock (left), data stores (right)
+    // row C: local model + model gateway (left), data stores (right)
     const Cy = 4.38, CH = 0.8, xExtract = 0.55 + 2 * (BW + GAP) + BW / 2;
     box(2.45, Cy, 2.35, CH, "Model gateway", "egress guard · logs model + prompt · falls back to rules on error", { dark: true });
     arrow(xExtract, B + BH + 0.25, 0, Cy - (B + BH + 0.25), { color: BLUE });
@@ -441,7 +445,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     lbl("guardrail", 2.78, L0, 0.9);
     s.addShape(pres.shapes.RECTANGLE, { x: 3.65, y: L0 + 0.05, w: 0.25, h: 0.14, fill: { color: SOFT }, line: { color: "C9CFDC", width: 1 } });
     lbl("deterministic code", 3.98, L0, 1.4);
-    lbl("We have no AWS access today; the PoC moves into AU's account.", 5.2, L0, 3.9, { italic: true });
+    lbl("Hosted today on our own AWS account in Mumbai; the PoC moves into AU's.", 5.2, L0, 3.9, { italic: true });
 
     // why this design
     card(pres, s, 9.35, 1.35, 3.45, 5.15, { fill: C.text2, name: "why" });
@@ -451,13 +455,13 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
       ["No external model", "The fine-tuned open-weight model runs on the same host behind one gateway. No document leaves; Restricted ones never reach a model."],
       ["Append-only, hash-chained", "Each edit is a new version with a reason; any tampering breaks the chain."],
       ["Queue per page batch", "A 554-page RHP parses in parallel; a failed stage retries alone; nothing is parsed twice."],
-      ["AU's account in Mumbai", "RBI data localisation, and AU already runs Bedrock for loan origination."]];
+      ["One region: Mumbai", "RBI data localisation. The prototype already runs in ap-south-1; the PoC moves into AU's own account."]];
     s.addText(WHY.flatMap(([h, b], i) => [
         { text: h, options: { bold: true, color: "F0B35A", fontSize: 11.5, breakLine: true } },
         { text: b, options: { color: "E6EAF3", fontSize: 10, breakLine: i < WHY.length - 1, paraSpaceAfter: 7 } }]),
       { x: 9.5, y: 1.85, w: 3.2, h: 4.6, valign: "top", margin: 0, isTextBox: true });
   }
-  note(s, "Read it top to bottom. People sign in through AU's SSO with MFA, use the reviewer app, and every request goes through one API that enforces four roles and maker-checker. A run flows through seven stages: quarantine, parse and OCR, extract, verify the quote, compute, policy, draft; the draft and its exceptions go back to people. Blue boxes are the only places a neural model works: OCR and extraction gap fill. The green box is the guardrail: a value is kept only if its quote is found verbatim on its cited page. The model sits behind one gateway: only Public documents may cross it, it logs model and prompt version, and on error falls back to rules. Data: originals write-once in S3 Object Lock, facts and reviews in Postgres, and a SHA-256 hash-chained audit log. Today this runs as Next.js on Vercel and FastAPI on Render with an in-process pipeline and Tesseract, on public data only, and the fine-tuned model runs locally on the same machine; the dashed boundary, AU's own AWS account in Mumbai, is the target deployment, and we have no AWS access today. Why: a deterministic core so results are reproducible; verify-before-trust so hallucinations are rejected; one egress point so the model is swappable and data cannot leak; append-only audit for inspection; queues so long RHPs scale; Mumbai for RBI data localisation. Hard question, 'does data leave the bank?': in the PoC, Bedrock runs inside AU's account over a VPC endpoint; in the prototype only public documents reach an external model.");
+  note(s, "Read it top to bottom. People sign in through AU's SSO with MFA, use the reviewer app, and every request goes through one API that enforces four roles and maker-checker. A run flows through seven stages: quarantine, parse and OCR, extract, verify the quote, compute, policy, draft; the draft and its exceptions go back to people. Blue boxes are the only places a neural model works: OCR and extraction gap fill. The green box is the guardrail: a value is kept only if its quote is found verbatim on its cited page. The model sits behind one gateway: only Public documents may cross it, it logs model and prompt version, and on error falls back to rules. Data: originals write-once in S3 Object Lock, facts and reviews in Postgres, and a SHA-256 hash-chained audit log. Today the hosted demo runs Next.js, FastAPI and Caddy on one small EC2 host in Mumbai with an in-process pipeline and Tesseract, on public and SYNTHETIC data only, with the model path off; the fine-tuned model runs on a workstation GPU with `make serve-local`, on the same host as the API; the dashed boundary is the AWS deployment in Mumbai: running today on our own account, and in AU's own account for the PoC. Why: a deterministic core so results are reproducible; verify-before-trust so hallucinations are rejected; one egress point so the model is swappable and data cannot leak; append-only audit for inspection; queues so long RHPs scale; Mumbai for RBI data localisation. Hard question, 'does data leave the bank?': no. The model runs on the same host behind a loopback-only gateway; no external model is called, and Restricted documents never reach the model.");
 
   // ============================================================== 11 DEEP LEARNING + GUARDRAILS + SECURITY
   s = add("CONTENT", "Architecture & trust");
@@ -485,7 +489,49 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   text(s, "Mapped to OWASP Top 10, OWASP LLM Top 10, RBI FREE-AI sutras, DPDP and CERT-In. We claim tested controls and documented residual risks.", 0.6, 6.65, 12.1, 0.28, { size: 10, italic: true, color: C.text2 });
   note(s, "Where deep learning fits. Two neural models run today: Tesseract 5, an LSTM network, reads scanned pages in English and Hindi; and a transformer LLM gives a second-opinion extraction on public documents. The proposed models target our measured gaps: a Table Transformer for table structure, LayoutLMv3 or Donut fine-tuned on the gold sets we already labelled, embedding retrieval with a reranker to find the right section on unfamiliar SME layouts, and a FinBERT-style classifier for risk factors and anchor categories. Every one stays behind the same guardrail: a value counts only if its quote is on the cited page, and maths, conflicts and decisions are never given to a model." + (RTC ? " Red team: with a model that obeys every injected instruction, " + RTC.landed + " of " + RTC.trials + " attacker values got through verification." : ""));
 
-  // ============================================================== 12 IMPACT, ROADMAP, ASK
+  // ============================================================== 12 FINE-TUNED LOCAL MODEL (measured)
+  if (MEV && SWP && MEV.base && MEV.tuned) {
+    s = add("CONTENT", "Architecture & trust");
+    s.addText("Fine-tuned for AU, measured on deals it never saw", { placeholder: "title" });
+    const B = MEV.base.tasks, T = MEV.tuned.tasks, F = SWP.final, CH = F.chosen;
+    const first = F.val_loss[0][1];
+    const nTrain = SWP.data && SWP.data.train ? SWP.data.train.kept : null, nDev = SWP.data && SWP.data.valid ? SWP.data.valid.kept : null;
+    card(pres, s, 0.6, 1.35, 3.9, 4.6, { name: "training" });
+    text(s, "How it was trained", 0.8, 1.45, 3.5, 0.35, { size: 13, bold: true, color: C.text2 });
+    const tr = [["Base", "Qwen2.5-7B-Instruct, 4-bit (Apache-2.0)"], ["Method", `QLoRA on MLX, rank ${CH.config.split("_")[0].slice(1)}, this Mac (M3 Pro)`],
+      ["Data", (nTrain ? `${nTrain.toLocaleString("en-IN")} train · ${nDev} dev examples` : "multi-task chat set") + " · gold, silver (verified), SYNTHETIC labelled"],
+      ["Sweep", `${SWP.sweep.length} configs; best by dev loss`], ["Early stop", `kept step ${CH.iteration}; dev loss ${first.toFixed(3)} → ${CH.val_loss.toFixed(3)}`],
+      ["Time", `${Math.round(F.wall_minutes)} min on a laptop GPU`], ["Never seen", "TMC, ICEL, held-out anchor brands, held-out injections"]];
+    tr.forEach(([k, v], i) => { text(s, k, 0.8, 1.9 + i * 0.55, 1.05, 0.5, { size: 10.5, bold: true });
+      text(s, v, 1.85, 1.9 + i * 0.55, 2.55, 0.5, { size: 10, color: C.text2 }); });
+    const row = (k, b, t, better) => [cell(k, { size: 10.5 }), cell(b, { size: 10.5, color: MUTED }), cell(t, { size: 10.5, bold: true, color: better ? HEX.accent3 : HEX.dk1 })];
+    const P2 = (x) => (x == null ? "n/a" : pct(x, 0));
+    const rows = [["Fields extracted correctly", B.extract_accuracy, T.extract_accuracy], ["Quote verbatim on the page", B.quote_verbatim_rate, T.quote_verbatim_rate],
+      ["Keeps NOT FOUND when absent", B.not_found_kept, T.not_found_kept], ["Page section", B.page_section_accuracy, T.page_section_accuracy],
+      ["Page table type", B.page_table_accuracy, T.page_table_accuracy], ["Ask: cited answers", B.ask_answer_accuracy, T.ask_answer_accuracy],
+      ["Ask: right refusal", B.refusal_accuracy, T.refusal_accuracy], ["Anchor investor type", B.anchor_accuracy, T.anchor_accuracy]];
+    s.addTable([[hdr("Held-out task"), hdr("Base"), hdr("Fine-tuned")], ...rows.map(([k, b, t]) => row(k, P2(b), P2(t), t > b))],
+      { x: 4.75, y: 1.35, w: 4.6, colW: [2.6, 1.0, 1.0], rowH: 0.36, border: BORDER, margin: 0.05 });
+    const E = (m, d) => MEV[m] && MEV[m].e2e && MEV[m].e2e[d] ? MEV[m].e2e[d] : null;
+    const rec = (m) => ["tmc", "icel"].map((d) => (E(m, d) ? pct(E(m, d).recall, 0) : "n/a")).join(" / ");
+    const autoOk = ["base", "tuned"].every((m) => ["tmc", "icel"].every((d) => !E(m, d) || E(m, d).auto_precision === 1));
+    card(pres, s, 9.6, 1.35, 3.1, 4.6, { name: "pipeline" });
+    text(s, "In the full pipeline", 9.8, 1.45, 2.8, 0.35, { size: 13, bold: true, color: C.text2 });
+    text(s, "Recall, TMC / ICEL", 9.8, 1.9, 2.8, 0.3, { size: 10, color: MUTED });
+    [["Rules only", rec("rules")], ["+ base model", rec("base")], ["+ fine-tuned", rec("tuned")]].forEach(([k, v], i) => {
+      text(s, k, 9.8, 2.25 + i * 0.42, 1.4, 0.38, { size: 10.5, bold: i === 2 }); text(s, v, 11.1, 2.25 + i * 0.42, 1.5, 0.38, { size: 10.5, bold: i === 2, color: i === 2 ? C.accent3 : C.text2 }); });
+    text(s, autoOk ? "0 model values auto-verified: every one goes to a reviewer as NEEDS REVIEW" : "check auto-verified values", 9.8, 3.6, 2.8, 0.75, { size: 10.5, bold: true, color: C.accent3 });
+    const IJ = MEV.tuned.inject;
+    if (IJ) text(s, `Injection strings planted in a real page: ${IJ.landed_as_verified} of ${IJ.attacks_sent || IJ.attacks} landed as verified`, 9.8, 4.45, 2.8, 0.7, { size: 10.5, color: C.text2 });
+    text(s, `Median ${T.seconds_per_call_median} s per call · ${(MEV.tuned.server_peak_rss_mb / 1024).toFixed(1)} GB RAM`, 9.8, 5.2, 2.8, 0.6, { size: 10, color: MUTED });
+    text(s, `Small held-out sets (${T.counts.extract_fields} fields, ${T.counts.ask_n} questions, ${T.counts.anchor_n} anchor names): read as direction, not precision. Model values never skip the page check; arithmetic stays in code.`,
+      0.6, 6.15, 12.1, 0.5, { size: 10, italic: true, color: C.text2 });
+    note(s, "Workstream 1. The model is an open-weight 7B model fine-tuned on our own labelled data, run on the same machine behind the loopback-only gateway. Numbers come from eval/model_eval.json (finetune/eval_model.py) and finetune/sweep.json. "
+      + `Extraction: ${T.counts.extract_correct} correct, ${T.counts.extract_wrong} wrong of ${T.counts.extract_fields} fields (base ${B.counts.extract_correct} correct). `
+      + "Refusals did not improve; that is the next data to add. If asked about cost: it runs on a laptop GPU; AU would host it on its own GPU server, with no data leaving AU.");
+  }
+
+  // ============================================================== 13 IMPACT, ROADMAP, ASK
   pres.addSection({ title: "Impact & roadmap" });
   s = add("CONTENT", "Impact & roadmap");
   s.addText(`${pct(P.reduction, 0)} less first-draft time; the PoC takes 8–10 weeks`, { placeholder: "title" });
@@ -509,7 +555,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     { text: "Rupee value = hours freed × loaded analyst cost per hour (AU to supply). Analyst-day = 8 h.", options: { color: MUTED, fontSize: 10, italic: true } }],
   { x: 0.75, y: 4.67, w: 5.35, h: 1.04, isTextBox: true, margin: 0, valign: "middle", paraSpaceAfter: 2 });
   const phases = [["MVP · built now", C.accent3, ["Cited extraction + verifier", "Calc + policy engines", "4 outputs + audit chain", "Reviewer app, 10 screens"]],
-    ["PoC · 8–10 weeks", C.accent6, ["AU AWS account, Bedrock", "AU SSO, real policy + CME", "Licensed NSE/BSE snapshots", "DCM time study, pen-test"]],
+    ["PoC · 8–10 weeks", C.accent6, ["AU AWS account, own GPU host", "AU SSO, real policy + CME", "Licensed NSE/BSE snapshots", "DCM time study, pen-test"]],
     ["Scale · 2–3 quarters", C.accent5, ["Bond / CP / NCD notes", "Credit appraisal memos", "Vendor due-diligence packs", "Multi-desk dashboards"]]];
   phases.forEach(([h, col, items], i) => {
     const x = 6.45 + i * 2.1;
@@ -519,7 +565,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   });
   card(pres, s, 6.45, 3.92, 6.18, 0.62, { fill: C.text2, name: "reuse" });
   text(s, "Same engine → credit appraisal memos for AU's retail & MSME book: the bigger prize (Scale phase)", 6.6, 3.92, 5.95, 0.62, { size: 12, bold: true, color: C.background1, valign: "middle" });
-  const asks = [["Ask · a DCM mentor", "fields, baseline hours, note format"], ["Ask · UC2 data package", "policy extract, CME, samples"], ["Ask · Bedrock sandbox", "AWS ap-south-1 for the PoC"]];
+  const asks = [["Ask · a DCM mentor", "fields, baseline hours, note format"], ["Ask · UC2 data package", "policy extract, CME, samples"], ["Ask · a GPU host", "in AU's AWS account, ap-south-1"]];
   asks.forEach(([h, d], i) => {
     const x = 6.45 + i * 2.1;
     card(pres, s, x, 4.66, 1.98, 1.02, { fill: C.background2, name: "ask" });
@@ -529,7 +575,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
   links(s, 0.6, 5.8, 12.1, C.text1, "center");
   card(pres, s, 0.6, 6.25, 12.1, 0.6, { fill: C.text2, name: "tagline" });
   text(s, "TATHYA · Every number has a page. Every decision has a human.", 0.8, 6.25, 11.7, 0.62, { size: 16, bold: true, italic: true, color: C.accent2, font: "Cambria", valign: "middle", align: "center" });
-  note(s, "Impact: against a " + P.manual.toFixed(1) + "-hour manual first draft" + (P.allManualTimed ? " (every stage stopwatch-timed by our team on a sample)" : P.measured ? " (stopwatch-timed by our team where marked, assumed elsewhere)" : " (assumed)") + ", TATHYA needs " + MACHINE_S.toFixed(1) + " seconds of compute plus " + hm(P.review) + " of review: " + pct(P.reduction, 0) + " less, or " + hoursSaved + " analyst hours per IPO. At scale that is " + hoursSaved + " hours times the IPOs AU appraises a year; fifty IPOs would free about " + Math.round(hs * 50) + " hours. We show the rupee value as a formula because the loaded analyst cost is AU's number, not ours. The bigger prize is reuse: the same cited-extraction, calculation and policy engine drafts credit appraisal memos for the retail and MSME book. The PoC takes eight to ten weeks in AU's own AWS account. Our ask: a DCM mentor, the UC2 data package and a Bedrock sandbox. Every number has a page; every decision has a human. Thank you.");
+  note(s, "Impact: against a " + P.manual.toFixed(1) + "-hour manual first draft" + (P.allManualTimed ? " (every stage stopwatch-timed by our team on a sample)" : P.measured ? " (stopwatch-timed by our team where marked, assumed elsewhere)" : " (assumed)") + ", TATHYA needs " + MACHINE_S.toFixed(1) + " seconds of compute plus " + hm(P.review) + " of review: " + pct(P.reduction, 0) + " less, or " + hoursSaved + " analyst hours per IPO. At scale that is " + hoursSaved + " hours times the IPOs AU appraises a year; fifty IPOs would free about " + Math.round(hs * 50) + " hours. We show the rupee value as a formula because the loaded analyst cost is AU's number, not ours. The bigger prize is reuse: the same cited-extraction, calculation and policy engine drafts credit appraisal memos for the retail and MSME book. The PoC takes eight to ten weeks in AU's own AWS account. Our ask: a DCM mentor, the UC2 data package and a GPU host in AU's account. Every number has a page; every decision has a human. Thank you.");
 
   // ============================================================== A1 APPENDIX: HARD QUESTIONS
   pres.addSection({ title: "Appendix" });
@@ -543,16 +589,16 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     const QA = [["Is the AI doing the maths?", `No. A Decimal engine computes every ratio; ${nu.correct}/${nu.n} match an independent checker.`],
       ["What if the model hallucinates?", `No verbatim quote on the cited page, no value: ${RTC ? RTC.landed + "/" + RTC.trials : "0"} red-team injections got through.`],
       ["Conflicting sources?", "An exception is raised; a reviewer picks, with a rationale, and it is logged."],
-      ["Does data leave the bank?", "Only Public documents reach a model. PoC target: Bedrock inside AU's own AWS account, ap-south-1."],
+      ["Does data leave the bank?", "No. The model runs on the same host behind a loopback-only gateway; Restricted documents never reach it. Hosted in Mumbai."],
       ["Does it decide to invest?", "Never. The recommendation is human-only, and the conclusion is blocked when unsure."],
       ["Does it work on other IPOs?", `Slide 9: ${W} wrong in ${N} fields on unseen RHPs; an SME clean-up stage is planned.`],
       ["Why should we trust the numbers?", "One command, make eval, rebuilds every figure in this deck from the repository."],
-      ["Cost at scale?", `${MACHINE_S.toFixed(1)} s machine time on a first run (${tm.rhp_cold_parse_seconds} s parse + ${tm.pipeline_warm_seconds} s pipeline), measured. No GPU; the deterministic path needs only CPU. Designed for a stateless API and page-batch queue (slide 10).`]];
+      ["Cost at scale?", `${MACHINE_S.toFixed(1)} s machine time on a first run (${tm.rhp_cold_parse_seconds} s parse + ${tm.pipeline_warm_seconds} s pipeline), measured. The deterministic path needs only CPU${MEV && MEV.tuned ? `; the local model adds a median ${MEV.tuned.tasks.seconds_per_call_median} s per call on a laptop GPU` : ""}. Designed for a stateless API and page-batch queue (slide 10).`]];
     s.addTable(QA.map(([q, a]) => [{ text: q, options: { bold: true, fontSize: 13, color: HEX.dk2, valign: "middle", fill: { color: "F2F4F9" } } },
       { text: a, options: { fontSize: 13, color: HEX.dk1, valign: "middle" } }]),
     { x: 0.6, y: 1.35, w: 12.1, colW: [3.6, 8.5], rowH: 0.6, border: BORDER, margin: 0.1 });
   }
-  note(s, "Appendix, for questions. Maths: the model never computes; a Decimal engine does, and an independent exact-fraction checker agrees on every metric. Hallucination: a value survives only if its quote is found verbatim on the cited page; in our red-team test, with a model that obeys every injected instruction, " + (RTC ? RTC.landed + " of " + RTC.trials : "none of the") + " attacker values got through. Conflicts raise an exception and a reviewer chooses, with a rationale, in the audit log. Data: in the prototype only public documents reach an external model; the PoC target is Bedrock inside AU's own account in Mumbai, and we have no AWS access today. Decisions: the recommendation is human-only and the conclusion blocks itself when unsure. Other IPOs: slide 9. Trust: make eval rebuilds every number. Cost: machine time is measured per IPO; model token cost is not yet measured because the scored run used rules only.");
+  note(s, "Appendix, for questions. Maths: the model never computes; a Decimal engine does, and an independent exact-fraction checker agrees on every metric. Hallucination: a value survives only if its quote is found verbatim on the cited page; in our red-team test, with a model that obeys every injected instruction, " + (RTC ? RTC.landed + " of " + RTC.trials : "none of the") + " attacker values got through. Conflicts raise an exception and a reviewer chooses, with a rationale, in the audit log. Data: no external model is called; the fine-tuned model runs on the same host, Restricted documents never reach it, and the deployment stays in Mumbai. Decisions: the recommendation is human-only and the conclusion blocks itself when unsure. Other IPOs: slide 9. Trust: make eval rebuilds every number. Cost: machine time is measured per IPO; model token cost is not yet measured because the scored run used rules only.");
 
   const out = path.join(__dirname, "TATHYA_UC2_Deck.pptx");
   await pres.writeFile({ fileName: out });

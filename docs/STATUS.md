@@ -11,7 +11,7 @@ Every figure below comes from a run, from `eval/metrics.json` or from an eval fi
 - 🟡 **partial**: works, but something is missing, unverified or waiting for an input.
 - ⛔ **blocked**: needs something only someone else can supply.
 
-Last updated: 2026-12-17.
+Last updated: 2026-12-19.
 
 ## Summary
 
@@ -22,10 +22,10 @@ Last updated: 2026-12-17.
 | 6: Board policy and RBI rules | ✅ (rules not yet verified stay MANUAL_REVIEW by design) | `52e0215` | `test_rbi_rules.py` (8 tests); Tonbo harness policy 14/14 |
 | 5: Investment case | ✅ with 1 partial item (5.6) | `7b8c861`, `939c042` | `test_anchor_quality.py`, `test_investment_case.py`; Tonbo IC note: 9/9 sections, 121/121 items, 76 Excel checks |
 | 2: Any company | 🟡 | `af793fa`, `94fc1e8`, `84d6992`, `fb86627`, `0ffefd8` | see below |
-| 1: Model stack and fine-tuning | 🟡 in progress (training running) | `187994f` | see below |
-| 7: Timer, pipeline view, timed trial | ⬜ | | |
-| 8: Tests, security, docs, UI | ⬜ | | |
-| 9: Outputs, deck, video notes | ⬜ | | |
+| 1: Model stack and fine-tuning | 🟡 trained and evaluated; exports, v4 scoring and model card to do | `187994f`, `9a4daa2`, `3e4a0d1` | see below |
+| 7: Timer, pipeline view, timed trial | 🟡 7.1 and 7.2 done; 7.3 timed trial to do | `8c6a1d4` | `test_clock.py` (4), `test_api.py` clock / pipeline / batch queue |
+| 8: Tests, security, docs, UI | 🟡 docs and dependency/secret scans done; E2E, load, red team, Semgrep, Trivy, ZAP to run | `ba98630`, `4ad41bd`, `6841804` | 223 backend tests; `docs/security/scans.md` (2026-12-17) |
+| 9: Outputs, deck, video notes | 🟡 deck rebuilt to 13 slides + appendix; outputs and video notes to do | | `deck/build.js` |
 
 Tonbo harness at the last commit (`make eval`):
 - extraction 128/129;
@@ -146,19 +146,23 @@ Done so far:
 - **No external model API.** The gateway's only active provider is `local` (loopback URLs only; anything else is refused, tested). Gemini and OpenAI code, keys and prices are gone from code, config, `.env.example`, the README, the run instructions, `infra/`, the threat model and the deck (`187994f`; DECISIONS 46). Historical eval records keep their original wording.
 - **Data** (DECISIONS 48; rebuilt 2026-12-17 after the Ask fix of DECISIONS 52): 1,055 training examples (page 432, extract 245, ask 238, anchor 140) and 101 dev examples across four tasks; anchor eval set 19. Hard negatives: 324 null targets in training, 20 in dev. Held out by document: TMC, ICEL and both SYNTHETIC scans; held-out v4 is still locked.
 - **Silver:** 39 public SEBI RHPs, of which 34 are usable. The 10% sample check found 111 of 112 targets correct; the one stub led to a new rule. That check was done by the build tool: `human_confirmed: false` until a person re-reads `finetune/data/silver_cards.txt`.
-- **Training** (DECISIONS 49): the QLoRA sweep is running on MLX on this Mac. The AWS GPU fallback is not used.
+- **Training** (DECISIONS 49): QLoRA on MLX on this Mac; the AWS GPU fallback was not used. Sweep at 150 steps (dev validation loss): rank 8 / LR 1e-4 0.094, rank 16 / LR 1e-4 0.104, rank 16 / LR 2e-4 0.121. Final run (rank 8 / LR 1e-4): early-stopped at step 1,050 after two checks without improvement; step 750 kept, dev loss 0.690 → 0.065; 313 minutes (`finetune/sweep.json`). Adapter: `models/tathya-qwen2.5-7b-au-adapter/` (46 MB, not in git).
 - **GGUF tooling** (DECISIONS 50): `llama-export-lora` is built from llama.cpp at the installed commit (with the owner's approval), and the official Q4_K_M base has been downloaded.
 
-Still to do: the final run, `make eval-model` (rules / base / fine-tuned), the exports and parity check, the model card and deployment note, 1.3a Ask drawer, 1.3b M365 Copilot package, 1.4 `serve-local` check, and the v4 recorded scorings.
+- **Evaluation** (`make eval-model`, `eval/model_eval.json`): base vs fine-tuned on TMC, ICEL, held-out anchor brands and held-out injection strings; the end-to-end pipeline on TMC and ICEL against rules only. The scoring was first checked against gold replies (100%), empty replies (0) and 20 rounds of malformed replies (no crash). A re-run of the task and injection parts is in progress after a fix: the injection test had skipped unusable replies without counting them (base 12 of 30 counted).
+- **Ask TATHYA** (1.3a, `bd31cfe`) and the **Microsoft 365 Copilot package** (1.3b, `3464165`): done.
 
-## Hackathon AWS team account (organisers' guide, 17 Dec)
+Still to do: the exports and parity check, the model card and deployment note, the 1.4 `serve-local` check, and the v4 recorded scorings.
 
-✅ Code and docs follow the guide (DECISIONS 51):
-- SSO-only preflight (`make aws-check`), which refuses static keys, other roles and other regions.
-- `make aws-cost` reads team spend against the USD 100 budget; `aws-up` is refused at USD 80.
-- `make aws-leftovers` covers the cleanup checklist and runs after every `aws-down`.
-- Terraform validates the region, allowed instance types, the Owner / Project tags and log retention: `make infra-test`, 7/7 pass offline.
-- Nothing has been created in the account yet: `aws-up` needs the owner's SSO sign-in and go-ahead.
+## AWS hosting (organisers' guide, 17 Dec; DECISIONS 51, 55)
+
+✅ Live: `https://35-154-205-187.sslip.io` (status page `/status`), deployed 2026-12-18 with `make aws-up` on the owner's own AWS account in ap-south-1. The organisers give team accounts only to Finale teams in this round (their email of 14 Dec), so DECISIONS 55 runs the owner's account under the team account's rules:
+- `ACCOUNT_MODE=own`: an IAM user's profile for the account in `OWN_ACCOUNT_ID` only; root and keys in environment variables are refused. Team mode still refuses static keys (tested both ways).
+- Budget `Tathya-Budget-100USD` (USD 100 a month) read by the same spend gate: `aws-up` is refused at USD 80 (freeze tested). Email alerts are not set: they need the owner's consent to use an address.
+- Terraform validates the region, the allowed instance types, the Owner / Project tags and 1–7 day log retention: `make infra-test`, 7/7 pass offline. A repeat plan shows no changes.
+- One `t4g.small` host (IMDSv2, encrypted 20 GB disk, ports 80/443 only, no SSH), private encrypted bucket with TLS-only policy, 7-day logs. Estimated cost about USD 0.60 a day (assumption from AWS list prices; the budget shows the real figure).
+- `/health` on the live host: reference run present, audit chain intact, storage writable. The model path is off there (`TATHYA_LLM_PROVIDER=none`): the fine-tuned model runs on a workstation GPU (`make serve-local`).
+- Teardown: `make aws-down` then `make aws-leftovers`.
 
 ## Cross-cutting items still open
 - **Unpushed commits:** the user decides when to push.
