@@ -9,7 +9,7 @@ Small models are trained only on **DEV** RHPs. Since 17 Dec one 7B model is also
 | logistic regression (scikit-learn, JSON coefficients) | candidate ranker: auto-accept vs NEEDS REVIEW | trained and measured; not on by default | [ranker.md](ranker.md) |
 | LightGBM (CPU) | candidate ranker alternative | no: 22.3% auto-accepted at 99% precision vs 32.5% for logistic | [ranker.md](ranker.md) |
 | layout classifier (page type from page image) | optional in the plan | **skipped** (see below) | — |
-| Qwen2.5-7B-Instruct 4-bit + AU adapter (QLoRA, MLX; GGUF Q4_K_M export) | gap fill, page and anchor classification, Ask TATHYA | **the only model provider** (DECISIONS 46); training in progress | [../model_card.md](../model_card.md) |
+| Qwen2.5-7B-Instruct 4-bit + AU adapter (QLoRA, MLX; GGUF Q4_K_M export) | gap fill, page and anchor classification, Ask TATHYA | **the only model provider** (DECISIONS 46); trained 17–18 Dec, step 750 kept | [../model_card.md](../model_card.md), [deployment.md](deployment.md) |
 
 ## Layout classifier: skipped
 
