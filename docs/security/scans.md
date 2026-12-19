@@ -8,16 +8,28 @@ Dependency and secret scans re-run locally on 2026-12-17 against the current cod
 | App dependency vulnerabilities | npm audit | `frontend/` (reviewer app), incl. dev dependencies | 0 vulnerabilities (2026-12-17) |
 | Deck-builder dependencies | npm audit | `deck/` (offline build tool, not deployed) | 1 high: `image-size` 1.2.1 (DoS via crafted JXL/HEIF/ICNS images), unchanged on 2026-12-17. **Accepted residual risk, see below** |
 | Secrets in git history | gitleaks (redacted) | all 108 commits | No leaks found (2026-12-17) |
-| Static analysis (SAST) | Semgrep 1.188 (`p/python`, `p/typescript`, `p/secrets`) | `backend/tathya`, `frontend/app`, `frontend/lib`, `frontend/components`, `scripts` | 0 findings at any severity |
+| Static analysis (SAST) | Semgrep 1.190 (`p/python`, `p/typescript`, `p/secrets`) | `backend/tathya`, `frontend/app`, `frontend/lib`, `frontend/components`, `scripts`, `finetune/*.py`, `m365/build.py` (133 files) | 0 findings at any severity (2026-12-19) |
 | Software bill of materials | CycloneDX 1.6 | backend lockfile | `docs/security/sbom-backend.cdx.json` (69 components) |
 | Prompt injection (OWASP LLM01) | own red team | see `eval/report.md` | 0/315 injected values verified; tripwire 29/30 on held-out v2 |
-| Infrastructure as code | `terraform validate`, plan review | `infra/` | Valid; plan reviewed in `docs/security/evidence.md` (tags, IMDSv2, encryption, no port 22). No IaC scanner (tfsec/Checkov) run yet |
+| Infrastructure as code | `terraform validate`, `terraform test` (7 guard tests), plan review | `infra/` | Valid; 7/7 tests pass; plan reviewed in `docs/security/evidence.md` (tags, IMDSv2, encryption, no port 22) |
+| IaC, secrets, lockfiles | Trivy 0.77 `fs` (misconfig, secret, vuln) | repo, excluding dependency folders, models, filings and `var/` | 7 IaC findings, triaged below; 1 fixed (outbound limited to TCP 80/443), 6 accepted. Secret: a Vercel CLI token in `frontend/.env.local`, git-ignored and never committed (gitleaks agrees). Vulnerabilities: only the deck's `image-size` (above). Vulnerability database from 2026-11-18 (the registry download hung on 2026-12-19); pip-audit and npm audit above are the current vulnerability sources (2026-12-19) |
 
 ## Accepted residual risk
 
 `deck/` depends on `pptxgenjs`, which pins `image-size` 1.x. The fix is in 2.x, and forcing a major-version override could break the deck build. The deck builder runs only on a developer machine, only on our own PNG screenshots, and is never part of the app or the API. A crafted image could at worst hang a local build. Revisit when `pptxgenjs` updates.
 
+### Trivy IaC findings (2026-12-19)
+
+| Finding | Severity | Decision |
+|---|---|---|
+| AWS-0104 unrestricted egress | CRITICAL | **Fixed**: outbound is TCP 443 (AWS endpoints, Let's Encrypt, registries) and TCP 80 (Ubuntu mirrors) only. A destination allow-list needs a NAT or proxy, out of scope for one demo host |
+| AWS-0164 public IP on launch | HIGH | Accepted for the demo: the single host serves HTTPS itself; no load balancer or NAT keeps it near USD 0.60/day (assumption). Only 80/443 are open inbound; no SSH. The PoC plan puts the app behind AU's own ingress |
+| AWS-0132 S3 without a customer-managed key | HIGH | Accepted: SSE-S3 (AES-256) encrypts every object; the bucket blocks public access and holds deploy bundles and public filings only. AU would use its own KMS key |
+| AWS-0090 S3 versioning off | MEDIUM | Accepted: the bucket is rebuilt from git on every deploy; nothing in it is the only copy |
+| AWS-0178 no VPC flow logs | MEDIUM | Accepted for the demo (cost); listed for the PoC |
+| AWS-0089 no S3 access logging | LOW | Accepted (same reason) |
+| AWS-0017 log group without a customer-managed key | LOW | Accepted: CloudWatch encrypts log data at rest by default |
+
 ## Not yet done (honest)
 
 - DAST (OWASP ZAP baseline) against the deployed URL: the AWS deployment is written but not yet applied. There is no container image (the instance runs systemd services), so an image scan does not apply.
-- An IaC scanner (Checkov or tfsec) on `infra/`.

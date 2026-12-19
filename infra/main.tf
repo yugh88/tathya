@@ -98,11 +98,24 @@ resource "aws_vpc_security_group_ingress_rule" "http" {
   to_port           = 80
 }
 
-resource "aws_vpc_security_group_egress_rule" "all" {
-  description       = "Outbound: package mirrors, Lets Encrypt, SSM and CloudWatch endpoints"
+# Outbound web only: HTTPS for SSM, CloudWatch, S3, Secrets Manager, Lets Encrypt and npm/PyPI; HTTP for the Ubuntu
+# package mirrors. DNS (VPC resolver) and time sync (169.254.169.123) are link-local, which security groups do not filter.
+resource "aws_vpc_security_group_egress_rule" "https" {
+  description       = "Outbound HTTPS: SSM, CloudWatch, S3, Secrets Manager, Lets Encrypt, package registries"
   security_group_id = aws_security_group.web.id
   cidr_ipv4         = "0.0.0.0/0"
-  ip_protocol       = "-1"
+  ip_protocol       = "tcp"
+  from_port         = 443
+  to_port           = 443
+}
+
+resource "aws_vpc_security_group_egress_rule" "http" {
+  description       = "Outbound HTTP: Ubuntu package mirrors"
+  security_group_id = aws_security_group.web.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "tcp"
+  from_port         = 80
+  to_port           = 80
 }
 
 # ------------------------------------------------------------------ private bucket: deploy bundles and generated outputs
