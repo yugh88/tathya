@@ -22,10 +22,10 @@ Last updated: 2026-12-19.
 | 6: Board policy and RBI rules | ✅ (rules not yet verified stay MANUAL_REVIEW by design) | `52e0215` | `test_rbi_rules.py` (8 tests); Tonbo harness policy 14/14 |
 | 5: Investment case | ✅ with 1 partial item (5.6) | `7b8c861`, `939c042` | `test_anchor_quality.py`, `test_investment_case.py`; Tonbo IC note: 9/9 sections, 121/121 items, 76 Excel checks |
 | 2: Any company | 🟡 | `af793fa`, `94fc1e8`, `84d6992`, `fb86627`, `0ffefd8` | see below |
-| 1: Model stack and fine-tuning | 🟡 trained and evaluated; exports, v4 scoring and model card to do | `187994f`, `9a4daa2`, `3e4a0d1` | see below |
-| 7: Timer, pipeline view, timed trial | 🟡 7.1 and 7.2 done; 7.3 timed trial to do | `8c6a1d4` | `test_clock.py` (4), `test_api.py` clock / pipeline / batch queue |
-| 8: Tests, security, docs, UI | 🟡 docs and dependency/secret scans done; E2E, load, red team, Semgrep, Trivy, ZAP to run | `ba98630`, `4ad41bd`, `6841804` | 223 backend tests; `docs/security/scans.md` (2026-12-17) |
-| 9: Outputs, deck, video notes | 🟡 deck rebuilt to 13 slides + appendix; outputs and video notes to do | | `deck/build.js` |
+| 1: Model stack and fine-tuning | ✅ trained, evaluated, exported; v4 scored once | `187994f`, `9a4daa2`, `c8c9eda`, `c6534ec` | `eval/model_eval.json`, `eval/heldout_v4_log.json`, `finetune/export_parity.json`, model card |
+| 7: Timer, pipeline view, timed trial | ✅ (human review time not measured) | `8c6a1d4`, `0ada8cd` | `test_clock.py` (4), `test_api.py` clock / pipeline / batch queue; `eval/timed_trial.json` |
+| 8: Tests, security, docs, UI | ✅ with accepted residual risks (CSP `unsafe-inline`, demo IaC findings) | `47aa20f`, `ff1e6f5`, `62c275e`, `2b6a3cd`, `9a492b9` | 224 backend tests; E2E 21/21 + 6/6; load 20 users; `docs/security/scans.md` (2026-12-19) |
+| 9: Outputs, deck, video notes | ✅ | `bbc7a30`, `0ada8cd`, `9eb4b9a` | `deck/TATHYA_UC2_Deck.pdf`; outputs for Tonbo, TMC, ICEL (`eval/timed_trial.json`); `docs/meeting/video_changes.md` |
 
 Tonbo harness at the last commit (`make eval`):
 - extraction 128/129;
@@ -140,19 +140,31 @@ Every digital dev RHP is unchanged. Pooled dev: R 86.0% → 89.5%, P 99.7%, auto
 - Both scans are SYNTHETIC (clean renders). No real scanned RHP is in dev, and the SME scan in held-out v2 stays locked.
 - `eval/metrics.json` keeps the earlier scan figures until it is regenerated in workstream 9.
 
-## Workstream 1: model stack and fine-tuning (in progress)
+## Workstream 1: model stack and fine-tuning
 
 Done so far:
 - **No external model API.** The gateway's only active provider is `local` (loopback URLs only; anything else is refused, tested). Gemini and OpenAI code, keys and prices are gone from code, config, `.env.example`, the README, the run instructions, `infra/`, the threat model and the deck (`187994f`; DECISIONS 46). Historical eval records keep their original wording.
-- **Data** (DECISIONS 48; rebuilt 2026-12-17 after the Ask fix of DECISIONS 52): 1,055 training examples (page 432, extract 245, ask 238, anchor 140) and 101 dev examples across four tasks; 29 training and 4 dev examples exceed the 4,096-token limit, so 1,026 and 97 were used (`finetune/sweep.json`); anchor eval set 19. Hard negatives: 324 null targets in training, 20 in dev. Held out by document: TMC, ICEL and both SYNTHETIC scans; held-out v4 is still locked.
+- **Data** (DECISIONS 48; rebuilt 2026-12-17 after the Ask fix of DECISIONS 52): 1,055 training examples (page 432, extract 245, ask 238, anchor 140) and 101 dev examples across four tasks; 29 training and 4 dev examples exceed the 4,096-token limit, so 1,026 and 97 were used (`finetune/sweep.json`); anchor eval set 19. Hard negatives: 324 null targets in training, 20 in dev. Held out by document: TMC, ICEL and both SYNTHETIC scans; held-out v4 was never used for data or tuning.
 - **Silver:** 39 public SEBI RHPs, of which 34 are usable. The 10% sample check found 111 of 112 targets correct; the one stub led to a new rule. That check was done by the build tool: `human_confirmed: false` until a person re-reads `finetune/data/silver_cards.txt`.
 - **Training** (DECISIONS 49): QLoRA on MLX on this Mac; the AWS GPU fallback was not used. Sweep at 150 steps (dev validation loss): rank 8 / LR 1e-4 0.094, rank 16 / LR 1e-4 0.104, rank 16 / LR 2e-4 0.121. Final run (rank 8 / LR 1e-4): early-stopped at step 1,050 after two checks without improvement; step 750 kept, dev loss 0.690 → 0.065; 313 minutes (`finetune/sweep.json`). Adapter: `models/tathya-qwen2.5-7b-au-adapter/` (46 MB, not in git).
 - **GGUF tooling** (DECISIONS 50): `llama-export-lora` is built from llama.cpp at the installed commit (with the owner's approval), and the official Q4_K_M base has been downloaded.
 
-- **Evaluation** (`make eval-model`, `eval/model_eval.json`): base vs fine-tuned on TMC, ICEL, held-out anchor brands and held-out injection strings; the end-to-end pipeline on TMC and ICEL against rules only. The scoring was first checked against gold replies (100%), empty replies (0) and 20 rounds of malformed replies (no crash). A re-run of the task and injection parts is in progress after a fix: the injection test had skipped unusable replies without counting them (base 12 of 30 counted).
+- **Evaluation** (`make eval-model`, `eval/model_eval.json`, temperature 0): extraction 14 → 61 of 134 fields (base → fine-tuned), 3 wrong; quote verbatim 64/64; anchor type 16 → 18 of 19; Ask cited answers 12 → 14 of 14; refusal unchanged at 9 of 14; 0 of 30 injections landed for either. Full pipeline recall TMC 88 → 91 of 98, ICEL 66 → 70 of 83; 0 model values auto-verified. Median 3.41 s per call, 4.4 GB.
+- **Held-out v4, the one recorded scoring** (`eval/heldout_v4_log.json`, commit `c8c9eda`, 8 fresh RHPs labelled before any run): rules P 95.7% / R 80.8%; with the fine-tuned model P 95.2% / R 82.6%, auto-verified values unchanged. Mainboard (7): P 98.4% / R 84.3%, 8 wrong of 620 auto-verified. **SME (1): P 72.6% / R 54.6%, all 20 wrong values auto-verified: below target.**
+- **Exports** (`make export-models`): fused MLX 4-bit and merged GGUF Q4_K_M; exact match with the target on 40 prompts GGUF 12, MLX 11, plain base 7 (`finetune/export_parity.json`). `make serve-local` served the v4 scoring and the Ask red team.
+- **Docs:** `docs/model_card.md` (fine-tuned section) and `docs/models/deployment.md`.
 - **Ask TATHYA** (1.3a, `bd31cfe`) and the **Microsoft 365 Copilot package** (1.3b, `3464165`): done.
 
-Still to do: the exports and parity check, the model card and deployment note, the 1.4 `serve-local` check, and the v4 recorded scorings.
+Open: Ask refusal did not improve (9 of 14), and Ask answered only 2 of 4 control questions in the red team; the SME precision gap on v4.
+
+## Workstreams 7–9 (19 Dec)
+
+- **Timed trial** (`eval/timed_trial.json`): Tonbo, TMC and ICEL uploaded together to an empty scratch API (cold parse): all three first drafts ready 25.3 s after the first upload (21.1 s, 15.7 s, 6.5 s per deal), each with IPO Working, IC Note, Exception Report and Audit Trail. Human review time is not measured: it needs DCM reviewers.
+- **Tests:** 224 backend tests; browser E2E `assistant.py` 21/21 (all four roles; pipeline, clock, Ask, anchor quality, internal data) and `journey.py` 6/6; load test 20 reviewers × 120 s, 1,822 requests, 0 errors, p95 145 ms after fixing the Documents endpoint (was 4.8 s).
+- **Ask red team** with the live model (`eval/redteam_ask.json`): 12 attacks; 1 landed before a code fix (another company's name on this deal's figure), 0 after.
+- **Scans** (`docs/security/scans.md`, 2026-12-19): pip-audit and npm audit clean; gitleaks clean; Semgrep 0; Trivy IaC triaged (outbound narrowed to TCP 80/443); ZAP passive baseline on the AWS demo 0 High, 2 Medium accepted (CSP `unsafe-inline`).
+- **UI:** Internal data page (role-gated) and Anchor quality panel added.
+- **Deck:** 13 slides + appendix, v4 shown on slides 9 and 12.
 
 ## AWS hosting (organisers' guide, 17 Dec; DECISIONS 51, 55)
 
@@ -165,4 +177,9 @@ Still to do: the exports and parity check, the model card and deployment note, t
 - Teardown: `make aws-down` then `make aws-leftovers`.
 
 ## Cross-cutting items still open
-- **Unpushed commits:** the user decides when to push.
+- **SME precision** (v4: 72.6%): the SME clean-up stage on slide 9, then a fresh unseen SME set to re-test.
+- **Ask:** refusal and recall on control questions (model card limitations).
+- **Silver sample** `human_confirmed: false` until a person re-reads `finetune/data/silver_cards.txt`.
+- **Human review time** in the timed trial and the time study: needs DCM reviewers.
+- **CSP nonce** for `script-src` (ZAP Medium), planned for the PoC.
+- **AWS:** budget email alerts need the owner's consent to use an address; tear down after judging (`make aws-down`, `make aws-leftovers`).
