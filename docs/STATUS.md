@@ -164,7 +164,7 @@ Open: Ask refusal did not improve (9 of 14), and Ask answered only 2 of 4 contro
 - **Ask red team** with the live model (`eval/redteam_ask.json`): 12 attacks; 1 landed before a code fix (another company's name on this deal's figure), 0 after.
 - **Scans** (`docs/security/scans.md`, 2026-12-19): pip-audit and npm audit clean; gitleaks clean; Semgrep 0; Trivy IaC triaged (outbound narrowed to TCP 80/443); ZAP passive baseline on the AWS demo 0 High, 2 Medium accepted (CSP `unsafe-inline`).
 - **UI:** Internal data page (role-gated) and Anchor quality panel added.
-- **Deck:** 13 slides + appendix, v4 shown on slides 9 and 12.
+- **Deck:** 10 slides (title, problem, solution, tasks, walkthrough, unseen IPOs, Excalidraw architecture, AI + security, fine-tuned model, impact + links); team line names Hardik Gupta for UI, UX and deployment. `TATHYA_DECK_FULL=1` builds the 14-slide version with the detail slides. Launch film (1:48, Indian English male voice, captions) linked on slides 1 and 10.
 
 ## AWS hosting (organisers' guide, 17 Dec; DECISIONS 51, 55)
 
