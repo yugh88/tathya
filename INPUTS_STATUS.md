@@ -8,10 +8,9 @@ Searched the last 60 days for: "AU Small Finance Bank", "AU Bank", AUreka, Tonbo
 
 | Found | Sender | Content | Attachments / links |
 |---|---|---|---|
-| Shortlisted for AUreka (3-Dec) | support@hackerearth.com | Phase 2 Ideation runs **3–9 Dec 2026**; **idea submission deadline 9 Dec 2026 EOD**; Phase 3 prototype details "will be communicated"; Grand Finale 28–30 Dec, Jaipur | None. Points to the HackerEarth event page (sign-in needed) |
-| Phase 2 deadline reminders (7–8 Dec) | support@hackerearth.com | Team of 1–4; submit the idea on the platform | None |
-| Team invite (4-Dec) | support@hackerearth.com | **Sanjay Aski invited you to join "Sanjay's Team"**. Still pending; accept or reject on HackerEarth | Sign-in link only |
-| Registration mails | support@hackerearth.com | Registration confirmations | None |
+| Shortlisted for AUreka (3-Dec) | the organisers (platform email) | Phase 2 Ideation runs **3–9 Dec 2026**; **idea submission deadline 9 Dec 2026 EOD**; Phase 3 prototype details "will be communicated"; Grand Finale 28–30 Dec, Jaipur | None. Points to the HackerEarth event page (sign-in needed) |
+| Phase 2 deadline reminders (7–8 Dec) | the organisers (platform email) | Team of 1–4; submit the idea on the platform | None |
+| Registration mails | the organisers (platform email) | Registration confirmations | None |
 
 **Conclusion:** the organiser input package was **not** emailed. The four PS PDFs in `~/Downloads` came from the HackerEarth event page, so the UC2 data package is almost certainly there too, as a "Resources", "Problem statement" or "Dataset" download. It may only be released to Phase 3 shortlisted teams.
 
