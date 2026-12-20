@@ -32,6 +32,7 @@ def rows(m: dict, run: dict) -> list[dict]:
     pooled, per = fr["pooled"], fr["per_deal"]
     machine = tm["rhp_cold_parse_seconds"] + tm["pipeline_warm_seconds"]
     t_ours = machine / 3600 + pr["review_hours"]  # TATHYA: measured machine time + timed review
+    t2 = machine / 3600 + 2 * pr["review_hours"]  # stress test: review twice as long as timed
     freed = round(4.5 - t_ours, 1)
     wrong = pooled["shown"] - pooled["correct_shown"]
     mc = {x["metric_id"]: x for x in run["metrics"]}
@@ -56,7 +57,8 @@ def rows(m: dict, run: dict) -> list[dict]:
         ("Reduction vs AU's 4–5 h", f"{round((1 - t_ours / 4) * 100)}–{round((1 - t_ours / 5) * 100)}% less",
          "AU DCM's 4–5 h per case (14-Dec session) vs machine time + productivity.review_hours", None),
         ("Hours freed per IPO", f"{freed} h", "4.5 h (AU midpoint) − (machine time + productivity.review_hours)", None),
-        ("50 IPOs", f"{round(freed * 50)} h", "hours freed (as shown, rounded) × 50", None),
+        ("AU's ~200 notes a year", f"≈ {round(freed * 200)} h", "hours freed (as shown, rounded) × 200 notes a year (AU DCM, 14-Dec session)", None),
+        ("2× review stress test", f"still {round((1 - t2 / 4) * 100)}–{round((1 - t2 / 5) * 100)}% less", "machine time + 2 × productivity.review_hours vs AU's 4–5 h", None),
         ("Red-team injections landed", f"{ct['landed']}/{ct['trials']}", "redteam.containment", "0/120"),
         ("R2 market cap", f"{lo} - {hi} cr", "latest run: mcap_low, mcap_high", None),
         ("Unseen IPOs, first runs", f"{wrong} wrong in {pooled['gold_with_value']}",
