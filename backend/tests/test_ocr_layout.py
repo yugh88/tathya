@@ -166,3 +166,5 @@ def test_issue_structure_allocation_row_must_sum_to_100():
     assert [(r.field_id, str(r.value)) for r in got] == [("qib_portion_pct", "1.06"), ("nii_portion_pct", "25.09"),
                                                          ("rii_portion_pct", "73.85")]
     assert _allocation_row(D([""] * 40 + [row.replace("73.85", "70.00")])) == []  # does not add up: not read
+    alt = row.replace("available for allocation 5.04%", "available for allotment/ allocation 5.04%")
+    assert [str(r.value) for r in _allocation_row(D([""] * 40 + [alt]))] == ["1.06", "25.09", "73.85"]

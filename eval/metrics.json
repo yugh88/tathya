@@ -1,12 +1,12 @@
 {
- "run_id": "RUN-20261220T020801Z",
+ "run_id": "RUN-20261220T022115Z",
  "extraction": {
   "n": 129,
   "correct": 128,
   "accuracy": 0.9922480620155039,
   "critical_n": 61,
   "critical_correct": 61,
-  "page_correct_given_value_correct": 0.96875,
+  "page_correct_given_value_correct": 0.953125,
   "misses": [
    {
     "field_id": "industry_summary",
@@ -598,9 +598,9 @@
   "run_id": "RUN-20261215T154633Z"
  },
  "timing": {
-  "rhp_cold_parse_seconds": 5.05,
+  "rhp_cold_parse_seconds": 12.82,
   "rhp_pages": 554,
-  "pipeline_warm_seconds": 6.12
+  "pipeline_warm_seconds": 13.71
  },
  "productivity": {
   "source": "team time study (eval/timing_study.json)",
@@ -620,11 +620,11 @@
    "draft IC note": "assumed"
   },
   "stages_excluded": "Samples were timed while distracted and rushed, so they are not a fair measure of manual work; to be re-timed",
-  "machine_hours_measured": 0.0031,
+  "machine_hours_measured": 0.0074,
   "review_hours": 0.89,
   "review_source": "timed",
-  "reduction": 0.9135428095084436,
-  "hours_freed": 9.44,
+  "reduction": 0.9131297730450683,
+  "hours_freed": 9.43,
   "baseline_breakdown": {
    "read RHP & locate fields": 6.0,
    "build IPO Working": 4.0,
@@ -636,7 +636,7 @@
   "superseded": {
    "what": "assumption-only estimate: 16.0 h baseline and 3.0 h review, both assumed",
    "baseline_manual_hours_ASSUMPTION": 16.0,
-   "reduction": 0.8123060763888889,
+   "reduction": 0.8120394097222222,
    "superseded_by": "the team time study above"
   }
  },
@@ -797,10 +797,10 @@
     "role": "dev (fixed after its first run)"
    },
    "atomberg": {
-    "correct": 103,
+    "correct": 105,
     "n": 124,
-    "accuracy": 0.8306451612903226,
-    "missing": 21,
+    "accuracy": 0.8467741935483871,
+    "missing": 19,
     "wrong_verified": [],
     "wrong_flagged": [],
     "case": "atomberg_RHP.pdf (mainboard)",
@@ -1046,10 +1046,10 @@
     "role": "dev (fixed after its first run)"
    },
    "tmc": {
-    "correct": 95,
+    "correct": 97,
     "n": 105,
-    "accuracy": 0.9047619047619048,
-    "missing": 10,
+    "accuracy": 0.9238095238095239,
+    "missing": 8,
     "wrong_verified": [],
     "wrong_flagged": [],
     "case": "TMC Transformers (India) Limited (mainboard, fresh issue only, Reg 6(2), unrated, stub-quarter loss after an exceptional item)",
@@ -1221,9 +1221,9 @@
    }
   },
   "calibration": {
-   "predictions": 1784,
+   "predictions": 1788,
    "wrong": 5,
-   "brier": 0.006630493273542604,
+   "brier": 0.006623769574944074,
    "table": [
     {
      "bin": "0.70\u20130.80",
@@ -1239,8 +1239,8 @@
     },
     {
      "bin": "0.90\u20130.95",
-     "n": 417,
-     "mean_conf": 0.9205275779376499,
+     "n": 421,
+     "mean_conf": 0.9206413301662708,
      "accuracy": 1.0
     },
     {

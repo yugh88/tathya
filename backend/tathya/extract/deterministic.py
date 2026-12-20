@@ -944,7 +944,7 @@ _PCT = r"(\d{1,2}(?:\.\d{1,2})?)\s?%"
 
 
 _ALLOC_LABEL = re.compile(r"Percentage of (?:the )?(?:Net )?(?:Issue|Offer)(?: Size)?(?:\s?/\s?Net (?:Issue|Offer))? "
-                          r"available for allocation", re.I)
+                          r"available for (?:allotment ?/ ?)?allocation", re.I)
 _NET_PCT = re.compile(r"(\d{1,2}(?:\.\d{1,2})?)\s?% (?:than )?of (?:the )?Net (?:Issue|Offer)(?! ?QIB)", re.I)
 
 
