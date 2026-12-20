@@ -325,3 +325,6 @@ tr.mine td:last-child { color: var(--accent); font-weight: 600; }
 }
 .note-items li { min-width: 0; overflow-wrap: anywhere; }
 .note-items.facts li > sup { display: block; vertical-align: baseline; font-size: var(--fs-0); line-height: 1.35; margin-top: 1px; }
+
+/* document register: long filenames wrap instead of widening the table past its card */
+b.fname { overflow-wrap: anywhere; }

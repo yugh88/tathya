@@ -193,13 +193,13 @@ export default function Documents() {
         </div>
         <div style={{ overflowX: "auto" }}>
           <table data-testid="register">
-            <thead><tr><th className="r">Rank</th><th>Document</th><th>Type</th><th>Version / date</th><th>Source owner</th><th>Confidentiality</th><th>Parsing</th><th>Checksum (SHA-256)</th><th>Ingested</th></tr></thead>
+            <thead><tr><th className="r">Rank</th><th>Document</th><th>Type</th><th>Version / date</th><th>Source owner</th><th>Confidentiality</th><th>Parsing</th><th>Checksum (SHA-256) · ingested</th></tr></thead>
             <tbody>
               {shown.map((d) => (
                 <tr key={d.filename + (d.uploaded ? "u" : "")}>
                   <td className="r num">{d.hierarchy_rank ?? "—"}</td>
                   <td>
-                    <b>{d.filename}</b>
+                    <b className="fname">{d.filename}</b>
                     <div className="xs muted">
                       {[d.doc_id, d.pages ? `${d.pages} pages` : null, d.synthetic ? "SYNTHETIC" : null, USE[d.use], d.uploaded ? `added by ${d.added_by} · not extracted in this run` : null].filter(Boolean).join(" · ")}
                     </div>
@@ -209,8 +209,8 @@ export default function Documents() {
                   <td>{d.source_owner}</td>
                   <td><Conf c={d.confidentiality} /></td>
                   <td><Parse d={d} /></td>
-                  <td><code title={d.sha256}>{sha(d.sha256)}</code></td>
-                  <td className="num nowrap">{d.ingested_at ? when(d.ingested_at) : "—"}</td>
+                  <td className="nowrap"><code title={d.sha256}>{sha(d.sha256)}</code>
+                    <div className="xs muted num">{d.ingested_at ? when(d.ingested_at) : "—"}</div></td>
                 </tr>
               ))}
             </tbody>
