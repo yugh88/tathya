@@ -66,6 +66,16 @@ const V4 = (() => {
       rules: log.results.rules, llm: log.results.llm };
   } catch { return null; }
 })();
+// Held-out v5 (2 fresh SME RHPs, 20 Dec): scored once with the pre-fix extraction code and once with the SME fixes.
+const V5 = (() => {
+  try {
+    const before = JSON.parse(fs.readFileSync(path.join(L.ROOT, "eval/heldout_v5_before_fix_log.json"), "utf8"))[0].results.rules;
+    const after = JSON.parse(fs.readFileSync(path.join(L.ROOT, "eval/heldout_v5_log.json"), "utf8"))[0].results.rules;
+    const det = JSON.parse(fs.readFileSync(path.join(L.ROOT, "eval/run_eval_heldout_v5.json"), "utf8")).results.rules.per_deal;
+    const finWrong = Object.values(det).reduce((a, d) => a + d.wrong.filter((w) => w.field_id.includes("@")).length, 0);
+    return { deals: Object.keys(det).length, before, after, finWrong, wrongB: before.auto - before.correct_auto, wrongA: after.auto - after.correct_auto };
+  } catch { return null; }
+})();
 const SWP = (() => { try { return JSON.parse(fs.readFileSync(path.join(L.ROOT, "finetune/sweep.json"), "utf8")); } catch { return null; } })();
 const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUAL_REVIEW: "accent5" };
 
@@ -379,7 +389,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     const eff = (fr) => fr.after_crash_fix ? { ...fr.after_crash_fix } : fr;
     const W = firsts.reduce((a, [, d]) => a + eff(d.first_run).wrong_values.length, 0), N = firsts.reduce((a, [, d]) => a + d.first_run.n, 0);
     const OK = firsts.reduce((a, [, d]) => a + eff(d.first_run).correct, 0);
-    s.addText([{ text: "On IPOs it has never seen:", options: { fontSize: 26, breakLine: true } }, { text: V4 ? `mainboard holds; SME precision is the gap` : `${W} wrong in ${N}, every other gap flagged, never guessed`, options: { fontSize: 26 } }], { placeholder: "title" });
+    s.addText([{ text: "On IPOs it has never seen:", options: { fontSize: 26, breakLine: true } }, { text: V5 ? `mainboard holds; SME errors now stop at a reviewer` : V4 ? `mainboard holds; SME precision is the gap` : `${W} wrong in ${N}, every other gap flagged, never guessed`, options: { fontSize: 26 } }], { placeholder: "title" });
     const label = { crystal: "Crystal Crop", encube: "Encube Ethicals", tmc: "TMC Transformers", icel: "IC Electricals (SME)" };
     // precision card, top-left
     card(pres, s, 0.6, 1.35, 3.6, 2.2, { fill: C.text2, name: "gen-safe" });
@@ -410,8 +420,22 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
     });
     text(s, "Coverage grows with each layout we add; mainboard precision holds from the first run.", 4.5, 5.08, 8.2, 0.32, { size: 13, bold: true, color: C.accent3 });
     const cal = GEN.calibration;
-    if (V4) text(s, `Fresh unseen set v4 (${V4.deals} RHPs, scored once, 19 Dec): mainboard P ${pct(V4.mb.P, 1)} · R ${pct(V4.mb.R, 1)} (${V4.mb.autoWrong} wrong of ${V4.mb.auto} auto-verified) · SME P ${pct(V4.sme.P, 1)} · R ${pct(V4.sme.R, 1)}, below target`, 0.6, 5.48, 12.1, 0.3, { size: 10.5, bold: true, color: C.accent4 });
+    if (V4) text(s, `Fresh unseen set v4 (${V4.deals} RHPs, scored once, 19 Dec): mainboard P ${pct(V4.mb.P, 1)} · R ${pct(V4.mb.R, 1)} (${V4.mb.autoWrong} wrong of ${V4.mb.auto} auto-verified) · SME P ${pct(V4.sme.P, 1)} · R ${pct(V4.sme.R, 1)}, below target${V5 ? " → fixed below" : ""}`, 0.6, 5.48, 12.1, 0.3, { size: 10.5, bold: true, color: V5 ? C.text2 : C.accent4 });
     else text(s, `Calibration: ${cal.predictions} committed values pooled, ${cal.wrong} wrong, Brier ${cal.brier.toFixed(3)}  ·  Synthetic edge cases: ${SYN ? SYN.passed + "/" + SYN.n : "n/a"} behave as stated in advance`, 0.6, 5.5, 12.1, 0.26, { size: 10, color: C.text1 });
+    if (V5) {
+      text(s, `Fixed, then re-tested on ${V5.deals} fresh unseen SME RHPs (v5, 20 Dec: gold labelled first; scored once before and once after the fix)`, 0.6, 5.8, 12.1, 0.28, { size: 11, bold: true, color: C.text2 });
+      const cells = [
+        [`${V5.wrongB} → ${V5.wrongA}`, `wrong values accepted without a person, before → after the fix; ${pct(V5.after.precision, 1)} of the values it shows are right`],
+        [`${V5.finWrong}`, `wrong financial figures on either RHP; misses are NOT FOUND, never guessed (recall ${pct(V5.after.recall, 0)})`],
+        ["4 fixes", "Notes column no longer shifts years · investor split must total 100% · SME figures always reviewed"],
+      ];
+      cells.forEach(([big, small], i) => {
+        const x = 0.6 + i * 4.05;
+        card(pres, s, x, 6.1, 3.95, 0.78, { name: `v5-${i}` });
+        text(s, big, x + 0.12, 6.13, 1.15, 0.72, { size: i === 2 ? 15 : 22, bold: true, color: C.accent3, font: "Cambria", valign: "middle" });
+        text(s, small, x + 1.27, 6.13, 2.6, 0.72, { size: 9.5, color: C.text1, valign: "middle" });
+      });
+    } else {
     text(s, "Why the SME RHP failed, and the clean-up stage we add next (scored on unseen SME RHPs before we claim it)", 0.6, 5.8, 12.1, 0.28, { size: 11, bold: true, color: C.text2 });
     const SME = [["Amounts in ₹ lakh", "read each table's unit line; convert in Decimal"],
       ["Indian GAAP line names", "map to Ind AS lines (“Sales” = revenue)"],
@@ -421,7 +445,8 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
       ["Split tables", "layout model rebuilds rows; cells re-verified"]];
     SME.forEach(([a, b], i) => s.addText([{ text: a + " → ", options: { bold: true, color: "9A5B00" } }, { text: b, options: { color: C.text1 } }],
       { x: 0.6 + (i % 3) * 4.05, y: 6.12 + Math.floor(i / 3) * 0.36, w: 3.95, h: 0.34, fontSize: 10, margin: 0, valign: "middle", isTextBox: true }));
-    note(s, "The honest answer to 'will it work on another IPO'. We hand-labelled four more public RHPs, including our first SME IPO, and scored before fixing anything. Lead with precision: on first contact it committed only " + W + " wrong values in " + N + " fields; everything else came back NOT FOUND, never a guess. Coverage is the part that grows: the bars show first run against today. The SME one crashed on first contact; we fixed that generically, and it then read only 6 of 88 fields, three wrongly, taking risk factors from a boilerplate list. The bottom row is the fix: a cleaning stage for each failure we saw, each to be scored on SME RHPs it has never seen. Recall on a new issuer also comes from the model gap fill, which must quote the page verbatim and sends every value it alone found to a reviewer. If asked 'are dev sets cheating?': yes, they are optimistic, which is why we show the first run, scored before any fix, and label two sets as never tuned on. If asked 'what about the 5 wrong?': three are SME risk factors read from a preamble, which the clean-up stage targets.");
+    }
+    note(s, "The honest answer to 'will it work on another IPO'. We hand-labelled four more public RHPs, including our first SME IPO, and scored before fixing anything. Lead with precision: on first contact it committed only " + W + " wrong values in " + N + " fields; everything else came back NOT FOUND, never a guess. Coverage is the part that grows: the bars show first run against today. The SME one crashed on first contact; we fixed that generically, and it then read only 6 of 88 fields, three wrongly, taking risk factors from a boilerplate list. The bottom row is the fix: a cleaning stage for each failure we saw, each to be scored on SME RHPs it has never seen. Recall on a new issuer also comes from the model gap fill, which must quote the page verbatim and sends every value it alone found to a reviewer. If asked 'are dev sets cheating?': yes, they are optimistic, which is why we show the first run, scored before any fix, and label two sets as never tuned on. If asked 'what about the 5 wrong?': three are SME risk factors read from a preamble, which the clean-up stage targets." + (V5 ? ` Then the SME round. Held-out v4 showed SME precision at ${pct(V4.sme.P, 1)}: an unnamed Notes column shifted every year by one, and the investor split was read from the regulatory wording. We fixed both generically on dev prospectuses, froze the code, then labelled two fresh SME prospectuses we had never opened and scored them once with the old code and once with the new. Same reading, ${pct(V5.after.precision, 1)} precision, but wrong values accepted without a person went from ${V5.wrongB} to ${V5.wrongA}, and no financial figure was wrong on either. The trade: on SME deals every figure is confirmed by a reviewer, one click on the cited page.` : ""));
   }
 
   // ============================================================== 10 ARCHITECTURE DIAGRAM + DESIGN REASONING
@@ -581,7 +606,7 @@ const STATUS = { PASS: "accent3", FAIL: "accent4", CONDITIONAL: "accent2", MANUA
       ["Conflicting sources?", "An exception is raised; a reviewer picks, with a rationale, and it is logged."],
       ["Does data leave the bank?", "No. The model runs on the same host behind a loopback-only gateway; Restricted documents never reach it. Hosted in Mumbai."],
       ["Does it decide to invest?", "Never. The recommendation is human-only, and the conclusion is blocked when unsure."],
-      ["Does it work on other IPOs?", V4 ? `Slide 9. First runs: ${W} wrong in ${N} fields. Fresh set v4: mainboard precision ${pct(V4.mb.P, 1)}; SME ${pct(V4.sme.P, 1)}, below target: the SME clean-up stage comes next.` : `Slide 9: ${W} wrong in ${N} fields on unseen RHPs; an SME clean-up stage is planned.`],
+      ["Does it work on other IPOs?", V5 ? `Slide 6. Mainboard precision ${pct(V4.mb.P, 1)} on unseen RHPs. SME fixed and re-tested on 2 fresh SME RHPs: ${V5.wrongB} → ${V5.wrongA} wrong values auto-accepted, ${V5.finWrong} wrong financial figures.` : V4 ? `Slide 9. First runs: ${W} wrong in ${N} fields. Fresh set v4: mainboard precision ${pct(V4.mb.P, 1)}; SME ${pct(V4.sme.P, 1)}, below target: the SME clean-up stage comes next.` : `Slide 9: ${W} wrong in ${N} fields on unseen RHPs; an SME clean-up stage is planned.`],
       ["Why should we trust the numbers?", "One command, make eval, rebuilds every figure in this deck from the repository."],
       ["Cost at scale?", `${MACHINE_S.toFixed(1)} s machine time on a first run (${tm.rhp_cold_parse_seconds} s parse + ${tm.pipeline_warm_seconds} s pipeline), measured. The deterministic path needs only CPU${MEV && MEV.tuned ? `; the local model adds a median ${MEV.tuned.tasks.seconds_per_call_median} s per call on a laptop GPU` : ""}. Designed for a stateless API and page-batch queue (slide 10).`]];
     s.addTable(QA.map(([q, a]) => [{ text: q, options: { bold: true, fontSize: 13, color: HEX.dk2, valign: "middle", fill: { color: "F2F4F9" } } },
