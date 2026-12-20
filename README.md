@@ -121,6 +121,20 @@ The 7B model needs a GPU, so on the small demo host it is off and Ask TATHYA say
 
 ## Run it locally
 
+**With Docker (one command).** Needs Docker Desktop or Docker Engine with Compose.
+
+```bash
+docker compose up --build      # first start builds the Tonbo run from inputs/public (~30 s)
+# open http://localhost:3000 and pick a demo role (password tathya-demo); API on http://localhost:8000
+# ports busy? WEB_PORT=3100 API_PORT=8100 docker compose up --build
+docker compose down -v         # stop and remove the run data volume
+```
+
+If `inputs/public/` has no PDFs, run `scripts/fetch_public.sh` first. Both images carry the owner and copyright in
+their OCI labels (`docker inspect tathya-api:local`), and the API's `/api/health` names the owner and source.
+
+**Without Docker.**
+
 ```bash
 make test                      # unit, property, golden, red-team and synthetic tests
 scripts/fetch_public.sh        # re-download the public Tonbo filings (SEBI/BSE/BRLM/issuer)

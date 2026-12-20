@@ -1,0 +1,24 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
+# `docker compose up --build`, then open http://localhost:3000 and pick a demo role. Public filings and SYNTHETIC
+# bank limits only; fictional demo accounts; no external model is called (TATHYA_LLM_PROVIDER=none).
+# Ports busy? WEB_PORT=3100 API_PORT=8100 docker compose up --build
+name: tathya
+services:
+  api:
+    build: { context: ., dockerfile: docker/api.Dockerfile }
+    image: tathya-api:local
+    environment:
+      TATHYA_CORS: http://localhost:${WEB_PORT:-3000}
+    ports: ["${API_PORT:-8000}:8000"]
+    volumes: ["tathya-var:/app/var"]
+  web:
+    build:
+      context: ./frontend
+      dockerfile: ../docker/web.Dockerfile
+      args: { NEXT_PUBLIC_API_URL: "http://localhost:${API_PORT:-8000}" }
+    image: tathya-web:local
+    ports: ["${WEB_PORT:-3000}:3000"]
+    depends_on:
+      api: { condition: service_healthy }
+volumes:
+  tathya-var: {}
