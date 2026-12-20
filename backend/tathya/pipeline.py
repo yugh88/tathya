@@ -89,6 +89,31 @@ class RunResult:
     origin: str = "pipeline"  # "pipeline" (reference deal) or "analysis" (an RHP uploaded in the app)
 
 
+SME_SPLIT = ("qib_portion_pct", "nii_portion_pct", "rii_portion_pct")
+
+
+def _sme_guard(facts: dict[str, ExtractedFieldRecord], book: ExceptionBook) -> None:
+    """SME RHPs vary far more in layout than mainboard ones (held-out SME precision was well below mainboard's), so on
+    an SME deal no financial-statement figure is accepted without a reviewer: each verified one goes to NEEDS REVIEW.
+    The investor split is accepted only from this issue's own Issue Structure table; one read from the regulatory
+    boilerplate ("not more than 50% to QIBs") is sent to review, since SME issues often allocate differently."""
+    moved = []
+    for fid, f in facts.items():
+        if f.validation_status != ValidationStatus.VERIFIED:
+            continue
+        boiler = fid in SME_SPLIT and (f.source is None or f.source.section != "Issue Structure")
+        if f.group == "financials" or boiler:
+            f.validation_status = ValidationStatus.NEEDS_REVIEW
+            why = ("SME: investor split read from regulatory wording, not this issue's table" if boiler
+                   else "SME: financial figures are always reviewed by a person")
+            f.note = (f.note + f" | {why}").strip(" |")
+            moved.append(fid)
+    if moved:
+        book.add(ExceptionType.LOW_CONFIDENCE, Severity.MEDIUM, "SME financials",
+                 f"SME deal: {len(moved)} values held for reviewer confirmation instead of auto-acceptance "
+                 "(SME statement layouts vary; a person confirms each figure against the cited page).")
+
+
 def _board_check(cfg: dict[str, Any], doc: Any, book: ExceptionBook, audit: Any) -> None:
     """Detect the board from the RHP cover pages. With no board configured (or "auto") the detected one is used; a
     configured board that disagrees is kept and raised to the reviewer, never silently switched."""
@@ -466,6 +491,8 @@ def run(inputs: str | pathlib.Path | None = None, use_llm: bool | None = None, l
         if f.validation_status == ValidationStatus.VERIFIED:
             f.validation_status = ValidationStatus.NEEDS_REVIEW
         f.note = (f.note + f" | consistency check {', '.join(ids)} failed: sent to manual review").strip(" |")
+    if str(cfg["deal"].get("board", "")).lower() == "sme":
+        _sme_guard(facts, book)
     for c in consistency:
         if c.status == FAIL:
             book.add(ExceptionType.LOW_CONFIDENCE, Severity.MEDIUM, ", ".join(c.fields),

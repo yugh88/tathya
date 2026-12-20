@@ -104,7 +104,12 @@ def test_ocr_rows_read_on_one_line_with_exact_column_count():
     pg = Page(number=1, text=t, route="ocr")
     nums, snip, _ = table_row(pg, r"Inventories", 3, note_col=True)
     assert [n.raw for n in nums] == ["9,770.90", "8,559.67", "7,561.50"] and "9,770.90" in snip
-    assert table_row(pg, r"Inventories", 3, note_col=False) is None  # 4 figures for 3 periods: not guessed
+    # a header that does not name its Notes column: the bare "14" before three two-decimal figures is still a note
+    nums2, _, _ = table_row(pg, r"Inventories", 3, note_col=False)
+    assert [n.raw for n in nums2] == ["9,770.90", "8,559.67", "7,561.50"]
+    amb = Page(number=1, text="Particulars March 31, 2026 March 31, 2025 March 31, 2024\n"
+                              "Inventories 1,014.20 9,770.90 8,559.67 7,561.50\n", route="ocr")
+    assert table_row(amb, r"Inventories", 3) is None  # 4 real figures for 3 periods: not guessed
     assert table_row(pg, r"Other income", 3) is None  # a column lost: not read
     dig = Page(number=1, text=t, route="digital")  # digital pages keep the old reader (one figure per line)
     assert table_row(dig, r"Other income", 3) is None
@@ -121,3 +126,43 @@ def test_a_fact_cited_from_an_ocr_page_is_never_auto_verified():
         out = verify_citation(r, _doc(route, text))
         assert out.validation_status == want, route
     assert "read by OCR (confidence 0.93)" in out.note
+
+
+def test_unnamed_notes_column_does_not_shift_periods():
+    """SME statements may print a Notes column the header does not name: each figure must stay in its own period."""
+    from tathya.extract.common import table_row
+    from tathya.ingest.parse import Page
+    t = ("Particulars March 31, 2026 March 31, 2025 March 31, 2024\nRevenue from operations\n23\n5,115.78\n3,297.48\n"
+         "2,827.25\nOther income\n24\n3.21\n2.26\n0.47\n")
+    pg = Page(number=1, text=t, route="digital")
+    nums, _, _ = table_row(pg, r"Revenue from operations", 3)
+    assert [n.raw for n in nums] == ["5,115.78", "3,297.48", "2,827.25"]
+    nums, _, _ = table_row(pg, r"Other income", 3)
+    assert [n.raw for n in nums] == ["3.21", "2.26", "0.47"]
+    eps = Page(number=1, text="Particulars 2026 2025\nBasic EPS\n4.50\n10.20\n6.96\n", route="digital")
+    assert [n.raw for n in table_row(eps, r"Basic EPS", 2)[0]] == ["4.50", "10.20"]  # two-decimal first figure: not a note
+
+
+def test_issue_structure_allocation_row_must_sum_to_100():
+    from tathya.extract.deterministic import _allocation_row
+
+    class D:
+        def __init__(self, texts):
+            from tathya.ingest.parse import Page
+            self.pages = [Page(number=i + 1, text=x, route="digital") for i, x in enumerate(texts)]
+
+        def page(self, n):
+            return self.pages[n - 1]
+
+        def cite(self, n, snip, section=None, bbox_needle=None):
+            from tathya.models import SourceRef
+            return SourceRef(doc_id="d", file="x.pdf", page=n, snippet=snip, section=section)
+
+    row = ("Percentage of Issue size available for allocation 5.04% of the issue size Not more than 1.06% of the Net "
+           "Issue being available for allocation to QIB Bidders. However, up to 5% of the Net QIB Portion may be "
+           "available. Not less than 25.09% of the Net Issue or the Issue less allocation to QIB Bidders and "
+           "Individual Investors Not less than 73.85% than of the Net Issue")
+    got = _allocation_row(D([""] * 40 + [row]))
+    assert [(r.field_id, str(r.value)) for r in got] == [("qib_portion_pct", "1.06"), ("nii_portion_pct", "25.09"),
+                                                         ("rii_portion_pct", "73.85")]
+    assert _allocation_row(D([""] * 40 + [row.replace("73.85", "70.00")])) == []  # does not add up: not read

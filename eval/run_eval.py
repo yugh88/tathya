@@ -213,7 +213,7 @@ def table(results: dict[str, Any]) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=["dev", "heldout", "heldout_v2", "heldout_v3", "heldout_v4"], default="dev")
+    ap.add_argument("--set", choices=["dev", "heldout", "heldout_v2", "heldout_v3", "heldout_v4", "heldout_v5"], default="dev")
     ap.add_argument("--modes", nargs="+", default=["rules"], choices=list(STAGES) + ["ranker"])
     ap.add_argument("--stages", action="store_true", help="the five-stage ablation: s_rules s_llm s_units s_gate ranker")
     ap.add_argument("--deals", nargs="*")
@@ -222,7 +222,7 @@ def main() -> None:
     a = ap.parse_args()
     if a.stages:
         a.modes = ["s_rules", "s_llm", "s_units", "s_gate", "ranker"]
-    tag = {"heldout_v2": "v2", "heldout_v3": "v3", "heldout_v4": "v4"}.get(a.set)
+    tag = {"heldout_v2": "v2", "heldout_v3": "v3", "heldout_v4": "v4", "heldout_v5": "v5"}.get(a.set)
     v2: bool | str = tag or False  # the locked set's tag ("v2", "v3"), or False for dev / held-out v1
     if a.set != "dev" and not a.final:
         sys.exit("Held-out deals are scored only with --final (once; recorded). Use --set dev to tune.")

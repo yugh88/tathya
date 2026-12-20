@@ -23,7 +23,8 @@ LOG = ROOT / "eval" / "heldout_log.json"
 LOG_V2 = ROOT / "eval" / "heldout_v2_log.json"
 LOG_V3 = ROOT / "eval" / "heldout_v3_log.json"
 LOG_V4 = ROOT / "eval" / "heldout_v4_log.json"
-LOGS = {"v2": LOG_V2, "v3": LOG_V3, "v4": LOG_V4}
+LOG_V5 = ROOT / "eval" / "heldout_v5_log.json"
+LOGS = {"v2": LOG_V2, "v3": LOG_V3, "v4": LOG_V4, "v5": LOG_V5}
 
 
 class HeldOutError(RuntimeError):
@@ -64,9 +65,13 @@ def heldout_v4() -> dict[str, Any]:
     return _set_deals("v4")
 
 
+def heldout_v5() -> dict[str, Any]:
+    return _set_deals("v5")
+
+
 def locked_set(tag: str) -> dict[str, Any]:
-    """Deals of a locked held-out set ("v2", "v3", "v4"), by deal id."""
-    return {"v2": heldout_v2, "v3": heldout_v3, "v4": heldout_v4}[tag]()
+    """Deals of a locked held-out set ("v2" ... "v5"), by deal id."""
+    return {"v2": heldout_v2, "v3": heldout_v3, "v4": heldout_v4, "v5": heldout_v5}[tag]()
 
 
 def heldout_v2_shas() -> set[str]:
@@ -91,11 +96,12 @@ def assert_dev(deal: str, purpose: str) -> None:
 LOCKED_V2 = ROOT / "data" / "corpus" / "heldout_v2"
 LOCKED_V3 = ROOT / "data" / "corpus" / "heldout_v3"
 LOCKED_V4 = ROOT / "data" / "corpus" / "heldout_v4"
-LOCKED = ("v2", "v3", "v4")
+LOCKED_V5 = ROOT / "data" / "corpus" / "heldout_v5"
+LOCKED = ("v2", "v3", "v4", "v5")
 
 
 def _folder(tag: str) -> pathlib.Path:
-    return {"v2": LOCKED_V2, "v3": LOCKED_V3, "v4": LOCKED_V4}[tag]
+    return {"v2": LOCKED_V2, "v3": LOCKED_V3, "v4": LOCKED_V4, "v5": LOCKED_V5}[tag]
 
 
 def assert_unlocked(path: str | pathlib.Path, purpose: str = "reading", sha: str | None = None) -> None:

@@ -1,5 +1,5 @@
 {
- "run_id": "RUN-20261215T154633Z",
+ "run_id": "RUN-20261220T020801Z",
  "extraction": {
   "n": 129,
   "correct": 128,
@@ -595,12 +595,12 @@
   "ic_note_pages_body": 6,
   "ic_note_page_budget": 6,
   "ic_note_within_budget": true,
-  "run_id": "RUN-20261215T113405Z"
+  "run_id": "RUN-20261215T154633Z"
  },
  "timing": {
-  "rhp_cold_parse_seconds": 6.86,
+  "rhp_cold_parse_seconds": 5.05,
   "rhp_pages": 554,
-  "pipeline_warm_seconds": 7.48
+  "pipeline_warm_seconds": 6.12
  },
  "productivity": {
   "source": "team time study (eval/timing_study.json)",
@@ -620,10 +620,10 @@
    "draft IC note": "assumed"
   },
   "stages_excluded": "Samples were timed while distracted and rushed, so they are not a fair measure of manual work; to be re-timed",
-  "machine_hours_measured": 0.004,
+  "machine_hours_measured": 0.0031,
   "review_hours": 0.89,
   "review_source": "timed",
-  "reduction": 0.9134575669570829,
+  "reduction": 0.9135428095084436,
   "hours_freed": 9.44,
   "baseline_breakdown": {
    "read RHP & locate fields": 6.0,
@@ -636,7 +636,7 @@
   "superseded": {
    "what": "assumption-only estimate: 16.0 h baseline and 3.0 h review, both assumed",
    "baseline_manual_hours_ASSUMPTION": 16.0,
-   "reduction": 0.8122510416666666,
+   "reduction": 0.8123060763888889,
    "superseded_by": "the team time study above"
   }
  },
@@ -786,10 +786,10 @@
     "role": "reference (anchors developed here)"
    },
    "aj_packaging_sme": {
-    "correct": 88,
+    "correct": 89,
     "n": 107,
-    "accuracy": 0.822429906542056,
-    "missing": 19,
+    "accuracy": 0.8317757009345794,
+    "missing": 18,
     "wrong_verified": [],
     "wrong_flagged": [],
     "case": "aj_packaging_sme_RHP.pdf (sme)",
@@ -886,10 +886,10 @@
     "role": "dev (fixed after its first run)"
    },
    "icel": {
-    "correct": 71,
+    "correct": 73,
     "n": 88,
-    "accuracy": 0.8068181818181818,
-    "missing": 17,
+    "accuracy": 0.8295454545454546,
+    "missing": 15,
     "wrong_verified": [],
     "wrong_flagged": [],
     "case": "IC Electricals Company Limited (SME, NSE Emerge; fresh issue only, Reg 229(2); Indian GAAP consolidated statements in \u20b9 lakh; no stub period; unrated)",
@@ -921,10 +921,10 @@
     "role": "held-out (never tuned on)"
    },
    "icel_scan": {
-    "correct": 12,
+    "correct": 55,
     "n": 88,
-    "accuracy": 0.13636363636363635,
-    "missing": 76,
+    "accuracy": 0.625,
+    "missing": 33,
     "wrong_verified": [],
     "wrong_flagged": [],
     "case": "SYNTHETIC SCAN of icel: IC Electricals Company Limited (SME, NSE Emerge; fresh issue only, Reg 229(2); Indian GAAP consolidated statements in \u20b9 lakh; no stub period; unrated)",
@@ -989,10 +989,10 @@
     "role": "dev (fixed after its first run)"
    },
    "shyamdhani": {
-    "correct": 96,
+    "correct": 97,
     "n": 107,
-    "accuracy": 0.897196261682243,
-    "missing": 11,
+    "accuracy": 0.9065420560747663,
+    "missing": 10,
     "wrong_verified": [],
     "wrong_flagged": [],
     "case": "shyamdhani_RHP.pdf (sme)",
@@ -1196,12 +1196,14 @@
     "role": "dev (fixed after its first run)"
    },
    "travelstack_scan": {
-    "correct": 19,
+    "correct": 45,
     "n": 62,
-    "accuracy": 0.3064516129032258,
-    "missing": 43,
+    "accuracy": 0.7258064516129032,
+    "missing": 16,
     "wrong_verified": [],
-    "wrong_flagged": [],
+    "wrong_flagged": [
+     "brlms"
+    ],
     "case": "SYNTHETIC SCAN of travelstack: travelstack_RHP.pdf (mainboard)",
     "first_run": null,
     "role": "dev (fixed after its first run)"
@@ -1219,9 +1221,9 @@
    }
   },
   "calibration": {
-   "predictions": 1710,
-   "wrong": 4,
-   "brier": 0.006330175438596494,
+   "predictions": 1784,
+   "wrong": 5,
+   "brier": 0.006630493273542604,
    "table": [
     {
      "bin": "0.70\u20130.80",
@@ -1231,25 +1233,25 @@
     },
     {
      "bin": "0.80\u20130.90",
-     "n": 106,
-     "mean_conf": 0.8552830188679245,
-     "accuracy": 0.9622641509433962
+     "n": 108,
+     "mean_conf": 0.855462962962963,
+     "accuracy": 0.9537037037037037
     },
     {
      "bin": "0.90\u20130.95",
-     "n": 412,
-     "mean_conf": 0.9206796116504854,
+     "n": 417,
+     "mean_conf": 0.9205275779376499,
      "accuracy": 1.0
     },
     {
      "bin": "0.95\u20131.00",
-     "n": 1186,
-     "mean_conf": 0.9500674536256324,
+     "n": 1253,
+     "mean_conf": 0.9500638467677572,
      "accuracy": 1.0
     }
    ],
    "fit": "not fitted",
-   "note": "Only 4 wrong committed values across all RHPs: too few to fit a calibrator honestly. Confidence is reported as-is; misses surface as NOT FOUND, not as low-confidence values."
+   "note": "Only 5 wrong committed values across all RHPs: too few to fit a calibrator honestly. Confidence is reported as-is; misses surface as NOT FOUND, not as low-confidence values."
   },
   "first_run_snapshots": {
    "per_deal": {
@@ -1261,8 +1263,8 @@
      "recall": 0.17525773195876287,
      "now": {
       "precision": 1.0,
-      "recall": 0.8041237113402062,
-      "correct_shown": 78,
+      "recall": 0.8144329896907216,
+      "correct_shown": 79,
       "gold_with_value": 97
      }
     },

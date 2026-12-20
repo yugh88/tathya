@@ -44,7 +44,9 @@ def test_mid_page_heading_slice_stops_at_next_statement():  # ICEL p87: BS tail,
     assert has_note_column(sl.text)
     nums, _, _ = table_row(sl, r"Revenue from operations", 2, note_col=True)
     assert [str(n.value) for n in nums] == ["14304.15", "12188.59"]  # the note "19" is not FY2026's figure
-    assert table_row(sl, r"Revenue from operations", 2)[0][0].value == 19  # what happened without the fix
+    # without the header's "Notes" the bare "19" before two-decimal figures is still recognised as a note reference
+    # (before this rule it became FY2026's figure and every period took its neighbour's value)
+    assert [str(n.value) for n in table_row(sl, r"Revenue from operations", 2)[0]] == ["14304.15", "12188.59"]
 
 
 def test_total_equity_is_not_the_balance_sheet_total():
