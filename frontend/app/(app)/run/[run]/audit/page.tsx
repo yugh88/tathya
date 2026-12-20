@@ -156,7 +156,7 @@ export default function Audit() {
           {!A ? <div className="card-b"><Loading rows={6} /></div> : (
             <div style={{ maxHeight: "70vh", overflow: "auto" }}>
               <table data-testid="audit-log" style={{ tableLayout: "fixed", minWidth: 0 }}>
-                <colgroup><col style={{ width: 70 }} /><col style={{ width: 64 }} /><col style={{ width: 92 }} /><col style={{ width: 112 }} /><col style={{ width: 104 }} /><col style={{ width: 64 }} /><col style={{ width: 92 }} /><col /><col style={{ width: 40 }} /></colgroup>
+                <colgroup><col style={{ width: 70 }} /><col style={{ width: 64 }} /><col style={{ width: 92 }} /><col style={{ width: 210 }} /><col style={{ width: 104 }} /><col style={{ width: 64 }} /><col style={{ width: 92 }} /><col /><col style={{ width: 40 }} /></colgroup>
                 <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Field / object</th><th>Source</th><th className="r">Before</th><th className="r">After</th><th>Rationale</th><th>Ver.</th></tr></thead>
                 <tbody>
                   {items.slice(0, 300).map((e) => (
