@@ -84,12 +84,6 @@ def try_num(s: str) -> ParsedNumber | None:
         return None
 
 
-def _note_ref(raw: str | None) -> bool:
-    """A note / annexure reference as printed in a statement's Notes column: "23" or "2.1" (no comma, no sign, at
-    most one decimal digit, so a two-decimal figure such as an EPS of "2.10" is never taken for a note)."""
-    return bool(raw) and bool(re.fullmatch(r"\d{1,2}(?:\.\d)?", raw.strip()))
-
-
 def table_row(page: Page, label_rx: str, ncols: int, max_label_lines: int = 2, occurrence: int = 1,
               after_rx: str | None = None, note_col: bool = False) -> tuple[list[ParsedNumber], str, str] | None:
     """Find a row label in a text-extracted table and return its next `ncols` numbers.
@@ -139,9 +133,7 @@ def table_row(page: Page, label_rx: str, ncols: int, max_label_lines: int = 2, o
             while k > 0 and try_num(tail[k - 1]) is not None:
                 k -= 1
             figs = tail[k:]
-            unnamed_note = _note_ref(figs[0]) if figs else False
-            unnamed_note = unnamed_note and all(re.search(r",|\.\d\d$", x) for x in figs[1:])
-            if len(figs) == ncols + 1 and (note_col or unnamed_note) and re.fullmatch(r"\d{1,2}(?:\.\d)?", figs[0]):
+            if note_col and len(figs) == ncols + 1 and re.fullmatch(r"\d{1,2}(?:\.\d)?", figs[0]):
                 figs = figs[1:]
             if figs:
                 if len(figs) != ncols:
@@ -180,18 +172,6 @@ def table_row(page: Page, label_rx: str, ncols: int, max_label_lines: int = 2, o
             j += 1
         if split:
             continue
-        if len(nums) == ncols and not note_col and j < len(lines) and _note_ref(nums[0].raw) \
-                and any(re.search(r",|\.\d\d", (x.raw or "")) for x in nums[1:]):
-            # one figure more than the header has periods, and the first is a bare note/annexure reference ("23",
-            # "2.1") where the figures carry decimals: a Notes column the header did not name. Without this every
-            # period would take its neighbour's figure (FY2025 reading FY2026's value).
-            nxt = try_num(lines[j])
-            if nxt is not None:
-                nums = nums[1:] + [nxt]
-                used.append(lines[j])
-                j += 1
-                if j < len(lines) and try_num(lines[j]) is not None:
-                    return None  # still more figures than periods: ambiguous, not read
         if len(nums) >= ncols:
             nums = nums[:ncols]
             return nums, "\n".join(used), " ".join(x.strip() for x in lines[i: i + label_lines])
@@ -203,8 +183,7 @@ _DATE_RX = re.compile(rf"\b({_MONTH_RX}) (\d{{1,2}}),?\s*(\d{{4}})((?:\s+\d{{4}}
 _STUB_WORDS = {"three": 3, "six": 6, "nine": 9, "3": 3, "6": 6, "9": 9}
 
 
-_NOTE_COL = re.compile(r"\bParticulars\s+(?:Notes?|Note No\.?|Note Ref\.?|Ref(?:erence)?\.? No\.?|Annex(?:ure)?\.?(?: No\.?)?"
-                       r"|Sch(?:edule)?\.?(?: No\.?)?)(?=\W|$)",
+_NOTE_COL = re.compile(r"\bParticulars\s+(?:Notes?|Note No\.?|Annexure(?: No\.?)?|Sch(?:edule)?\.?(?: No\.?)?)\b",
                        re.I)
 
 

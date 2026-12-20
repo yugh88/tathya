@@ -141,10 +141,7 @@ def _distinctive(name: str) -> bool:
 
 
 def _substantive(text: str) -> bool:
-    """Free text that is more than a list number or a fragment ("1."), and not a list's lead-in ("... the following
-    objects: 1.") whose items were not captured."""
-    if re.search(r"\bfollowing\b[^:]{0,120}:\s*(?:\d{1,2}|[a-z]|[ivx]{1,4})?[.)]?\s*$", text, re.I):
-        return False
+    """Free text that is more than a list number or a fragment ("1.")."""
     return len(re.sub(r"[\W\d_]", "", text)) >= 15
 
 
@@ -528,8 +525,7 @@ def issue_and_capital(doc: Doc) -> list[ExtractedFieldRecord]:
                                                         bbox_needle="(B) Public"), confidence=0.9))
     # Offer structure (allocation %): this issue's own figures from the Issue/Offer Structure table first (an SME table
     # prints e.g. "Not more than 1.06% of the Net Issue" where the cover repeats the regulatory "not more than 50%")
-    split = _allocation_row(doc)
-    out += split or _issue_structure_split(doc)
+    out += _issue_structure_split(doc)
     for fid, name, rx in [
         ("qib_portion_pct", "QIB portion of net offer", r"Not (?:more|less) than (\d{1,2})% of the (?:Net )?(?:Offer|Issue) shall be (?:available for )?allocat\w* (?:on a proportionate basis )?to (?:QIBs|Qualified Institutional Buyers)"),
         ("nii_portion_pct", "NII portion of net offer", r"Not less than (\d{1,2})% of the Net (?:Offer|Issue) shall be available for allocation (?:on a proportionate basis )?to (?:Non-Institutional|NIBs|NIIs)"),
@@ -709,14 +705,14 @@ def objects_and_profile(doc: Doc) -> list[ExtractedFieldRecord]:
     else:
         # fresh issue: "Our Company proposes to utilise the Net Proceeds ... towards funding the following objects: 1. ..."
         # a list number ("1. Investment ...") is not the end of the sentence
-        hit = first_match(doc, r"proposes to utili[sz]e the Net Proceeds[^:]{0,120}?following (?:stated )?object(?:s|ives)[^:]{0,80}?: "
+        hit = first_match(doc, r"proposes to utili[sz]e the Net Proceeds[^:]{0,120}?following objects[^:]{0,60}?: "
                                r"((?:[^.]|\.(?=\d)|\.(?= [a-z])|(?<= \d)\.|(?<=^\d)\.)+?(?<![ :]\d)\.)(?= [A-Z(“\x22]|$)", orng, flags=0)
         if not hit:
             hit = first_match(doc, r"Net Proceeds\W{0,3}\)? (?:are|is) proposed to be utili[sz]ed in the following manner: "
                                    r"(?:[➢•▪●\-]\s*)?((?:[^.]|\.(?=\d))+?\.)", orng, flags=0)
         if not hit:
             hit = first_match(doc, r"proposes to utili[sz]e the Net Proceeds(?: from the Fresh Issue)? towards "
-                                   r"(?!(?:funding )?the following)((?:[^.]|\.(?=\d))+?\.)", orng, flags=0)
+                                   r"(?!funding the following)((?:[^.]|\.(?=\d))+?\.)", orng, flags=0)
         if hit and _substantive(hit[1].group(1)):
             n, m = hit
             out.append(rec("objects_of_offer", "Objects of the offer", "objects", m.group(1), raw=m.group(1),
@@ -941,42 +937,6 @@ def _isolated(doc: Doc, *groups) -> list[ExtractedFieldRecord]:
 
 
 _PCT = r"(\d{1,2}(?:\.\d{1,2})?)\s?%"
-
-
-_ALLOC_LABEL = re.compile(r"Percentage of (?:the )?(?:Net )?(?:Issue|Offer)(?: Size)?(?:\s?/\s?Net (?:Issue|Offer))? "
-                          r"available for allocation", re.I)
-_NET_PCT = re.compile(r"(\d{1,2}(?:\.\d{1,2})?)\s?% (?:than )?of (?:the )?Net (?:Issue|Offer)(?! ?QIB)", re.I)
-
-
-def _allocation_row(doc: Doc) -> list[ExtractedFieldRecord]:
-    """The Issue Structure table's "Percentage of Issue Size available for allocation" row, read left to right: the
-    figures stated as a share of the Net Issue/Offer are, in SEBI's fixed column order, QIB, Non-Institutional and
-    Retail/Individual (a Market Maker column is stated against the whole Issue Size and so is skipped). Taken only when
-    the three add up to 100% (checked in code, ±0.05 for rounding); otherwise nothing is read from this row."""
-    for n in range(40, len(doc.pages) + 1):
-        t = doc.page(n).norm()
-        m = _ALLOC_LABEL.search(t)
-        if not m:
-            continue
-        nxt = doc.page(n + 1).norm() if n + 1 <= len(doc.pages) else ""
-        seg = (t + " " + nxt)[m.end(): m.end() + 3000]
-        hits = list(_NET_PCT.finditer(seg))[:3]
-        if len(hits) < 3:
-            continue
-        vals = [_num(h.group(1)) for h in hits]
-        if abs(sum(vals) - 100) > Decimal("0.05"):
-            continue
-        out = []
-        for (fid, name), h, v in zip((("qib_portion_pct", "QIB portion of net offer"),
-                                      ("nii_portion_pct", "NII portion of net offer"),
-                                      ("rii_portion_pct", "Retail portion of net offer")), hits, vals, strict=True):
-            at = m.end() + h.start()
-            page = n if at < len(t) else n + 1
-            out.append(rec(fid, name, "issue", v, unit="%", raw=h.group(1), critical=fid == "qib_portion_pct",
-                           confidence=0.92, source=doc.cite(page, h.group(0), section="Issue Structure"),
-                           note=f"Issue Structure allocation row: QIB + NII + Retail = {sum(vals)}% (checked in code)"))
-        return out
-    return []
 
 
 def _issue_structure_split(doc: Doc) -> list[ExtractedFieldRecord]:
