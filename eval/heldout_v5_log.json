@@ -21,5 +21,28 @@
     "auto_recall": 0.15
    }
   }
+ },
+ {
+  "date": "2026-12-20T02:26:56+00:00",
+  "commit": "1ec9b58",
+  "heldout": [
+   "mother_agri_food_sme",
+   "vishwas_refoils_sme"
+  ],
+  "rerun_reason": "SEEN re-run after the recorded scoring: one generic label variant added ('allotment/ allocation'); reported as v5 (seen), the unseen numbers stand",
+  "results": {
+   "rules": {
+    "gold_with_value": 200,
+    "shown": 141,
+    "correct_shown": 141,
+    "auto": 32,
+    "correct_auto": 32,
+    "precision": 1.0,
+    "recall": 0.705,
+    "f1": 0.8269794721407624,
+    "auto_precision": 1.0,
+    "auto_recall": 0.16
+   }
+  }
  }
 ]
