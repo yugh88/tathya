@@ -1,0 +1,25 @@
+[
+ {
+  "date": "2026-12-20T02:17:05+00:00",
+  "commit": "06b8029",
+  "heldout": [
+   "mother_agri_food_sme",
+   "vishwas_refoils_sme"
+  ],
+  "rerun_reason": null,
+  "results": {
+   "rules": {
+    "gold_with_value": 200,
+    "shown": 141,
+    "correct_shown": 138,
+    "auto": 30,
+    "correct_auto": 30,
+    "precision": 0.9787234042553191,
+    "recall": 0.69,
+    "f1": 0.809384164222874,
+    "auto_precision": 1.0,
+    "auto_recall": 0.15
+   }
+  }
+ }
+]
