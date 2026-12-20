@@ -77,6 +77,7 @@ Every number is produced by `make eval` (`eval/metrics.json`, `eval/report.md`);
 | IC Note | 9/9 sections, 121/121 items | `eval/metrics.json` |
 | 11 RHPs never seen before, first run | 184 values committed across 713 labelled fields, **10 wrong**; every other gap was NOT FOUND, never guessed | `eval/generalisation/` |
 | Fresh locked set v4 (8 RHPs, scored once) | mainboard (7) precision **98.4%**, recall 84.3% · SME (1) precision **72.6%**, recall 54.6% | `eval/heldout_v4_log.json` |
+| Fresh locked set v5 (2 SME RHPs, after the SME fixes) | scored once with the old code and once with the fixes: precision **97.9%** both, recall 69.0%; wrong values auto-accepted **3 → 0**; no wrong financial figure on either | `eval/heldout_v5_log.json`, `eval/heldout_v5_before_fix_log.json` |
 | Prompt injection planted in real pages | **0/315** attacker values verified | `eval/redteam/` |
 | Ask TATHYA attacks, live model | 12 attacks, 0 landed (after one code fix) | `eval/redteam_ask.json` |
 | Fine-tuned model on held-out deals | extraction 14 → 61 of 134 fields; quotes verbatim 64/64; anchor type 16 → 18 of 19; refusals unchanged at 9/14 | `eval/model_eval.json` |
@@ -149,7 +150,7 @@ To run another IPO, put its public RHP under `deals/<id>/inputs/public/` with a 
 
 ## Limitations
 
-- **SME layouts are the clearest gap.** On the fresh SME RHP, precision was 72.6%. The errors were ₹ lakh units, Indian GAAP line names and period headers. An SME clean-up stage is the first PoC item, and until it is re-tested on unseen SME filings, SME values go to review.
+- **SME layouts still need a person.** On the fresh SME RHP of set v4, precision was 72.6%: an unnamed Notes column shifted every year by one, and the investor split came from the regulatory wording. Both were fixed generically on dev prospectuses (DECISIONS 56), then re-tested on two fresh SME RHPs (set v5): no wrong value was accepted without a person, and no financial figure was wrong. Recall on SME layouts is 69%, so misses come back NOT FOUND, and on an SME deal every financial figure is confirmed by a reviewer by design.
 - **The bank's data isn't loaded yet.** The investment policy and the CME limits are placeholders until AU's extract is loaded, which is why the conclusion is BLOCKED.
 - **Review time is our estimate.** It was timed by our team, not by AU's DCM analysts, and a DCM time study is in the PoC plan.
 - **OCR is lightly tested.** It was tested on SYNTHETIC scans only, not yet on a real scanned RHP.

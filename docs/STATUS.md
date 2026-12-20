@@ -96,7 +96,7 @@ Nothing partial.
 |---|---|---|
 | 2.1 SME clean-up stage | ✅ | `test_any_company.py` (16 tests) |
 | 2.2 Mainboard/SME template auto-selected | ✅ | `test_board_detection_auto_and_mismatch` |
-| 2.3 Honest unseen score | 🟡 | `eval/heldout_v3_log.json`, unseen and recorded unchanged (rules only): mainboard P 98.8% / R 85.9%; **SME P 76.9% / R 30.3%** |
+| 2.3 Honest unseen score | 🟡 | `eval/heldout_v3_log.json`, unseen and recorded unchanged (rules only): mainboard P 98.8% / R 85.9%; **SME P 76.9% / R 30.3%**. After the 20-Dec SME fixes, unseen v5 (`eval/heldout_v5_log.json`, 2 SME RHPs): P 97.9% / R 69.0%, 0 wrong values auto-accepted (was 3) |
 
 **After the fixes** (v3 is now dev; `eval/run_eval_dev.json`):
 
@@ -109,7 +109,9 @@ Nothing partial.
 - 7 mainboard RHPs and 1 SME RHP;
 - selection recorded and the set locked before any PDF was opened;
 - 906 gold fields, labelled from the pages and frozen by hash before any run;
-- not yet scored. It is reserved for one rules re-test and one fine-tuned model test.
+- scored once on 19 Dec (rules: mainboard P 98.4% / R 84.3%, SME P 72.6% / R 54.6%) and once with the fine-tuned model; now seen.
+
+**Held-out v5** (2026-12-20, DECISIONS 56): 2 fresh SME RHPs (Mother Agri Food, Vishwas Refoils), locked by sha256 before opening, gold labelled after the SME code freeze (8177e1f). Scored once with the pre-fix extraction code and once with the fixes: P 97.9% / R 69.0% both; wrong values auto-accepted 3 → 0; no wrong financial figure. A later generic label fix ("allotment/ allocation") gives P 100% / R 70.5% on v5 (seen).
 
 **Scanned PDFs: OCR improvement pass** (step 3, 2026-12-17; DECISIONS 45; `eval/ocr_compare.json`; rerun: `python eval/ocr_eval.py`).
 
