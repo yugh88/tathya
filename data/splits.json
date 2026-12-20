@@ -127,6 +127,10 @@
     {
       "date": "2026-12-20",
       "change": "Held-out v5 (mother_agri_food_sme, vishwas_refoils_sme) registered and locked by folder, deal id and sha256 before either PDF was opened; see heldout_v5.procedure."
+    },
+    {
+      "date": "2026-12-20",
+      "change": "SME fixes committed and frozen (8177e1f) before either v5 PDF was opened beyond its cover page; v5 gold then labelled from the pages and frozen with hashes (heldout_v5.labelled) before any engine run. Scoring: once with the engine as it was before the SME fixes (commit 7fb2396 extraction code) and once with the frozen fixes."
     }
   ],
   "heldout_v1_seen": [
@@ -501,6 +505,18 @@
       }
     },
     "procedure": "Fresh unseen SME set for the SME fix (after held-out v4 showed SME precision 72.6%). The deals are the next two of the SME draw pre-registered for v4 on 2026-12-16 (random.Random(20261216).sample = Cloud Interiors, Mother Agri Food, Vishwas Refoils; Cloud Interiors was used in v4), each RHP downloaded from the issuer's own website, sha256-checked against every corpus and deal PDF (no duplicate). Registered here before either PDF was opened. Protocol: (1) gold labelled from the page text only, frozen with hashes, before any engine run; (2) the SME fixes are made on DEV deals only, never on these; (3) one recorded scoring of the engine before the fixes and one of the engine after them (eval/heldout_v5_log.json). No tuning, training or debugging on v5.",
-    "status": "LOCKED"
+    "status": "LOCKED",
+    "labelled": {
+      "on": "2026-12-20",
+      "by": "Claude Code from the page text only (pymupdf text, no extractor or model run), after the SME code freeze at commit 8177e1f; every quote checked by code to occur verbatim on its page; human verification pending",
+      "fields": {
+        "mother_agri_food_sme": 107,
+        "vishwas_refoils_sme": 107
+      },
+      "frozen_gold_sha256": {
+        "mother_agri_food_sme": "dc8978c91c0343794422075faa87635a0e725944c2c2da2d04af4fc094644383",
+        "vishwas_refoils_sme": "6f9e82aa418c78f1b9bd9b9801bb189949f4be9e8760edc7786a1d3172bfd9ac"
+      }
+    }
   }
 }

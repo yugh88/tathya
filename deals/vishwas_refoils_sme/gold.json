@@ -1,0 +1,1194 @@
+{
+ "case": "vishwas_refoils_sme_RHP.pdf (sme)",
+ "labelled_by": "Claude Code from the page text only (pymupdf text, no extractor or model run); every quote checked by code to occur verbatim on its page",
+ "reviewed_by": "pending: human verification by the team",
+ "labelled_on": "2026-12-20",
+ "status": "held-out v5 gold (LOCKED): labelled after the SME code freeze (commit 8177e1f) and before any engine run on this RHP",
+ "split": "heldout_v5",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "rhp_sha256": "4d7735a62f71829f2749b6d3b60e3fa4d39f0bd772659e97e04d7a425762ec21",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 1,
+   "quote": "VISHWAS REFOILS & CONSUMER LIMITED",
+   "expected_contains": [
+    "VISHWAS REFOILS & CONSUMER LIMITED"
+   ]
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 1,
+   "quote": "Corporate Identity Number: U10403GJ2023PLC139329",
+   "expected_contains": [
+    "U10403GJ2023PLC139329"
+   ]
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 1,
+   "quote": "PROMOTERS OF OUR COMPANY: MANDHIYANI DEEPAK DAULATRAM AND HONEY DEEPAKKUMAR MANDHIYANI",
+   "expected_contains": [
+    "Mandhiyani Deepak Daulatram",
+    "Honey Deepakkumar Mandhiyani"
+   ]
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Built Issue",
+   "expected_contains": [
+    "Book Built"
+   ]
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 1,
+   "quote": "BOOK RUNNING LEAD MANAGER NAME AND LOGO CONTACT PERSON E-MAIL & TELEPHONE Cumulative Capital Private Limited",
+   "expected_contains": [
+    "Cumulative Capital Private Limited"
+   ]
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 1,
+   "quote": "MUFG Intime India Private Limited",
+   "expected_contains": [
+    "MUFG Intime"
+   ]
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 1,
+   "quote": "BID/ISSUE OPENS ON: THURSDAY, DECEMBER 3, 2026",
+   "expected_contains": [
+    "DECEMBER 3, 2026"
+   ]
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 1,
+   "quote": "BID/ISSUE CLOSES ON: MONDAY, DECEMBER 7, 2026",
+   "expected_contains": [
+    "DECEMBER 7, 2026"
+   ]
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "text",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 1,
+   "quote": "ANCHOR PORTION OPENS/CLOSES ON: WEDNESDAY, DECEMBER 2, 2026",
+   "expected_contains": [
+    "DECEMBER 2, 2026"
+   ]
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 1,
+   "quote": "proposed to be listed on the SME Platform of BSE Limited (“BSE SME”)",
+   "expected_contains": [
+    "SME Platform of BSE"
+   ],
+   "note": "SME platform: BSE SME"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 90,
+   "quote": "1. To fund capital expenditure for setting up new facility for refining edible oil; and 2. General corporate purposes.",
+   "expected_contains": [
+    "capital expenditure",
+    "refining edible oil"
+   ]
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 90,
+   "quote": "The Issue includes a fresh Issue of up to 28,64,000 Equity Shares of our Company",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "entirely a fresh issue"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 24,
+   "quote": "1. The Company derives substantially all of its revenues from Gujarat",
+   "expected_contains": [
+    "revenues from Gujarat"
+   ]
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 25,
+   "quote": "2. Although the Company has a broad customer base, a significant portion of its revenues is derived from its top customers",
+   "expected_contains": [
+    "top customers"
+   ]
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 26,
+   "quote": "3. Our Company derives significant portion of purchase from a limited number of suppliers",
+   "expected_contains": [
+    "limited number of suppliers"
+   ]
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 148,
+   "quote": "Vishwas Refoils & Consumer Limited (“Company”) is engaged in processing and value addition for refined edible oils",
+   "expected_contains": [
+    "refined edible oils"
+   ]
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 122,
+   "quote": "Edible oil refers to oils and fats obtained primarily through the extraction of oilseeds",
+   "expected_contains": [
+    "Edible oil"
+   ]
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 75,
+   "quote": "B. Issued, Subscribed and Paid-up Share Capital before the Issue 66,85,060 Equity Shares having face value of ₹ 10 each",
+   "expected": "10",
+   "unit": "INR/share",
+   "printed": "10"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 1,
+   "quote": "Up to 28,64,000* Equity Shares",
+   "expected": "2864000",
+   "unit": "shares",
+   "printed": "28,64,000"
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 1,
+   "quote": "DETAILS OF OFFER FOR SALE, SELLING SHAREHOLDERS AND THEIR AVERAGE COST OF ACQUISITION – NOT APPLICABLE AS THIS IS A FRESH ISSUE",
+   "expected": "0",
+   "unit": "shares",
+   "printed": "-",
+   "note": "no offer for sale (OFS size 'NA'): the issue is entirely fresh"
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 308,
+   "quote": "Not more than 50% of the Net Issue being available for allocation to QIB Bidders",
+   "expected": "50",
+   "unit": "%",
+   "printed": "50",
+   "note": "Issue Structure table"
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 308,
+   "quote": "Not less than 15% of the Net Issue",
+   "expected": "15",
+   "unit": "%",
+   "printed": "15",
+   "note": "Issue Structure table"
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 308,
+   "quote": "Not less than 35% of the Net Issue",
+   "expected": "35",
+   "unit": "%",
+   "printed": "35",
+   "note": "Issue Structure table (Individual Investors)"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 75,
+   "quote": "B. Issued, Subscribed and Paid-up Share Capital before the Issue 66,85,060 Equity Shares",
+   "expected": "6685060",
+   "unit": "shares",
+   "printed": "66,85,060"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 75,
+   "quote": "D. Issued, Subscribed and Paid-up Share Capital after the Issue (1) Upto 95,49,060 Equity Shares",
+   "expected": "9549060",
+   "unit": "shares",
+   "printed": "95,49,060"
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 81,
+   "quote": "(A) Promoters & Promoter Group 2 56,38,334",
+   "expected": "5638334",
+   "unit": "shares",
+   "printed": "56,38,334",
+   "note": "shareholding pattern row (A), 84.34%; + public 10,46,726 = 66,85,060"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 101,
+   "quote": "Average 15.51",
+   "expected": "15.51",
+   "unit": "x",
+   "printed": "15.51",
+   "note": "industry P/E average (peer set)"
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 101,
+   "quote": "Lowest 9.40",
+   "expected": "9.40",
+   "unit": "x",
+   "printed": "9.40"
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 101,
+   "quote": "March 31, 2026 45.91 3",
+   "expected": "45.91",
+   "unit": "%",
+   "printed": "45.91"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 101,
+   "quote": "March 31, 2025 50.49 2",
+   "expected": "50.49",
+   "unit": "%",
+   "printed": "50.49"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 101,
+   "quote": "March 31, 2024 36.63 1",
+   "expected": "36.63",
+   "unit": "%",
+   "printed": "36.63"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 101,
+   "quote": "As on March 31, 2026 22.53",
+   "expected": "22.53",
+   "unit": "INR/share",
+   "printed": "22.53"
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "I Revenue from operations (Net) 6,205.01 31,026.14 23,728.83 7,979.02",
+   "expected": "620501000.00",
+   "unit": "INR",
+   "printed": "6,205.01",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "I Revenue from operations (Net) 6,205.01 31,026.14 23,728.83 7,979.02",
+   "expected": "3102614000.00",
+   "unit": "INR",
+   "printed": "31,026.14",
+   "period": "FY2026",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "I Revenue from operations (Net) 6,205.01 31,026.14 23,728.83 7,979.02",
+   "expected": "2372883000.00",
+   "unit": "INR",
+   "printed": "23,728.83",
+   "period": "FY2025",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "I Revenue from operations (Net) 6,205.01 31,026.14 23,728.83 7,979.02",
+   "expected": "797902000.00",
+   "unit": "INR",
+   "printed": "7,979.02",
+   "period": "FY2024",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "II Other income 1.37 0.81 0.70 -",
+   "expected": "137000.00",
+   "unit": "INR",
+   "printed": "1.37",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in Lakhs): value × 10^5; '-' is nil"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "II Other income 1.37 0.81 0.70 -",
+   "expected": "81000.00",
+   "unit": "INR",
+   "printed": "0.81",
+   "period": "FY2026",
+   "note": "(₹ in Lakhs): value × 10^5; '-' is nil"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "II Other income 1.37 0.81 0.70 -",
+   "expected": "70000.00",
+   "unit": "INR",
+   "printed": "0.70",
+   "period": "FY2025",
+   "note": "(₹ in Lakhs): value × 10^5; '-' is nil"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "II Other income 1.37 0.81 0.70 -",
+   "expected": "0.00",
+   "unit": "INR",
+   "printed": "-",
+   "period": "FY2024",
+   "note": "(₹ in Lakhs): value × 10^5; '-' is nil"
+  },
+  {
+   "field_id": "total_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "III Total Revenue (I+II) 6,206.38 31,026.95 23,729.53 7,979.02",
+   "expected": "620638000.00",
+   "unit": "INR",
+   "printed": "6,206.38",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "III Total Revenue (I+II) 6,206.38 31,026.95 23,729.53 7,979.02",
+   "expected": "3102695000.00",
+   "unit": "INR",
+   "printed": "31,026.95",
+   "period": "FY2026",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "III Total Revenue (I+II) 6,206.38 31,026.95 23,729.53 7,979.02",
+   "expected": "2372953000.00",
+   "unit": "INR",
+   "printed": "23,729.53",
+   "period": "FY2025",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "III Total Revenue (I+II) 6,206.38 31,026.95 23,729.53 7,979.02",
+   "expected": "797902000.00",
+   "unit": "INR",
+   "printed": "7,979.02",
+   "period": "FY2024",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "Total Expenses 6,120.34 30,416.54 23,399.07 7,891.10",
+   "expected": "612034000.00",
+   "unit": "INR",
+   "printed": "6,120.34",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "Total Expenses 6,120.34 30,416.54 23,399.07 7,891.10",
+   "expected": "3041654000.00",
+   "unit": "INR",
+   "printed": "30,416.54",
+   "period": "FY2026",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "Total Expenses 6,120.34 30,416.54 23,399.07 7,891.10",
+   "expected": "2339907000.00",
+   "unit": "INR",
+   "printed": "23,399.07",
+   "period": "FY2025",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "Total Expenses 6,120.34 30,416.54 23,399.07 7,891.10",
+   "expected": "789110000.00",
+   "unit": "INR",
+   "printed": "7,891.10",
+   "period": "FY2024",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "Finance Costs 25.93 114.37 102.51 31.93",
+   "expected": "2593000.00",
+   "unit": "INR",
+   "printed": "25.93",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "Finance Costs 25.93 114.37 102.51 31.93",
+   "expected": "11437000.00",
+   "unit": "INR",
+   "printed": "114.37",
+   "period": "FY2026",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "Finance Costs 25.93 114.37 102.51 31.93",
+   "expected": "10251000.00",
+   "unit": "INR",
+   "printed": "102.51",
+   "period": "FY2025",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "Finance Costs 25.93 114.37 102.51 31.93",
+   "expected": "3193000.00",
+   "unit": "INR",
+   "printed": "31.93",
+   "period": "FY2024",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "Depreciation and amortisation Expense 13.43 50.19 23.13 10.02",
+   "expected": "1343000.00",
+   "unit": "INR",
+   "printed": "13.43",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "Depreciation and amortisation Expense 13.43 50.19 23.13 10.02",
+   "expected": "5019000.00",
+   "unit": "INR",
+   "printed": "50.19",
+   "period": "FY2026",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "Depreciation and amortisation Expense 13.43 50.19 23.13 10.02",
+   "expected": "2313000.00",
+   "unit": "INR",
+   "printed": "23.13",
+   "period": "FY2025",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "Depreciation and amortisation Expense 13.43 50.19 23.13 10.02",
+   "expected": "1002000.00",
+   "unit": "INR",
+   "printed": "10.02",
+   "period": "FY2024",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "VII Profit Before Tax (V-VI) 86.04 610.41 330.46 87.92",
+   "expected": "8604000.00",
+   "unit": "INR",
+   "printed": "86.04",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "VII Profit Before Tax (V-VI) 86.04 610.41 330.46 87.92",
+   "expected": "61041000.00",
+   "unit": "INR",
+   "printed": "610.41",
+   "period": "FY2026",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "VII Profit Before Tax (V-VI) 86.04 610.41 330.46 87.92",
+   "expected": "33046000.00",
+   "unit": "INR",
+   "printed": "330.46",
+   "period": "FY2025",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "VII Profit Before Tax (V-VI) 86.04 610.41 330.46 87.92",
+   "expected": "8792000.00",
+   "unit": "INR",
+   "printed": "87.92",
+   "period": "FY2024",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "IX Profit After Tax (VII-VIII) 71.05 505.65 273.66 72.81",
+   "expected": "7105000.00",
+   "unit": "INR",
+   "printed": "71.05",
+   "period": "3M-2026-06-30",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "IX Profit After Tax (VII-VIII) 71.05 505.65 273.66 72.81",
+   "expected": "50565000.00",
+   "unit": "INR",
+   "printed": "505.65",
+   "period": "FY2026",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "IX Profit After Tax (VII-VIII) 71.05 505.65 273.66 72.81",
+   "expected": "27366000.00",
+   "unit": "INR",
+   "printed": "273.66",
+   "period": "FY2025",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "IX Profit After Tax (VII-VIII) 71.05 505.65 273.66 72.81",
+   "expected": "7281000.00",
+   "unit": "INR",
+   "printed": "72.81",
+   "period": "FY2024",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "c) Adjusted Basic/ Diluted EPS after Bonus Issue 1.06 7.90 4.51 4.18",
+   "expected": "1.06",
+   "unit": "INR/share",
+   "printed": "1.06",
+   "period": "3M-2026-06-30",
+   "note": "post-bonus row (matches Basis for Issue Price p100: 7.90 / 4.51 / 4.18)"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "c) Adjusted Basic/ Diluted EPS after Bonus Issue 1.06 7.90 4.51 4.18",
+   "expected": "7.90",
+   "unit": "INR/share",
+   "printed": "7.90",
+   "period": "FY2026",
+   "note": "post-bonus row (matches Basis for Issue Price p100: 7.90 / 4.51 / 4.18)"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "c) Adjusted Basic/ Diluted EPS after Bonus Issue 1.06 7.90 4.51 4.18",
+   "expected": "4.51",
+   "unit": "INR/share",
+   "printed": "4.51",
+   "period": "FY2025",
+   "note": "post-bonus row (matches Basis for Issue Price p100: 7.90 / 4.51 / 4.18)"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "c) Adjusted Basic/ Diluted EPS after Bonus Issue 1.06 7.90 4.51 4.18",
+   "expected": "4.18",
+   "unit": "INR/share",
+   "printed": "4.18",
+   "period": "FY2024",
+   "note": "post-bonus row (matches Basis for Issue Price p100: 7.90 / 4.51 / 4.18)"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "c) Adjusted Basic/ Diluted EPS after Bonus Issue 1.06 7.90 4.51 4.18",
+   "expected": "1.06",
+   "unit": "INR/share",
+   "printed": "1.06",
+   "period": "3M-2026-06-30",
+   "note": "one 'Basic/ Diluted' row after bonus"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "c) Adjusted Basic/ Diluted EPS after Bonus Issue 1.06 7.90 4.51 4.18",
+   "expected": "7.90",
+   "unit": "INR/share",
+   "printed": "7.90",
+   "period": "FY2026",
+   "note": "one 'Basic/ Diluted' row after bonus"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "c) Adjusted Basic/ Diluted EPS after Bonus Issue 1.06 7.90 4.51 4.18",
+   "expected": "4.51",
+   "unit": "INR/share",
+   "printed": "4.51",
+   "period": "FY2025",
+   "note": "one 'Basic/ Diluted' row after bonus"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 56,
+   "quote": "c) Adjusted Basic/ Diluted EPS after Bonus Issue 1.06 7.90 4.51 4.18",
+   "expected": "4.18",
+   "unit": "INR/share",
+   "printed": "4.18",
+   "period": "FY2024",
+   "note": "one 'Basic/ Diluted' row after bonus"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Total Equity 1,577.25 1,506.20 696.35 387.69",
+   "expected": "157725000.00",
+   "unit": "INR",
+   "printed": "1,577.25",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Total Equity 1,577.25 1,506.20 696.35 387.69",
+   "expected": "150620000.00",
+   "unit": "INR",
+   "printed": "1,506.20",
+   "period": "FY2026",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Total Equity 1,577.25 1,506.20 696.35 387.69",
+   "expected": "69635000.00",
+   "unit": "INR",
+   "printed": "696.35",
+   "period": "FY2025",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Total Equity 1,577.25 1,506.20 696.35 387.69",
+   "expected": "38769000.00",
+   "unit": "INR",
+   "printed": "387.69",
+   "period": "FY2024",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Cash and Cash Equivalent 221.75 214.95 170.37 241.29",
+   "expected": "22175000.00",
+   "unit": "INR",
+   "printed": "221.75",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Cash and Cash Equivalent 221.75 214.95 170.37 241.29",
+   "expected": "21495000.00",
+   "unit": "INR",
+   "printed": "214.95",
+   "period": "FY2026",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Cash and Cash Equivalent 221.75 214.95 170.37 241.29",
+   "expected": "17037000.00",
+   "unit": "INR",
+   "printed": "170.37",
+   "period": "FY2025",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Cash and Cash Equivalent 221.75 214.95 170.37 241.29",
+   "expected": "24129000.00",
+   "unit": "INR",
+   "printed": "241.29",
+   "period": "FY2024",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@AT-2026-06-30",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Total Current Assets 2,565.34 2,466.90 1,856.78 1,426.55 TOTAL 2,960.13 2,855.96 2,006.36 1,502.18",
+   "expected": "296013000.00",
+   "unit": "INR",
+   "printed": "2,960.13",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Total Current Assets 2,565.34 2,466.90 1,856.78 1,426.55 TOTAL 2,960.13 2,855.96 2,006.36 1,502.18",
+   "expected": "285596000.00",
+   "unit": "INR",
+   "printed": "2,855.96",
+   "period": "FY2026",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Total Current Assets 2,565.34 2,466.90 1,856.78 1,426.55 TOTAL 2,960.13 2,855.96 2,006.36 1,502.18",
+   "expected": "200636000.00",
+   "unit": "INR",
+   "printed": "2,006.36",
+   "period": "FY2025",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Total Current Assets 2,565.34 2,466.90 1,856.78 1,426.55 TOTAL 2,960.13 2,855.96 2,006.36 1,502.18",
+   "expected": "150218000.00",
+   "unit": "INR",
+   "printed": "1,502.18",
+   "period": "FY2024",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@AT-2026-06-30",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Inventories 1,368.56 1,357.36 911.40 593.24",
+   "expected": "136856000.00",
+   "unit": "INR",
+   "printed": "1,368.56",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Inventories 1,368.56 1,357.36 911.40 593.24",
+   "expected": "135736000.00",
+   "unit": "INR",
+   "printed": "1,357.36",
+   "period": "FY2026",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Inventories 1,368.56 1,357.36 911.40 593.24",
+   "expected": "91140000.00",
+   "unit": "INR",
+   "printed": "911.40",
+   "period": "FY2025",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Inventories 1,368.56 1,357.36 911.40 593.24",
+   "expected": "59324000.00",
+   "unit": "INR",
+   "printed": "593.24",
+   "period": "FY2024",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Trade Receivables 709.41 589.66 516.19 439.56",
+   "expected": "70941000.00",
+   "unit": "INR",
+   "printed": "709.41",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Trade Receivables 709.41 589.66 516.19 439.56",
+   "expected": "58966000.00",
+   "unit": "INR",
+   "printed": "589.66",
+   "period": "FY2026",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Trade Receivables 709.41 589.66 516.19 439.56",
+   "expected": "51619000.00",
+   "unit": "INR",
+   "printed": "516.19",
+   "period": "FY2025",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Trade Receivables 709.41 589.66 516.19 439.56",
+   "expected": "43956000.00",
+   "unit": "INR",
+   "printed": "439.56",
+   "period": "FY2024",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Long-Term Borrowings 237.20 217.66 23.83 19.36",
+   "expected": "23720000.00",
+   "unit": "INR",
+   "printed": "237.20",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Long-Term Borrowings 237.20 217.66 23.83 19.36",
+   "expected": "21766000.00",
+   "unit": "INR",
+   "printed": "217.66",
+   "period": "FY2026",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Long-Term Borrowings 237.20 217.66 23.83 19.36",
+   "expected": "2383000.00",
+   "unit": "INR",
+   "printed": "23.83",
+   "period": "FY2025",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Long-Term Borrowings 237.20 217.66 23.83 19.36",
+   "expected": "1936000.00",
+   "unit": "INR",
+   "printed": "19.36",
+   "period": "FY2024",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Short-term borrowings 807.07 860.87 970.93 827.65",
+   "expected": "80707000.00",
+   "unit": "INR",
+   "printed": "807.07",
+   "period": "AT-2026-06-30",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Short-term borrowings 807.07 860.87 970.93 827.65",
+   "expected": "86087000.00",
+   "unit": "INR",
+   "printed": "860.87",
+   "period": "FY2026",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Short-term borrowings 807.07 860.87 970.93 827.65",
+   "expected": "97093000.00",
+   "unit": "INR",
+   "printed": "970.93",
+   "period": "FY2025",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "vishwas_refoils_sme_RHP.pdf",
+   "page": 55,
+   "quote": "Short-term borrowings 807.07 860.87 970.93 827.65",
+   "expected": "82765000.00",
+   "unit": "INR",
+   "printed": "827.65",
+   "period": "FY2024",
+   "note": "(₹ in Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "absent",
+   "note": "no offer for sale"
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP (minimum bid lot to be decided)"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "absent",
+   "note": "p66: 'This being an Issue of Equity Shares, credit rating is not required.'"
+  }
+ ]
+}

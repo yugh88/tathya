@@ -1,0 +1,13 @@
+[
+  {
+    "file": "mother_agri_food_sme_RHP.pdf",
+    "url": "https://motheragrifood.com/wp-content/uploads/2026/09/RHP.pdf",
+    "kind": "rhp",
+    "source_owner": "BSE SME issuer (company website)",
+    "content_type": "application/pdf",
+    "bytes": 7036518,
+    "sha256": "767244a25118f1f4a16ddceb6cb64ae82dba89c10eeeaf1f887d91783b116385",
+    "retrieved_at": "2026-12-20",
+    "note": "held-out v5 (LOCKED), chosen by the procedure in data/splits.json"
+  }
+]

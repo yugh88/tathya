@@ -1,0 +1,1198 @@
+{
+ "case": "mother_agri_food_sme_RHP.pdf (sme)",
+ "labelled_by": "Claude Code from the page text only (pymupdf text, no extractor or model run); every quote checked by code to occur verbatim on its page",
+ "reviewed_by": "pending: human verification by the team",
+ "labelled_on": "2026-12-20",
+ "status": "held-out v5 gold (LOCKED): labelled after the SME code freeze (commit 8177e1f) and before any engine run on this RHP",
+ "split": "heldout_v5",
+ "numeric_rule": "exact match after unit/scale normalisation (tolerance 0)",
+ "text_rule": "all expected_contains phrases present (case-insensitive)",
+ "rhp_sha256": "767244a25118f1f4a16ddceb6cb64ae82dba89c10eeeaf1f887d91783b116385",
+ "fields": [
+  {
+   "field_id": "company_name",
+   "type": "text",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 1,
+   "quote": "MOTHER AGRI FOOD LIMITED",
+   "expected_contains": [
+    "MOTHER AGRI FOOD LIMITED"
+   ]
+  },
+  {
+   "field_id": "cin",
+   "type": "text",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 1,
+   "quote": "CIN: U46209GJ2023PLC144912",
+   "expected_contains": [
+    "U46209GJ2023PLC144912"
+   ]
+  },
+  {
+   "field_id": "promoters",
+   "type": "text",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 1,
+   "quote": "(I) ATULBHAI NATHABHAI THESIYA, (II) RAMESHBHAI NATHABHAI THESIYA, (III) RAJESH VALLABHBHAI THESIYA",
+   "expected_contains": [
+    "Atulbhai Nathabhai Thesiya",
+    "Rameshbhai Nathabhai Thesiya",
+    "Rajesh Vallabhbhai Thesiya"
+   ]
+  },
+  {
+   "field_id": "issue_type",
+   "type": "text",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 1,
+   "quote": "100% Book Built Issue",
+   "expected_contains": [
+    "Book Built"
+   ]
+  },
+  {
+   "field_id": "brlms",
+   "type": "text",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 1,
+   "quote": "FINSHORE MANAGEMENT SERVICES LIMITED",
+   "expected_contains": [
+    "Finshore Management Services"
+   ]
+  },
+  {
+   "field_id": "registrar",
+   "type": "text",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 1,
+   "quote": "PURVA SHAREGISTRY (INDIA) PRIVATE LIMITED",
+   "expected_contains": [
+    "Purva Sharegistry"
+   ]
+  },
+  {
+   "field_id": "bid_open_date",
+   "type": "text",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 2,
+   "quote": "BID/OFFER OPENS ON December 08, 2026",
+   "expected_contains": [
+    "December 08, 2026"
+   ]
+  },
+  {
+   "field_id": "bid_close_date",
+   "type": "text",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 2,
+   "quote": "BID/OFFER CLOSES ON December 10, 2026",
+   "expected_contains": [
+    "December 10, 2026"
+   ]
+  },
+  {
+   "field_id": "anchor_bid_date",
+   "type": "text",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 2,
+   "quote": "OFFER PERIOD OPENS ON December 07, 2026",
+   "expected_contains": [
+    "December 07, 2026"
+   ],
+   "note": "anchor investor bid/offer period (one working day before bid open)"
+  },
+  {
+   "field_id": "listing_exchanges",
+   "type": "text",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 1,
+   "quote": "proposed to be listed on the SME Platform of BSE Limited (“BSE SME”)",
+   "expected_contains": [
+    "SME Platform of BSE"
+   ],
+   "note": "SME platform: BSE SME"
+  },
+  {
+   "field_id": "objects_of_offer",
+   "type": "text",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 93,
+   "quote": "a. Capital Expenditure The proceeds of the issue are proposed to be utilized towards the construction of an industrial shed",
+   "expected_contains": [
+    "Capital Expenditure",
+    "Working Capital"
+   ],
+   "note": "objects table: (a) capital expenditure for the oil mill, (b) working capital, (c) general corporate purposes"
+  },
+  {
+   "field_id": "company_receives_proceeds",
+   "type": "text",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 93,
+   "quote": "Fresh Issue 63,27,000 [●] Offer for Sale - -",
+   "expected_contains": [
+    "Yes"
+   ],
+   "note": "entirely a fresh issue: the company receives the proceeds"
+  },
+  {
+   "field_id": "risk_01",
+   "type": "text",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 30,
+   "quote": "1. Inadvertent procedural error during conversion of the erstwhile partnership firm into the Company",
+   "expected_contains": [
+    "conversion of the erstwhile partnership firm"
+   ]
+  },
+  {
+   "field_id": "risk_02",
+   "type": "text",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 30,
+   "quote": "2. Our Company, Directors, Promoters and Group Companies are parties to certain legal proceedings",
+   "expected_contains": [
+    "legal proceedings"
+   ]
+  },
+  {
+   "field_id": "risk_03",
+   "type": "text",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 31,
+   "quote": "3. Increase in the prices or unavailability of raw materials may adversely affect our manufacturing costs",
+   "expected_contains": [
+    "raw materials"
+   ]
+  },
+  {
+   "field_id": "business_summary",
+   "type": "text",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 133,
+   "quote": "continued to strengthen its capabilities in sourcing, cleaning, grading, and packaging of agricultural commodities",
+   "expected_contains": [
+    "cleaning",
+    "grading"
+   ]
+  },
+  {
+   "field_id": "industry_summary",
+   "type": "text",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 125,
+   "quote": "The Indian food processing industry accounts for 32% of the country’s total food market",
+   "expected_contains": [
+    "food processing"
+   ]
+  },
+  {
+   "field_id": "face_value",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 2,
+   "quote": "INITIAL PUBLIC OFFER OF UP TO 63,27,000 EQUITY SHARES OF FACE VALUE OF ₹ 10/- EACH",
+   "expected": "10",
+   "unit": "INR/share",
+   "printed": "10"
+  },
+  {
+   "field_id": "fresh_issue_shares",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 2,
+   "quote": "INITIAL PUBLIC OFFER OF UP TO 63,27,000 EQUITY SHARES OF FACE VALUE OF ₹ 10/- EACH",
+   "expected": "6327000",
+   "unit": "shares",
+   "printed": "63,27,000"
+  },
+  {
+   "field_id": "ofs_shares",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 1,
+   "quote": "Details of OFS by Promoter(s)/Promoter Group/Other Selling Shareholders: - NIL",
+   "expected": "0",
+   "unit": "shares",
+   "printed": "Nil",
+   "note": "no offer for sale: the issue is entirely fresh"
+  },
+  {
+   "field_id": "qib_portion_pct",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 298,
+   "quote": "Not more than 49.58% of the Net Issue Size being available for allocation to QIB Bidders",
+   "expected": "49.58",
+   "unit": "%",
+   "printed": "49.58",
+   "note": "Issue Structure table (this issue's own split; the cover repeats the regulatory 50%)"
+  },
+  {
+   "field_id": "nii_portion_pct",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 298,
+   "quote": "Not less than 15.28% of the Net Issue Size",
+   "expected": "15.28",
+   "unit": "%",
+   "printed": "15.28",
+   "note": "Issue Structure table"
+  },
+  {
+   "field_id": "rii_portion_pct",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 298,
+   "quote": "Not less than 35.15% of the Net Issue Size",
+   "expected": "35.15",
+   "unit": "%",
+   "printed": "35.15",
+   "note": "Issue Structure table (Individual Investors)"
+  },
+  {
+   "field_id": "pre_offer_shares",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 77,
+   "quote": "B. Issued, Subscribed & Paid-up Share Capital prior to the Offer (1) 1,47,28,300 Equity Shares",
+   "expected": "14728300",
+   "unit": "shares",
+   "printed": "1,47,28,300"
+  },
+  {
+   "field_id": "post_offer_shares",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 77,
+   "quote": "D. Issued, Subscribed and Paid-up Share Capital after the Offer Up to 2,10,55,300 Equity Shares",
+   "expected": "21055300",
+   "unit": "shares",
+   "printed": "2,10,55,300"
+  },
+  {
+   "field_id": "promoter_group_pre_shares",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 81,
+   "quote": "A1 Promoter 7 1,47,28,300",
+   "expected": "14728300",
+   "unit": "shares",
+   "printed": "1,47,28,300",
+   "note": "shareholding pattern: promoters hold 100% pre-issue; promoter group nil"
+  },
+  {
+   "field_id": "peer_pe_avg",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 113,
+   "quote": "Highest 34.93 Lowest 12.79 Average 23.86",
+   "expected": "23.86",
+   "unit": "x",
+   "printed": "23.86",
+   "note": "industry average P/E (peer set, FY 2025-26)"
+  },
+  {
+   "field_id": "peer_pe_low",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 113,
+   "quote": "Highest 34.93 Lowest 12.79 Average 23.86",
+   "expected": "12.79",
+   "unit": "x",
+   "printed": "12.79"
+  },
+  {
+   "field_id": "ronw_reported@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 113,
+   "quote": "Year ended March 31, 2026 30.19%",
+   "expected": "30.19",
+   "unit": "%",
+   "printed": "30.19"
+  },
+  {
+   "field_id": "ronw_reported@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 113,
+   "quote": "Year ended March 31, 2025 35.70%",
+   "expected": "35.70",
+   "unit": "%",
+   "printed": "35.70"
+  },
+  {
+   "field_id": "ronw_reported@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 113,
+   "quote": "Year ended March 31, 2024 43.24%",
+   "expected": "43.24",
+   "unit": "%",
+   "printed": "43.24"
+  },
+  {
+   "field_id": "nav_per_share@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 113,
+   "quote": "Net Asset Value per Equity Share as of March 31, 2026 15.99 15.99",
+   "expected": "15.99",
+   "unit": "INR/share",
+   "printed": "15.99"
+  },
+  {
+   "field_id": "revenue_ops@3M-2026-06-30",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Revenue from operations 4,760.81 15,422.64 12,767.60 8,779.81",
+   "expected": "476081000.00",
+   "unit": "INR",
+   "printed": "4,760.81",
+   "period": "3M-2026-06-30",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Revenue from operations 4,760.81 15,422.64 12,767.60 8,779.81",
+   "expected": "1542264000.00",
+   "unit": "INR",
+   "printed": "15,422.64",
+   "period": "FY2026",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Revenue from operations 4,760.81 15,422.64 12,767.60 8,779.81",
+   "expected": "1276760000.00",
+   "unit": "INR",
+   "printed": "12,767.60",
+   "period": "FY2025",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "revenue_ops@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Revenue from operations 4,760.81 15,422.64 12,767.60 8,779.81",
+   "expected": "877981000.00",
+   "unit": "INR",
+   "printed": "8,779.81",
+   "period": "FY2024",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "other_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Other income - - 0.06 1.24",
+   "expected": "0.00",
+   "unit": "INR",
+   "printed": "-",
+   "period": "3M-2026-06-30",
+   "note": "(Rs. In Lakhs): value × 10^5; '-' is nil"
+  },
+  {
+   "field_id": "other_income@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Other income - - 0.06 1.24",
+   "expected": "0.00",
+   "unit": "INR",
+   "printed": "-",
+   "period": "FY2026",
+   "note": "(Rs. In Lakhs): value × 10^5; '-' is nil"
+  },
+  {
+   "field_id": "other_income@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Other income - - 0.06 1.24",
+   "expected": "6000.00",
+   "unit": "INR",
+   "printed": "0.06",
+   "period": "FY2025",
+   "note": "(Rs. In Lakhs): value × 10^5; '-' is nil"
+  },
+  {
+   "field_id": "other_income@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Other income - - 0.06 1.24",
+   "expected": "124000.00",
+   "unit": "INR",
+   "printed": "1.24",
+   "period": "FY2024",
+   "note": "(Rs. In Lakhs): value × 10^5; '-' is nil"
+  },
+  {
+   "field_id": "total_income@3M-2026-06-30",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Total Revenue 4,760.81 15,422.64 12,767.66 8,781.05",
+   "expected": "476081000.00",
+   "unit": "INR",
+   "printed": "4,760.81",
+   "period": "3M-2026-06-30",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Total Revenue 4,760.81 15,422.64 12,767.66 8,781.05",
+   "expected": "1542264000.00",
+   "unit": "INR",
+   "printed": "15,422.64",
+   "period": "FY2026",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Total Revenue 4,760.81 15,422.64 12,767.66 8,781.05",
+   "expected": "1276766000.00",
+   "unit": "INR",
+   "printed": "12,767.66",
+   "period": "FY2025",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_income@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Total Revenue 4,760.81 15,422.64 12,767.66 8,781.05",
+   "expected": "878105000.00",
+   "unit": "INR",
+   "printed": "8,781.05",
+   "period": "FY2024",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@3M-2026-06-30",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Total expenses 4,463.16 14,461.71 11,983.32 8,173.35",
+   "expected": "446316000.00",
+   "unit": "INR",
+   "printed": "4,463.16",
+   "period": "3M-2026-06-30",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Total expenses 4,463.16 14,461.71 11,983.32 8,173.35",
+   "expected": "1446171000.00",
+   "unit": "INR",
+   "printed": "14,461.71",
+   "period": "FY2026",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Total expenses 4,463.16 14,461.71 11,983.32 8,173.35",
+   "expected": "1198332000.00",
+   "unit": "INR",
+   "printed": "11,983.32",
+   "period": "FY2025",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_expenses@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Total expenses 4,463.16 14,461.71 11,983.32 8,173.35",
+   "expected": "817335000.00",
+   "unit": "INR",
+   "printed": "8,173.35",
+   "period": "FY2024",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@3M-2026-06-30",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Finance costs 32.46 141.06 128.54 104.01",
+   "expected": "3246000.00",
+   "unit": "INR",
+   "printed": "32.46",
+   "period": "3M-2026-06-30",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Finance costs 32.46 141.06 128.54 104.01",
+   "expected": "14106000.00",
+   "unit": "INR",
+   "printed": "141.06",
+   "period": "FY2026",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Finance costs 32.46 141.06 128.54 104.01",
+   "expected": "12854000.00",
+   "unit": "INR",
+   "printed": "128.54",
+   "period": "FY2025",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "finance_costs@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Finance costs 32.46 141.06 128.54 104.01",
+   "expected": "10401000.00",
+   "unit": "INR",
+   "printed": "104.01",
+   "period": "FY2024",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@3M-2026-06-30",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Depreciation and amortization expense 5.69 9.62 10.45 11.16",
+   "expected": "569000.00",
+   "unit": "INR",
+   "printed": "5.69",
+   "period": "3M-2026-06-30",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Depreciation and amortization expense 5.69 9.62 10.45 11.16",
+   "expected": "962000.00",
+   "unit": "INR",
+   "printed": "9.62",
+   "period": "FY2026",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Depreciation and amortization expense 5.69 9.62 10.45 11.16",
+   "expected": "1045000.00",
+   "unit": "INR",
+   "printed": "10.45",
+   "period": "FY2025",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "dep_amort@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Depreciation and amortization expense 5.69 9.62 10.45 11.16",
+   "expected": "1116000.00",
+   "unit": "INR",
+   "printed": "11.16",
+   "period": "FY2024",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@3M-2026-06-30",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Prior Period Items - - - Profit before tax 297.65 960.93 784.34 607.69",
+   "expected": "29765000.00",
+   "unit": "INR",
+   "printed": "297.65",
+   "period": "3M-2026-06-30",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Prior Period Items - - - Profit before tax 297.65 960.93 784.34 607.69",
+   "expected": "96093000.00",
+   "unit": "INR",
+   "printed": "960.93",
+   "period": "FY2026",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Prior Period Items - - - Profit before tax 297.65 960.93 784.34 607.69",
+   "expected": "78434000.00",
+   "unit": "INR",
+   "printed": "784.34",
+   "period": "FY2025",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pbt@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Prior Period Items - - - Profit before tax 297.65 960.93 784.34 607.69",
+   "expected": "60769000.00",
+   "unit": "INR",
+   "printed": "607.69",
+   "period": "FY2024",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@3M-2026-06-30",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Profit/(loss) from Discontinuing operations (after tax) - - - Profit/(loss) for the period 222.99 711.14 586.61 450.65",
+   "expected": "22299000.00",
+   "unit": "INR",
+   "printed": "222.99",
+   "period": "3M-2026-06-30",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Profit/(loss) from Discontinuing operations (after tax) - - - Profit/(loss) for the period 222.99 711.14 586.61 450.65",
+   "expected": "71114000.00",
+   "unit": "INR",
+   "printed": "711.14",
+   "period": "FY2026",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Profit/(loss) from Discontinuing operations (after tax) - - - Profit/(loss) for the period 222.99 711.14 586.61 450.65",
+   "expected": "58661000.00",
+   "unit": "INR",
+   "printed": "586.61",
+   "period": "FY2025",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "pat@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Profit/(loss) from Discontinuing operations (after tax) - - - Profit/(loss) for the period 222.99 711.14 586.61 450.65",
+   "expected": "45065000.00",
+   "unit": "INR",
+   "printed": "450.65",
+   "period": "FY2024",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "eps_basic@3M-2026-06-30",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Basic & Diluted Earnings per Equity Share - (Post Bonus with retrospective effect) 1.51 4.83 3.98 3.06",
+   "expected": "1.51",
+   "unit": "INR/share",
+   "printed": "1.51",
+   "period": "3M-2026-06-30",
+   "note": "post-bonus row (convention for SME gold: bonus-adjusted EPS)"
+  },
+  {
+   "field_id": "eps_basic@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Basic & Diluted Earnings per Equity Share - (Post Bonus with retrospective effect) 1.51 4.83 3.98 3.06",
+   "expected": "4.83",
+   "unit": "INR/share",
+   "printed": "4.83",
+   "period": "FY2026",
+   "note": "post-bonus row (convention for SME gold: bonus-adjusted EPS)"
+  },
+  {
+   "field_id": "eps_basic@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Basic & Diluted Earnings per Equity Share - (Post Bonus with retrospective effect) 1.51 4.83 3.98 3.06",
+   "expected": "3.98",
+   "unit": "INR/share",
+   "printed": "3.98",
+   "period": "FY2025",
+   "note": "post-bonus row (convention for SME gold: bonus-adjusted EPS)"
+  },
+  {
+   "field_id": "eps_basic@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Basic & Diluted Earnings per Equity Share - (Post Bonus with retrospective effect) 1.51 4.83 3.98 3.06",
+   "expected": "3.06",
+   "unit": "INR/share",
+   "printed": "3.06",
+   "period": "FY2024",
+   "note": "post-bonus row (convention for SME gold: bonus-adjusted EPS)"
+  },
+  {
+   "field_id": "eps_diluted@3M-2026-06-30",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Basic & Diluted Earnings per Equity Share - (Post Bonus with retrospective effect) 1.51 4.83 3.98 3.06",
+   "expected": "1.51",
+   "unit": "INR/share",
+   "printed": "1.51",
+   "period": "3M-2026-06-30",
+   "note": "one 'Basic & Diluted' row, post bonus"
+  },
+  {
+   "field_id": "eps_diluted@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Basic & Diluted Earnings per Equity Share - (Post Bonus with retrospective effect) 1.51 4.83 3.98 3.06",
+   "expected": "4.83",
+   "unit": "INR/share",
+   "printed": "4.83",
+   "period": "FY2026",
+   "note": "one 'Basic & Diluted' row, post bonus"
+  },
+  {
+   "field_id": "eps_diluted@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Basic & Diluted Earnings per Equity Share - (Post Bonus with retrospective effect) 1.51 4.83 3.98 3.06",
+   "expected": "3.98",
+   "unit": "INR/share",
+   "printed": "3.98",
+   "period": "FY2025",
+   "note": "one 'Basic & Diluted' row, post bonus"
+  },
+  {
+   "field_id": "eps_diluted@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 59,
+   "quote": "Basic & Diluted Earnings per Equity Share - (Post Bonus with retrospective effect) 1.51 4.83 3.98 3.06",
+   "expected": "3.06",
+   "unit": "INR/share",
+   "printed": "3.06",
+   "period": "FY2024",
+   "note": "one 'Basic & Diluted' row, post bonus"
+  },
+  {
+   "field_id": "total_equity@AT-2026-06-30",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Money received against share warrants - - - 2,578.37 2,355.38 1,643.26 1,042.27",
+   "expected": "257837000.00",
+   "unit": "INR",
+   "printed": "2,578.37",
+   "period": "AT-2026-06-30",
+   "note": "(Rs. In Lakhs): value × 10^5; unlabelled Shareholders' funds subtotal (= share capital + reserves)"
+  },
+  {
+   "field_id": "total_equity@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Money received against share warrants - - - 2,578.37 2,355.38 1,643.26 1,042.27",
+   "expected": "235538000.00",
+   "unit": "INR",
+   "printed": "2,355.38",
+   "period": "FY2026",
+   "note": "(Rs. In Lakhs): value × 10^5; unlabelled Shareholders' funds subtotal (= share capital + reserves)"
+  },
+  {
+   "field_id": "total_equity@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Money received against share warrants - - - 2,578.37 2,355.38 1,643.26 1,042.27",
+   "expected": "164326000.00",
+   "unit": "INR",
+   "printed": "1,643.26",
+   "period": "FY2025",
+   "note": "(Rs. In Lakhs): value × 10^5; unlabelled Shareholders' funds subtotal (= share capital + reserves)"
+  },
+  {
+   "field_id": "total_equity@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Money received against share warrants - - - 2,578.37 2,355.38 1,643.26 1,042.27",
+   "expected": "104227000.00",
+   "unit": "INR",
+   "printed": "1,042.27",
+   "period": "FY2024",
+   "note": "(Rs. In Lakhs): value × 10^5; unlabelled Shareholders' funds subtotal (= share capital + reserves)"
+  },
+  {
+   "field_id": "cash@AT-2026-06-30",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Cash and cash equivalents 12.64 23.79 32.60 277.80",
+   "expected": "1264000.00",
+   "unit": "INR",
+   "printed": "12.64",
+   "period": "AT-2026-06-30",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Cash and cash equivalents 12.64 23.79 32.60 277.80",
+   "expected": "2379000.00",
+   "unit": "INR",
+   "printed": "23.79",
+   "period": "FY2026",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Cash and cash equivalents 12.64 23.79 32.60 277.80",
+   "expected": "3260000.00",
+   "unit": "INR",
+   "printed": "32.60",
+   "period": "FY2025",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "cash@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Cash and cash equivalents 12.64 23.79 32.60 277.80",
+   "expected": "27780000.00",
+   "unit": "INR",
+   "printed": "277.80",
+   "period": "FY2024",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@AT-2026-06-30",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "5,972.50 4,056.82 2,920.70 2,306.96 Total 6,124.60 4,213.89 3,037.47 2,431.77",
+   "expected": "612460000.00",
+   "unit": "INR",
+   "printed": "6,124.60",
+   "period": "AT-2026-06-30",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "5,972.50 4,056.82 2,920.70 2,306.96 Total 6,124.60 4,213.89 3,037.47 2,431.77",
+   "expected": "421389000.00",
+   "unit": "INR",
+   "printed": "4,213.89",
+   "period": "FY2026",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "5,972.50 4,056.82 2,920.70 2,306.96 Total 6,124.60 4,213.89 3,037.47 2,431.77",
+   "expected": "303747000.00",
+   "unit": "INR",
+   "printed": "3,037.47",
+   "period": "FY2025",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "total_assets@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "5,972.50 4,056.82 2,920.70 2,306.96 Total 6,124.60 4,213.89 3,037.47 2,431.77",
+   "expected": "243177000.00",
+   "unit": "INR",
+   "printed": "2,431.77",
+   "period": "FY2024",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@AT-2026-06-30",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Inventories 2,870.48 2,083.60 974.13 1,577.62",
+   "expected": "287048000.00",
+   "unit": "INR",
+   "printed": "2,870.48",
+   "period": "AT-2026-06-30",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Inventories 2,870.48 2,083.60 974.13 1,577.62",
+   "expected": "208360000.00",
+   "unit": "INR",
+   "printed": "2,083.60",
+   "period": "FY2026",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Inventories 2,870.48 2,083.60 974.13 1,577.62",
+   "expected": "97413000.00",
+   "unit": "INR",
+   "printed": "974.13",
+   "period": "FY2025",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "inventories@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Inventories 2,870.48 2,083.60 974.13 1,577.62",
+   "expected": "157762000.00",
+   "unit": "INR",
+   "printed": "1,577.62",
+   "period": "FY2024",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@AT-2026-06-30",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Trade receivables 2,963.97 1,923.47 1,901.98 442.31",
+   "expected": "296397000.00",
+   "unit": "INR",
+   "printed": "2,963.97",
+   "period": "AT-2026-06-30",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Trade receivables 2,963.97 1,923.47 1,901.98 442.31",
+   "expected": "192347000.00",
+   "unit": "INR",
+   "printed": "1,923.47",
+   "period": "FY2026",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Trade receivables 2,963.97 1,923.47 1,901.98 442.31",
+   "expected": "190198000.00",
+   "unit": "INR",
+   "printed": "1,901.98",
+   "period": "FY2025",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "trade_receivables@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Trade receivables 2,963.97 1,923.47 1,901.98 442.31",
+   "expected": "44231000.00",
+   "unit": "INR",
+   "printed": "442.31",
+   "period": "FY2024",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Long-term borrowings 34.39 35.56 37.54 78.50",
+   "expected": "3439000.00",
+   "unit": "INR",
+   "printed": "34.39",
+   "period": "AT-2026-06-30",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Long-term borrowings 34.39 35.56 37.54 78.50",
+   "expected": "3556000.00",
+   "unit": "INR",
+   "printed": "35.56",
+   "period": "FY2026",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Long-term borrowings 34.39 35.56 37.54 78.50",
+   "expected": "3754000.00",
+   "unit": "INR",
+   "printed": "37.54",
+   "period": "FY2025",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "lt_borrowings@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Long-term borrowings 34.39 35.56 37.54 78.50",
+   "expected": "7850000.00",
+   "unit": "INR",
+   "printed": "78.50",
+   "period": "FY2024",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@AT-2026-06-30",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Short-term borrowings 1,634.81 1,565.13 1,151.62 922.17",
+   "expected": "163481000.00",
+   "unit": "INR",
+   "printed": "1,634.81",
+   "period": "AT-2026-06-30",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2026",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Short-term borrowings 1,634.81 1,565.13 1,151.62 922.17",
+   "expected": "156513000.00",
+   "unit": "INR",
+   "printed": "1,565.13",
+   "period": "FY2026",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2025",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Short-term borrowings 1,634.81 1,565.13 1,151.62 922.17",
+   "expected": "115162000.00",
+   "unit": "INR",
+   "printed": "1,151.62",
+   "period": "FY2025",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "st_borrowings@FY2024",
+   "type": "number",
+   "doc": "mother_agri_food_sme_RHP.pdf",
+   "page": 58,
+   "quote": "Short-term borrowings 1,634.81 1,565.13 1,151.62 922.17",
+   "expected": "92217000.00",
+   "unit": "INR",
+   "printed": "922.17",
+   "period": "FY2024",
+   "note": "(Rs. In Lakhs): value × 10^5"
+  },
+  {
+   "field_id": "promoter_ofs_row_01",
+   "type": "absent",
+   "note": "no offer for sale (OFS: Nil)"
+  },
+  {
+   "field_id": "price_band_low",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "price_band_high",
+   "type": "absent",
+   "note": "[●] in the RHP"
+  },
+  {
+   "field_id": "lot_size",
+   "type": "absent",
+   "note": "[●] in the RHP (minimum bid lot to be decided)"
+  },
+  {
+   "field_id": "anchor_shares",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "anchor_price",
+   "type": "absent",
+   "note": "anchor data is not in an RHP"
+  },
+  {
+   "field_id": "issuer_rating",
+   "type": "absent",
+   "note": "p68: 'This being an issue of Equity Shares, credit rating is not required.'"
+  }
+ ]
+}

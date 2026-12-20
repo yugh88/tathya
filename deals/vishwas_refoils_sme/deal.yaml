@@ -1,0 +1,7 @@
+# TATHYA (c) 2026 Yugh Juneja. All rights reserved. Source: https://github.com/yugh88/tathya
+# Corpus deal (see data/splits.json: held-out v5, LOCKED). Overrides the `deal` block of config/tathya.yaml.
+deal:
+  id: VISHWAS-2026
+  issuer: Vishwas Refoils & Consumer Limited
+  board: sme
+  as_of: "2026-12-02"   # anchor portion date as printed on the RHP cover (Wednesday, December 2, 2026), before bid open (December 3, 2026)
