@@ -591,11 +591,18 @@
     "populated": true
    }
   ],
-  "ic_note_pages_total": 13,
-  "ic_note_pages_body": 6,
-  "ic_note_page_budget": 6,
+  "ic_note_pages_total": 5,
+  "ic_note_pages_body": 5,
+  "ic_note_page_budget": 5,
   "ic_note_within_budget": true,
-  "run_id": "RUN-20261215T154633Z"
+  "run_id": "RUN-20261215T154633Z",
+  "ic_note_page_titles": {
+   "Decision snapshot": 1,
+   "Company and offerings": 2,
+   "Financials and valuation": 3,
+   "Risks and strategy": 4,
+   "Issue structure, anchors and compliance": 5
+  }
  },
  "timing": {
   "rhp_cold_parse_seconds": 12.82,

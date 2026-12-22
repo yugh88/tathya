@@ -82,7 +82,7 @@ Nothing partial.
 | 5.3 Financial analysis and capital allocation | ✅ | `test_tonbo_business_and_cash_flow_golden` (RHP p.95 figures) |
 | 5.4 Relative-valuation indicator (never a recommendation) | ✅ | `test_valuation_indicator_bands_and_never_recommends`. Tonbo: "In line with peers", −6.07% vs peer median 83.92x |
 | 5.5 Sizing at the upper band; a person enters the final size | ✅ | `test_investment_case.py`. Tonbo: binding limit R6, 14,965 lots |
-| 5.6 Concise IC note and page count | 🟡 | Tonbo body 6 pages (budget 6), 13 in total |
+| 5.6 Concise IC note and page count | 🟡 | 5-page decision brief (budget 5, enforced by the build); Tonbo 5 pages; organisers' sample note not received |
 
 **Partial and assumptions in workstream 5:**
 - **5.6:** the organisers' sample IC note was not received, so the 6-page budget is an ASSUMPTION.

@@ -8,11 +8,9 @@ computes anything.
 """
 from __future__ import annotations
 
-import collections
 import datetime as dt
 import json
 import pathlib
-import re
 import shutil
 import subprocess
 from decimal import Decimal
@@ -30,7 +28,7 @@ from tathya.audit.chain import AuditChain
 from tathya.calc.engine import display
 from tathya.calc.metrics import anchor_category
 from tathya.numbers import fmt_crore, fmt_indian
-from tathya.ownership import stamp_docx, stamp_xlsx
+from tathya.ownership import stamp_xlsx
 from tathya.review.store import ReviewStore
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
@@ -966,185 +964,21 @@ def section_completeness(S: list[dict]) -> dict:
 
 
 def build_ic_note(ctx: Ctx, out: pathlib.Path, template: pathlib.Path | None) -> dict:
-    from docx import Document
-    from docx.enum.table import WD_TABLE_ALIGNMENT
-    from docx.oxml import OxmlElement
-    from docx.oxml.ns import qn
-    from docx.shared import Pt, RGBColor
-
-    doc = Document(str(template)) if template and template.exists() else Document()
-    body = doc.element.body
-    for el in list(body):
-        if el.tag.endswith("}sectPr"):
-            continue
-        body.remove(el)
-
-    def shade(cell, hex_):
-        tcPr = cell._tc.get_or_add_tcPr()
-        sh = OxmlElement("w:shd")
-        sh.set(qn("w:val"), "clear")
-        sh.set(qn("w:color"), "auto")
-        sh.set(qn("w:fill"), hex_)
-        tcPr.append(sh)
-
-    def label(p, text, color):
-        r = p.add_run(f"[{text}] ")
-        r.bold = True
-        r.font.size = Pt(8)
-        r.font.color.rgb = RGBColor.from_string(color)
-
-    def table(headers, rows, widths=None):
-        t = doc.add_table(rows=1, cols=len(headers))
-        t.style = "Table Grid"
-        t.alignment = WD_TABLE_ALIGNMENT.LEFT
-        for i, h in enumerate(headers):
-            c = t.rows[0].cells[i]
-            c.text = ""
-            run = c.paragraphs[0].add_run(h)
-            run.bold = True
-            run.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
-            run.font.size = Pt(9)
-            shade(c, NAVY)
-        for row in rows:
-            cells = t.add_row().cells
-            for i, v in enumerate(row):
-                cells[i].text = ""
-                run = cells[i].paragraphs[0].add_run("" if v is None else str(v))
-                run.font.size = Pt(9)
-                if v in ("NOT FOUND",) or (isinstance(v, str) and v.startswith("NOT FOUND")):
-                    shade(cells[i], "FBE9E7")
-        return t
-
-    run = ctx.run
-    pol = run["policy"]
-    S = _sections(ctx)
-    board = (run["config"].get("deal") or {}).get("board", "mainboard")
-    h = doc.add_heading(f"Investment Committee Note – {ctx.val('company_name') or ''} "
-                        f"{'SME IPO' if board == 'sme' else 'IPO'}", level=0)
-    h.alignment = 0
-    p = doc.add_paragraph()
-    p.add_run("DRAFT · Prototype – not an official AU Bank product · ").italic = True
-    p.add_run(f"{ctx.stamp_text()} · as-of {run['config'].get('deal', {}).get('as_of')} · policy {pol['version']}").italic = True
-    for sec in doc.sections:  # the stamp on every page, so a printed page says which version it came from
-        fp = sec.footer.paragraphs[0] if sec.footer.paragraphs else sec.footer.add_paragraph()
-        fp.text = f"TATHYA · {ctx.stamp_text()}"
-    if pol["blocked"]:
-        t = doc.add_table(rows=1, cols=1)
-        c = t.rows[0].cells[0]
-        shade(c, RED)
-        c.text = ""
-        r = c.paragraphs[0].add_run("CONCLUSION BLOCKED – " + " / ".join(pol["block_reasons"]))
-        r.bold = True
-        r.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
-    if run["proposal"].get("synthetic"):
-        p = doc.add_paragraph()
-        r = p.add_run("Exposure limits and the proposed application amount are SYNTHETIC test values, not AU Bank data.")
-        r.bold = True
-        r.font.color.rgb = RGBColor.from_string(RED)
-    p = doc.add_paragraph()
-    p.add_run("Labels: ").bold = True
-    label(p, "Extracted fact", GREEN)
-    p.add_run("verbatim-verified value with file and page · ")
-    label(p, "System calculation", NAVY)
-    p.add_run("Decimal engine, formula shown · ")
-    label(p, "System narrative", "6B46C1")
-    p.add_run("assembled from the records above; no new numbers · ")
-    label(p, "Human only", RED)
-    p.add_run("not drafted by the system.")
+    """The IC note: a 5-page decision brief for a treasury reader (outputs/ic_brief.py). The section model the app
+    and the completeness score use is unchanged (`_sections`); every one of its ten sections has a place in the brief."""
+    from tathya.outputs.ic_brief import build_ic_brief
 
     ic_cfg = (_cfg().get("outputs") or {}).get("ic_note") or {}
-    concise = ic_cfg.get("mode", "concise") == "concise"
-    k_max = int(ic_cfg.get("key_figures_per_section", 6))
-    for i, s in enumerate(S, 1):
-        doc.add_heading(f"{i}. {s['name']}", level=1)
-        p = doc.add_paragraph()
-        r = p.add_run(f"Reviewer status: {s['status']}")
-        r.italic = True
-        r.font.size = Pt(8)
-        if s.get("human_only"):
-            label(p, "Human only", RED)
-            p.add_run(s["narrative"][0])
-            table(["Field", "Entry (IC)"], [["Recommendation (subscribe / do not subscribe / partial)", ""],
-                                           ["Amount and investor category", ""], ["Conditions / exit triggers", ""],
-                                           ["Proposed by (DCM)", ""], ["Reviewed by", ""], ["Approved by (IC)", ""], ["Date", ""]])
-            continue
-        if concise:  # brief 5.6 / AU 16:42: key figures here, every cited fact and formula in Appendix A
-            calc_rows = [[x["label"], x["value"], "calc: " + _clip(x["formula"], 90)] for x in s["calcs"] if x["value"]]
-            fact_rows = [[x["label"], _clip(x["value"], 90), x["source"]] for x in s["facts"]
-                         if x["value"] is not None and len(str(x["value"])) <= 60]
-            rows = (calc_rows + fact_rows)[:k_max] if s["name"] != "Executive summary" else (fact_rows[:3] + calc_rows)[:k_max]
-            if rows:
-                doc.add_paragraph().add_run("Key figures").bold = True
-                table(["Item", "Value", "Source / formula"], rows)
-        else:
-            if s["facts"]:
-                doc.add_paragraph().add_run("Verified facts").bold = True
-                table(["Item", "Value", "Source", "Status"],
-                      [[x["label"], _clip(x["value"]) if x["value"] is not None else "NOT FOUND",
-                        x["source"], x["status"]] for x in s["facts"]])
-            if s["calcs"]:
-                doc.add_paragraph().add_run("Calculated facts").bold = True
-                table(["Metric", "Value", "Formula"], [[x["label"], x["value"] or "n/a", x["formula"]] for x in s["calcs"]])
-        if s.get("policy") and concise:  # clauses and source links in Appendix B
-            table(["Regime", "Rule", "Threshold", "Actual", "Status"],
-                  [["RBI" if t.get("regime") == "rbi" else "Board", f"{t['rule_id']} – {_clip(t['rule'], 70)}",
-                    t["threshold"], _clip(t["actual"], 70), t["status"]] for t in pol["tests"]])
-            cnt = collections.Counter(t["status"] for t in pol["tests"])
-            s["narrative"] = [f"{len(pol['tests'])} checks ({sum(t.get('regime') == 'rbi' for t in pol['tests'])} RBI): "
-                              + ", ".join(f"{n} {k}" for k, n in sorted(cnt.items())) + f". Conclusion {pol['conclusion']}"
-                              + (" – reasons in the banner on page 1." if pol["blocked"] else ".")
-                              + " Clauses and sources: Appendix B."]
-        elif s.get("policy"):
-            table(["Regime", "Rule", "Clause", "Threshold", "Actual", "Status"],
-                  [["RBI" if t.get("regime") == "rbi" else "Board", f"{t['rule_id']} {t['rule']}", t["policy_clause"],
-                    t["threshold"], t["actual"], t["status"]] for t in pol["tests"]])
-        doc.add_paragraph().add_run("Narrative").bold = True
-        tag = (f"Narrative edited by {s['narrative_edited']['by']}" if s.get("narrative_edited")
-               else "System observation – reviewer to confirm" if s.get("observations") else "System narrative")
-        for para in s["narrative"]:
-            q = doc.add_paragraph(style="List Bullet" if s.get("observations") or s.get("policy") else None)
-            label(q, tag, "6B46C1")
-            q.add_run(para)
-        srcs = sorted({x["source"] for x in s["facts"] if x.get("source") and x["source"] != "NOT FOUND"})
-        if srcs:
-            q = doc.add_paragraph()
-            q.add_run("Sources: ").italic = True
-            q.add_run("; ".join(srcs)).italic = True
-    if concise:
-        doc.add_heading("Appendix A – Verified facts and calculations", level=1)
-        for i, s in enumerate(S, 1):
-            if not (s["facts"] or s["calcs"]):
-                continue
-            doc.add_heading(f"A{i}. {s['name']}", level=2)
-            if s["facts"]:
-                table(["Item", "Value", "Source", "Status"],
-                      [[x["label"], _clip(x["value"]) if x["value"] is not None else "NOT FOUND",
-                        x["source"], x["status"]] for x in s["facts"]])
-            if s["calcs"]:
-                table(["Metric", "Value", "Formula"], [[x["label"], x["value"] or "n/a", x["formula"]] for x in s["calcs"]])
-    if concise:
-        doc.add_heading("Appendix B – Compliance clauses and sources", level=1)
-        table(["Rule", "Clause / source", "Verification", "Reason"],
-              [[t["rule_id"], t["policy_clause"] + (f" ({t['source_url']})" if t.get("source_url") else ""),
-                t.get("verification") or "bank policy", _clip(t["reason"], 200)] for t in pol["tests"]])
-    doc.add_heading("Appendix – source documents", level=1)
-    table(["File", "Type", "Date", "SHA-256 (first 16)"],
-          [[d["filename"], d["doc_type"], d.get("version_date"), d["sha256"][:16]] for d in run["documents"]
-           if d.get("use") not in ("integrity_check",)])
-    stamp_docx(doc, f"IC note draft – {run['run_id']}")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    doc.save(str(out))
-    return section_completeness(S)
+    build_ic_brief(ctx, out, template, ic_cfg.get("rules") or {}, ctx.store.var)
+    return section_completeness(_sections(ctx))
 
 
 def ic_note_pages(pdf: pathlib.Path) -> dict:
-    """Pages in the IC note PDF: total, and body = pages before "Appendix A" (or before the source-documents appendix)."""
-    import pymupdf
-    d = pymupdf.open(str(pdf))
-    first_app = next((i for i, p in enumerate(d) if re.search(r"^Appendix (A –|– source)", p.get_text(), re.M)), len(d))
-    budget = int(((_cfg().get("outputs") or {}).get("ic_note") or {}).get("page_budget", 0) or 0)
-    return {"ic_note_pages_total": len(d), "ic_note_pages_body": first_app, "ic_note_page_budget": budget or None,
-            "ic_note_within_budget": (first_app <= budget) if budget else None}
+    """Pages in the IC note PDF against the budget (outputs.ic_note.page_budget); the build fails past it."""
+    from tathya.outputs.ic_brief import ic_brief_pages
+
+    budget = int(((_cfg().get("outputs") or {}).get("ic_note") or {}).get("page_budget", 5) or 5)
+    return ic_brief_pages(pdf, budget)
 
 
 def to_pdf(docx: pathlib.Path) -> pathlib.Path | None:

@@ -31,12 +31,34 @@ def test_outputs_complete_and_human_only_recommendation(tmp_path):
     assert c["human_only_sections"] == ["Recommendation"]
     names = {p.name.split("_")[0] for p in (tmp_path / "out").iterdir()}
     assert {"IPO", "IC", "Exception", "Audit"} <= names
-    from docx import Document
+    from tathya.outputs.ic_brief import PAGE_TITLES, doc_text
 
-    text = "\n".join(p.text for p in Document(next((tmp_path / "out").glob("IC_Note_*.docx"))).paragraphs)
-    assert "CONCLUSION BLOCKED" in "\n".join(c.text for t in Document(next((tmp_path / "out").glob("IC_Note_*.docx"))).tables
-                                             for row in t.rows for c in row.cells)
-    assert "Human only" in text and "SYNTHETIC" in text
+    text = doc_text(next((tmp_path / "out").glob("IC_Note_*.docx")))
+    assert "Overall: needs your review." in text  # the placeholder policy keeps the conclusion with a person
+    assert "Human only" in text and "SYNTHETIC" in text and "Approve" in text and "Need more info" in text
+    assert all(t in text for t in PAGE_TITLES[1:]) and "DECISION SNAPSHOT" in text
+    assert "p. 94" in text and "calc" in text  # figures carry their RHP page or "calc"
+
+
+def test_ic_note_word_check_and_page_budget(tmp_path):
+    """The build fails on an engineering word (RHP quotations exempt) and on a note longer than its budget."""
+    import pymupdf
+
+    from tathya.outputs.ic_brief import PAGE_TITLES, PageBudgetError, check_words, ic_brief_pages
+
+    assert check_words("Revenue NOT FOUND; conclusion blocked; value verified", []) and \
+        len(check_words("Revenue NOT FOUND; conclusion blocked; value verified", [])) == 3
+    assert not check_words("Needs your review. Conditional. Not found in the RHP.", [])
+    assert not check_words("The RHP says the data was verified.", ["The RHP says the data was verified."])
+    pdf = pymupdf.open()
+    for t in PAGE_TITLES + ["overflow"]:
+        pdf.new_page().insert_text((72, 72), t)
+    pdf.save(str(tmp_path / "six.pdf"))
+    with pytest.raises(PageBudgetError):
+        ic_brief_pages(tmp_path / "six.pdf", 5)
+    pdf.delete_page(5)
+    pdf.save(str(tmp_path / "five.pdf"))
+    assert ic_brief_pages(tmp_path / "five.pdf", 5)["ic_note_within_budget"]
 
 
 def test_correction_requires_reason_and_numeric_check(tmp_path):
