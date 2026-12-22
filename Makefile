@@ -1,7 +1,7 @@
 PY := backend/.venv/bin/python
 export PYTHONPATH := backend
 
-.PHONY: test fetch-public ingest eval outputs api web lint all aws-bundle aws-up aws-down import-pack internal-template finetune finetune-data eval-model export-models serve-local aws-check aws-cost aws-leftovers aws-budget infra-test m365 openapi
+.PHONY: test fetch-public ingest eval outputs api web lint all aws-bundle aws-up aws-down import-pack internal-template finetune finetune-data eval-model export-models serve-local demo-model aws-check aws-cost aws-leftovers aws-budget infra-test m365 openapi
 
 test:
 	cd backend && .venv/bin/python -m pytest
@@ -59,6 +59,9 @@ export-models:  ## fused MLX weights, merged GGUF Q4_K_M, MLX-vs-GGUF parity -> 
 
 serve-local:  ## the fine-tuned model on 127.0.0.1:$(LOCAL_PORT) (OpenAI-style API) for TATHYA_LLM_PROVIDER=local
 	$(FT) -m mlx_lm server --model models/tathya-qwen2.5-7b-au-mlx --host 127.0.0.1 --port $(LOCAL_PORT)
+
+demo-model:  ## live demo with the model ON: model + API + web on this Mac (http://localhost:13000; Ctrl-C stops all)
+	scripts/demo_model.sh
 
 # ---------------------------------------------------------------- AWS ap-south-1 (infra/, Terraform)
 # The hackathon team account (organisers' participant guide; DECISIONS 51): SSO only, Mumbai only, USD 100 team budget.

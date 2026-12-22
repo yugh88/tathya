@@ -12,6 +12,7 @@ the AWS deployment in [`../infra/README.md`](../infra/README.md), the Copilot pa
 | API (FastAPI) | `make api` | 8000 | Needs `TATHYA_JWT_SECRET` outside local development (refuses the default demo password in production) |
 | Reviewer app (Next.js) | `cd frontend && npm run dev` | 3000 | `NEXT_PUBLIC_API_URL` points at the API; empty = same origin behind Caddy |
 | Local model | `make serve-local` | 8081 | Loopback only. Optional: with it off, every model feature says so and nothing else changes |
+| Live demo with the model on | `make demo-model` | 8081 · 18000 · 13000 | Model + API + web on this Mac, own data folder (`build/demo_model/var`, a clone of `var/`; `RESET=1` re-clones). Open http://localhost:13000. Ctrl-C stops all three |
 
 The model is used only if `TATHYA_LLM_PROVIDER=local`. Without it, extraction is rules-only. "Search with model" and Ask TATHYA then return 503 "the model path is off", and nothing is sent anywhere.
 
