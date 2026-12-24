@@ -45,7 +45,7 @@ resource "aws_internet_gateway" "this" {
 resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.this.id
   cidr_block              = "10.42.0.0/26"
-  availability_zone       = data.aws_availability_zones.up.names[0]
+  availability_zone       = data.aws_availability_zones.up.names[1] # ap-south-1a had no t4g.small capacity on 24 Dec
   map_public_ip_on_launch = true # an auto-assigned public IP: no Elastic IP
   tags                    = { Name = "${local.name}-public" }
 }
