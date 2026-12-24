@@ -13,6 +13,7 @@ import { invalidateRun, useAction, useAudit, useExceptions, useNote, useOutputs 
 import { useQueryClient } from "@tanstack/react-query";
 
 type Card = { title: string; re: RegExp; summary: (n: any) => React.ReactNode };
+const nice = (n: string) => n.replace(/_/g, " ");
 const kinds = (f: string) => ({ docx: "Word", pdf: "PDF", xlsx: "Excel", csv: "CSV", md: "Markdown" } as Record<string, string>)[f.split(".").pop() || ""] || f;
 
 function sectionStale(s: any, st: any): boolean {
@@ -42,6 +43,8 @@ export default function Outputs() {
   const st = run.state;
   const files: any[] = outs.data?.files || [];
   const built = outs.data?.version;
+  const word = files.find((f) => /^IC_Note.*\.docx$/.test(f.name));
+  const get = (n: string) => { markSeen(runId, "download"); downloadOutput(runId, n).catch((e) => toast(e.message)); };
   const filesStale = !!built && built !== st.current_version;
   const staleSecs = secs.filter((s) => !s.human_only && (sectionStale(s, st) || filesStale));
   const s = secs[Math.min(sel, secs.length - 1)];
@@ -73,7 +76,15 @@ export default function Outputs() {
         <button className="btn primary" onClick={() => { setText(""); setDlg("send"); }} disabled={!canEdit || !!st.approval} title={st.approval ? "Already approved" : undefined}>Send for approval</button>
       </PageHead>
       {!built && <div className="banner info"><span>No files are built for this run yet. The sections below are the live draft at version {st.current_version}; build the outputs to get the stamped IC note, Working and reports.</span></div>}
-      {filesStale && <div className="banner warn"><span className="chip cond">STALE</span><span>The files were built from version {built}; the run is at version {st.current_version}. Regenerate rebuilds every file and section from version {st.current_version}, so the note, Working and reports never mix versions.</span></div>}
+      {filesStale && <div className="banner warn"><span className="chip cond">OUT OF DATE</span><span>These files were made from version {built}, and the deal is now at version {st.current_version}. Click Regenerate to remake every file from version {st.current_version}.</span></div>}
+
+      {word && <section className="card dl-hero" data-testid="word-hero"><div className="card-b dl-hero-b">
+        <div>
+          <div className="dl-title">Investment Committee note: ready to download</div>
+          <div className="small muted">A Word file you can open, edit and print. The PDF, the Excel working and the reports are below.</div>
+        </div>
+        <button className="btn primary dl-big" onClick={() => get(word.name)} title={nice(word.name)}>⬇ Download IC Note (Word)</button>
+      </div></section>}
 
       <div className="grid g4">
         {cards.map((c) => {
@@ -83,7 +94,7 @@ export default function Outputs() {
               <div className="k">{c.title}</div>
               <div className="num">{c.summary(null)}</div>
               <div className="row small" style={{ gap: 8, marginTop: 6 }}>
-                {fs.length ? fs.map((f) => <button key={f.name} className="linkish" onClick={() => { markSeen(runId, "download"); downloadOutput(runId, f.name).catch((e) => toast(e.message)); }} title={f.name}>{kinds(f.name)}</button>)
+                {fs.length ? fs.map((f) => <button key={f.name} className={"btn sm" + (/\.docx$/.test(f.name) ? " primary" : "")} onClick={() => get(f.name)} title={nice(f.name)}>⬇ {kinds(f.name)}</button>)
                   : <span className="muted">not built yet</span>}
               </div>
             </div></section>

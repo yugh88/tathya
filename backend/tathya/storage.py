@@ -47,4 +47,4 @@ def presigned(run_id: str, version: int, name: str) -> str | None:
         return None
     return _s3().generate_presigned_url("get_object", ExpiresIn=PRESIGN_SECONDS, Params={
         "Bucket": b, "Key": key(run_id, version, name),
-        "ResponseContentDisposition": f'attachment; filename="{name}"'})
+        "ResponseContentDisposition": f'attachment; filename="{name.replace("_", " ")}"'})

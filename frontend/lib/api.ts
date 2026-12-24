@@ -70,6 +70,6 @@ export async function downloadOutput(run: string, name: string) {
     const a = document.createElement("a");
     a.href = url; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
   } catch {
-    await download(rq(`/api/outputs/${encodeURIComponent(name)}`, run), name);
+    await download(rq(`/api/outputs/${encodeURIComponent(name)}`, run), name.replace(/_/g, " "));
   }
 }

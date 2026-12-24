@@ -978,7 +978,7 @@ def output_file(name: str, run: str | None = None, who: dict = Depends(current))
     p = (d / name).resolve()
     if p.parent != d or not p.is_file():
         raise HTTPException(404, "not found")
-    return FileResponse(p, filename=p.name)
+    return FileResponse(p, filename=p.name.replace("_", " "))
 
 
 @app.get("/api/outputs/{name}/link")

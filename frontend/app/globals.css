@@ -328,3 +328,9 @@ tr.mine td:last-child { color: var(--accent); font-weight: 600; }
 
 /* document register: long filenames wrap instead of widening the table past its card */
 b.fname { overflow-wrap: anywhere; }
+/* Outputs: the IC note Word file is the one a committee member looks for first */
+.dl-hero { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--surface, #fff)); margin-bottom: 14px; }
+.dl-hero-b { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.dl-title { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+.btn.dl-big { height: 44px; padding: 0 22px; font-size: 15px; font-weight: 700; }
+
